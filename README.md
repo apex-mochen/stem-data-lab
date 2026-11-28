@@ -105,6 +105,26 @@ Download `data/test-00000-of-00001.jsonl` from the [pinned GSM-Plus revision](ht
 python calibrate_overlap.py --variants runs/gsm-plus/test.jsonl --train runs/gsm8k/train.jsonl --test runs/gsm8k/test.jsonl
 ```
 
+## Prioritizing candidates for review
+
+The first stage retrieves three candidate reference questions with weighted term overlap. A 24-unit CPU reranker scores each pair using token alignment, inserted and missing quantities, operation cues, and the final question. The model sees only the two question texts at scoring time.
+
+The synthetic-only model uses four original arithmetic template families. The augmented model adds controlled variants of 960 questions from the official GSM8K training split. Synthetic and derived examples have source-disjoint fit and tuning partitions. Thresholds are chosen on those tuning partitions. GSM-Plus supplies evaluation queries only, using the same 3,189 held-out variants as the calibration study. The benchmark checks for exact normalized overlap between the selected GSM8K training questions and the reference catalog.
+
+| Method | F1 at its fixed threshold | Positive cases in first 319 reviews | Added-operation negatives in first 319 reviews |
+| --- | ---: | ---: | ---: |
+| IDF-weighted overlap with numeric constraints | 71.60% | 139 | 180 |
+| Reranker trained on synthetic templates | 10.74% | 183 | 127 |
+| Reranker with GSM8K training-split variants | 57.31% | 246 | 53 |
+
+The first 319 reviews represent a fixed 10% budget, with score ties resolved by a seeded shuffle. The augmented model raises the positive share of that queue from 43.57% to 77.12%. Its generated-data threshold transfers poorly, with recall dropping from 86.12% for the lexical baseline to 52.61%. The lexical threshold comes from the earlier GSM-Plus calibration, and the equal-budget ranking comparison uses neither threshold. This supports using the reranker to prioritize a review queue in this experiment. Automatic filtering at the transferred threshold loses many related questions.
+
+The [reranking report](results/overlap-reranker.json) records source hashes, split sizes, retrieval coverage, perturbation metrics and review budgets at 10%, 25% and 50%. The generated training variants use rules for rewriting, inserting distractors and altering amounts or requested calculations. They simulate likely duplicate and non-duplicate pairs and can contain weaker labels than the template families with verified arithmetic.
+
+```bash
+python rerank_overlap.py --variants runs/gsm-plus/test.jsonl --reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl
+```
+
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).

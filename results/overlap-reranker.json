@@ -1,0 +1,296 @@
+{
+  "inputs": {
+    "variants_sha256": "885c279bfa9cde767ea23f79fd462d566fa0dbf6af9f2dcf30c75aa94f3d4041",
+    "reference_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "training_split_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+  },
+  "setup": {
+    "top_k": 3,
+    "model_seed": 131,
+    "generation_seed": 1907,
+    "review_tie_seed": 73,
+    "torch": "2.8.0+cpu",
+    "features": [
+      "weighted_reference_coverage",
+      "ordered_token_similarity",
+      "query_token_fraction_added",
+      "reference_token_fraction_removed",
+      "query_to_reference_length_ratio",
+      "query_fraction_quantity_tokens",
+      "new_quantity_occurrences",
+      "missing_quantity_occurrences",
+      "new_operation_hint_occurrences",
+      "changed_operation_hint_occurrences",
+      "goal_token_jaccard",
+      "new_goal_quantity_occurrences",
+      "missing_goal_quantity_occurrences"
+    ]
+  },
+  "partitions": {
+    "synthetic_fit": {
+      "queries": 1215,
+      "source_groups": 243
+    },
+    "synthetic_tune": {
+      "queries": 1180,
+      "source_groups": 236
+    },
+    "train_split_variant_fit": {
+      "queries": 2340,
+      "source_groups": 468
+    },
+    "train_split_variant_tune": {
+      "queries": 2460,
+      "source_groups": 492
+    },
+    "gsm_plus_evaluation": {
+      "queries": 3189,
+      "source_groups": 652
+    }
+  },
+  "baseline": {
+    "threshold": 0.2,
+    "evaluation": {
+      "tp": 1123,
+      "fp": 710,
+      "fn": 181,
+      "tn": 1175,
+      "precision": 0.6126568466993999,
+      "recall": 0.8611963190184049,
+      "f1": 0.7159706726171502,
+      "by_perturbation": {
+        "adding operation": {
+          "flagged": 617,
+          "total": 629
+        },
+        "distraction insertion": {
+          "flagged": 646,
+          "total": 652
+        },
+        "numerical substitution": {
+          "flagged": 26,
+          "total": 616
+        },
+        "problem understanding": {
+          "flagged": 477,
+          "total": 652
+        },
+        "reversing operation": {
+          "flagged": 67,
+          "total": 640
+        }
+      }
+    },
+    "review_budgets": {
+      "0.1": {
+        "reviewed": 319,
+        "tp": 139,
+        "precision": 0.43573667711598746,
+        "recall": 0.10659509202453987,
+        "added_operation_negatives": 180
+      },
+      "0.25": {
+        "reviewed": 797,
+        "tp": 374,
+        "precision": 0.46925972396486826,
+        "recall": 0.28680981595092025,
+        "added_operation_negatives": 420
+      },
+      "0.5": {
+        "reviewed": 1594,
+        "tp": 907,
+        "precision": 0.56900878293601,
+        "recall": 0.6955521472392638,
+        "added_operation_negatives": 617
+      }
+    }
+  },
+  "synthetic_only": {
+    "threshold": 0.9,
+    "tune": {
+      "tp": 472,
+      "fp": 67,
+      "fn": 0,
+      "tn": 641,
+      "precision": 0.87569573283859,
+      "recall": 1.0,
+      "f1": 0.933728981206726,
+      "by_perturbation": {
+        "adding operation": {
+          "flagged": 67,
+          "total": 236
+        },
+        "distraction insertion": {
+          "flagged": 236,
+          "total": 236
+        },
+        "numerical substitution": {
+          "flagged": 0,
+          "total": 236
+        },
+        "problem understanding": {
+          "flagged": 236,
+          "total": 236
+        },
+        "reversing operation": {
+          "flagged": 0,
+          "total": 236
+        }
+      }
+    },
+    "evaluation": {
+      "tp": 77,
+      "fp": 53,
+      "fn": 1227,
+      "tn": 1832,
+      "precision": 0.5923076923076923,
+      "recall": 0.059049079754601226,
+      "f1": 0.10739191073919108,
+      "by_perturbation": {
+        "adding operation": {
+          "flagged": 49,
+          "total": 629
+        },
+        "distraction insertion": {
+          "flagged": 25,
+          "total": 652
+        },
+        "numerical substitution": {
+          "flagged": 0,
+          "total": 616
+        },
+        "problem understanding": {
+          "flagged": 52,
+          "total": 652
+        },
+        "reversing operation": {
+          "flagged": 4,
+          "total": 640
+        }
+      }
+    },
+    "review_budgets": {
+      "0.1": {
+        "reviewed": 319,
+        "tp": 183,
+        "precision": 0.5736677115987461,
+        "recall": 0.14033742331288343,
+        "added_operation_negatives": 127
+      },
+      "0.25": {
+        "reviewed": 797,
+        "tp": 473,
+        "precision": 0.5934755332496863,
+        "recall": 0.36273006134969327,
+        "added_operation_negatives": 252
+      },
+      "0.5": {
+        "reviewed": 1594,
+        "tp": 853,
+        "precision": 0.5351317440401505,
+        "recall": 0.6541411042944786,
+        "added_operation_negatives": 396
+      }
+    },
+    "fit_candidate_pairs": 3645,
+    "evaluation_retrieval": {
+      "correct_source_retrieved": 1300,
+      "positive_queries": 1304
+    },
+    "positive_flags_with_correct_source": 77
+  },
+  "augmented_training": {
+    "threshold": 0.65,
+    "tune": {
+      "tp": 1436,
+      "fp": 731,
+      "fn": 20,
+      "tn": 1453,
+      "precision": 0.6626672819566221,
+      "recall": 0.9862637362637363,
+      "f1": 0.7927132210874965,
+      "by_perturbation": {
+        "adding operation": {
+          "flagged": 726,
+          "total": 1220
+        },
+        "distraction insertion": {
+          "flagged": 727,
+          "total": 728
+        },
+        "numerical substitution": {
+          "flagged": 5,
+          "total": 728
+        },
+        "problem understanding": {
+          "flagged": 709,
+          "total": 728
+        },
+        "reversing operation": {
+          "flagged": 0,
+          "total": 236
+        }
+      }
+    },
+    "evaluation": {
+      "tp": 686,
+      "fp": 404,
+      "fn": 618,
+      "tn": 1481,
+      "precision": 0.6293577981651376,
+      "recall": 0.5260736196319018,
+      "f1": 0.5730994152046783,
+      "by_perturbation": {
+        "adding operation": {
+          "flagged": 360,
+          "total": 629
+        },
+        "distraction insertion": {
+          "flagged": 373,
+          "total": 652
+        },
+        "numerical substitution": {
+          "flagged": 6,
+          "total": 616
+        },
+        "problem understanding": {
+          "flagged": 313,
+          "total": 652
+        },
+        "reversing operation": {
+          "flagged": 38,
+          "total": 640
+        }
+      }
+    },
+    "review_budgets": {
+      "0.1": {
+        "reviewed": 319,
+        "tp": 246,
+        "precision": 0.7711598746081505,
+        "recall": 0.18865030674846625,
+        "added_operation_negatives": 53
+      },
+      "0.25": {
+        "reviewed": 797,
+        "tp": 519,
+        "precision": 0.6511919698870765,
+        "recall": 0.39800613496932513,
+        "added_operation_negatives": 250
+      },
+      "0.5": {
+        "reviewed": 1594,
+        "tp": 953,
+        "precision": 0.5978670012547052,
+        "recall": 0.7308282208588958,
+        "added_operation_negatives": 466
+      }
+    },
+    "fit_candidate_pairs": 10665,
+    "evaluation_retrieval": {
+      "correct_source_retrieved": 1300,
+      "positive_queries": 1304
+    },
+    "positive_flags_with_correct_source": 686
+  }
+}
