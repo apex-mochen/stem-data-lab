@@ -43,6 +43,26 @@ Verification produces the largest overall improvement in this run. Deduplication
 
 The [CPU experiment report](results/cpu-ablation.json) contains the data manifest, all 12 runs, and results for each operator and difficulty band.
 
+## Audit on public math data
+
+The question audit indexes all 1,319 official GSM8K test questions. It compares exact normalized token sequences against an inverted index of five-token windows. The score is the share of each individual reference question's unique windows found in the query. The audit reports how often the original reference is recovered for controlled changes to test questions. It also counts official training rows flagged at each threshold.
+
+| Detector | Surrounding instructions | Text inserted in question | Integer substitutions | Train candidates |
+| --- | ---: | ---: | ---: | ---: |
+| Exact match | 0 / 1,319 | 0 / 1,319 | 0 / 1,286 | 0 |
+| Containment ≥ 0.3 | 1,319 / 1,319 | 1,319 / 1,319 | 1,275 / 1,286 | 7 |
+| Containment ≥ 0.5 | 1,319 / 1,319 | 1,319 / 1,319 | 1,148 / 1,286 | 3 |
+| Containment ≥ 0.7 | 1,319 / 1,319 | 1,319 / 1,319 | 569 / 1,286 | 2 |
+| Containment ≥ 0.9 | 1,319 / 1,319 | 834 / 1,319 | 58 / 1,286 | 0 |
+
+Integer substitutions test template similarity and can change the mathematical answer. The three candidates at threshold 0.5 are flagged for review among 7,473 training rows. The audit does not assign ground-truth labels to candidates from the official training split. The [GSM8K report](results/gsm8k-audit.json) records input SHA-256 hashes and raw counts.
+
+Download the two original split files from the pinned [GSM8K source revision](https://github.com/openai/grade-school-math/tree/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data), then run the audit with their local paths.
+
+```bash
+python audit_gsm8k.py --train runs/gsm8k/train.jsonl --test runs/gsm8k/test.jsonl
+```
+
 ## Related work
 
-The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). The experiments use a self-contained synthetic dataset. The related upstream [Data-Juicer contribution](https://github.com/datajuicer/data-juicer/pull/1277) implements a multi-suite text overlap audit for corpus pipelines. The next experiment will evaluate overlap detection and recipe effects using a documented, openly licensed math corpus with labels suitable for sample-level evaluation.
+The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). The related upstream [Data-Juicer contribution](https://github.com/datajuicer/data-juicer/pull/1277) implements a multi-suite text overlap audit for corpus pipelines. The next experiment will use human-labeled near-duplicate pairs to select a threshold and measure its effect on coverage and small-model training.
