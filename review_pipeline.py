@@ -12,6 +12,7 @@ import time
 from contextlib import nullcontext
 from functools import partial
 from pathlib import Path
+from types import SimpleNamespace
 
 from audit_gsm8k import read_questions
 from candidate_screen import (
@@ -33,7 +34,7 @@ from review_replay import confusion, read_jsonl, reconcile, sha256, write_csv, w
 SCHEMA_VERSION = 1
 OVERLAP_THRESHOLD = 0.30
 REFERENCE_SUITES = 4
-# Minimum session length for pooling and the measured scoring batch size.
+# Minimum warm-cache session length for pooling and the measured scoring batch size.
 SCORING_CUTOVERS = {4: (2, 4096), 16: (1, 1000)}
 
 
@@ -180,16 +181,68 @@ def score_datajuicer(
         return scores
 
 
-def scoring_plan(suite_count, expected_jobs, *, mode="auto", batch_size=None):
+def reference_cache_state(reference, suite_count, op_class, cache_dir):
+    if cache_dir is None:
+        return "disabled"
+    cache_dir = Path(cache_dir)
+    try:
+        if not cache_dir.is_dir():
+            return "cold"
+        if not any(cache_dir.iterdir()):
+            return "cold"
+    except OSError:
+        return "unknown"
+
+    # Use the integration operator's own key and checksum routines. Match its
+    # constructor defaults and the exact JSONL bytes used by both scorers.
+    key = getattr(op_class, "_index_cache_path", None)
+    read = getattr(op_class, "_read_cached_index", None)
+    if key is None or read is None:
+        return "unknown"
+    parameters = inspect.signature(op_class.__init__).parameters
+    fields = (
+        "benchmark_text_key",
+        "ngram_size",
+        "tokenization",
+        "lowercase",
+        "normalize_whitespace",
+    )
+    if any(
+        name not in parameters or parameters[name].default is inspect.Parameter.empty
+        for name in fields
+    ):
+        return "unknown"
+    settings = SimpleNamespace(
+        index_cache_dir=cache_dir, **{name: parameters[name].default for name in fields}
+    )
+    try:
+        with tempfile.TemporaryDirectory(prefix="contamination-cache-probe-") as directory:
+            suites = write_reference_suites(reference, Path(directory), suite_count)
+            for path in suites.values():
+                with open(path, "rb") as source:
+                    entry = key(settings, source, ".jsonl", False)
+                if read(entry) is None:
+                    return "cold"
+    except OSError:
+        return "unknown"
+    return "warm"
+
+
+def scoring_plan(suite_count, expected_jobs, *, mode="auto", batch_size=None, cache_state=None):
     if min(suite_count, expected_jobs) < 1 or (batch_size is not None and batch_size < 1):
         raise ValueError("suite, job and batch counts must be positive")
     cutover, default_batch = SCORING_CUTOVERS.get(suite_count, (None, 1000))
+    requested_mode = mode
     if mode == "auto":
+        if suite_count == 4 and cache_state in ("cold", "disabled"):
+            cutover = 1
         mode = "pooled" if cutover is not None and expected_jobs >= cutover else "inline"
     if mode not in ("inline", "pooled"):
         raise ValueError("scoring mode must be auto, inline or pooled")
     return {
         "mode": mode,
+        "requested_mode": requested_mode,
+        "cache_state": cache_state,
         "workers": 4 if mode == "pooled" else 1,
         "suite_count": suite_count,
         "expected_jobs": expected_jobs,
@@ -197,10 +250,29 @@ def scoring_plan(suite_count, expected_jobs, *, mode="auto", batch_size=None):
     }
 
 
-def execute_scoring_session(plan, reference, op_class, cache_dir, jobs, run_job):
+def execute_scoring_session(
+    reference,
+    op_class,
+    cache_dir,
+    jobs,
+    run_job,
+    *,
+    suite_count,
+    expected_jobs,
+    mode="auto",
+    batch_size=None,
+):
     from pooled_scoring import scoring_pool
 
     start = time.perf_counter()
+    cache_state = None
+    probe_seconds = 0.0
+    if (mode, suite_count, expected_jobs) == ("auto", 4, 1):
+        cache_state = reference_cache_state(reference, suite_count, op_class, cache_dir)
+        probe_seconds = time.perf_counter() - start
+    plan = scoring_plan(
+        suite_count, expected_jobs, mode=mode, batch_size=batch_size, cache_state=cache_state
+    )
     pooled = plan["mode"] == "pooled"
     context = (
         scoring_pool(
@@ -224,12 +296,13 @@ def execute_scoring_session(plan, reference, op_class, cache_dir, jobs, run_job)
     results, worker_sets = [], []
     with context as scorer:
         for job in jobs:
-            results.append(run_job(job, scorer))
+            results.append(run_job(job, scorer, plan))
             if pooled:
                 worker_sets.append(scorer.last_workers)
     return {
         "plan": plan,
         "wall_seconds": time.perf_counter() - start,
+        "cache_probe_seconds": probe_seconds,
         "startup_seconds": scorer.startup_seconds if pooled else 0.0,
         "shutdown_seconds": scorer.shutdown_seconds if pooled else 0.0,
         "active_workers_per_job": (
@@ -577,10 +650,11 @@ def main():
         parser.error("benchmark requires positive repeats and distinct gate fractions")
     if args.command == "run":
         sources = args.variants or args.input
+        expected_jobs = args.expected_jobs if args.expected_jobs is not None else len(sources)
         try:
-            plan = scoring_plan(
+            scoring_plan(
                 args.suite_count,
-                args.expected_jobs if args.expected_jobs is not None else len(sources),
+                expected_jobs,
                 mode=args.scoring_mode,
                 batch_size=args.scoring_batch_size,
             )
@@ -610,7 +684,7 @@ def main():
         if len(sources) > 1:
             args.output.mkdir()
 
-        def run_job(job, scorer):
+        def run_job(job, scorer, plan):
             index, source = job
             return run_once(
                 **shared,
@@ -626,7 +700,15 @@ def main():
             )
 
         session = execute_scoring_session(
-            plan, reference, op, args.index_cache, enumerate(sources, 1), run_job
+            reference,
+            op,
+            args.index_cache,
+            enumerate(sources, 1),
+            run_job,
+            suite_count=args.suite_count,
+            expected_jobs=expected_jobs,
+            mode=args.scoring_mode,
+            batch_size=args.scoring_batch_size,
         )
         jobs = session.pop("jobs")
         results = jobs[0] if len(jobs) == 1 else jobs

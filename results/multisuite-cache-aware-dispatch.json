@@ -1,0 +1,3042 @@
+{
+  "identity": {
+    "baseline_report": "results/multisuite-pool-dispatch.json",
+    "sessions": 24,
+    "jobs": 36,
+    "rows": 35189,
+    "references": 29204,
+    "candidate_pairs": 41567,
+    "review_rows": 319,
+    "input_rows_by_cohort": {
+      "gsm-plus": 3189,
+      "qqp": 24000,
+      "paws": 8000
+    },
+    "review_rows_by_cohort": {
+      "gsm-plus": 23,
+      "paws": 277,
+      "qqp": 19
+    },
+    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+    "quality": {
+      "rows": 35189,
+      "tp": 83,
+      "fp": 236,
+      "fn": 13645,
+      "tn": 21225,
+      "precision": 0.2601880877742947,
+      "recall": 0.006046037296037296,
+      "false_positive_rate": 0.010996691673267788,
+      "false_positive_kinds": {
+        "paws": 212,
+        "qqp": 9,
+        "adding operation": 11,
+        "reversing operation": 4
+      }
+    },
+    "replay": {
+      "unsure": 0,
+      "decided": 319,
+      "end_to_end_confirmed_recall": 0.006046037296037296
+    }
+  },
+  "cache_states": {
+    "cold": {
+      "schema": 1,
+      "review_count": 319,
+      "suite_count": 4,
+      "workers": 4,
+      "scoring_batch_size": null,
+      "paws_rows": 8000,
+      "qqp_rows": 24000,
+      "runtime": {
+        "git_head": "93eb3621e633521ddb7def1e22d151d94f1e0715",
+        "operator_sha256": "4dde78dbf72fa30cd11efa2a93eef9e6f1b497d3bb9b818fb891bbc5ef3116f1",
+        "datasets": "4.7.0",
+        "python": "3.12.14",
+        "platform": "Windows",
+        "numpy": "2.2.6",
+        "torch": "2.8.0+cpu",
+        "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+      },
+      "input_sha256": {
+        "paws": "ae342ff12bb84b84b95f468abf5db6cb7c7bd578271299fe9c99be75b8132f4d",
+        "qqp": "efd86a539c412d74874ee451573d7bd142f56c47fe36de033b9f367d8bb0fa71",
+        "variants": "885c279bfa9cde767ea23f79fd462d566fa0dbf6af9f2dcf30c75aa94f3d4041",
+        "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+        "math_reference": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+        "profile": "b708ebe9c6be51029947b3afc5b7545c26f89e02056dcc7e339103fdf132716e"
+      },
+      "code_sha256": {
+        "mixed_route_benchmark.py": "17f9ac788bb3c5c5b056a2c583d9dff76e51ffdb0917667ec8a1a40c70cb7317",
+        "routing_profile.py": "1c4f33dd2ee58935e06a587a11137d75ac95611b3874307dbc1971c5dbc62f99",
+        "candidate_screen.py": "15b643a94a20e3e05d7c3cb81b867429e53941dabc8d480784314c34906d4e44",
+        "review_pipeline.py": "34bed9f0194e47264a6929f0b42d2d75020bfd7986492981ce19a82b66b9dda2",
+        "review_replay.py": "d47b9719ebc1bda82f2a831655721b2cc11c9f7d166aa39a5de2bafa99a58e45",
+        "rerank_overlap.py": "5f69f613613a92280768d60c338d7acb61aa1b6d5ab0c34e77339aa7dfab9834",
+        "paired_screen_benchmark.py": "dc357e4bbe33416d7f6e1fe75fb2f8a34a4f2b85100c78d3358289e05110e17d",
+        "audit_gsm8k.py": "ee20f07bcffbfa72d38496fe2f66465a0ede0731a4d469f13e1b01aadba102ed",
+        "calibrate_overlap.py": "bfc39b510a8a7f3cc3c02bd85ffdc7b450ae43c8bcd26e8195e411eea3df89cd",
+        "synthetic_overlap.py": "567a18c8ee54a71fb8b02533bd27705d805bb78ee24c923dff524a757280fefd",
+        "pooled_scoring.py": "3c57f06a0b72236d738f517138fc99e3eaef41627dcd9f7a27b6ca78fc2acbe7",
+        "pool_crossover.py": "9c8367ff752acbc95bc393b6892c532d4cf8886fa5fb74a6d42243c766bd42b7"
+      },
+      "model_preparation_seconds": 9.659225199953653,
+      "warm_index": false,
+      "min_tokens_for_bounds": {
+        "1": 32,
+        "2": 48,
+        "3": 48
+      },
+      "minimum_median_gain": 0.05,
+      "dispatch_cases": [
+        {
+          "jobs": 1,
+          "batch_size": 4096,
+          "automatic_mode": "pooled",
+          "inline_median_rows_per_second": 2917.834642163263,
+          "pooled_median_rows_per_second": 3186.350853341914,
+          "paired_throughput_gains": [
+            0.09202584933996616,
+            0.15504974843397124,
+            -0.08142457210215814
+          ],
+          "pool_meets_gain_rule": false,
+          "sessions": [
+            {
+              "pooled": {
+                "plan": {
+                  "mode": "pooled",
+                  "requested_mode": "auto",
+                  "cache_state": "cold",
+                  "workers": 4,
+                  "suite_count": 4,
+                  "expected_jobs": 1,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 11.043667700025253,
+                "cache_probe_seconds": 1.9400031305849552e-05,
+                "startup_seconds": 2.784316400066018,
+                "shutdown_seconds": 0.5213293000124395,
+                "active_workers_per_job": [
+                  4
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4686.549557447126,
+                    "seconds": {
+                      "load_inputs": 0.6217828000662848,
+                      "datajuicer": 2.4971087999874726,
+                      "candidate_preparation": 3.2555855000391603,
+                      "routing_and_ranking": 0.9836047999560833,
+                      "queue_export": 0.07889450003858656,
+                      "label_replay": 0.07153269997797906,
+                      "end_to_end": 7.508509100065567
+                    }
+                  }
+                ],
+                "requested_mode": "auto",
+                "rows_per_second": 3186.350853341914,
+                "cache_entries_before": 0,
+                "cache_entries_after": 4
+              },
+              "inline": {
+                "plan": {
+                  "mode": "inline",
+                  "requested_mode": "inline",
+                  "cache_state": null,
+                  "workers": 1,
+                  "suite_count": 4,
+                  "expected_jobs": 1,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 12.059970599948429,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 0.0,
+                "shutdown_seconds": 0.0,
+                "active_workers_per_job": [
+                  1
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 2977.4568801787295,
+                    "seconds": {
+                      "load_inputs": 0.6497227000072598,
+                      "datajuicer": 6.7098028000909835,
+                      "candidate_preparation": 3.315500699914992,
+                      "routing_and_ranking": 0.9971739000175148,
+                      "queue_export": 0.07778509997297078,
+                      "label_replay": 0.068489900091663,
+                      "end_to_end": 11.818475100095384
+                    }
+                  }
+                ],
+                "requested_mode": "inline",
+                "rows_per_second": 2917.834642163263,
+                "cache_entries_before": 0,
+                "cache_entries_after": 4
+              }
+            },
+            {
+              "inline": {
+                "plan": {
+                  "mode": "inline",
+                  "requested_mode": "inline",
+                  "cache_state": null,
+                  "workers": 1,
+                  "suite_count": 4,
+                  "expected_jobs": 1,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 12.229100299999118,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 0.0,
+                "shutdown_seconds": 0.0,
+                "active_workers_per_job": [
+                  1
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 2935.5947170361196,
+                    "seconds": {
+                      "load_inputs": 0.7554323000367731,
+                      "datajuicer": 6.832736999960616,
+                      "candidate_preparation": 3.2404529000632465,
+                      "routing_and_ranking": 1.004498399910517,
+                      "queue_export": 0.08307400008197874,
+                      "label_replay": 0.07081429997924715,
+                      "end_to_end": 11.987008900032379
+                    }
+                  }
+                ],
+                "requested_mode": "inline",
+                "rows_per_second": 2877.4806925087155,
+                "cache_entries_before": 0,
+                "cache_entries_after": 4
+              },
+              "pooled": {
+                "plan": {
+                  "mode": "pooled",
+                  "requested_mode": "auto",
+                  "cache_state": "cold",
+                  "workers": 4,
+                  "suite_count": 4,
+                  "expected_jobs": 1,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 10.587509599979967,
+                "cache_probe_seconds": 1.910002902150154e-05,
+                "startup_seconds": 2.7118514000903815,
+                "shutdown_seconds": 0.5263714999891818,
+                "active_workers_per_job": [
+                  4
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4948.864916887593,
+                    "seconds": {
+                      "load_inputs": 0.6068926000734791,
+                      "datajuicer": 2.224098699982278,
+                      "candidate_preparation": 3.2322653000010177,
+                      "routing_and_ranking": 0.8912319999653846,
+                      "queue_export": 0.08349320001434535,
+                      "label_replay": 0.07253760006278753,
+                      "end_to_end": 7.110519400099292
+                    }
+                  }
+                ],
+                "requested_mode": "auto",
+                "rows_per_second": 3323.6333500058013,
+                "cache_entries_before": 0,
+                "cache_entries_after": 4
+              }
+            },
+            {
+              "pooled": {
+                "plan": {
+                  "mode": "pooled",
+                  "requested_mode": "auto",
+                  "cache_state": "cold",
+                  "workers": 4,
+                  "suite_count": 4,
+                  "expected_jobs": 1,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 13.126846999977715,
+                "cache_probe_seconds": 1.7200014553964138e-05,
+                "startup_seconds": 2.7182706999592483,
+                "shutdown_seconds": 0.5380432000383735,
+                "active_workers_per_job": [
+                  4
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 3654.129996593757,
+                    "seconds": {
+                      "load_inputs": 0.6288036999758333,
+                      "datajuicer": 4.5642283000051975,
+                      "candidate_preparation": 3.258423399995081,
+                      "routing_and_ranking": 1.0132395999971777,
+                      "queue_export": 0.09082020004279912,
+                      "label_replay": 0.07441040000412613,
+                      "end_to_end": 9.629925600020215
+                    }
+                  }
+                ],
+                "requested_mode": "auto",
+                "rows_per_second": 2680.6894298425004,
+                "cache_entries_before": 0,
+                "cache_entries_after": 4
+              },
+              "inline": {
+                "plan": {
+                  "mode": "inline",
+                  "requested_mode": "inline",
+                  "cache_state": null,
+                  "workers": 1,
+                  "suite_count": 4,
+                  "expected_jobs": 1,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 12.057999099954031,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 0.0,
+                "shutdown_seconds": 0.0,
+                "active_workers_per_job": [
+                  1
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 2979.7118954231214,
+                    "seconds": {
+                      "load_inputs": 0.6436638999730349,
+                      "datajuicer": 6.709471300011501,
+                      "candidate_preparation": 3.296778199961409,
+                      "routing_and_ranking": 1.004176800022833,
+                      "queue_export": 0.08311700006015599,
+                      "label_replay": 0.07232379994820803,
+                      "end_to_end": 11.809530999977142
+                    }
+                  }
+                ],
+                "requested_mode": "inline",
+                "rows_per_second": 2918.3117122752274,
+                "cache_entries_before": 0,
+                "cache_entries_after": 4
+              }
+            }
+          ],
+          "automatic_mode_paired_gains": [
+            0.09202584933996616,
+            0.15504974843397124,
+            -0.08142457210215814
+          ],
+          "automatic_mode_median_paired_gain": 0.09202584933996616,
+          "automatic_mode_median_probe_seconds": 1.910002902150154e-05,
+          "pooled_median_startup_seconds": 2.7182706999592483,
+          "pooled_median_shutdown_seconds": 0.5263714999891818
+        },
+        {
+          "jobs": 2,
+          "batch_size": 4096,
+          "automatic_mode": "pooled",
+          "inline_median_rows_per_second": 3060.805348077616,
+          "pooled_median_rows_per_second": 3865.9358825919244,
+          "paired_throughput_gains": [
+            0.26304532400924563,
+            0.28400133232609903,
+            0.27222887183633904
+          ],
+          "pool_meets_gain_rule": true,
+          "sessions": [
+            {
+              "pooled": {
+                "plan": {
+                  "mode": "pooled",
+                  "requested_mode": "auto",
+                  "cache_state": null,
+                  "workers": 4,
+                  "suite_count": 4,
+                  "expected_jobs": 2,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 18.204647499951534,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 2.6771613999735564,
+                "shutdown_seconds": 0.5114052999997512,
+                "active_workers_per_job": [
+                  4,
+                  4
+                ],
+                "same_workers_across_jobs": true,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4778.476684021235,
+                    "seconds": {
+                      "load_inputs": 0.6240094000240788,
+                      "datajuicer": 2.1603430999675766,
+                      "candidate_preparation": 3.418804800021462,
+                      "routing_and_ranking": 1.0112665999913588,
+                      "queue_export": 0.07995669997762889,
+                      "label_replay": 0.06968169996980578,
+                      "end_to_end": 7.364062299951911
+                    }
+                  },
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4893.123375525256,
+                    "seconds": {
+                      "load_inputs": 0.640218099928461,
+                      "datajuicer": 2.2145287999883294,
+                      "candidate_preparation": 3.2871734000509605,
+                      "routing_and_ranking": 0.8986594999441877,
+                      "queue_export": 0.08000380010344088,
+                      "label_replay": 0.07093749998603016,
+                      "end_to_end": 7.19152110000141
+                    }
+                  }
+                ],
+                "requested_mode": "auto",
+                "rows_per_second": 3865.9358825919244,
+                "cache_entries_before": 0,
+                "cache_entries_after": 4
+              },
+              "inline": {
+                "plan": {
+                  "mode": "inline",
+                  "requested_mode": "inline",
+                  "cache_state": null,
+                  "workers": 1,
+                  "suite_count": 4,
+                  "expected_jobs": 2,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 22.993294900050387,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 0.0,
+                "shutdown_seconds": 0.0,
+                "active_workers_per_job": [
+                  1,
+                  1
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 2947.0049057752967,
+                    "seconds": {
+                      "load_inputs": 0.6426306000212207,
+                      "datajuicer": 6.8761192000238225,
+                      "candidate_preparation": 3.2602101999800652,
+                      "routing_and_ranking": 1.009209500043653,
+                      "queue_export": 0.0816247999900952,
+                      "label_replay": 0.0708034000126645,
+                      "end_to_end": 11.940597700071521
+                    }
+                  },
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 3330.466028816906,
+                    "seconds": {
+                      "load_inputs": 0.6400853999657556,
+                      "datajuicer": 5.52756539999973,
+                      "candidate_preparation": 3.3549134000204504,
+                      "routing_and_ranking": 0.8904360000742599,
+                      "queue_export": 0.07942660001572222,
+                      "label_replay": 0.07336179993581027,
+                      "end_to_end": 10.565788600011729
+                    }
+                  }
+                ],
+                "requested_mode": "inline",
+                "rows_per_second": 3060.805348077616,
+                "cache_entries_before": 0,
+                "cache_entries_after": 4
+              }
+            },
+            {
+              "inline": {
+                "plan": {
+                  "mode": "inline",
+                  "requested_mode": "inline",
+                  "cache_state": null,
+                  "workers": 1,
+                  "suite_count": 4,
+                  "expected_jobs": 2,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 23.412357799941674,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 0.0,
+                "shutdown_seconds": 0.0,
+                "active_workers_per_job": [
+                  1,
+                  1
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 2981.292800690955,
+                    "seconds": {
+                      "load_inputs": 0.6400830999482423,
+                      "datajuicer": 6.732601900002919,
+                      "candidate_preparation": 3.257560500060208,
+                      "routing_and_ranking": 1.0198352999286726,
+                      "queue_export": 0.07961020001675934,
+                      "label_replay": 0.0735777000663802,
+                      "end_to_end": 11.803268700023182
+                    }
+                  },
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 3162.8223441524747,
+                    "seconds": {
+                      "load_inputs": 0.6352684000739828,
+                      "datajuicer": 6.102950599975884,
+                      "candidate_preparation": 3.348545499960892,
+                      "routing_and_ranking": 0.8872964000329375,
+                      "queue_export": 0.08099529996979982,
+                      "label_replay": 0.07076629996299744,
+                      "end_to_end": 11.125822499976493
+                    }
+                  }
+                ],
+                "requested_mode": "inline",
+                "rows_per_second": 3006.0193254083674,
+                "cache_entries_before": 0,
+                "cache_entries_after": 4
+              },
+              "pooled": {
+                "plan": {
+                  "mode": "pooled",
+                  "requested_mode": "auto",
+                  "cache_state": null,
+                  "workers": 4,
+                  "suite_count": 4,
+                  "expected_jobs": 2,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 18.233904600027017,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 2.709123499924317,
+                "shutdown_seconds": 0.5164051000028849,
+                "active_workers_per_job": [
+                  4,
+                  4
+                ],
+                "same_workers_across_jobs": true,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4898.704537723373,
+                    "seconds": {
+                      "load_inputs": 0.6304885999998078,
+                      "datajuicer": 2.211739999940619,
+                      "candidate_preparation": 3.3020604000194,
+                      "routing_and_ranking": 0.8866957999998704,
+                      "queue_export": 0.08080800005700439,
+                      "label_replay": 0.07153489999473095,
+                      "end_to_end": 7.183327700011432
+                    }
+                  },
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4781.291285069208,
+                    "seconds": {
+                      "load_inputs": 0.6588466999819502,
+                      "datajuicer": 2.3749658999731764,
+                      "candidate_preparation": 3.269175000023097,
+                      "routing_and_ranking": 0.8964789999881759,
+                      "queue_export": 0.08723549998831004,
+                      "label_replay": 0.0730252000503242,
+                      "end_to_end": 7.359727300005034
+                    }
+                  }
+                ],
+                "requested_mode": "auto",
+                "rows_per_second": 3859.732818822345,
+                "cache_entries_before": 0,
+                "cache_entries_after": 4
+              }
+            },
+            {
+              "pooled": {
+                "plan": {
+                  "mode": "pooled",
+                  "requested_mode": "auto",
+                  "cache_state": null,
+                  "workers": 4,
+                  "suite_count": 4,
+                  "expected_jobs": 2,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 18.008978500030935,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 2.7086837000679225,
+                "shutdown_seconds": 0.529625500086695,
+                "active_workers_per_job": [
+                  4,
+                  4
+                ],
+                "same_workers_across_jobs": true,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4911.741220844207,
+                    "seconds": {
+                      "load_inputs": 0.6246871000621468,
+                      "datajuicer": 2.1546795000322163,
+                      "candidate_preparation": 3.263189399964176,
+                      "routing_and_ranking": 0.9679952999576926,
+                      "queue_export": 0.08183819998521358,
+                      "label_replay": 0.07187230000272393,
+                      "end_to_end": 7.164261800004169
+                    }
+                  },
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4931.849752240389,
+                    "seconds": {
+                      "load_inputs": 0.6375208999961615,
+                      "datajuicer": 2.2011528000002727,
+                      "candidate_preparation": 3.26069730008021,
+                      "routing_and_ranking": 0.8774720999645069,
+                      "queue_export": 0.0850609999615699,
+                      "label_replay": 0.07314700004644692,
+                      "end_to_end": 7.135051100049168
+                    }
+                  }
+                ],
+                "requested_mode": "auto",
+                "rows_per_second": 3907.939586905449,
+                "cache_entries_before": 0,
+                "cache_entries_after": 4
+              },
+              "inline": {
+                "plan": {
+                  "mode": "inline",
+                  "requested_mode": "inline",
+                  "cache_state": null,
+                  "workers": 1,
+                  "suite_count": 4,
+                  "expected_jobs": 2,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 22.911542400019243,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 0.0,
+                "shutdown_seconds": 0.0,
+                "active_workers_per_job": [
+                  1,
+                  1
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 2916.341621545964,
+                    "seconds": {
+                      "load_inputs": 0.7428620000137016,
+                      "datajuicer": 6.934009299962781,
+                      "candidate_preparation": 3.2250930999871343,
+                      "routing_and_ranking": 1.0091541999718174,
+                      "queue_export": 0.0833996000001207,
+                      "label_replay": 0.07162649999372661,
+                      "end_to_end": 12.066144699929282
+                    }
+                  },
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 3398.5263709925625,
+                    "seconds": {
+                      "load_inputs": 0.6381202000193298,
+                      "datajuicer": 5.305870400043204,
+                      "candidate_preparation": 3.261960900039412,
+                      "routing_and_ranking": 0.8843466999242082,
+                      "queue_export": 0.08367550000548363,
+                      "label_replay": 0.18021989997942,
+                      "end_to_end": 10.354193600011058
+                    }
+                  }
+                ],
+                "requested_mode": "inline",
+                "rows_per_second": 3071.726851525321,
+                "cache_entries_before": 0,
+                "cache_entries_after": 4
+              }
+            }
+          ],
+          "automatic_mode_paired_gains": [
+            0.26304532400924563,
+            0.28400133232609903,
+            0.27222887183633904
+          ],
+          "automatic_mode_median_paired_gain": 0.27222887183633904,
+          "automatic_mode_median_probe_seconds": 0.0,
+          "pooled_median_startup_seconds": 2.7086837000679225,
+          "pooled_median_shutdown_seconds": 0.5164051000028849
+        }
+      ]
+    },
+    "warm": {
+      "schema": 1,
+      "review_count": 319,
+      "suite_count": 4,
+      "workers": 4,
+      "scoring_batch_size": null,
+      "paws_rows": 8000,
+      "qqp_rows": 24000,
+      "runtime": {
+        "git_head": "93eb3621e633521ddb7def1e22d151d94f1e0715",
+        "operator_sha256": "4dde78dbf72fa30cd11efa2a93eef9e6f1b497d3bb9b818fb891bbc5ef3116f1",
+        "datasets": "4.7.0",
+        "python": "3.12.14",
+        "platform": "Windows",
+        "numpy": "2.2.6",
+        "torch": "2.8.0+cpu",
+        "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+      },
+      "input_sha256": {
+        "paws": "ae342ff12bb84b84b95f468abf5db6cb7c7bd578271299fe9c99be75b8132f4d",
+        "qqp": "efd86a539c412d74874ee451573d7bd142f56c47fe36de033b9f367d8bb0fa71",
+        "variants": "885c279bfa9cde767ea23f79fd462d566fa0dbf6af9f2dcf30c75aa94f3d4041",
+        "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+        "math_reference": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+        "profile": "b708ebe9c6be51029947b3afc5b7545c26f89e02056dcc7e339103fdf132716e"
+      },
+      "code_sha256": {
+        "mixed_route_benchmark.py": "17f9ac788bb3c5c5b056a2c583d9dff76e51ffdb0917667ec8a1a40c70cb7317",
+        "routing_profile.py": "1c4f33dd2ee58935e06a587a11137d75ac95611b3874307dbc1971c5dbc62f99",
+        "candidate_screen.py": "15b643a94a20e3e05d7c3cb81b867429e53941dabc8d480784314c34906d4e44",
+        "review_pipeline.py": "34bed9f0194e47264a6929f0b42d2d75020bfd7986492981ce19a82b66b9dda2",
+        "review_replay.py": "d47b9719ebc1bda82f2a831655721b2cc11c9f7d166aa39a5de2bafa99a58e45",
+        "rerank_overlap.py": "5f69f613613a92280768d60c338d7acb61aa1b6d5ab0c34e77339aa7dfab9834",
+        "paired_screen_benchmark.py": "dc357e4bbe33416d7f6e1fe75fb2f8a34a4f2b85100c78d3358289e05110e17d",
+        "audit_gsm8k.py": "ee20f07bcffbfa72d38496fe2f66465a0ede0731a4d469f13e1b01aadba102ed",
+        "calibrate_overlap.py": "bfc39b510a8a7f3cc3c02bd85ffdc7b450ae43c8bcd26e8195e411eea3df89cd",
+        "synthetic_overlap.py": "567a18c8ee54a71fb8b02533bd27705d805bb78ee24c923dff524a757280fefd",
+        "pooled_scoring.py": "3c57f06a0b72236d738f517138fc99e3eaef41627dcd9f7a27b6ca78fc2acbe7",
+        "pool_crossover.py": "9c8367ff752acbc95bc393b6892c532d4cf8886fa5fb74a6d42243c766bd42b7"
+      },
+      "model_preparation_seconds": 9.365507400012575,
+      "warm_index": true,
+      "min_tokens_for_bounds": {
+        "1": 32,
+        "2": 48,
+        "3": 48
+      },
+      "minimum_median_gain": 0.05,
+      "dispatch_cases": [
+        {
+          "jobs": 1,
+          "batch_size": 4096,
+          "automatic_mode": "inline",
+          "inline_median_rows_per_second": 3359.529433331274,
+          "pooled_median_rows_per_second": 3453.435061851145,
+          "paired_throughput_gains": [
+            0.02183859728532833,
+            0.010634975667821678,
+            0.04417125614117756
+          ],
+          "pool_meets_gain_rule": false,
+          "sessions": [
+            {
+              "inline": {
+                "plan": {
+                  "mode": "inline",
+                  "requested_mode": "auto",
+                  "cache_state": "warm",
+                  "workers": 1,
+                  "suite_count": 4,
+                  "expected_jobs": 1,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 10.412090500001796,
+                "cache_probe_seconds": 0.0636796000180766,
+                "startup_seconds": 0.0,
+                "shutdown_seconds": 0.0,
+                "active_workers_per_job": [
+                  1
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 3483.34059618608,
+                    "seconds": {
+                      "load_inputs": 0.5979726000223309,
+                      "datajuicer": 5.072632399969734,
+                      "candidate_preparation": 3.274832500028424,
+                      "routing_and_ranking": 1.0063643000321463,
+                      "queue_export": 0.08058369997888803,
+                      "label_replay": 0.06969869998283684,
+                      "end_to_end": 10.10208420001436
+                    }
+                  }
+                ],
+                "requested_mode": "auto",
+                "rows_per_second": 3379.628711447901,
+                "cache_entries_before": 4,
+                "cache_entries_after": 4
+              },
+              "pooled": {
+                "plan": {
+                  "mode": "pooled",
+                  "requested_mode": "pooled",
+                  "cache_state": null,
+                  "workers": 4,
+                  "suite_count": 4,
+                  "expected_jobs": 1,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 10.189564700005576,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 2.281763600069098,
+                "shutdown_seconds": 0.5412933999905363,
+                "active_workers_per_job": [
+                  4
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4926.514654687989,
+                    "seconds": {
+                      "load_inputs": 0.6203253000276163,
+                      "datajuicer": 2.123217000043951,
+                      "candidate_preparation": 3.28630619996693,
+                      "routing_and_ranking": 0.9594126000301912,
+                      "queue_export": 0.07967000000644475,
+                      "label_replay": 0.07384680001996458,
+                      "end_to_end": 7.142777900095098
+                    }
+                  }
+                ],
+                "requested_mode": "pooled",
+                "rows_per_second": 3453.435061851145,
+                "cache_entries_before": 4,
+                "cache_entries_after": 4
+              }
+            },
+            {
+              "pooled": {
+                "plan": {
+                  "mode": "pooled",
+                  "requested_mode": "pooled",
+                  "cache_state": null,
+                  "workers": 4,
+                  "suite_count": 4,
+                  "expected_jobs": 1,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 10.364160999888554,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 2.287472900003195,
+                "shutdown_seconds": 0.5166825000196695,
+                "active_workers_per_job": [
+                  4
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4794.8268139367065,
+                    "seconds": {
+                      "load_inputs": 0.6163978999247774,
+                      "datajuicer": 2.373213200015016,
+                      "candidate_preparation": 3.227339699980803,
+                      "routing_and_ranking": 0.9735267000505701,
+                      "queue_export": 0.07967430003918707,
+                      "label_replay": 0.06879940000362694,
+                      "end_to_end": 7.33895120001398
+                    }
+                  }
+                ],
+                "requested_mode": "pooled",
+                "rows_per_second": 3395.257947110083,
+                "cache_entries_before": 4,
+                "cache_entries_after": 4
+              },
+              "inline": {
+                "plan": {
+                  "mode": "inline",
+                  "requested_mode": "auto",
+                  "cache_state": "warm",
+                  "workers": 1,
+                  "suite_count": 4,
+                  "expected_jobs": 1,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 10.474383599939756,
+                "cache_probe_seconds": 0.0664199999300763,
+                "startup_seconds": 0.0,
+                "shutdown_seconds": 0.0,
+                "active_workers_per_job": [
+                  1
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 3461.0030602494153,
+                    "seconds": {
+                      "load_inputs": 0.6192215000046417,
+                      "datajuicer": 5.306770999915898,
+                      "candidate_preparation": 3.215447199996561,
+                      "routing_and_ranking": 0.8778427999932319,
+                      "queue_export": 0.07779600005596876,
+                      "label_replay": 0.07020519999787211,
+                      "end_to_end": 10.167283699964173
+                    }
+                  }
+                ],
+                "requested_mode": "auto",
+                "rows_per_second": 3359.529433331274,
+                "cache_entries_before": 4,
+                "cache_entries_after": 4
+              }
+            },
+            {
+              "inline": {
+                "plan": {
+                  "mode": "inline",
+                  "requested_mode": "auto",
+                  "cache_state": "warm",
+                  "workers": 1,
+                  "suite_count": 4,
+                  "expected_jobs": 1,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 10.604355599964038,
+                "cache_probe_seconds": 0.06408079992979765,
+                "startup_seconds": 0.0,
+                "shutdown_seconds": 0.0,
+                "active_workers_per_job": [
+                  1
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 3416.209958467765,
+                    "seconds": {
+                      "load_inputs": 0.6252825000556186,
+                      "datajuicer": 5.266816299990751,
+                      "candidate_preparation": 3.279411399969831,
+                      "routing_and_ranking": 0.9755697000073269,
+                      "queue_export": 0.08134869998320937,
+                      "label_replay": 0.07216780004091561,
+                      "end_to_end": 10.300596400047652
+                    }
+                  }
+                ],
+                "requested_mode": "auto",
+                "rows_per_second": 3318.353450927215,
+                "cache_entries_before": 4,
+                "cache_entries_after": 4
+              },
+              "pooled": {
+                "plan": {
+                  "mode": "pooled",
+                  "requested_mode": "pooled",
+                  "cache_state": null,
+                  "workers": 4,
+                  "suite_count": 4,
+                  "expected_jobs": 1,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 10.15576280001551,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 2.338226200081408,
+                "shutdown_seconds": 0.5083364000311121,
+                "active_workers_per_job": [
+                  4
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4967.4708231613995,
+                    "seconds": {
+                      "load_inputs": 0.6361275999806821,
+                      "datajuicer": 2.118518800009042,
+                      "candidate_preparation": 3.194464100059122,
+                      "routing_and_ranking": 0.9805669999914244,
+                      "queue_export": 0.0817536999238655,
+                      "label_replay": 0.07245540001895279,
+                      "end_to_end": 7.083886599983089
+                    }
+                  }
+                ],
+                "requested_mode": "pooled",
+                "rows_per_second": 3464.9292911750817,
+                "cache_entries_before": 4,
+                "cache_entries_after": 4
+              }
+            }
+          ],
+          "automatic_mode_paired_gains": [
+            -0.02137186571670513,
+            -0.010523063147299228,
+            -0.042302693050962015
+          ],
+          "automatic_mode_median_paired_gain": -0.02137186571670513,
+          "automatic_mode_median_probe_seconds": 0.06408079992979765,
+          "pooled_median_startup_seconds": 2.287472900003195,
+          "pooled_median_shutdown_seconds": 0.5166825000196695
+        },
+        {
+          "jobs": 2,
+          "batch_size": 4096,
+          "automatic_mode": "pooled",
+          "inline_median_rows_per_second": 3318.2949195860624,
+          "pooled_median_rows_per_second": 4023.4840021312784,
+          "paired_throughput_gains": [
+            0.18308703501550427,
+            0.22074982596715076,
+            0.1992037402917548
+          ],
+          "pool_meets_gain_rule": true,
+          "sessions": [
+            {
+              "pooled": {
+                "plan": {
+                  "mode": "pooled",
+                  "requested_mode": "auto",
+                  "cache_state": null,
+                  "workers": 4,
+                  "suite_count": 4,
+                  "expected_jobs": 2,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 18.042462699930184,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 2.318590100039728,
+                "shutdown_seconds": 0.5257554999552667,
+                "active_workers_per_job": [
+                  4,
+                  4
+                ],
+                "same_workers_across_jobs": true,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4581.023250826439,
+                    "seconds": {
+                      "load_inputs": 0.6245722000021487,
+                      "datajuicer": 2.625190999940969,
+                      "candidate_preparation": 3.2882700000191107,
+                      "routing_and_ranking": 0.990250000031665,
+                      "queue_export": 0.08102389995474368,
+                      "label_replay": 0.07216450001578778,
+                      "end_to_end": 7.681471599964425
+                    }
+                  },
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4979.381111456099,
+                    "seconds": {
+                      "load_inputs": 0.6126228999346495,
+                      "datajuicer": 2.066782800015062,
+                      "candidate_preparation": 3.2459176999982446,
+                      "routing_and_ranking": 0.994836000027135,
+                      "queue_export": 0.07696700002998114,
+                      "label_replay": 0.06981609994545579,
+                      "end_to_end": 7.066942499950528
+                    }
+                  }
+                ],
+                "requested_mode": "auto",
+                "rows_per_second": 3900.68701653862,
+                "cache_entries_before": 4,
+                "cache_entries_after": 4
+              },
+              "inline": {
+                "plan": {
+                  "mode": "inline",
+                  "requested_mode": "inline",
+                  "cache_state": null,
+                  "workers": 1,
+                  "suite_count": 4,
+                  "expected_jobs": 2,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 21.345803700038232,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 0.0,
+                "shutdown_seconds": 0.0,
+                "active_workers_per_job": [
+                  1,
+                  1
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 3420.7472006958174,
+                    "seconds": {
+                      "load_inputs": 0.621417099959217,
+                      "datajuicer": 5.271893199998885,
+                      "candidate_preparation": 3.267318999976851,
+                      "routing_and_ranking": 0.9739830000326037,
+                      "queue_export": 0.08100729994475842,
+                      "label_replay": 0.07131420006044209,
+                      "end_to_end": 10.286933799972758
+                    }
+                  },
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 3323.496046951385,
+                    "seconds": {
+                      "load_inputs": 0.6211010999977589,
+                      "datajuicer": 5.529486500076018,
+                      "candidate_preparation": 3.4018566999584436,
+                      "routing_and_ranking": 0.8863083999603987,
+                      "queue_export": 0.07865600008517504,
+                      "label_replay": 0.07053829997312278,
+                      "end_to_end": 10.587947000050917
+                    }
+                  }
+                ],
+                "requested_mode": "inline",
+                "rows_per_second": 3297.0414695546906,
+                "cache_entries_before": 4,
+                "cache_entries_after": 4
+              }
+            },
+            {
+              "inline": {
+                "plan": {
+                  "mode": "inline",
+                  "requested_mode": "inline",
+                  "cache_state": null,
+                  "workers": 1,
+                  "suite_count": 4,
+                  "expected_jobs": 2,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 21.20908529998269,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 0.0,
+                "shutdown_seconds": 0.0,
+                "active_workers_per_job": [
+                  1,
+                  1
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 3421.6204229948894,
+                    "seconds": {
+                      "load_inputs": 0.6250344000291079,
+                      "datajuicer": 5.248164499993436,
+                      "candidate_preparation": 3.2953181999037042,
+                      "routing_and_ranking": 0.9679599000373855,
+                      "queue_export": 0.07858720002695918,
+                      "label_replay": 0.06924430001527071,
+                      "end_to_end": 10.284308500005864
+                    }
+                  },
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 3368.7451256294908,
+                    "seconds": {
+                      "load_inputs": 0.6044864000286907,
+                      "datajuicer": 5.469770499970764,
+                      "candidate_preparation": 3.2353128000395373,
+                      "routing_and_ranking": 0.9883307999698445,
+                      "queue_export": 0.08056559995748103,
+                      "label_replay": 0.06726330006495118,
+                      "end_to_end": 10.445729400031269
+                    }
+                  }
+                ],
+                "requested_mode": "inline",
+                "rows_per_second": 3318.2949195860624,
+                "cache_entries_before": 4,
+                "cache_entries_after": 4
+              },
+              "pooled": {
+                "plan": {
+                  "mode": "pooled",
+                  "requested_mode": "auto",
+                  "cache_state": null,
+                  "workers": 4,
+                  "suite_count": 4,
+                  "expected_jobs": 2,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 17.373818000080064,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 2.326069099945016,
+                "shutdown_seconds": 0.5406090999022126,
+                "active_workers_per_job": [
+                  4,
+                  4
+                ],
+                "same_workers_across_jobs": true,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4985.992914987848,
+                    "seconds": {
+                      "load_inputs": 0.6089983999263495,
+                      "datajuicer": 2.088084700051695,
+                      "candidate_preparation": 3.23793179995846,
+                      "routing_and_ranking": 0.9767059000441805,
+                      "queue_export": 0.07917030004318804,
+                      "label_replay": 0.06668009993154556,
+                      "end_to_end": 7.057571199955419
+                    }
+                  },
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 5037.339210671449,
+                    "seconds": {
+                      "load_inputs": 0.5994211999932304,
+                      "datajuicer": 2.0656065000221133,
+                      "candidate_preparation": 3.1957457999233156,
+                      "routing_and_ranking": 0.9711875000502914,
+                      "queue_export": 0.08022909995634109,
+                      "label_replay": 0.0734423000831157,
+                      "end_to_end": 6.985632400028408
+                    }
+                  }
+                ],
+                "requested_mode": "auto",
+                "rows_per_second": 4050.807945592366,
+                "cache_entries_before": 4,
+                "cache_entries_after": 4
+              }
+            },
+            {
+              "pooled": {
+                "plan": {
+                  "mode": "pooled",
+                  "requested_mode": "auto",
+                  "cache_state": null,
+                  "workers": 4,
+                  "suite_count": 4,
+                  "expected_jobs": 2,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 17.491805600002408,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 2.2795214999932796,
+                "shutdown_seconds": 0.5108009999385104,
+                "active_workers_per_job": [
+                  4,
+                  4
+                ],
+                "same_workers_across_jobs": true,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 4709.788668472768,
+                    "seconds": {
+                      "load_inputs": 0.609067500103265,
+                      "datajuicer": 2.5099258999107406,
+                      "candidate_preparation": 3.216615300043486,
+                      "routing_and_ranking": 0.9822603999637067,
+                      "queue_export": 0.07983130007050931,
+                      "label_replay": 0.07376009994186461,
+                      "end_to_end": 7.471460500033572
+                    }
+                  },
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 5195.0430174935045,
+                    "seconds": {
+                      "load_inputs": 0.6139910999918357,
+                      "datajuicer": 1.834297899971716,
+                      "candidate_preparation": 3.1909922000486404,
+                      "routing_and_ranking": 0.9888711998937652,
+                      "queue_export": 0.0785679001128301,
+                      "label_replay": 0.06685209996066988,
+                      "end_to_end": 6.773572399979457
+                    }
+                  }
+                ],
+                "requested_mode": "auto",
+                "rows_per_second": 4023.4840021312784,
+                "cache_entries_before": 4,
+                "cache_entries_after": 4
+              },
+              "inline": {
+                "plan": {
+                  "mode": "inline",
+                  "requested_mode": "inline",
+                  "cache_state": null,
+                  "workers": 1,
+                  "suite_count": 4,
+                  "expected_jobs": 2,
+                  "batch_size": 4096
+                },
+                "wall_seconds": 20.97623869997915,
+                "cache_probe_seconds": 0.0,
+                "startup_seconds": 0.0,
+                "shutdown_seconds": 0.0,
+                "active_workers_per_job": [
+                  1,
+                  1
+                ],
+                "same_workers_across_jobs": false,
+                "jobs": [
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 3418.214475893385,
+                    "seconds": {
+                      "load_inputs": 0.6126246999483556,
+                      "datajuicer": 5.28415900003165,
+                      "candidate_preparation": 3.238177699968219,
+                      "routing_and_ranking": 1.0078907000133768,
+                      "queue_export": 0.08180839999113232,
+                      "label_replay": 0.0698953999672085,
+                      "end_to_end": 10.294555899919942
+                    }
+                  },
+                  {
+                    "rows": 35189,
+                    "references": 29204,
+                    "candidate_pairs": 41567,
+                    "review_rows": 319,
+                    "input_rows_by_cohort": {
+                      "gsm-plus": 3189,
+                      "qqp": 24000,
+                      "paws": 8000
+                    },
+                    "review_rows_by_cohort": {
+                      "gsm-plus": 23,
+                      "paws": 277,
+                      "qqp": 19
+                    },
+                    "bound_rows_by_cohort": {
+                      "paws": 407,
+                      "qqp": 1013,
+                      "gsm-plus": 2475
+                    },
+                    "direct_rows": 31294,
+                    "bound_rows": 3895,
+                    "exactly_scored_rows": 32382,
+                    "exactly_scored_pairs": 35194,
+                    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+                    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+                    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+                    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+                    "quality": {
+                      "rows": 35189,
+                      "tp": 83,
+                      "fp": 236,
+                      "fn": 13645,
+                      "tn": 21225,
+                      "precision": 0.2601880877742947,
+                      "recall": 0.006046037296037296,
+                      "false_positive_rate": 0.010996691673267788,
+                      "false_positive_kinds": {
+                        "paws": 212,
+                        "qqp": 9,
+                        "adding operation": 11,
+                        "reversing operation": 4
+                      }
+                    },
+                    "replay": {
+                      "unsure": 0,
+                      "decided": 319,
+                      "end_to_end_confirmed_recall": 0.006046037296037296
+                    },
+                    "rows_per_second_with_replay": 3448.5437416745704,
+                    "seconds": {
+                      "load_inputs": 0.618641100008972,
+                      "datajuicer": 5.318291899980977,
+                      "candidate_preparation": 3.2484304000390694,
+                      "routing_and_ranking": 0.8689315000083297,
+                      "queue_export": 0.08003870001994073,
+                      "label_replay": 0.06968369998503476,
+                      "end_to_end": 10.204017300042324
+                    }
+                  }
+                ],
+                "requested_mode": "inline",
+                "rows_per_second": 3355.1296305600276,
+                "cache_entries_before": 4,
+                "cache_entries_after": 4
+              }
+            }
+          ],
+          "automatic_mode_paired_gains": [
+            0.18308703501550427,
+            0.22074982596715076,
+            0.1992037402917548
+          ],
+          "automatic_mode_median_paired_gain": 0.1992037402917548,
+          "automatic_mode_median_probe_seconds": 0.0,
+          "pooled_median_startup_seconds": 2.318590100039728,
+          "pooled_median_shutdown_seconds": 0.5257554999552667
+        }
+      ]
+    }
+  }
+}

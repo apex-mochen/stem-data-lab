@@ -369,7 +369,9 @@ All 72 jobs across 24 sessions matched the preceding experiment's per-row suite 
 
 ## Automatic worker selection in the review CLI
 
-`review_pipeline.py run` accepts one or more input paths with a shared reference catalog. `--suite-count` and `--expected-jobs` determine the scorer. The job estimate defaults to the number of paths. Four suites with one expected job use inline scoring with a 4,096-row batch, and two or more use four persistent workers. Sixteen suites use four persistent workers and a 1,000-row batch from the first job. Other suite counts default to inline scoring. The session report records the resolved plan, job count, wall time, and pool startup and shutdown. Multi-input runs write each queue under `job-1`, `job-2`, and subsequent job directories.
+`review_pipeline.py run` accepts one or more input paths with a shared reference catalog. The job estimate defaults to the number of paths. With four suites and one expected job, automatic mode uses one worker if all four required indexes are valid in `--index-cache`. It uses four persistent workers if any index is missing or invalid, or if the pool must create a session-local cache. If the integration operator cannot be probed, the selector uses the warm-cache rule for that job.
+
+Four suites with two or more expected jobs use four workers, and both four-suite modes use 4,096-row batches. Sixteen suites use four workers and a 1,000-row batch from the first job. Other suite counts default to inline scoring. The session report records the resolved plan, the cache state when probed, probe time, full wall time, and pool startup and shutdown. Multi-input runs write one queue per job.
 
 ```bash
 python review_pipeline.py run --input corpus-a.jsonl corpus-b.jsonl --reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --routing-profile results/adaptive-route-profile.json --output runs/review-session --index-cache runs/reference-index --suite-count 4 --expected-jobs 2 --review-count 319
@@ -377,7 +379,7 @@ python review_pipeline.py run --input corpus-a.jsonl corpus-b.jsonl --reference 
 
 Use the [one-pass Data-Juicer integration](https://github.com/apex-mochen/data-juicer/commit/93eb3621e633521ddb7def1e22d151d94f1e0715) for pooled scoring. The pool lives for this invocation and reuses the same reference catalog for each input. When `--index-cache` is omitted, the pool uses a session-local index directory. `--scoring-mode` and `--scoring-batch-size` provide overrides for controlled comparisons.
 
-The dispatch benchmark executes the same selector and session function on the 35,189-row mixed corpus. Each case compares an automatic session against a forced session using the competing mode and the same batch size. Every one-job and two-job trial creates and closes its own session. Model fitting and persistent index warming precede timing. The end-to-end timer covers each entire scoring session, including result verification hashes, startup, and shutdown.
+The dispatch benchmark executes the CLI's selector and session function on the 35,189-row mixed corpus. Each case compares an automatic session against a forced session using the competing mode and the same batch size. Every one-job and two-job trial creates and closes its own session. Model fitting and warm-cache fixture preparation precede timing. The end-to-end timer covers cache detection, input loading, scoring, reranking, queue export, label replay, and pool startup and shutdown.
 
 ```bash
 python mixed_route_benchmark.py --paws runs/pair-benchmark-input/paws-test.parquet --qqp runs/pair-benchmark-input/qqp-validation.parquet --variants runs/gsm-plus/test.jsonl --math-reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --profile results/adaptive-route-profile.json --output runs/pool-dispatch-suites-4 --paws-rows 8000 --qqp-rows 24000 --suite-count 4 --review-count 319 --repeats 3 --validate-pool-dispatch
@@ -392,7 +394,7 @@ Run the same command with `--suite-count 16` and a fresh output directory for th
 | 16 | 1 | Pooled | 2,525.5 | 3,117.5 | 2.490 s | 0.529 s |
 | 16 | 2 | Pooled | 2,716.6 | 3,571.8 | 2.381 s | 0.513 s |
 
-Values are medians of three counterbalanced pairs. Four suites with one job favored inline in all three pairs. The other three configurations favored the pool in every pair and exceeded the 5% median paired gain threshold. Every two-job pooled session used the same four workers for both jobs. Across 24 independent sessions and 36 jobs, per-row suite scores, ordered 319-row queues, and reference suggestions matched the preceding sweep. The serialized queue bytes also matched within each fixed suite partition. The [dispatch report](results/multisuite-pool-dispatch.json) records each automatic decision, full wall time, startup, shutdown, and output digests.
+This warm-cache calibration predates cache detection. Values are medians of three counterbalanced pairs. Four suites with one job favored inline in all three pairs. The other three configurations favored the pool in every pair and exceeded the 5% median paired gain threshold. Every two-job pooled session used the same four workers for both jobs. Across 24 independent sessions and 36 jobs, per-row suite scores, ordered 319-row queues, and reference suggestions matched the preceding sweep. The serialized queue bytes also matched within each fixed suite partition. The [dispatch report](results/multisuite-pool-dispatch.json) records each automatic decision, full wall time, startup, shutdown, and output digests.
 
 ## Parallel index priming on a cold cache
 
@@ -420,7 +422,24 @@ Startup values are medians of three probes per cache state. No warm probe built 
 | 16 | 1 | 2,458.2 | 3,162.2 | 30.9% |
 | 16 | 2 | 2,590.1 | 3,637.8 | 40.8% |
 
-All three paired trials favored the pool in each cold-cache case, including four suites with one job. For this input size and reference set, the cold-cache cutoff was one job at both suite counts. The CLI's automatic thresholds come from the warm-index calibration. Use `--scoring-mode pooled` to reproduce the cold four-suite single-job path with a fresh `--index-cache`. All 24 sessions built exactly one index per suite, and all 36 jobs matched the preceding suite scores, ordered 319-row queues, and reference suggestions. The [cold-cache report](results/multisuite-cold-pool.json) includes per-startup build counts, session timings, and score and queue hashes.
+All three paired trials favored the pool in each cold-cache case, including four suites with one job. For this input size and reference set, the cold-cache cutoff was one job at both suite counts. All 24 sessions built exactly one index per suite, and all 36 jobs matched the preceding suite scores, ordered 319-row queues, and reference suggestions. The [cold-cache report](results/multisuite-cold-pool.json) includes per-startup build counts, session timings, and score and queue hashes.
+
+## Cache-aware routing for four suites
+
+For a one-job automatic session, the CLI derives the cache keys from the reference JSONL content and the operator's scoring settings. It checks the corresponding entries with Data-Juicer's cache reader before choosing the scorer. All four entries must pass checksum validation for a warm classification. The check runs once per session, and any rebuilt entry is published by the normal scorer. The report records the measured probe time separately from worker startup and shutdown.
+
+Repeat the dispatch command above with four suites and a new output directory for each cache state. Add `--cold-index` to give each cold session its own initially empty cache. Each case contains three counterbalanced pairs. All jobs process the same 35,189 mixed rows against 29,204 references and use 319 review slots.
+
+| Initial cache | Jobs per session | Auto choice | Inline rows/s | Four-worker rows/s | Median paired auto gain | Pool startup | Pool shutdown |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| Cold | 1 | Four workers | 2,917.8 | 3,186.4 | +9.2% | 2.718 s | 0.526 s |
+| Warm | 1 | Inline | 3,359.5 | 3,453.4 | −2.1% | 2.287 s | 0.517 s |
+| Cold | 2 | Four workers | 3,060.8 | 3,865.9 | +27.2% | 2.709 s | 0.516 s |
+| Warm | 2 | Four workers | 3,318.3 | 4,023.5 | +19.9% | 2.319 s | 0.526 s |
+
+The cold single-job pool won two of the three pairs. Its scoring stage took 4.56 seconds in the slower trial and 2.22–2.50 seconds in the other two. The forced warm pool was about 2.2% faster at the paired median. Inline remains the warm single-job choice under the existing 5% median pool-gain threshold. Median cache detection took 64 ms on the warm fixture and under 0.1 ms on the fresh-cache fixture.
+
+All 36 jobs across 24 sessions matched the previous four-suite run's complete scores, ordered reference suggestions, and serialized queues. Label replay confirmed 83 true positives and 236 false positives, with 1.10% false positive rate and 0.60% recall. A separate CLI smoke run corrupted one index checksum and verified that the pool rebuilt only that entry, with byte-identical scores and queue files. The [cache-aware dispatch report](results/multisuite-cache-aware-dispatch.json) records all timings, choices, input hashes, and output digests.
 
 ## Related work
 

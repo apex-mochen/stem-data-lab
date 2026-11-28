@@ -142,31 +142,31 @@ def verify_dispatch_sessions(args, shared, reference, cache, run_once, identity_
     model, operator, thresholds, provenance = shared
     by_length = {1: [], 2: []}
     expected = None
+    cache_state = "cold" if args.cold_index else "warm"
     for round_index in range(args.repeats):
         order = (1, 2) if round_index % 2 == 0 else (2, 1)
         for count in order:
-            auto = scoring_plan(args.suite_count, count, batch_size=args.scoring_batch_size)
+            auto = scoring_plan(
+                args.suite_count, count, batch_size=args.scoring_batch_size, cache_state=cache_state
+            )
             alternative = "inline" if auto["mode"] == "pooled" else "pooled"
             pair = {}
             modes = ("auto", alternative) if round_index % 2 == 0 else (alternative, "auto")
             for mode in modes:
-                plan = scoring_plan(
-                    args.suite_count, count, mode=mode, batch_size=auto["batch_size"]
-                )
-                options = Namespace(
-                    **{
-                        **vars(args),
-                        "workers": plan["workers"],
-                        "scoring_batch_size": plan["batch_size"],
-                    }
-                )
-                case = (model, operator, thresholds, {**provenance, "scoring_plan": plan})
                 output = args.output / f"jobs-{count}" / f"round-{round_index + 1}" / mode
                 output.mkdir(parents=True)
                 session_cache = output / "reference-index" if args.cold_index else cache
                 entries_before = len(list(session_cache.glob("benchmark-ngram-*.bin")))
 
-                def run_job(job, scorer):
+                def run_job(job, scorer, plan):
+                    options = Namespace(
+                        **{
+                            **vars(args),
+                            "workers": plan["workers"],
+                            "scoring_batch_size": plan["batch_size"],
+                        }
+                    )
+                    case = (model, operator, thresholds, {**provenance, "scoring_plan": plan})
                     return run_once(
                         options,
                         case,
@@ -177,8 +177,22 @@ def verify_dispatch_sessions(args, shared, reference, cache, run_once, identity_
                     )
 
                 session = execute_scoring_session(
-                    plan, reference, operator, session_cache, range(1, count + 1), run_job
+                    reference,
+                    operator,
+                    session_cache,
+                    range(1, count + 1),
+                    run_job,
+                    suite_count=args.suite_count,
+                    expected_jobs=count,
+                    mode=mode,
+                    batch_size=args.scoring_batch_size,
                 )
+                plan = session["plan"]
+                if mode == "auto" and (
+                    plan["mode"] != auto["mode"]
+                    or (args.suite_count == 4 and count == 1 and plan["cache_state"] != cache_state)
+                ):
+                    raise RuntimeError("automatic scoring did not select the expected session plan")
                 for job in session["jobs"]:
                     identity = {key: job[key] for key in identity_fields}
                     if expected is None:
