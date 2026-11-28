@@ -67,7 +67,7 @@ def sample_indices(rows, recipe, rng, batch_size):
 
 
 @torch.inference_mode()
-def evaluate(model, examples):
+def evaluate(model, examples, cohorts=None):
     model.eval()
     rows = encode(examples)
     hits = defaultdict(int)
@@ -80,7 +80,10 @@ def evaluate(model, examples):
             generated = torch.cat((generated, token), dim=1)
         correct = (generated[:, PROMPT_LENGTH:] == batch[:, PROMPT_LENGTH:]).all(dim=1).tolist()
         for row, hit in zip(examples[start : start + len(batch)], correct):
-            for key in ("all", row.difficulty, f"operator:{row.op}"):
+            groups = ("all", row.difficulty, f"operator:{row.op}")
+            if cohorts is not None:
+                groups += (cohorts[row.group],)
+            for key in groups:
                 hits[key] += int(hit)
                 totals[key] += 1
     return {
@@ -89,7 +92,7 @@ def evaluate(model, examples):
     }
 
 
-def train(recipe, rows, evaluation, seed, steps, batch_size):
+def train(recipe, rows, evaluation, seed, steps, batch_size, *, cohorts=None):
     torch.manual_seed(seed)
     rng = random.Random(seed)
     model = TinyDecoder()
@@ -111,14 +114,11 @@ def train(recipe, rows, evaluation, seed, steps, batch_size):
         "final_batch_loss": loss.item(),
         "answer_tokens": steps * batch_size * ANSWER_LENGTH,
         "parameters": sum(parameter.numel() for parameter in model.parameters()),
-        "scores": evaluate(model, evaluation),
+        "scores": evaluate(model, evaluation, cohorts),
     }
 
 
-def run(data_dir, output, seeds, steps, batch_size, threads):
-    if steps < 1 or batch_size < 1 or threads < 1 or not seeds or len(set(seeds)) != len(seeds):
-        raise ValueError("positive training settings and distinct seeds are required")
-    torch.set_num_threads(threads)
+def load_corpora(data_dir):
     manifest = json.loads((data_dir / "manifest.json").read_text(encoding="utf-8"))
     corpora = {}
     for name in ("raw", "verified", "dedup", "evaluation"):
@@ -134,6 +134,14 @@ def run(data_dir, output, seeds, steps, batch_size, threads):
         row.group in eval_groups for name in ("raw", "verified", "dedup") for row in corpora[name]
     ):
         raise ValueError("training data intersects held-out problem groups")
+    return manifest, corpora
+
+
+def run(data_dir, output, seeds, steps, batch_size, threads):
+    if steps < 1 or batch_size < 1 or threads < 1 or not seeds or len(set(seeds)) != len(seeds):
+        raise ValueError("positive training settings and distinct seeds are required")
+    torch.set_num_threads(threads)
+    manifest, corpora = load_corpora(data_dir)
     results = []
     for recipe in RECIPES:
         for seed in seeds:

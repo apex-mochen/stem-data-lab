@@ -43,6 +43,25 @@ Verification produces the largest overall improvement in this run. Deduplication
 
 The [CPU experiment report](results/cpu-ablation.json) contains the data manifest, all 12 runs, and results for each operator and difficulty band.
 
+## Measuring score inflation from evaluation leakage
+
+This paired experiment selects up to ten held-out questions in each addition and multiplication difficulty stratum. It replaces a training question with the same operation and difficulty at the same training position. The three recipes use clean controls, verbatim evaluation questions, or those same evaluation questions with their operands swapped. All have 1,250 training rows, identical stratum counts, 50,400 answer tokens per run, and paired initialization and batch-index sequences across seeds 11, 23, and 47.
+
+```bash
+python stem_data.py
+python leakage_ablation.py
+```
+
+The default selection contains 56 questions. Exact prompt matching detects all 56 verbatim copies and misses every swapped copy. Canonical problem grouping detects all 56 in both cases. Accuracy is averaged across three CPU runs per recipe.
+
+| Recipe | All 334 questions | 56 selected questions | 278 remaining questions |
+| --- | ---: | ---: | ---: |
+| Clean | 17.76% | 16.07% | 18.11% |
+| Verbatim | 21.26% | 25.60% | 20.38% |
+| Swapped | 17.66% | 14.88% | 18.23% |
+
+Verbatim leakage raised the selected cohort by **9.52 percentage points** and the overall score by **3.49 points**. The swapped result on the selected cohort ranged from −8.93 to +5.36 points across seeds, so the run gives no consistent evidence of score inflation from that transformation. The [paired experiment report](results/leakage-ablation.json) records the replaced group IDs, per-seed effects, and input hashes. These measurements apply to the synthetic arithmetic task and small decoder.
+
 ## Audit on public math data
 
 The question audit indexes all 1,319 official GSM8K test questions. It compares exact normalized token sequences against an inverted index of five-token windows. The score is the share of each individual reference question's unique windows found in the query. The audit reports how often the original reference is recovered for controlled changes to test questions. It also counts official training rows flagged at each threshold.
@@ -65,4 +84,4 @@ python audit_gsm8k.py --train runs/gsm8k/train.jsonl --test runs/gsm8k/test.json
 
 ## Related work
 
-The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). The related upstream [Data-Juicer contribution](https://github.com/datajuicer/data-juicer/pull/1277) implements a multi-suite text overlap audit for corpus pipelines. The next experiment will use human-labeled near-duplicate pairs to select a threshold and measure its effect on coverage and small-model training.
+The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279). The next experiment will use human-labeled near-duplicate pairs to select a threshold and measure its effect on coverage and small-model training.
