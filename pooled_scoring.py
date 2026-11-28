@@ -9,21 +9,35 @@ from contextlib import contextmanager
 from pathlib import Path
 
 
-def initialize_worker(suites, cache, ready, batch_size):
-    from data_juicer.ops.filter.benchmark_contamination_filter import BenchmarkContaminationFilter
-    from data_juicer.utils.constant import Fields
-
+def initialize_worker(suites, cache, ready, next_worker, batch_size):
     global operator, suite_names, stats_key
-    operator = BenchmarkContaminationFilter(
-        benchmark_suites=suites,
-        index_cache_dir=str(cache),
-        auto_op_parallelism=False,
-        num_proc=None,
-        **({"batch_size": batch_size} if batch_size is not None else {}),
-    )
-    suite_names = tuple(sorted(suites))
-    stats_key = Fields.stats
-    ready.wait(timeout=60)
+    try:
+        from data_juicer.ops.filter.benchmark_contamination_filter import (
+            BenchmarkContaminationFilter,
+        )
+        from data_juicer.utils.constant import Fields
+
+        with next_worker.get_lock():
+            rank = next_worker.value
+            next_worker.value += 1
+        suite_names = tuple(sorted(suites))
+        options = dict(index_cache_dir=str(cache), auto_op_parallelism=False, num_proc=None)
+        # Give each reference one cache builder within the pool. A single-suite
+        # operator populates its index without constructing a merged suite index.
+        for name in suite_names[rank :: ready.parties]:
+            BenchmarkContaminationFilter(benchmark_path=suites[name], **options)
+        ready.wait(timeout=60)
+
+        operator = BenchmarkContaminationFilter(
+            benchmark_suites=suites,
+            **options,
+            **({"batch_size": batch_size} if batch_size is not None else {}),
+        )
+        stats_key = Fields.stats
+        ready.wait(timeout=60)
+    except BaseException:
+        ready.abort()
+        raise
 
 
 def score_shard(task):
@@ -135,29 +149,21 @@ class PooledScorer:
 
 @contextmanager
 def scoring_pool(reference, suite_count, cache, workers, *, batch_size=None):
-    from review_pipeline import load_datajuicer, write_reference_suites
+    from review_pipeline import write_reference_suites
 
     start = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="contamination-scoring-pool-") as directory:
         root = Path(directory)
         suites = write_reference_suites(reference, root, suite_count)
-        if cache is None:
-            # Populate a session-local cache once before starting child processes.
-            cache = root / "reference-index"
-            operator, _ = load_datajuicer()
-            operator(
-                benchmark_suites=suites,
-                index_cache_dir=str(cache),
-                auto_op_parallelism=False,
-                num_proc=None,
-            )
+        cache = Path(cache) if cache is not None else root / "reference-index"
         context = multiprocessing.get_context("spawn")
         ready = context.Barrier(workers)
+        next_worker = context.Value("i", 0)
         with ProcessPoolExecutor(
             max_workers=workers,
             mp_context=context,
             initializer=initialize_worker,
-            initargs=(suites, cache, ready, batch_size),
+            initargs=(suites, cache, ready, next_worker, batch_size),
         ) as executor:
             # The initializer barrier ensures all processes have loaded the index
             # when the warm-up calls return.

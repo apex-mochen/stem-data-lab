@@ -325,7 +325,8 @@ def benchmark(args):
     docs, reference, *_ = load_batch(args)
     if not 0 < args.review_count <= len(docs):
         raise ValueError("review count must fit the mixed batch")
-    score_datajuicer(docs[:1], reference, op, cache, suite_count=args.suite_count)
+    if not args.cold_index:
+        score_datajuicer(docs[:1], reference, op, cache, suite_count=args.suite_count)
     shared = (network, mean, scale), op, thresholds, provenance
     if args.validate_pool_dispatch:
         from pool_crossover import verify_dispatch_sessions
@@ -336,7 +337,7 @@ def benchmark(args):
         return {
             **provenance,
             "model_preparation_seconds": model_seconds,
-            "warm_index": True,
+            "warm_index": not args.cold_index,
             "min_tokens_for_bounds": thresholds,
             **verify_dispatch_sessions(
                 args, shared, reference, cache, run_once, REVIEW_IDENTITY_FIELDS
@@ -434,6 +435,11 @@ if __name__ == "__main__":
         help="run independently scoped one- and two-job sessions through the automatic scorer",
     )
     parser.add_argument(
+        "--cold-index",
+        action="store_true",
+        help="start each dispatch validation session with an empty reference-index directory",
+    )
+    parser.add_argument(
         "--compare-worker-pool",
         action="store_true",
         help="compare inline, fresh processes, and a persistent scoring pool with adaptive ranking",
@@ -479,5 +485,7 @@ if __name__ == "__main__":
         or (args.policy is not None and args.policy != "adaptive")
     ):
         parser.error("dispatch validation requires 4 or 16 suites and adaptive ranking")
+    if args.cold_index and not args.validate_pool_dispatch:
+        parser.error("cold index sessions require --validate-pool-dispatch")
     report = benchmark(args)
     write_json(args.output / "report.json", report)

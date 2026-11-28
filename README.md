@@ -375,7 +375,7 @@ All 72 jobs across 24 sessions matched the preceding experiment's per-row suite 
 python review_pipeline.py run --input corpus-a.jsonl corpus-b.jsonl --reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --routing-profile results/adaptive-route-profile.json --output runs/review-session --index-cache runs/reference-index --suite-count 4 --expected-jobs 2 --review-count 319
 ```
 
-Use the [one-pass Data-Juicer integration](https://github.com/apex-mochen/data-juicer/commit/93eb3621e633521ddb7def1e22d151d94f1e0715) for pooled scoring. The pool lives for this invocation and reuses the same reference catalog for each input. When `--index-cache` is omitted, pooled mode builds a session-local index cache before it starts the workers. `--scoring-mode` and `--scoring-batch-size` provide overrides for controlled comparisons.
+Use the [one-pass Data-Juicer integration](https://github.com/apex-mochen/data-juicer/commit/93eb3621e633521ddb7def1e22d151d94f1e0715) for pooled scoring. The pool lives for this invocation and reuses the same reference catalog for each input. When `--index-cache` is omitted, the pool uses a session-local index directory. `--scoring-mode` and `--scoring-batch-size` provide overrides for controlled comparisons.
 
 The dispatch benchmark executes the same selector and session function on the 35,189-row mixed corpus. Each case compares an automatic session against a forced session using the competing mode and the same batch size. Every one-job and two-job trial creates and closes its own session. Model fitting and persistent index warming precede timing. The end-to-end timer covers each entire scoring session, including result verification hashes, startup, and shutdown.
 
@@ -393,6 +393,34 @@ Run the same command with `--suite-count 16` and a fresh output directory for th
 | 16 | 2 | Pooled | 2,716.6 | 3,571.8 | 2.381 s | 0.513 s |
 
 Values are medians of three counterbalanced pairs. Four suites with one job favored inline in all three pairs. The other three configurations favored the pool in every pair and exceeded the 5% median paired gain threshold. Every two-job pooled session used the same four workers for both jobs. Across 24 independent sessions and 36 jobs, per-row suite scores, ordered 319-row queues, and reference suggestions matched the preceding sweep. The serialized queue bytes also matched within each fixed suite partition. The [dispatch report](results/multisuite-pool-dispatch.json) records each automatic decision, full wall time, startup, shutdown, and output digests.
+
+## Parallel index priming on a cold cache
+
+Each pool worker primes a disjoint subset of the reference suites. After all workers finish that step, they load the full set of indexes through the persistent cache and begin scoring. This coordinates cache building inside one pool and uses the same content checks and atomic cache writes as Data-Juicer. Separate invocations have independent startup coordination.
+
+The startup probe uses 29,204 reference entries and records complete pool initialization with four workers. It first starts from an empty cache, then starts another pool against the populated cache. Build counts come from the Data-Juicer index construction log. To reproduce the earlier behavior, copy the profiler into a checkout of [the preceding pool implementation](https://github.com/apex-mochen/stem-data-lab/commit/2a89103191dd1b803ae514031bdd6c8341c1c981) and use the same input files.
+
+```bash
+python profile_pool_cache.py --paws runs/pair-benchmark-input/paws-test.parquet --qqp runs/pair-benchmark-input/qqp-validation.parquet --variants runs/gsm-plus/test.jsonl --math-reference runs/gsm8k/test.jsonl --output runs/cold-pool-startup-after --suite-counts 4 16 --repeats 3
+```
+
+For the end-to-end comparison, add `--cold-index` to the dispatch benchmark command and use a fresh output directory. Each measured session creates its own empty index directory. Its first job or pool startup pays for index construction, and the second job in a two-job session reuses those indexes. Each job still processes the entire 35,189-row corpus and exports a global queue of 319 reviews.
+
+| Suites | Cold index builds, before → after | Cold pool startup, before → after | Warm pool startup, before → after |
+| ---: | ---: | ---: | ---: |
+| 4 | 16 → 4 | 3.853 → 2.735 s | 2.342 → 2.331 s |
+| 16 | 61–64 → 16 | 4.002 → 2.848 s | 2.443 → 2.443 s |
+
+Startup values are medians of three probes per cache state. No warm probe built a reference index. The cache contained one valid entry per suite after each probe.
+
+| Suites | Jobs per cold session | Inline rows/s | Pooled rows/s | Median paired pool gain |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 | 1 | 2,928.5 | 3,336.7 | 13.5% |
+| 4 | 2 | 3,037.3 | 3,783.2 | 24.2% |
+| 16 | 1 | 2,458.2 | 3,162.2 | 30.9% |
+| 16 | 2 | 2,590.1 | 3,637.8 | 40.8% |
+
+All three paired trials favored the pool in each cold-cache case, including four suites with one job. For this input size and reference set, the cold-cache cutoff was one job at both suite counts. The CLI's automatic thresholds come from the warm-index calibration. Use `--scoring-mode pooled` to reproduce the cold four-suite single-job path with a fresh `--index-cache`. All 24 sessions built exactly one index per suite, and all 36 jobs matched the preceding suite scores, ordered 319-row queues, and reference suggestions. The [cold-cache report](results/multisuite-cold-pool.json) includes per-startup build counts, session timings, and score and queue hashes.
 
 ## Related work
 

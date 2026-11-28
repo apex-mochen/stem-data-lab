@@ -163,14 +163,21 @@ def verify_dispatch_sessions(args, shared, reference, cache, run_once, identity_
                 case = (model, operator, thresholds, {**provenance, "scoring_plan": plan})
                 output = args.output / f"jobs-{count}" / f"round-{round_index + 1}" / mode
                 output.mkdir(parents=True)
+                session_cache = output / "reference-index" if args.cold_index else cache
+                entries_before = len(list(session_cache.glob("benchmark-ngram-*.bin")))
 
                 def run_job(job, scorer):
                     return run_once(
-                        options, case, "adaptive", output / f"job-{job}", cache, scorer=scorer
+                        options,
+                        case,
+                        "adaptive",
+                        output / f"job-{job}",
+                        session_cache,
+                        scorer=scorer,
                     )
 
                 session = execute_scoring_session(
-                    plan, reference, operator, cache, range(1, count + 1), run_job
+                    plan, reference, operator, session_cache, range(1, count + 1), run_job
                 )
                 for job in session["jobs"]:
                     identity = {key: job[key] for key in identity_fields}
@@ -187,7 +194,14 @@ def verify_dispatch_sessions(args, shared, reference, cache, run_once, identity_
                 ):
                     raise RuntimeError("the scoring pool changed workers within a session")
                 rate = sum(job["rows"] for job in session["jobs"]) / session["wall_seconds"]
-                pair[plan["mode"]] = {**session, "requested_mode": mode, "rows_per_second": rate}
+                entries_after = len(list(session_cache.glob("benchmark-ngram-*.bin")))
+                pair[plan["mode"]] = {
+                    **session,
+                    "requested_mode": mode,
+                    "rows_per_second": rate,
+                    "cache_entries_before": entries_before,
+                    "cache_entries_after": entries_after,
+                }
                 print(
                     f"{count} jobs, pair {round_index + 1}, {mode} -> {plan['mode']}: "
                     f"{rate:.1f} rows/s, startup {session['startup_seconds']:.3f}s, "
