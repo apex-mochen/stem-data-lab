@@ -82,6 +82,29 @@ Download the two original split files from the pinned [GSM8K source revision](ht
 python audit_gsm8k.py --train runs/gsm8k/train.jsonl --test runs/gsm8k/test.jsonl
 ```
 
+## Calibrating overlap detection on word problems
+
+This experiment tests whether a filter can distinguish an answer-preserving rewrite from a problem that changes quantities or operations. It uses 6,453 source-linked [GSM-Plus variants](https://aclanthology.org/2024.acl-long.163/) as evaluation queries against the 1,319 official GSM8K reference questions. The positive group contains paraphrases and distractor insertions with the same annotated answer. Negative controls contain number substitutions and added or reversed operations with changed answers. The annotation categories and reported answers come from the dataset authors.
+
+A hash of the source question assigns all its variants to the same partition. Thresholds are selected on the 667-source-question calibration set by maximizing F1. The table reports the resulting thresholds on the 652-source-question held-out partition, which has 3,189 variants. All methods use the same fixed reference catalog.
+
+| Scoring method | Threshold | Precision | Recall | F1 |
+| --- | ---: | ---: | ---: | ---: |
+| Pooled character 13-gram overlap | 0.05 | 40.82% | 99.69% | 57.92% |
+| Best reference five-token containment | 0.05 | 32.44% | 68.02% | 43.93% |
+| Five-token containment with numeric constraints | 0.05 | 52.80% | 59.20% | 55.82% |
+| IDF-weighted term containment with numeric constraints | 0.20 | 61.27% | 86.12% | 71.60% |
+
+The numeric constraint requires the query to contain each reference digit token with its original multiplicity. The weighted method uses unigrams and bigrams, giving rare terms more influence. Compared with five-token containment, it raises paraphrase detections from 237 to 477 out of 652 and reduces flags on number substitutions from 616 to 26 out of 616. It still flags 617 of 629 added-operation controls. A high lexical score is therefore a review signal when questions share a setup and change the requested calculation.
+
+The separate [official split review](labels/gsm8k-split-pairs.json) records 28 highest-scoring train/test pairs, with row IDs and short rationales. A single AI reviewer classified 10 as shared templates and 18 as structurally different. This deliberately selected sample supports error analysis. It does not estimate the prevalence of leakage in GSM8K or detector precision on a web corpus.
+
+Download `data/test-00000-of-00001.jsonl` from the [pinned GSM-Plus revision](https://huggingface.co/datasets/qintongli/GSM-Plus/tree/3b708db57b96a16e8e3368ed2956990c0809440e) and save it as `runs/gsm-plus/test.jsonl` to reproduce the [calibration report](results/overlap-calibration.json). GSM-Plus is used only for evaluation. Source questions and solutions stay out of this repository.
+
+```bash
+python calibrate_overlap.py --variants runs/gsm-plus/test.jsonl --train runs/gsm8k/train.jsonl --test runs/gsm8k/test.jsonl
+```
+
 ## Related work
 
-The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279). The next experiment will use human-labeled near-duplicate pairs to select a threshold and measure its effect on coverage and small-model training.
+The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).

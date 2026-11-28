@@ -1,0 +1,41 @@
+{
+  "labeler": "Codex, one reviewer",
+  "selection": "Best five-token reference containment match per train row, descending score with row IDs as tie breakers. Review the top 28.",
+  "criteria": {
+    "same_problem": "Equivalent quantities, constraints and target, with wording or irrelevant context changes.",
+    "same_template": "Same quantitative relationships and target after renaming entities and substituting quantities.",
+    "different": "A changed constraint, required operation, or target changes the solution structure."
+  },
+  "train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+  "test_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "pairs": [
+    {"train_row": 1314, "test_row": 602, "label": "same_template", "reason": "Compute a constant speed, then divide an additional distance by that speed."},
+    {"train_row": 5162, "test_row": 602, "label": "same_template", "reason": "Compute a constant speed, then divide an additional distance by that speed."},
+    {"train_row": 20, "test_row": 632, "label": "same_template", "reason": "Three categories with chained positive and negative offsets, then sum them."},
+    {"train_row": 3726, "test_row": 824, "label": "same_template", "reason": "Multiply each package count by units per package, then subtract the totals."},
+    {"train_row": 1781, "test_row": 448, "label": "different", "reason": "Three sale-price groups versus two groups changes the revenue calculation."},
+    {"train_row": 3052, "test_row": 302, "label": "same_template", "reason": "Take half the starting cash and subtract a fixed additional expense."},
+    {"train_row": 406, "test_row": 581, "label": "different", "reason": "The first problem derives the second duration and adds preparation time."},
+    {"train_row": 2600, "test_row": 974, "label": "different", "reason": "Remaining cash versus work hours requires an extra division."},
+    {"train_row": 3993, "test_row": 486, "label": "different", "reason": "Weekly operating costs versus time to run a weekly distance."},
+    {"train_row": 7285, "test_row": 918, "label": "same_template", "reason": "Total a group, a group twice its size, and a third group given as two subgroups."},
+    {"train_row": 6292, "test_row": 167, "label": "different", "reason": "An additive age difference versus an age ratio gives different constraints."},
+    {"train_row": 1432, "test_row": 24, "label": "same_template", "reason": "Recover the original price from the paid amount and a stated paid fraction or discount."},
+    {"train_row": 5815, "test_row": 24, "label": "same_template", "reason": "Recover the original price from a discounted price and percent discount."},
+    {"train_row": 796, "test_row": 989, "label": "different", "reason": "Fixed time for a batch versus separate throughput conversions."},
+    {"train_row": 2472, "test_row": 1152, "label": "different", "reason": "A schedule complement versus a scaled probability defines one factor differently."},
+    {"train_row": 2915, "test_row": 881, "label": "different", "reason": "Two people reach a combined age versus one person reaching an age multiple."},
+    {"train_row": 3361, "test_row": 881, "label": "different", "reason": "Both people age versus one current-age target held constant."},
+    {"train_row": 4117, "test_row": 881, "label": "different", "reason": "One age reaches a multiple of another person's fixed current age."},
+    {"train_row": 1101, "test_row": 238, "label": "different", "reason": "Four linked ages including a multiplier versus three ages with offsets only."},
+    {"train_row": 7122, "test_row": 1034, "label": "same_template", "reason": "Compute the total cost of two purchases by adding two quantity-price products."},
+    {"train_row": 1741, "test_row": 80, "label": "different", "reason": "Total carrying capacity versus subtracting distributed portions."},
+    {"train_row": 447, "test_row": 673, "label": "different", "reason": "Adding three derived counts versus reversing one affine relationship."},
+    {"train_row": 1350, "test_row": 843, "label": "different", "reason": "Revenue after a conversion rate versus cash remaining after two purchases."},
+    {"train_row": 6515, "test_row": 1132, "label": "different", "reason": "Multiply a nightly rate by people and nights versus combine linked salaries."},
+    {"train_row": 4240, "test_row": 979, "label": "same_template", "reason": "Derive two ages at a future timestamp, subtract the common offset, then sum."},
+    {"train_row": 184, "test_row": 973, "label": "different", "reason": "Accumulated gains and recoveries across days versus an affine relationship."},
+    {"train_row": 276, "test_row": 973, "label": "different", "reason": "Read a fixed number and half of the remaining books, then convert to pages."},
+    {"train_row": 374, "test_row": 973, "label": "different", "reason": "Three-day sequence with a doubling and offset versus two linked counts."}
+  ]
+}

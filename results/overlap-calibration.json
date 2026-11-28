@@ -1,0 +1,484 @@
+{
+  "schema_version": 1,
+  "sources": {
+    "gsm_plus_sha256": "885c279bfa9cde767ea23f79fd462d566fa0dbf6af9f2dcf30c75aa94f3d4041",
+    "gsm8k_train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "gsm8k_test_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+  },
+  "counts": {
+    "calibration_seed_questions": 667,
+    "heldout_seed_questions": 652,
+    "calibration_variants": 3264,
+    "heldout_variants": 3189,
+    "official_train_rows": 7473,
+    "reviewed_split_pairs": 28
+  },
+  "methods": {
+    "char_union_13": {
+      "threshold": 0.05,
+      "calibration": {
+        "tp": 1326,
+        "fp": 1929,
+        "fn": 8,
+        "tn": 1,
+        "precision": 0.4073732718894009,
+        "recall": 0.9940029985007496,
+        "f1": 0.5779036827195467,
+        "by_perturbation": {
+          "adding operation": {
+            "flagged": 648,
+            "total": 648
+          },
+          "distraction insertion": {
+            "flagged": 667,
+            "total": 667
+          },
+          "numerical substitution": {
+            "flagged": 631,
+            "total": 631
+          },
+          "problem understanding": {
+            "flagged": 659,
+            "total": 667
+          },
+          "reversing operation": {
+            "flagged": 650,
+            "total": 651
+          }
+        }
+      },
+      "heldout": {
+        "tp": 1300,
+        "fp": 1885,
+        "fn": 4,
+        "tn": 0,
+        "precision": 0.40816326530612246,
+        "recall": 0.9969325153374233,
+        "f1": 0.5791935843172199,
+        "by_perturbation": {
+          "adding operation": {
+            "flagged": 629,
+            "total": 629
+          },
+          "distraction insertion": {
+            "flagged": 652,
+            "total": 652
+          },
+          "numerical substitution": {
+            "flagged": 616,
+            "total": 616
+          },
+          "problem understanding": {
+            "flagged": 648,
+            "total": 652
+          },
+          "reversing operation": {
+            "flagged": 640,
+            "total": 640
+          }
+        }
+      },
+      "official_train_flags": 7219
+    },
+    "token_pair_5": {
+      "threshold": 0.05,
+      "calibration": {
+        "tp": 927,
+        "fp": 1906,
+        "fn": 407,
+        "tn": 24,
+        "precision": 0.3272149664666431,
+        "recall": 0.6949025487256372,
+        "f1": 0.4449244060475162,
+        "by_perturbation": {
+          "adding operation": {
+            "flagged": 648,
+            "total": 648
+          },
+          "distraction insertion": {
+            "flagged": 665,
+            "total": 667
+          },
+          "numerical substitution": {
+            "flagged": 631,
+            "total": 631
+          },
+          "problem understanding": {
+            "flagged": 262,
+            "total": 667
+          },
+          "reversing operation": {
+            "flagged": 627,
+            "total": 651
+          }
+        }
+      },
+      "heldout": {
+        "tp": 887,
+        "fp": 1847,
+        "fn": 417,
+        "tn": 38,
+        "precision": 0.32443306510607167,
+        "recall": 0.6802147239263804,
+        "f1": 0.4393263992075285,
+        "by_perturbation": {
+          "adding operation": {
+            "flagged": 626,
+            "total": 629
+          },
+          "distraction insertion": {
+            "flagged": 650,
+            "total": 652
+          },
+          "numerical substitution": {
+            "flagged": 616,
+            "total": 616
+          },
+          "problem understanding": {
+            "flagged": 237,
+            "total": 652
+          },
+          "reversing operation": {
+            "flagged": 605,
+            "total": 640
+          }
+        }
+      },
+      "official_train_flags": 1501
+    },
+    "token_pair_5_numbers": {
+      "threshold": 0.05,
+      "calibration": {
+        "tp": 816,
+        "fp": 703,
+        "fn": 518,
+        "tn": 1227,
+        "precision": 0.5371955233706386,
+        "recall": 0.6116941529235382,
+        "f1": 0.5720294426919033,
+        "by_perturbation": {
+          "adding operation": {
+            "flagged": 637,
+            "total": 648
+          },
+          "distraction insertion": {
+            "flagged": 663,
+            "total": 667
+          },
+          "numerical substitution": {
+            "flagged": 22,
+            "total": 631
+          },
+          "problem understanding": {
+            "flagged": 153,
+            "total": 667
+          },
+          "reversing operation": {
+            "flagged": 44,
+            "total": 651
+          }
+        }
+      },
+      "heldout": {
+        "tp": 772,
+        "fp": 690,
+        "fn": 532,
+        "tn": 1195,
+        "precision": 0.5280437756497948,
+        "recall": 0.5920245398773006,
+        "f1": 0.5582067968185105,
+        "by_perturbation": {
+          "adding operation": {
+            "flagged": 613,
+            "total": 629
+          },
+          "distraction insertion": {
+            "flagged": 643,
+            "total": 652
+          },
+          "numerical substitution": {
+            "flagged": 18,
+            "total": 616
+          },
+          "problem understanding": {
+            "flagged": 129,
+            "total": 652
+          },
+          "reversing operation": {
+            "flagged": 59,
+            "total": 640
+          }
+        }
+      },
+      "official_train_flags": 103
+    },
+    "idf_pair_numbers": {
+      "threshold": 0.2,
+      "calibration": {
+        "tp": 1159,
+        "fp": 718,
+        "fn": 175,
+        "tn": 1212,
+        "precision": 0.6174746936600959,
+        "recall": 0.868815592203898,
+        "f1": 0.7218934911242604,
+        "by_perturbation": {
+          "adding operation": {
+            "flagged": 638,
+            "total": 648
+          },
+          "distraction insertion": {
+            "flagged": 665,
+            "total": 667
+          },
+          "numerical substitution": {
+            "flagged": 26,
+            "total": 631
+          },
+          "problem understanding": {
+            "flagged": 494,
+            "total": 667
+          },
+          "reversing operation": {
+            "flagged": 54,
+            "total": 651
+          }
+        }
+      },
+      "heldout": {
+        "tp": 1123,
+        "fp": 710,
+        "fn": 181,
+        "tn": 1175,
+        "precision": 0.6126568466993999,
+        "recall": 0.8611963190184049,
+        "f1": 0.7159706726171502,
+        "by_perturbation": {
+          "adding operation": {
+            "flagged": 617,
+            "total": 629
+          },
+          "distraction insertion": {
+            "flagged": 646,
+            "total": 652
+          },
+          "numerical substitution": {
+            "flagged": 26,
+            "total": 616
+          },
+          "problem understanding": {
+            "flagged": 477,
+            "total": 652
+          },
+          "reversing operation": {
+            "flagged": 67,
+            "total": 640
+          }
+        }
+      },
+      "official_train_flags": 186
+    }
+  },
+  "reviewed_label_counts": {
+    "same_template": 10,
+    "different": 18
+  },
+  "reviewed_split_pairs": [
+    {
+      "train_row": 1314,
+      "test_row": 602,
+      "label": "same_template",
+      "reason": "Compute a constant speed, then divide an additional distance by that speed.",
+      "token_pair_5": 0.7083333333333334
+    },
+    {
+      "train_row": 5162,
+      "test_row": 602,
+      "label": "same_template",
+      "reason": "Compute a constant speed, then divide an additional distance by that speed.",
+      "token_pair_5": 0.7083333333333334
+    },
+    {
+      "train_row": 20,
+      "test_row": 632,
+      "label": "same_template",
+      "reason": "Three categories with chained positive and negative offsets, then sum them.",
+      "token_pair_5": 0.6
+    },
+    {
+      "train_row": 3726,
+      "test_row": 824,
+      "label": "same_template",
+      "reason": "Multiply each package count by units per package, then subtract the totals.",
+      "token_pair_5": 0.3488372093023256
+    },
+    {
+      "train_row": 1781,
+      "test_row": 448,
+      "label": "different",
+      "reason": "Three sale-price groups versus two groups changes the revenue calculation.",
+      "token_pair_5": 0.3333333333333333
+    },
+    {
+      "train_row": 3052,
+      "test_row": 302,
+      "label": "same_template",
+      "reason": "Take half the starting cash and subtract a fixed additional expense.",
+      "token_pair_5": 0.3125
+    },
+    {
+      "train_row": 406,
+      "test_row": 581,
+      "label": "different",
+      "reason": "The first problem derives the second duration and adds preparation time.",
+      "token_pair_5": 0.3
+    },
+    {
+      "train_row": 2600,
+      "test_row": 974,
+      "label": "different",
+      "reason": "Remaining cash versus work hours requires an extra division.",
+      "token_pair_5": 0.25
+    },
+    {
+      "train_row": 3993,
+      "test_row": 486,
+      "label": "different",
+      "reason": "Weekly operating costs versus time to run a weekly distance.",
+      "token_pair_5": 0.25
+    },
+    {
+      "train_row": 7285,
+      "test_row": 918,
+      "label": "same_template",
+      "reason": "Total a group, a group twice its size, and a third group given as two subgroups.",
+      "token_pair_5": 0.25
+    },
+    {
+      "train_row": 6292,
+      "test_row": 167,
+      "label": "different",
+      "reason": "An additive age difference versus an age ratio gives different constraints.",
+      "token_pair_5": 0.22727272727272727
+    },
+    {
+      "train_row": 1432,
+      "test_row": 24,
+      "label": "same_template",
+      "reason": "Recover the original price from the paid amount and a stated paid fraction or discount.",
+      "token_pair_5": 0.22580645161290322
+    },
+    {
+      "train_row": 5815,
+      "test_row": 24,
+      "label": "same_template",
+      "reason": "Recover the original price from a discounted price and percent discount.",
+      "token_pair_5": 0.22580645161290322
+    },
+    {
+      "train_row": 796,
+      "test_row": 989,
+      "label": "different",
+      "reason": "Fixed time for a batch versus separate throughput conversions.",
+      "token_pair_5": 0.20833333333333334
+    },
+    {
+      "train_row": 2472,
+      "test_row": 1152,
+      "label": "different",
+      "reason": "A schedule complement versus a scaled probability defines one factor differently.",
+      "token_pair_5": 0.20512820512820512
+    },
+    {
+      "train_row": 2915,
+      "test_row": 881,
+      "label": "different",
+      "reason": "Two people reach a combined age versus one person reaching an age multiple.",
+      "token_pair_5": 0.2
+    },
+    {
+      "train_row": 3361,
+      "test_row": 881,
+      "label": "different",
+      "reason": "Both people age versus one current-age target held constant.",
+      "token_pair_5": 0.2
+    },
+    {
+      "train_row": 4117,
+      "test_row": 881,
+      "label": "different",
+      "reason": "One age reaches a multiple of another person's fixed current age.",
+      "token_pair_5": 0.2
+    },
+    {
+      "train_row": 1101,
+      "test_row": 238,
+      "label": "different",
+      "reason": "Four linked ages including a multiplier versus three ages with offsets only.",
+      "token_pair_5": 0.1935483870967742
+    },
+    {
+      "train_row": 7122,
+      "test_row": 1034,
+      "label": "same_template",
+      "reason": "Compute the total cost of two purchases by adding two quantity-price products.",
+      "token_pair_5": 0.19230769230769232
+    },
+    {
+      "train_row": 1741,
+      "test_row": 80,
+      "label": "different",
+      "reason": "Total carrying capacity versus subtracting distributed portions.",
+      "token_pair_5": 0.18518518518518517
+    },
+    {
+      "train_row": 447,
+      "test_row": 673,
+      "label": "different",
+      "reason": "Adding three derived counts versus reversing one affine relationship.",
+      "token_pair_5": 0.18181818181818182
+    },
+    {
+      "train_row": 1350,
+      "test_row": 843,
+      "label": "different",
+      "reason": "Revenue after a conversion rate versus cash remaining after two purchases.",
+      "token_pair_5": 0.17647058823529413
+    },
+    {
+      "train_row": 6515,
+      "test_row": 1132,
+      "label": "different",
+      "reason": "Multiply a nightly rate by people and nights versus combine linked salaries.",
+      "token_pair_5": 0.17647058823529413
+    },
+    {
+      "train_row": 4240,
+      "test_row": 979,
+      "label": "same_template",
+      "reason": "Derive two ages at a future timestamp, subtract the common offset, then sum.",
+      "token_pair_5": 0.175
+    },
+    {
+      "train_row": 184,
+      "test_row": 973,
+      "label": "different",
+      "reason": "Accumulated gains and recoveries across days versus an affine relationship.",
+      "token_pair_5": 0.17391304347826086
+    },
+    {
+      "train_row": 276,
+      "test_row": 973,
+      "label": "different",
+      "reason": "Read a fixed number and half of the remaining books, then convert to pages.",
+      "token_pair_5": 0.17391304347826086
+    },
+    {
+      "train_row": 374,
+      "test_row": 973,
+      "label": "different",
+      "reason": "Three-day sequence with a doubling and offset versus two linked counts.",
+      "token_pair_5": 0.17391304347826086
+    }
+  ]
+}
