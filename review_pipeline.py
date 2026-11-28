@@ -12,6 +12,7 @@ import time
 from pathlib import Path
 
 from audit_gsm8k import read_questions
+from candidate_screen import screened_matches
 from rerank_overlap import (
     build_examples,
     evaluation_queries,
@@ -143,7 +144,7 @@ def rerank(gated, reference, model):
     }
 
 
-def evaluate_stages(gold, overlap, gated, queue, matches):
+def evaluate_stages(gold, overlap, candidates, evaluated, queue, matches):
     queued = {row["row_id"] for row in queue}
     matched = {
         row_id
@@ -156,8 +157,10 @@ def evaluate_stages(gold, overlap, gated, queue, matches):
             {row_id for row_id, values in overlap.items() if values["overlap"] > OVERLAP_THRESHOLD},
             gold,
         ),
-        "datajuicer_review_budget": confusion({row["row_id"] for row in gated[: len(queue)]}, gold),
-        "gated_pool": confusion({row["row_id"] for row in gated}, gold),
+        "datajuicer_review_budget": confusion(
+            {row["row_id"] for row in candidates[: len(queue)]}, gold
+        ),
+        "gated_pool": confusion({row["row_id"] for row in evaluated}, gold),
         "reranked_review_queue": confusion(queued, gold),
         "positive_queue_rows_with_correct_reference_shown": len(matched),
     }, matched
@@ -174,6 +177,7 @@ def run_once(
     cache_dir,
     gate,
     budget,
+    review_count,
     benchmark,
 ):
     output.mkdir()
@@ -181,6 +185,9 @@ def run_once(
     reference, reference_digest = read_questions(reference_path)
     docs, gold = load_inputs(source, reference, benchmark)
     input_digest = sha256(source)
+    if review_count is not None and review_count > len(docs):
+        raise ValueError("review count exceeds the input row count")
+    review_size = review_count or min(len(docs), max(1, round(len(docs) * budget)))
     setup = {
         "schema": SCHEMA_VERSION,
         "code_sha256": {
@@ -192,6 +199,7 @@ def run_once(
                 "synthetic_overlap.py",
                 "calibrate_overlap.py",
                 "audit_gsm8k.py",
+                "candidate_screen.py",
             )
         },
         "runtime": runtime,
@@ -199,8 +207,10 @@ def run_once(
         "reference_sha256": reference_digest,
         "training_split_sha256": train_digest,
         "suite_count": REFERENCE_SUITES,
+        "candidate_policy": "score_bounds" if gate is None else "overlap_fraction",
         "gate_fraction": gate,
-        "review_fraction": budget,
+        "review_fraction": budget if review_count is None else None,
+        "review_count": review_size,
     }
     run_id = hashlib.sha256(json.dumps(setup, sort_keys=True).encode()).hexdigest()
     loaded = time.perf_counter()
@@ -208,11 +218,21 @@ def run_once(
     scored = time.perf_counter()
 
     candidates = sorted(docs, key=lambda row: (-overlap[row["row_id"]]["overlap"], row["row_id"]))
-    review_size = min(len(docs), max(1, round(len(docs) * budget)))
-    gated = candidates[: max(review_size, round(len(docs) * gate))]
-    matches = rerank(gated, reference, model)
+    if gate is None:
+        scored_matches = screened_matches(docs, reference, model, review_size)
+        evaluated = [row for row in candidates if row["row_id"] in scored_matches]
+        matches = {
+            row_id: [
+                {"reference_id": ref_id, "text": reference[ref_id], "score": score}
+                for ref_id, score in refs
+            ]
+            for row_id, refs in scored_matches.items()
+        }
+    else:
+        evaluated = candidates[: max(review_size, round(len(docs) * gate))]
+        matches = rerank(evaluated, reference, model)
     queue = sorted(
-        gated,
+        evaluated,
         key=lambda row: (
             -(matches[row["row_id"]][0]["score"] if matches[row["row_id"]] else 0.0),
             row["row_id"],
@@ -237,12 +257,16 @@ def run_once(
         )
         artifacts.append("gold.jsonl")
     hashes = {name: sha256(output / name) for name in artifacts}
+    identity = [
+        (row["row_id"], [match["reference_id"] for match in row["matches"]]) for row in rows
+    ]
+    queue_identity = hashlib.sha256(json.dumps(identity).encode()).hexdigest()
     write_json(output / "manifest.json", {**setup, "run_id": run_id, "artifacts": hashes})
     exported = time.perf_counter()
 
     metrics = None
     if gold is not None:
-        quality, matched = evaluate_stages(gold, overlap, gated, queue, matches)
+        quality, matched = evaluate_stages(gold, overlap, candidates, evaluated, queue, matches)
         write_csv(
             output / "evaluation-replay.csv",
             run_id,
@@ -276,8 +300,9 @@ def run_once(
     finished = time.perf_counter()
     return {
         "input_rows": len(docs),
-        "gated_rows": len(gated),
+        "gated_rows": len(evaluated),
         "review_rows": len(queue),
+        "queue_identity_sha256": queue_identity,
         "input_rows_per_second_to_queue": len(docs) / (exported - start),
         "seconds": {
             "input_and_provenance": loaded - start,
@@ -301,13 +326,16 @@ def benchmark_runs(args, shared):
     score_datajuicer(
         [{"row_id": "warmup", "text": reference[0]}], reference, shared["op"], warm_cache
     )
-    scenarios = {}
-    for gate in args.gates:
-        samples = {"cold": [], "warm": []}
-        for trial in range(args.repeats):
+    policies = [(str(gate), gate) for gate in args.gates]
+    if args.include_screen:
+        policies.append(("score_bounds", None))
+    collected = {name: {"cold": [], "warm": []} for name, _ in policies}
+    for trial in range(args.repeats):
+        offset = trial % len(policies)
+        for name, gate in policies[offset:] + policies[:offset]:
             order = ("cold", "warm") if trial % 2 == 0 else ("warm", "cold")
             for mode in order:
-                label = f"gate-{gate}-{mode}-{trial + 1}"
+                label = f"gate-{name}-{mode}-{trial + 1}"
                 cache = warm_cache if mode == "warm" else args.output / f"{label}-index"
                 result = run_once(
                     **shared,
@@ -315,31 +343,47 @@ def benchmark_runs(args, shared):
                     cache_dir=cache,
                     gate=gate,
                     budget=args.budget,
+                    review_count=args.review_count,
                 )
-                samples[mode].append(result)
+                collected[name][mode].append(result)
                 print(
                     label, round(result["input_rows_per_second_to_queue"], 1), "rows/s", flush=True
                 )
+    scenarios = {}
+    for name, samples in collected.items():
         first = samples["cold"][0]
         for sample in samples["cold"] + samples["warm"]:
             if sample["artifacts"] != first["artifacts"] or sample["quality"] != first["quality"]:
                 raise ValueError("queue, scores, or quality metrics changed across benchmark runs")
-        scenarios[str(gate)] = {
+        scenarios[name] = {
             "rows": first["input_rows"],
             "gated": first["gated_rows"],
             "review_budget": first["review_rows"],
             "quality": first["quality"],
             "artifacts": first["artifacts"],
+            "queue_identity_sha256": first["queue_identity_sha256"],
             "timings": {
                 mode: {
                     "runs_seconds": [sample["seconds"] for sample in runs],
                     "median_input_rows_per_second_to_queue": statistics.median(
                         sample["input_rows_per_second_to_queue"] for sample in runs
                     ),
+                    "median_input_rows_per_second_with_replay": statistics.median(
+                        sample["input_rows"] / sample["seconds"]["total"] for sample in runs
+                    ),
                 }
                 for mode, runs in samples.items()
             },
         }
+    if "1.0" in scenarios and "score_bounds" in scenarios:
+        full = scenarios["1.0"]
+        screened = scenarios["score_bounds"]
+        if full["queue_identity_sha256"] != screened["queue_identity_sha256"]:
+            raise ValueError(
+                "bound pruning changed the ordered review queue or its reference suggestions"
+            )
+        if full["quality"]["reranked_review_queue"] != screened["quality"]["reranked_review_queue"]:
+            raise ValueError("bound pruning changed the review queue quality")
     return scenarios
 
 
@@ -350,17 +394,22 @@ def main():
     inputs = run.add_mutually_exclusive_group(required=True)
     inputs.add_argument("--input", type=Path)
     inputs.add_argument("--variants", type=Path)
-    run.add_argument("--gate", type=float, default=0.5)
+    selection = run.add_mutually_exclusive_group()
+    selection.add_argument("--gate", type=float, default=0.5)
+    selection.add_argument("--screen", action="store_true")
     run.add_argument("--index-cache", type=Path)
     benchmark = commands.add_parser("benchmark")
     benchmark.add_argument("--variants", type=Path, required=True)
     benchmark.add_argument("--gates", type=float, nargs="+", default=[0.5, 1.0])
     benchmark.add_argument("--repeats", type=int, default=3)
+    benchmark.add_argument("--include-screen", action="store_true")
     for command in (run, benchmark):
         command.add_argument("--reference", type=Path, required=True)
         command.add_argument("--train", type=Path, required=True)
         command.add_argument("--output", type=Path, required=True)
-        command.add_argument("--budget", type=float, default=0.1)
+        review = command.add_mutually_exclusive_group()
+        review.add_argument("--budget", type=float, default=0.1)
+        review.add_argument("--review-count", type=int)
     apply = commands.add_parser("reconcile")
     apply.add_argument("--run-dir", type=Path, required=True)
     apply.add_argument("--decisions", type=Path, required=True)
@@ -370,9 +419,13 @@ def main():
         write_json(args.output, reconcile(args.run_dir, args.decisions))
         return
 
-    gates = args.gates if args.command == "benchmark" else [args.gate]
-    if any(not 0 < args.budget <= gate <= 1 for gate in gates):
-        parser.error("require 0 < budget <= gate <= 1")
+    gates = args.gates if args.command == "benchmark" else [1.0 if args.screen else args.gate]
+    if any(not 0 < gate <= 1 for gate in gates):
+        parser.error("require 0 < gate <= 1")
+    if args.review_count is None and not 0 < args.budget <= min(gates):
+        parser.error("review budget must be positive and fit within the candidate fraction")
+    if args.review_count is not None and args.review_count < 1:
+        parser.error("review count must be positive")
     if args.command == "benchmark" and (args.repeats < 1 or len(gates) != len(set(gates))):
         parser.error("benchmark requires positive repeats and distinct gate fractions")
     if args.output.exists():
@@ -400,8 +453,9 @@ def main():
             **shared,
             output=args.output,
             cache_dir=args.index_cache,
-            gate=args.gate,
+            gate=None if args.screen else args.gate,
             budget=args.budget,
+            review_count=args.review_count,
         )
     write_json(
         args.output / "report.json",

@@ -168,6 +168,28 @@ python review_pipeline.py run --input corpus.jsonl --reference runs/gsm8k/test.j
 python review_pipeline.py reconcile --run-dir runs/review-job --decisions runs/review-job/review.csv --output runs/review-job/review-result.json
 ```
 
+## Screen candidates using reranker score bounds
+
+The score-bounds policy searches the same weighted reference index with vectorized posting-list accumulation. For each of the three candidate references, the multiset intersection of the two token lists bounds the number of tokens that ordered alignment could retain. The three features that need alignment are linear in that count. The remaining features can be computed before alignment.
+
+The fitted reranker has one ReLU layer, so its logit is piecewise linear in the retained-token count. The screener checks the interval endpoints and ReLU breakpoints, with a conservative float32 margin. It orders rows by their best possible score and stops once the remaining bounds fall below the exact score at the review cutoff. The queue preserves query-ID tie ordering and can evaluate additional rows near the cutoff. Scoring uses the existing CPU model and question texts.
+
+```bash
+python review_pipeline.py benchmark --variants runs/gsm-plus/test.jsonl --reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --output runs/review-bounds --gates 0.5 1.0 --include-screen --review-count 319 --repeats 3
+```
+
+Use `--screen --review-count 319` with the `run` command to select this policy for a review job. The benchmark checks the ordered row IDs and ordered reference suggestions against full reranking. CPU batch shape can affect the last bits of reported probabilities, so queue identity is verified separately from its serialized score bytes.
+
+The same 3,189 queries and 319-review budget were used for all three policies. Throughput includes the evaluator's CSV label replay. Each row reports the median of three warm runs in an interleaved comparison.
+
+| Candidate policy | Queries given exact alignment | True positives | False positives | False positive rate | Recall | Warm rows/s |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Highest Data-Juicer overlap, 50% | 1,594 | 167 | 152 | 8.06% | 12.81% | 415.5 |
+| Full reranking | 3,189 | 246 | 73 | 3.87% | 18.87% | 296.2 |
+| Score-bound screening | 1,536 | 246 | 73 | 3.87% | 18.87% | 640.0 |
+
+False positive rate uses all 1,885 negatives, and recall uses all 1,304 positives. The screened policy evaluates fewer rows than the 50% overlap gate and returns the same ordered queue and reference suggestions as full reranking. Its warm candidate retrieval and reranking stage takes 1.33 seconds, compared with 3.33 seconds for the half-pool policy and 6.40 seconds for the full policy. The [screening report](results/candidate-screening.json) contains all cold and warm samples, confusion matrices, and identity hashes.
+
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).

@@ -75,9 +75,20 @@ def goal_tokens(question):
     return tokenize(target)
 
 
-def pair_features(query, reference, query_goal, reference_goal, weighted_coverage):
-    matcher = SequenceMatcher(None, reference, query, autojunk=False)
-    retained = sum(block.size for block in matcher.get_matching_blocks())
+def alignment_features(query_length, reference_length, retained):
+    return (
+        2 * retained / (query_length + reference_length),
+        1 - retained / query_length,
+        1 - retained / reference_length,
+    )
+
+
+def pair_features(
+    query, reference, query_goal, reference_goal, weighted_coverage, *, retained=None
+):
+    if retained is None:
+        matcher = SequenceMatcher(None, reference, query, autojunk=False)
+        retained = sum(block.size for block in matcher.get_matching_blocks())
     query_quantities, reference_quantities = quantities(query), quantities(reference)
     query_ops = Counter(token for token in query if token in OPERATION_HINTS)
     reference_ops = Counter(token for token in reference if token in OPERATION_HINTS)
@@ -87,9 +98,7 @@ def pair_features(query, reference, query_goal, reference_goal, weighted_coverag
     )
     return (
         weighted_coverage,
-        2 * retained / (len(query) + len(reference)),
-        1 - retained / len(query),
-        1 - retained / len(reference),
+        *alignment_features(len(query), len(reference), retained),
         len(query) / len(reference),
         query_quantities.total() / len(query),
         (query_quantities - reference_quantities).total(),
