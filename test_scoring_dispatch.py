@@ -1,6 +1,7 @@
 import hashlib
 import unittest
 from contextlib import contextmanager
+from importlib.util import find_spec
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -10,6 +11,27 @@ from review_pipeline import execute_scoring_session, reference_cache_state, scor
 
 
 class ScoringDispatchTest(unittest.TestCase):
+    @unittest.skipUnless(find_spec("pyarrow"), "pool tests require PyArrow")
+    def test_shards_preserve_row_order_and_balance_utf8_bytes(self):
+        import pyarrow as pa
+
+        from pooled_scoring import scoring_shard_boundaries
+
+        texts = pa.chunked_array([["a" * 4] * 8, ["界" * 4] * 4])
+        cuts = scoring_shard_boundaries(texts, 4)
+        self.assertEqual((cuts[0], cuts[-1]), (0, len(texts)))
+        self.assertEqual(len(cuts), 5)
+        self.assertNotEqual(cuts, [0, 3, 6, 9, 12])
+        payloads = [
+            sum(len(text.encode()) for text in texts.slice(start, stop - start).to_pylist())
+            for start, stop in zip(cuts[:-1], cuts[1:], strict=True)
+        ]
+        self.assertLess(max(payloads) - min(payloads), 24)
+
+        skew = pa.chunked_array([["a" * 1000, "", "", "", ""]])
+        self.assertEqual(scoring_shard_boundaries(skew, 4), [0, 1, 2, 3, 5])
+        self.assertEqual(scoring_shard_boundaries(skew, 8), list(range(6)))
+
     def test_cutovers_use_the_calibrated_batch_size(self):
         for suites, jobs, mode, batch in (
             (4, 1, "inline", 4096),
@@ -84,7 +106,12 @@ class ScoringDispatchTest(unittest.TestCase):
 
     def test_session_probes_before_opening_pool_and_preserves_explicit_modes(self):
         events = []
-        fake = SimpleNamespace(startup_seconds=0.5, shutdown_seconds=0.2, last_workers={1, 2, 3, 4})
+        fake = SimpleNamespace(
+            startup_seconds=0.5,
+            shutdown_seconds=0.2,
+            last_workers={1, 2, 3, 4},
+            last_profile={"worker_window_seconds": 1.0},
+        )
 
         @contextmanager
         def pool(reference, suite_count, cache_dir, workers, *, batch_size):
@@ -133,3 +160,4 @@ class ScoringDispatchTest(unittest.TestCase):
         self.assertEqual(pooled["jobs"], [(1, fake, "pooled"), (2, fake, "pooled")])
         self.assertEqual(pooled["active_workers_per_job"], [4, 4])
         self.assertTrue(pooled["same_workers_across_jobs"])
+        self.assertEqual(pooled["pool_job_profiles"], [fake.last_profile] * 2)

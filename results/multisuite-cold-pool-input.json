@@ -1,0 +1,4683 @@
+{
+  "schema": 1,
+  "review_count": 319,
+  "suite_count": 4,
+  "workers": 4,
+  "scoring_batch_size": null,
+  "paws_rows": 8000,
+  "qqp_rows": 24000,
+  "runtime": {
+    "git_head": "93eb3621e633521ddb7def1e22d151d94f1e0715",
+    "operator_sha256": "4dde78dbf72fa30cd11efa2a93eef9e6f1b497d3bb9b818fb891bbc5ef3116f1",
+    "datasets": "4.7.0",
+    "python": "3.12.14",
+    "platform": "Windows",
+    "numpy": "2.2.6",
+    "torch": "2.8.0+cpu",
+    "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+  },
+  "input_sha256": {
+    "paws": "ae342ff12bb84b84b95f468abf5db6cb7c7bd578271299fe9c99be75b8132f4d",
+    "qqp": "efd86a539c412d74874ee451573d7bd142f56c47fe36de033b9f367d8bb0fa71",
+    "variants": "885c279bfa9cde767ea23f79fd462d566fa0dbf6af9f2dcf30c75aa94f3d4041",
+    "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "math_reference": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "profile": "b708ebe9c6be51029947b3afc5b7545c26f89e02056dcc7e339103fdf132716e"
+  },
+  "code_sha256": {
+    "mixed_route_benchmark.py": "6ac0cb4c32138bcb7840117d10e28a6b9d015f5c1616d5eb40a723f63be0079d",
+    "routing_profile.py": "1c4f33dd2ee58935e06a587a11137d75ac95611b3874307dbc1971c5dbc62f99",
+    "candidate_screen.py": "15b643a94a20e3e05d7c3cb81b867429e53941dabc8d480784314c34906d4e44",
+    "review_pipeline.py": "3ce6f1628b98cddcf60f1c6bcbf6ff73083e0ab78d23d25e012eff6353676348",
+    "review_replay.py": "d47b9719ebc1bda82f2a831655721b2cc11c9f7d166aa39a5de2bafa99a58e45",
+    "rerank_overlap.py": "5f69f613613a92280768d60c338d7acb61aa1b6d5ab0c34e77339aa7dfab9834",
+    "paired_screen_benchmark.py": "dc357e4bbe33416d7f6e1fe75fb2f8a34a4f2b85100c78d3358289e05110e17d",
+    "audit_gsm8k.py": "ee20f07bcffbfa72d38496fe2f66465a0ede0731a4d469f13e1b01aadba102ed",
+    "calibrate_overlap.py": "bfc39b510a8a7f3cc3c02bd85ffdc7b450ae43c8bcd26e8195e411eea3df89cd",
+    "synthetic_overlap.py": "567a18c8ee54a71fb8b02533bd27705d805bb78ee24c923dff524a757280fefd",
+    "pooled_scoring.py": "c6deaa81cb5e67201aa33a822030975e778457ce91612f5413be9bd0ecf9a6cc",
+    "profile_pool_input.py": "b5bbf4a9d78ec01ae98a3cc3fdd6bc3679c399b24064a84cf639ecdefe7c7a88"
+  },
+  "model_preparation_seconds": 9.571472100098617,
+  "warm_index": false,
+  "min_tokens_for_bounds": {
+    "1": 32,
+    "2": 48,
+    "3": 48
+  },
+  "identity": {
+    "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+    "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+    "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+    "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+    "review_rows": 319,
+    "quality": {
+      "rows": 35189,
+      "tp": 83,
+      "fp": 236,
+      "fn": 13645,
+      "tn": 21225,
+      "precision": 0.2601880877742947,
+      "recall": 0.006046037296037296,
+      "false_positive_rate": 0.010996691673267788,
+      "false_positive_kinds": {
+        "paws": 212,
+        "qqp": 9,
+        "adding operation": 11,
+        "reversing operation": 4
+      }
+    },
+    "replay": {
+      "unsure": 0,
+      "decided": 319,
+      "end_to_end_confirmed_recall": 0.006046037296037296
+    }
+  },
+  "summary": {
+    "inline": {
+      "median_rows_per_second": 2857.471815671681,
+      "slowest_round": 4,
+      "slowest_session": {
+        "plan": {
+          "mode": "inline",
+          "requested_mode": "inline",
+          "cache_state": null,
+          "workers": 1,
+          "suite_count": 4,
+          "expected_jobs": 1,
+          "batch_size": 4096
+        },
+        "wall_seconds": 12.880587399937212,
+        "cache_probe_seconds": 0.0,
+        "startup_seconds": 0.0,
+        "shutdown_seconds": 0.0,
+        "pool_job_profiles": [],
+        "active_workers_per_job": [
+          1
+        ],
+        "same_workers_across_jobs": false,
+        "jobs": [
+          {
+            "rows": 35189,
+            "references": 29204,
+            "candidate_pairs": 41567,
+            "review_rows": 319,
+            "input_rows_by_cohort": {
+              "gsm-plus": 3189,
+              "qqp": 24000,
+              "paws": 8000
+            },
+            "review_rows_by_cohort": {
+              "gsm-plus": 23,
+              "paws": 277,
+              "qqp": 19
+            },
+            "bound_rows_by_cohort": {
+              "paws": 407,
+              "qqp": 1013,
+              "gsm-plus": 2475
+            },
+            "direct_rows": 31294,
+            "bound_rows": 3895,
+            "exactly_scored_rows": 32382,
+            "exactly_scored_pairs": 35194,
+            "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+            "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+            "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+            "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+            "quality": {
+              "rows": 35189,
+              "tp": 83,
+              "fp": 236,
+              "fn": 13645,
+              "tn": 21225,
+              "precision": 0.2601880877742947,
+              "recall": 0.006046037296037296,
+              "false_positive_rate": 0.010996691673267788,
+              "false_positive_kinds": {
+                "paws": 212,
+                "qqp": 9,
+                "adding operation": 11,
+                "reversing operation": 4
+              }
+            },
+            "replay": {
+              "unsure": 0,
+              "decided": 319,
+              "end_to_end_confirmed_recall": 0.006046037296037296
+            },
+            "rows_per_second_with_replay": 2783.857348795241,
+            "seconds": {
+              "load_inputs": 0.6418849000474438,
+              "datajuicer": 7.578725599916652,
+              "candidate_preparation": 3.357433299999684,
+              "routing_and_ranking": 0.8844673000276089,
+              "queue_export": 0.10723720001988113,
+              "label_replay": 0.07062639994546771,
+              "end_to_end": 12.640374699956737
+            }
+          }
+        ],
+        "rows_per_second": 2731.940625640375,
+        "cache_entries": 4
+      }
+    },
+    "parquet_pool": {
+      "median_rows_per_second": 3264.797275088851,
+      "slowest_round": 7,
+      "slowest_session": {
+        "plan": {
+          "mode": "pooled",
+          "requested_mode": "auto",
+          "cache_state": "cold",
+          "workers": 4,
+          "suite_count": 4,
+          "expected_jobs": 1,
+          "batch_size": 4096
+        },
+        "wall_seconds": 10.9677701999899,
+        "cache_probe_seconds": 4.1599967516958714e-05,
+        "startup_seconds": 2.7889042000751942,
+        "shutdown_seconds": 0.5078343000495806,
+        "pool_job_profiles": [
+          {
+            "prepare_input_seconds": 1.1679527000524104,
+            "write_input_seconds": 0.0027359999949112535,
+            "prepare_tasks_seconds": 0.0018052998930215836,
+            "worker_window_seconds": 1.0181246000574902,
+            "return_after_last_worker_seconds": 0.0012103000190109015,
+            "collect_output_seconds": 0.1424805000424385,
+            "cleanup_seconds": 0.001743700006045401,
+            "shards": [
+              {
+                "pid": 153760,
+                "rows": 8798,
+                "text_arrow_bytes": 765498,
+                "map_input_seconds": 0.0023231999948620796,
+                "score_seconds": 0.7004555000457913,
+                "score_thread_cpu_seconds": 0.6875,
+                "write_output_seconds": 0.0029004999669268727,
+                "dispatch_seconds": 0.0003909000661224127
+              },
+              {
+                "pid": 156004,
+                "rows": 8798,
+                "text_arrow_bytes": 771002,
+                "map_input_seconds": 0.0022854000562801957,
+                "score_seconds": 0.7083270999137312,
+                "score_thread_cpu_seconds": 0.6875,
+                "write_output_seconds": 0.002908300026319921,
+                "dispatch_seconds": 0.0004512999439612031
+              },
+              {
+                "pid": 154620,
+                "rows": 8798,
+                "text_arrow_bytes": 752096,
+                "map_input_seconds": 0.002280500018969178,
+                "score_seconds": 0.6968190000625327,
+                "score_thread_cpu_seconds": 0.671875,
+                "write_output_seconds": 0.0032239999854937196,
+                "dispatch_seconds": 0.00047939992509782314
+              },
+              {
+                "pid": 26816,
+                "rows": 8795,
+                "text_arrow_bytes": 1157356,
+                "map_input_seconds": 0.002158600022085011,
+                "score_seconds": 1.011509499978274,
+                "score_thread_cpu_seconds": 0.96875,
+                "write_output_seconds": 0.0026032000314444304,
+                "dispatch_seconds": 0.0005770999705418944
+              }
+            ]
+          }
+        ],
+        "active_workers_per_job": [
+          4
+        ],
+        "same_workers_across_jobs": false,
+        "jobs": [
+          {
+            "rows": 35189,
+            "references": 29204,
+            "candidate_pairs": 41567,
+            "review_rows": 319,
+            "input_rows_by_cohort": {
+              "gsm-plus": 3189,
+              "qqp": 24000,
+              "paws": 8000
+            },
+            "review_rows_by_cohort": {
+              "gsm-plus": 23,
+              "paws": 277,
+              "qqp": 19
+            },
+            "bound_rows_by_cohort": {
+              "paws": 407,
+              "qqp": 1013,
+              "gsm-plus": 2475
+            },
+            "direct_rows": 31294,
+            "bound_rows": 3895,
+            "exactly_scored_rows": 32382,
+            "exactly_scored_pairs": 35194,
+            "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+            "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+            "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+            "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+            "quality": {
+              "rows": 35189,
+              "tp": 83,
+              "fp": 236,
+              "fn": 13645,
+              "tn": 21225,
+              "precision": 0.2601880877742947,
+              "recall": 0.006046037296037296,
+              "false_positive_rate": 0.010996691673267788,
+              "false_positive_kinds": {
+                "paws": 212,
+                "qqp": 9,
+                "adding operation": 11,
+                "reversing operation": 4
+              }
+            },
+            "replay": {
+              "unsure": 0,
+              "decided": 319,
+              "end_to_end_confirmed_recall": 0.006046037296037296
+            },
+            "rows_per_second_with_replay": 4729.925603123561,
+            "seconds": {
+              "load_inputs": 0.6213105999631807,
+              "datajuicer": 2.335227800067514,
+              "candidate_preparation": 3.2666537000332028,
+              "routing_and_ranking": 1.063724499894306,
+              "queue_export": 0.08243200008291751,
+              "label_replay": 0.07030329992994666,
+              "end_to_end": 7.439651899971068
+            }
+          }
+        ],
+        "rows_per_second": 3208.400555295406,
+        "cache_entries": 4
+      }
+    },
+    "arrow_pool": {
+      "median_rows_per_second": 3664.4164668601943,
+      "slowest_round": 7,
+      "slowest_session": {
+        "plan": {
+          "mode": "pooled",
+          "requested_mode": "auto",
+          "cache_state": "cold",
+          "workers": 4,
+          "suite_count": 4,
+          "expected_jobs": 1,
+          "batch_size": 4096
+        },
+        "wall_seconds": 9.741898400010541,
+        "cache_probe_seconds": 3.890006337314844e-05,
+        "startup_seconds": 2.805846599978395,
+        "shutdown_seconds": 0.5210032999748364,
+        "pool_job_profiles": [
+          {
+            "prepare_input_seconds": 0.016485199914313853,
+            "write_input_seconds": 0.0016934000886976719,
+            "prepare_tasks_seconds": 0.0017710999818518758,
+            "worker_window_seconds": 1.043049499974586,
+            "return_after_last_worker_seconds": 0.0008654999546706676,
+            "collect_output_seconds": 0.15718510001897812,
+            "cleanup_seconds": 0.000894299941137433,
+            "shards": [
+              {
+                "pid": 156340,
+                "rows": 8798,
+                "text_arrow_bytes": 765498,
+                "map_input_seconds": 0.0021699999924749136,
+                "score_seconds": 0.7158880999777466,
+                "score_thread_cpu_seconds": 0.71875,
+                "write_output_seconds": 0.0029920999659225345,
+                "dispatch_seconds": 0.0004746000049635768
+              },
+              {
+                "pid": 150760,
+                "rows": 8798,
+                "text_arrow_bytes": 771002,
+                "map_input_seconds": 0.002076599979773164,
+                "score_seconds": 0.719125899951905,
+                "score_thread_cpu_seconds": 0.71875,
+                "write_output_seconds": 0.0026775000151246786,
+                "dispatch_seconds": 0.00046280003152787685
+              },
+              {
+                "pid": 151804,
+                "rows": 8798,
+                "text_arrow_bytes": 752096,
+                "map_input_seconds": 0.0020559000549837947,
+                "score_seconds": 0.697348199901171,
+                "score_thread_cpu_seconds": 0.703125,
+                "write_output_seconds": 0.0031300000846385956,
+                "dispatch_seconds": 0.0004971999442204833
+              },
+              {
+                "pid": 153384,
+                "rows": 8795,
+                "text_arrow_bytes": 1157356,
+                "map_input_seconds": 0.0019691999768838286,
+                "score_seconds": 1.0206127999117598,
+                "score_thread_cpu_seconds": 1.015625,
+                "write_output_seconds": 0.018954800092615187,
+                "dispatch_seconds": 0.0005737000610679388
+              }
+            ]
+          }
+        ],
+        "active_workers_per_job": [
+          4
+        ],
+        "same_workers_across_jobs": false,
+        "jobs": [
+          {
+            "rows": 35189,
+            "references": 29204,
+            "candidate_pairs": 41567,
+            "review_rows": 319,
+            "input_rows_by_cohort": {
+              "gsm-plus": 3189,
+              "qqp": 24000,
+              "paws": 8000
+            },
+            "review_rows_by_cohort": {
+              "gsm-plus": 23,
+              "paws": 277,
+              "qqp": 19
+            },
+            "bound_rows_by_cohort": {
+              "paws": 407,
+              "qqp": 1013,
+              "gsm-plus": 2475
+            },
+            "direct_rows": 31294,
+            "bound_rows": 3895,
+            "exactly_scored_rows": 32382,
+            "exactly_scored_pairs": 35194,
+            "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+            "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+            "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+            "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+            "quality": {
+              "rows": 35189,
+              "tp": 83,
+              "fp": 236,
+              "fn": 13645,
+              "tn": 21225,
+              "precision": 0.2601880877742947,
+              "recall": 0.006046037296037296,
+              "false_positive_rate": 0.010996691673267788,
+              "false_positive_kinds": {
+                "paws": 212,
+                "qqp": 9,
+                "adding operation": 11,
+                "reversing operation": 4
+              }
+            },
+            "replay": {
+              "unsure": 0,
+              "decided": 319,
+              "end_to_end_confirmed_recall": 0.006046037296037296
+            },
+            "rows_per_second_with_replay": 5694.385383587486,
+            "seconds": {
+              "load_inputs": 0.6468230999307707,
+              "datajuicer": 1.2212291000178084,
+              "candidate_preparation": 3.271703099948354,
+              "routing_and_ranking": 0.8838181000901386,
+              "queue_export": 0.08148179994896054,
+              "label_replay": 0.0745406000642106,
+              "end_to_end": 6.179595800000243
+            }
+          }
+        ],
+        "rows_per_second": 3612.1296440498622,
+        "cache_entries": 4
+      }
+    },
+    "balanced_arrow_pool": {
+      "median_rows_per_second": 3751.4913872947986,
+      "slowest_round": 1,
+      "slowest_session": {
+        "plan": {
+          "mode": "pooled",
+          "requested_mode": "auto",
+          "cache_state": "cold",
+          "workers": 4,
+          "suite_count": 4,
+          "expected_jobs": 1,
+          "batch_size": 4096
+        },
+        "wall_seconds": 9.461693699937314,
+        "cache_probe_seconds": 4.740001168102026e-05,
+        "startup_seconds": 2.709258500020951,
+        "shutdown_seconds": 0.519070400041528,
+        "pool_job_profiles": [
+          {
+            "prepare_input_seconds": 0.013806200004182756,
+            "write_input_seconds": 0.0016531000146642327,
+            "prepare_tasks_seconds": 0.002074600080959499,
+            "worker_window_seconds": 0.8238970999373123,
+            "return_after_last_worker_seconds": 0.0009448999771848321,
+            "collect_output_seconds": 0.15608970005996525,
+            "cleanup_seconds": 0.0009448999771848321,
+            "shards": [
+              {
+                "pid": 154260,
+                "rows": 9915,
+                "text_arrow_bytes": 864867,
+                "map_input_seconds": 0.0009848999325186014,
+                "score_seconds": 0.8083696999819949,
+                "score_thread_cpu_seconds": 0.796875,
+                "write_output_seconds": 0.0030263999942690134,
+                "dispatch_seconds": 0.00038270000368356705
+              },
+              {
+                "pid": 154308,
+                "rows": 9954,
+                "text_arrow_bytes": 864935,
+                "map_input_seconds": 0.0013056000461801887,
+                "score_seconds": 0.8183479000581428,
+                "score_thread_cpu_seconds": 0.796875,
+                "write_output_seconds": 0.0027620999608188868,
+                "dispatch_seconds": 0.0004881999921053648
+              },
+              {
+                "pid": 154492,
+                "rows": 10023,
+                "text_arrow_bytes": 865407,
+                "map_input_seconds": 0.0010603000409901142,
+                "score_seconds": 0.815061999950558,
+                "score_thread_cpu_seconds": 0.796875,
+                "write_output_seconds": 0.00313960004132241,
+                "dispatch_seconds": 0.0005123999435454607
+              },
+              {
+                "pid": 146180,
+                "rows": 5297,
+                "text_arrow_bytes": 850743,
+                "map_input_seconds": 0.0012128999223932624,
+                "score_seconds": 0.8044202000601217,
+                "score_thread_cpu_seconds": 0.78125,
+                "write_output_seconds": 0.002197899972088635,
+                "dispatch_seconds": 0.0005852000322192907
+              }
+            ]
+          }
+        ],
+        "active_workers_per_job": [
+          4
+        ],
+        "same_workers_across_jobs": false,
+        "jobs": [
+          {
+            "rows": 35189,
+            "references": 29204,
+            "candidate_pairs": 41567,
+            "review_rows": 319,
+            "input_rows_by_cohort": {
+              "gsm-plus": 3189,
+              "qqp": 24000,
+              "paws": 8000
+            },
+            "review_rows_by_cohort": {
+              "gsm-plus": 23,
+              "paws": 277,
+              "qqp": 19
+            },
+            "bound_rows_by_cohort": {
+              "paws": 407,
+              "qqp": 1013,
+              "gsm-plus": 2475
+            },
+            "direct_rows": 31294,
+            "bound_rows": 3895,
+            "exactly_scored_rows": 32382,
+            "exactly_scored_pairs": 35194,
+            "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+            "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+            "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+            "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+            "quality": {
+              "rows": 35189,
+              "tp": 83,
+              "fp": 236,
+              "fn": 13645,
+              "tn": 21225,
+              "precision": 0.2601880877742947,
+              "recall": 0.006046037296037296,
+              "false_positive_rate": 0.010996691673267788,
+              "false_positive_kinds": {
+                "paws": 212,
+                "qqp": 9,
+                "adding operation": 11,
+                "reversing operation": 4
+              }
+            },
+            "replay": {
+              "unsure": 0,
+              "decided": 319,
+              "end_to_end_confirmed_recall": 0.006046037296037296
+            },
+            "rows_per_second_with_replay": 5865.222393089093,
+            "seconds": {
+              "load_inputs": 0.6299179999623448,
+              "datajuicer": 0.9986352999694645,
+              "candidate_preparation": 3.327941399998963,
+              "routing_and_ranking": 0.8892873000586405,
+              "queue_export": 0.08064569998532534,
+              "label_replay": 0.07317430002149194,
+              "end_to_end": 5.99960199999623
+            }
+          }
+        ],
+        "rows_per_second": 3719.101581171787,
+        "cache_entries": 4
+      }
+    }
+  },
+  "balanced_arrow_pool_vs": {
+    "inline": {
+      "gains": [
+        0.3070760682277769,
+        0.32324575284812096,
+        0.3333406523274687,
+        0.3917947263786905,
+        0.28275110837182593,
+        0.3309748578742353,
+        0.2935178190191885,
+        0.28128572076902647
+      ],
+      "median_gain": 0.3151609105379489,
+      "wins": 8
+    },
+    "parquet_pool": {
+      "gains": [
+        0.1238911802943563,
+        0.16428720434169164,
+        0.15228275046097806,
+        0.1822664414834272,
+        0.1278429653542721,
+        0.15104050392495183,
+        0.16838232383834084,
+        0.12013010600936047
+      ],
+      "median_gain": 0.15166162719296494,
+      "wins": 8
+    },
+    "arrow_pool": {
+      "gains": [
+        0.023815271051058406,
+        0.032339188163969634,
+        0.022919264120906835,
+        0.03796979993157934,
+        0.02060916512548827,
+        0.03378064029848815,
+        0.03779179210117056,
+        0.007787698918873431
+      ],
+      "median_gain": 0.02807722960751402,
+      "wins": 8
+    }
+  },
+  "rounds": [
+    {
+      "round": 1,
+      "order": [
+        "inline",
+        "parquet_pool",
+        "balanced_arrow_pool",
+        "arrow_pool"
+      ],
+      "sessions": {
+        "inline": {
+          "plan": {
+            "mode": "inline",
+            "requested_mode": "inline",
+            "cache_state": null,
+            "workers": 1,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 12.367153400089592,
+          "cache_probe_seconds": 0.0,
+          "startup_seconds": 0.0,
+          "shutdown_seconds": 0.0,
+          "pool_job_profiles": [],
+          "active_workers_per_job": [
+            1
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2900.644170694396,
+              "seconds": {
+                "load_inputs": 0.5973909000167623,
+                "datajuicer": 7.192345799994655,
+                "candidate_preparation": 3.217934799962677,
+                "routing_and_ranking": 0.975925900042057,
+                "queue_export": 0.07992679998278618,
+                "label_replay": 0.06791899993550032,
+                "end_to_end": 12.131443199934438
+              }
+            }
+          ],
+          "rows_per_second": 2845.359709029329,
+          "cache_entries": 4
+        },
+        "parquet_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 10.633914100006223,
+          "cache_probe_seconds": 5.150004290044308e-05,
+          "startup_seconds": 2.6976706000277773,
+          "shutdown_seconds": 0.5209179999073967,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 1.0461580000119284,
+              "write_input_seconds": 0.002826299984008074,
+              "prepare_tasks_seconds": 0.0019364000763744116,
+              "worker_window_seconds": 1.0403785000089556,
+              "return_after_last_worker_seconds": 0.0011459001107141376,
+              "collect_output_seconds": 0.045553999952971935,
+              "cleanup_seconds": 0.001790100010111928,
+              "shards": [
+                {
+                  "pid": 150352,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.0011792000150308013,
+                  "score_seconds": 0.7028477999847382,
+                  "score_thread_cpu_seconds": 0.703125,
+                  "write_output_seconds": 0.00296920002438128,
+                  "dispatch_seconds": 0.0004924999084323645
+                },
+                {
+                  "pid": 51592,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.0013021000195294619,
+                  "score_seconds": 0.6927879999857396,
+                  "score_thread_cpu_seconds": 0.6875,
+                  "write_output_seconds": 0.0028381000738590956,
+                  "dispatch_seconds": 0.0004914999008178711
+                },
+                {
+                  "pid": 155808,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.0013102999655529857,
+                  "score_seconds": 0.682266499963589,
+                  "score_thread_cpu_seconds": 0.671875,
+                  "write_output_seconds": 0.0030629000393673778,
+                  "dispatch_seconds": 0.0005389000289142132
+                },
+                {
+                  "pid": 155188,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0018804999999701977,
+                  "score_seconds": 0.9976496000308543,
+                  "score_thread_cpu_seconds": 1.0,
+                  "write_output_seconds": 0.039018599898554385,
+                  "dispatch_seconds": 0.0006150000263005495
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 4896.22293458858,
+              "seconds": {
+                "load_inputs": 0.6147647000616416,
+                "datajuicer": 2.13920400000643,
+                "candidate_preparation": 3.3013862000079826,
+                "routing_and_ranking": 0.9795630999142304,
+                "queue_export": 0.08023690001573414,
+                "label_replay": 0.07181360002141446,
+                "end_to_end": 7.186968500027433
+              }
+            }
+          ],
+          "rows_per_second": 3309.1296082577355,
+          "cache_entries": 4
+        },
+        "balanced_arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.461693699937314,
+          "cache_probe_seconds": 4.740001168102026e-05,
+          "startup_seconds": 2.709258500020951,
+          "shutdown_seconds": 0.519070400041528,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.013806200004182756,
+              "write_input_seconds": 0.0016531000146642327,
+              "prepare_tasks_seconds": 0.002074600080959499,
+              "worker_window_seconds": 0.8238970999373123,
+              "return_after_last_worker_seconds": 0.0009448999771848321,
+              "collect_output_seconds": 0.15608970005996525,
+              "cleanup_seconds": 0.0009448999771848321,
+              "shards": [
+                {
+                  "pid": 154260,
+                  "rows": 9915,
+                  "text_arrow_bytes": 864867,
+                  "map_input_seconds": 0.0009848999325186014,
+                  "score_seconds": 0.8083696999819949,
+                  "score_thread_cpu_seconds": 0.796875,
+                  "write_output_seconds": 0.0030263999942690134,
+                  "dispatch_seconds": 0.00038270000368356705
+                },
+                {
+                  "pid": 154308,
+                  "rows": 9954,
+                  "text_arrow_bytes": 864935,
+                  "map_input_seconds": 0.0013056000461801887,
+                  "score_seconds": 0.8183479000581428,
+                  "score_thread_cpu_seconds": 0.796875,
+                  "write_output_seconds": 0.0027620999608188868,
+                  "dispatch_seconds": 0.0004881999921053648
+                },
+                {
+                  "pid": 154492,
+                  "rows": 10023,
+                  "text_arrow_bytes": 865407,
+                  "map_input_seconds": 0.0010603000409901142,
+                  "score_seconds": 0.815061999950558,
+                  "score_thread_cpu_seconds": 0.796875,
+                  "write_output_seconds": 0.00313960004132241,
+                  "dispatch_seconds": 0.0005123999435454607
+                },
+                {
+                  "pid": 146180,
+                  "rows": 5297,
+                  "text_arrow_bytes": 850743,
+                  "map_input_seconds": 0.0012128999223932624,
+                  "score_seconds": 0.8044202000601217,
+                  "score_thread_cpu_seconds": 0.78125,
+                  "write_output_seconds": 0.002197899972088635,
+                  "dispatch_seconds": 0.0005852000322192907
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 5865.222393089093,
+              "seconds": {
+                "load_inputs": 0.6299179999623448,
+                "datajuicer": 0.9986352999694645,
+                "candidate_preparation": 3.327941399998963,
+                "routing_and_ranking": 0.8892873000586405,
+                "queue_export": 0.08064569998532534,
+                "label_replay": 0.07317430002149194,
+                "end_to_end": 5.99960199999623
+              }
+            }
+          ],
+          "rows_per_second": 3719.101581171787,
+          "cache_entries": 4
+        },
+        "arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.687026500003412,
+          "cache_probe_seconds": 3.93999507650733e-05,
+          "startup_seconds": 2.692763900035061,
+          "shutdown_seconds": 0.5031247999286279,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.013704800046980381,
+              "write_input_seconds": 0.0017763000214472413,
+              "prepare_tasks_seconds": 0.0019063999643549323,
+              "worker_window_seconds": 1.0709174000658095,
+              "return_after_last_worker_seconds": 0.000834600068628788,
+              "collect_output_seconds": 0.1410563999088481,
+              "cleanup_seconds": 0.000925100059248507,
+              "shards": [
+                {
+                  "pid": 145540,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.001933799940161407,
+                  "score_seconds": 0.7330523000564426,
+                  "score_thread_cpu_seconds": 0.734375,
+                  "write_output_seconds": 0.0029817000031471252,
+                  "dispatch_seconds": 0.0005110000493004918
+                },
+                {
+                  "pid": 151804,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.0019106999970972538,
+                  "score_seconds": 0.7402020000154153,
+                  "score_thread_cpu_seconds": 0.734375,
+                  "write_output_seconds": 0.0025431999238207936,
+                  "dispatch_seconds": 0.0005048000020906329
+                },
+                {
+                  "pid": 148924,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.0018274999456480145,
+                  "score_seconds": 0.7149929000297561,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.0027523000026121736,
+                  "dispatch_seconds": 0.0005751000717282295
+                },
+                {
+                  "pid": 155204,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0017712999833747745,
+                  "score_seconds": 1.0646442000288516,
+                  "score_thread_cpu_seconds": 1.0625,
+                  "write_output_seconds": 0.0028651999309659004,
+                  "dispatch_seconds": 0.0007297000847756863
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 5625.4043124035215,
+              "seconds": {
+                "load_inputs": 0.6366234000306576,
+                "datajuicer": 1.2304474000120535,
+                "candidate_preparation": 3.2476346000330523,
+                "routing_and_ranking": 0.9876860999502242,
+                "queue_export": 0.08143230003770441,
+                "label_replay": 0.07154879998415709,
+                "end_to_end": 6.255372600047849
+              }
+            }
+          ],
+          "rows_per_second": 3632.590454871534,
+          "cache_entries": 4
+        }
+      }
+    },
+    {
+      "round": 2,
+      "order": [
+        "parquet_pool",
+        "arrow_pool",
+        "inline",
+        "balanced_arrow_pool"
+      ],
+      "sessions": {
+        "parquet_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 10.789656299981289,
+          "cache_probe_seconds": 9.089999366551638e-05,
+          "startup_seconds": 2.723595799994655,
+          "shutdown_seconds": 0.5107986000366509,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 1.098424999974668,
+              "write_input_seconds": 0.002798900008201599,
+              "prepare_tasks_seconds": 0.0022052000276744366,
+              "worker_window_seconds": 1.0470260999863967,
+              "return_after_last_worker_seconds": 0.0007583999540656805,
+              "collect_output_seconds": 0.04798619996290654,
+              "cleanup_seconds": 0.0022295000962913036,
+              "shards": [
+                {
+                  "pid": 154284,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.002667199936695397,
+                  "score_seconds": 0.7212547999806702,
+                  "score_thread_cpu_seconds": 0.703125,
+                  "write_output_seconds": 0.0028023000340908766,
+                  "dispatch_seconds": 0.00046420004218816757
+                },
+                {
+                  "pid": 155376,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.002737400005571544,
+                  "score_seconds": 0.726280500064604,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.00295559992082417,
+                  "dispatch_seconds": 0.00046280003152787685
+                },
+                {
+                  "pid": 153088,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.00238540000282228,
+                  "score_seconds": 0.7265572999604046,
+                  "score_thread_cpu_seconds": 0.703125,
+                  "write_output_seconds": 0.0027772000757977366,
+                  "dispatch_seconds": 0.0006485999329015613
+                },
+                {
+                  "pid": 140924,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0021536999847739935,
+                  "score_seconds": 1.0405659000389278,
+                  "score_thread_cpu_seconds": 1.046875,
+                  "write_output_seconds": 0.002648000023327768,
+                  "dispatch_seconds": 0.0008204999612644315
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 4807.18166079367,
+              "seconds": {
+                "load_inputs": 0.6320431000785902,
+                "datajuicer": 2.2011332999682054,
+                "candidate_preparation": 3.3007576999953017,
+                "routing_and_ranking": 1.0116412000497803,
+                "queue_export": 0.08356079994700849,
+                "label_replay": 0.09095340000931174,
+                "end_to_end": 7.320089500048198
+              }
+            }
+          ],
+          "rows_per_second": 3261.3643124166083,
+          "cache_entries": 4
+        },
+        "arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.566870600101538,
+          "cache_probe_seconds": 4.600000102072954e-05,
+          "startup_seconds": 2.6674313999246806,
+          "shutdown_seconds": 0.5125783999683335,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.015239200089126825,
+              "write_input_seconds": 0.004195999936200678,
+              "prepare_tasks_seconds": 0.0019542999798431993,
+              "worker_window_seconds": 1.0727734999964014,
+              "return_after_last_worker_seconds": 0.0008578000124543905,
+              "collect_output_seconds": 0.15903410001192242,
+              "cleanup_seconds": 0.0010121000232174993,
+              "shards": [
+                {
+                  "pid": 143172,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.0019613999174907804,
+                  "score_seconds": 0.7230737000936642,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.0026002998929470778,
+                  "dispatch_seconds": 0.0004070000723004341
+                },
+                {
+                  "pid": 156532,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.0018548000371083617,
+                  "score_seconds": 0.7389070000499487,
+                  "score_thread_cpu_seconds": 0.703125,
+                  "write_output_seconds": 0.002730799955315888,
+                  "dispatch_seconds": 0.0004533999599516392
+                },
+                {
+                  "pid": 155908,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.0011023000115528703,
+                  "score_seconds": 0.7206949000246823,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.0032700999872758985,
+                  "dispatch_seconds": 0.0004876999882981181
+                },
+                {
+                  "pid": 152828,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0016657999949529767,
+                  "score_seconds": 1.0668336000526324,
+                  "score_thread_cpu_seconds": 1.0625,
+                  "write_output_seconds": 0.002713699941523373,
+                  "dispatch_seconds": 0.0006346999434754252
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 5711.341598994434,
+              "seconds": {
+                "load_inputs": 0.6326454000081867,
+                "datajuicer": 1.2543993999715894,
+                "candidate_preparation": 3.224718200042844,
+                "routing_and_ranking": 0.8986180999781936,
+                "queue_export": 0.0814760000212118,
+                "label_replay": 0.06939229997806251,
+                "end_to_end": 6.161249400000088
+              }
+            }
+          ],
+          "rows_per_second": 3678.2142741249704,
+          "cache_entries": 4
+        },
+        "inline": {
+          "plan": {
+            "mode": "inline",
+            "requested_mode": "inline",
+            "cache_state": null,
+            "workers": 1,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 12.262753400020301,
+          "cache_probe_seconds": 0.0,
+          "startup_seconds": 0.0,
+          "shutdown_seconds": 0.0,
+          "pool_job_profiles": [],
+          "active_workers_per_job": [
+            1
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2927.557628503894,
+              "seconds": {
+                "load_inputs": 0.6257096999324858,
+                "datajuicer": 6.831691400031559,
+                "candidate_preparation": 3.3712419000221416,
+                "routing_and_ranking": 1.0351272999541834,
+                "queue_export": 0.08554260001983494,
+                "label_replay": 0.0706042000092566,
+                "end_to_end": 12.019917099969462
+              }
+            }
+          ],
+          "rows_per_second": 2869.583922314033,
+          "cache_entries": 4
+        },
+        "balanced_arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.2671775999479,
+          "cache_probe_seconds": 3.8199941627681255e-05,
+          "startup_seconds": 2.6800286999205127,
+          "shutdown_seconds": 0.5246630000183359,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.01412399997934699,
+              "write_input_seconds": 0.001574199995957315,
+              "prepare_tasks_seconds": 0.002068700036033988,
+              "worker_window_seconds": 0.7670762999914587,
+              "return_after_last_worker_seconds": 0.0011260999599471688,
+              "collect_output_seconds": 0.04731990001164377,
+              "cleanup_seconds": 0.0010363999754190445,
+              "shards": [
+                {
+                  "pid": 155276,
+                  "rows": 9915,
+                  "text_arrow_bytes": 864867,
+                  "map_input_seconds": 0.001675299950875342,
+                  "score_seconds": 0.7584870000137016,
+                  "score_thread_cpu_seconds": 0.75,
+                  "write_output_seconds": 0.002902299980632961,
+                  "dispatch_seconds": 0.0004585999995470047
+                },
+                {
+                  "pid": 140620,
+                  "rows": 9954,
+                  "text_arrow_bytes": 864935,
+                  "map_input_seconds": 0.0016663999995216727,
+                  "score_seconds": 0.7608830999815837,
+                  "score_thread_cpu_seconds": 0.75,
+                  "write_output_seconds": 0.0028997000772506,
+                  "dispatch_seconds": 0.00045419996604323387
+                },
+                {
+                  "pid": 155172,
+                  "rows": 10023,
+                  "text_arrow_bytes": 865407,
+                  "map_input_seconds": 0.001279400079511106,
+                  "score_seconds": 0.7443942999234423,
+                  "score_thread_cpu_seconds": 0.734375,
+                  "write_output_seconds": 0.0029948001028969884,
+                  "dispatch_seconds": 0.0004829999525099993
+                },
+                {
+                  "pid": 151060,
+                  "rows": 5297,
+                  "text_arrow_bytes": 850743,
+                  "map_input_seconds": 0.0015913000097498298,
+                  "score_seconds": 0.7368960999883711,
+                  "score_thread_cpu_seconds": 0.734375,
+                  "write_output_seconds": 0.0022365000331774354,
+                  "dispatch_seconds": 0.0005355000030249357
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 6032.321441983503,
+              "seconds": {
+                "load_inputs": 0.6167458000127226,
+                "datajuicer": 0.8334077999461442,
+                "candidate_preparation": 3.2472713999450207,
+                "routing_and_ranking": 0.9824322001077235,
+                "queue_export": 0.0789315999718383,
+                "label_replay": 0.07462049997411668,
+                "end_to_end": 5.833409299957566
+              }
+            }
+          ],
+          "rows_per_second": 3797.1647376432966,
+          "cache_entries": 4
+        }
+      }
+    },
+    {
+      "round": 3,
+      "order": [
+        "arrow_pool",
+        "balanced_arrow_pool",
+        "parquet_pool",
+        "inline"
+      ],
+      "sessions": {
+        "arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.587694499990903,
+          "cache_probe_seconds": 3.0499999411404133e-05,
+          "startup_seconds": 2.7028208000119776,
+          "shutdown_seconds": 0.5297269000438973,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.015041399979963899,
+              "write_input_seconds": 0.017313300049863756,
+              "prepare_tasks_seconds": 0.002160100033506751,
+              "worker_window_seconds": 1.0170801999047399,
+              "return_after_last_worker_seconds": 0.0008058999665081501,
+              "collect_output_seconds": 0.04789919999893755,
+              "cleanup_seconds": 0.0011586000910028815,
+              "shards": [
+                {
+                  "pid": 154264,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.0020871999440714717,
+                  "score_seconds": 0.714928500005044,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.002512300037778914,
+                  "dispatch_seconds": 0.00042369996663182974
+                },
+                {
+                  "pid": 156288,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.0015159000176936388,
+                  "score_seconds": 0.7116744000231847,
+                  "score_thread_cpu_seconds": 0.703125,
+                  "write_output_seconds": 0.0028559999773278832,
+                  "dispatch_seconds": 0.0004290000069886446
+                },
+                {
+                  "pid": 151848,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.002025499939918518,
+                  "score_seconds": 0.6947940000100061,
+                  "score_thread_cpu_seconds": 0.703125,
+                  "write_output_seconds": 0.002994599984958768,
+                  "dispatch_seconds": 0.00044430000707507133
+                },
+                {
+                  "pid": 156504,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0018471000948920846,
+                  "score_seconds": 1.0106473999330774,
+                  "score_thread_cpu_seconds": 1.015625,
+                  "write_output_seconds": 0.003119400003924966,
+                  "dispatch_seconds": 0.0005904999561607838
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 5749.295960856325,
+              "seconds": {
+                "load_inputs": 0.6008689999580383,
+                "datajuicer": 1.1008347000461072,
+                "candidate_preparation": 3.278804300003685,
+                "routing_and_ranking": 0.9884327000472695,
+                "queue_export": 0.07908499997574836,
+                "label_replay": 0.07254979992285371,
+                "end_to_end": 6.120575499953702
+              }
+            }
+          ],
+          "rows_per_second": 3670.225412379732,
+          "cache_entries": 4
+        },
+        "balanced_arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.372875100001693,
+          "cache_probe_seconds": 5.349994171410799e-05,
+          "startup_seconds": 2.71990220004227,
+          "shutdown_seconds": 0.5179957000073045,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.014293999993242323,
+              "write_input_seconds": 0.0017809999408200383,
+              "prepare_tasks_seconds": 0.0020854000467807055,
+              "worker_window_seconds": 0.8046209999592975,
+              "return_after_last_worker_seconds": 0.0011558999540284276,
+              "collect_output_seconds": 0.15466370002832264,
+              "cleanup_seconds": 0.0012731000315397978,
+              "shards": [
+                {
+                  "pid": 92604,
+                  "rows": 9915,
+                  "text_arrow_bytes": 864867,
+                  "map_input_seconds": 0.0009961000178009272,
+                  "score_seconds": 0.7880849000066519,
+                  "score_thread_cpu_seconds": 0.796875,
+                  "write_output_seconds": 0.0029618999687954783,
+                  "dispatch_seconds": 0.00047279999125748873
+                },
+                {
+                  "pid": 154896,
+                  "rows": 9954,
+                  "text_arrow_bytes": 864935,
+                  "map_input_seconds": 0.0013565999688580632,
+                  "score_seconds": 0.7815062999725342,
+                  "score_thread_cpu_seconds": 0.78125,
+                  "write_output_seconds": 0.0037444999907165766,
+                  "dispatch_seconds": 0.00046120001934468746
+                },
+                {
+                  "pid": 153340,
+                  "rows": 10023,
+                  "text_arrow_bytes": 865407,
+                  "map_input_seconds": 0.0013113999739289284,
+                  "score_seconds": 0.7985341000603512,
+                  "score_thread_cpu_seconds": 0.796875,
+                  "write_output_seconds": 0.00301210000179708,
+                  "dispatch_seconds": 0.0005512000061571598
+                },
+                {
+                  "pid": 146060,
+                  "rows": 5297,
+                  "text_arrow_bytes": 850743,
+                  "map_input_seconds": 0.0011807000264525414,
+                  "score_seconds": 0.7842669000383466,
+                  "score_thread_cpu_seconds": 0.796875,
+                  "write_output_seconds": 0.002246699994429946,
+                  "dispatch_seconds": 0.0006578000029549003
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 5963.469213527391,
+              "seconds": {
+                "load_inputs": 0.6203665999928489,
+                "datajuicer": 0.9789028000086546,
+                "candidate_preparation": 3.268720500054769,
+                "routing_and_ranking": 0.8859592999797314,
+                "queue_export": 0.07823240000288934,
+                "label_replay": 0.06857829994987696,
+                "end_to_end": 5.9007598999887705
+              }
+            }
+          ],
+          "rows_per_second": 3754.3442779893276,
+          "cache_entries": 4
+        },
+        "parquet_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 10.800202299957164,
+          "cache_probe_seconds": 4.979991354048252e-05,
+          "startup_seconds": 2.73711749992799,
+          "shutdown_seconds": 0.5167099999962375,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 1.1734306999715045,
+              "write_input_seconds": 0.0026147000025957823,
+              "prepare_tasks_seconds": 0.0018479999853298068,
+              "worker_window_seconds": 1.0207533999346197,
+              "return_after_last_worker_seconds": 0.0007122999522835016,
+              "collect_output_seconds": 0.14995420002378523,
+              "cleanup_seconds": 0.0022836000425741076,
+              "shards": [
+                {
+                  "pid": 155096,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.0018357000080868602,
+                  "score_seconds": 0.6820298000238836,
+                  "score_thread_cpu_seconds": 0.6875,
+                  "write_output_seconds": 0.0029045999981462955,
+                  "dispatch_seconds": 0.00038949993904680014
+                },
+                {
+                  "pid": 40044,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.0017862999811768532,
+                  "score_seconds": 0.7086905000032857,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.0027632000856101513,
+                  "dispatch_seconds": 0.00038590002804994583
+                },
+                {
+                  "pid": 30276,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.0014945999719202518,
+                  "score_seconds": 0.7160392999649048,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.0025192999746650457,
+                  "dispatch_seconds": 0.00041450001299381256
+                },
+                {
+                  "pid": 155068,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0016017999732866883,
+                  "score_seconds": 1.0149716000305489,
+                  "score_thread_cpu_seconds": 1.0,
+                  "write_output_seconds": 0.002937600016593933,
+                  "dispatch_seconds": 0.00045629998203366995
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 4810.721309549892,
+              "seconds": {
+                "load_inputs": 0.6154991999501362,
+                "datajuicer": 2.3513511000201106,
+                "candidate_preparation": 3.300949699943885,
+                "routing_and_ranking": 0.8966806000098586,
+                "queue_export": 0.08025750005617738,
+                "label_replay": 0.06996539991814643,
+                "end_to_end": 7.3147034998983145
+              }
+            }
+          ],
+          "rows_per_second": 3258.1797102207584,
+          "cache_entries": 4
+        },
+        "inline": {
+          "plan": {
+            "mode": "inline",
+            "requested_mode": "inline",
+            "cache_state": null,
+            "workers": 1,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 12.497235400020145,
+          "cache_probe_seconds": 0.0,
+          "startup_seconds": 0.0,
+          "shutdown_seconds": 0.0,
+          "pool_job_profiles": [],
+          "active_workers_per_job": [
+            1
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2870.9118540269415,
+              "seconds": {
+                "load_inputs": 0.6343948999419808,
+                "datajuicer": 7.24736290005967,
+                "candidate_preparation": 3.2447143000317737,
+                "routing_and_ranking": 0.9771394999697804,
+                "queue_export": 0.08067789999768138,
+                "label_replay": 0.07279180001933128,
+                "end_to_end": 12.257081300020218
+              }
+            }
+          ],
+          "rows_per_second": 2815.7427521884783,
+          "cache_entries": 4
+        }
+      }
+    },
+    {
+      "round": 4,
+      "order": [
+        "balanced_arrow_pool",
+        "inline",
+        "arrow_pool",
+        "parquet_pool"
+      ],
+      "sessions": {
+        "balanced_arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.25466029997915,
+          "cache_probe_seconds": 3.160000778734684e-05,
+          "startup_seconds": 2.7184359000530094,
+          "shutdown_seconds": 0.5089049000525847,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.015351500012911856,
+              "write_input_seconds": 0.001650799997150898,
+              "prepare_tasks_seconds": 0.0022493000142276287,
+              "worker_window_seconds": 0.7775775999762118,
+              "return_after_last_worker_seconds": 0.0012260000221431255,
+              "collect_output_seconds": 0.04834930005017668,
+              "cleanup_seconds": 0.0011141999857500196,
+              "shards": [
+                {
+                  "pid": 155420,
+                  "rows": 9915,
+                  "text_arrow_bytes": 864867,
+                  "map_input_seconds": 0.0011400999501347542,
+                  "score_seconds": 0.7605279000708833,
+                  "score_thread_cpu_seconds": 0.75,
+                  "write_output_seconds": 0.0029685000190511346,
+                  "dispatch_seconds": 0.0004135000053793192
+                },
+                {
+                  "pid": 151752,
+                  "rows": 9954,
+                  "text_arrow_bytes": 864935,
+                  "map_input_seconds": 0.0018150999676436186,
+                  "score_seconds": 0.7692912000929937,
+                  "score_thread_cpu_seconds": 0.765625,
+                  "write_output_seconds": 0.002912099938839674,
+                  "dispatch_seconds": 0.0005143999587744474
+                },
+                {
+                  "pid": 152596,
+                  "rows": 10023,
+                  "text_arrow_bytes": 865407,
+                  "map_input_seconds": 0.0010459000477567315,
+                  "score_seconds": 0.7718918999889866,
+                  "score_thread_cpu_seconds": 0.765625,
+                  "write_output_seconds": 0.0028069999534636736,
+                  "dispatch_seconds": 0.0005455999635159969
+                },
+                {
+                  "pid": 155948,
+                  "rows": 5297,
+                  "text_arrow_bytes": 850743,
+                  "map_input_seconds": 0.0011512000346556306,
+                  "score_seconds": 0.7552597000030801,
+                  "score_thread_cpu_seconds": 0.75,
+                  "write_output_seconds": 0.0021865000016987324,
+                  "dispatch_seconds": 0.0006797000532969832
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 6069.708451562198,
+              "seconds": {
+                "load_inputs": 0.6096650999970734,
+                "datajuicer": 0.8464698999887332,
+                "candidate_preparation": 3.2121440999908373,
+                "routing_and_ranking": 0.9817270999774337,
+                "queue_export": 0.07839150005020201,
+                "label_replay": 0.06908009992912412,
+                "end_to_end": 5.797477799933404
+              }
+            }
+          ],
+          "rows_per_second": 3802.3005555459745,
+          "cache_entries": 4
+        },
+        "inline": {
+          "plan": {
+            "mode": "inline",
+            "requested_mode": "inline",
+            "cache_state": null,
+            "workers": 1,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 12.880587399937212,
+          "cache_probe_seconds": 0.0,
+          "startup_seconds": 0.0,
+          "shutdown_seconds": 0.0,
+          "pool_job_profiles": [],
+          "active_workers_per_job": [
+            1
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2783.857348795241,
+              "seconds": {
+                "load_inputs": 0.6418849000474438,
+                "datajuicer": 7.578725599916652,
+                "candidate_preparation": 3.357433299999684,
+                "routing_and_ranking": 0.8844673000276089,
+                "queue_export": 0.10723720001988113,
+                "label_replay": 0.07062639994546771,
+                "end_to_end": 12.640374699956737
+              }
+            }
+          ],
+          "rows_per_second": 2731.940625640375,
+          "cache_entries": 4
+        },
+        "arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.606057900004089,
+          "cache_probe_seconds": 3.93999507650733e-05,
+          "startup_seconds": 2.6979362000711262,
+          "shutdown_seconds": 0.5116941999876872,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.014394199941307306,
+              "write_input_seconds": 0.0019845999777317047,
+              "prepare_tasks_seconds": 0.0023268000222742558,
+              "worker_window_seconds": 1.00711979996413,
+              "return_after_last_worker_seconds": 0.0007361999014392495,
+              "collect_output_seconds": 0.1525693000294268,
+              "cleanup_seconds": 0.0010840999893844128,
+              "shards": [
+                {
+                  "pid": 155984,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.001603199983946979,
+                  "score_seconds": 0.7008170000044629,
+                  "score_thread_cpu_seconds": 0.6875,
+                  "write_output_seconds": 0.0028346999315544963,
+                  "dispatch_seconds": 0.00045050005428493023
+                },
+                {
+                  "pid": 156252,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.0016927000833675265,
+                  "score_seconds": 0.7050895999418572,
+                  "score_thread_cpu_seconds": 0.703125,
+                  "write_output_seconds": 0.0025155000621452928,
+                  "dispatch_seconds": 0.000435299938544631
+                },
+                {
+                  "pid": 102108,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.0016598000656813383,
+                  "score_seconds": 0.7021683999337256,
+                  "score_thread_cpu_seconds": 0.671875,
+                  "write_output_seconds": 0.0027055999962612987,
+                  "dispatch_seconds": 0.0005443999543786049
+                },
+                {
+                  "pid": 149128,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0015622000209987164,
+                  "score_seconds": 1.0013681999407709,
+                  "score_thread_cpu_seconds": 1.0,
+                  "write_output_seconds": 0.0027632000856101513,
+                  "dispatch_seconds": 0.0006211999570950866
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 5719.112538249069,
+              "seconds": {
+                "load_inputs": 0.6108101999852806,
+                "datajuicer": 1.1796531999716535,
+                "candidate_preparation": 3.2963805000763386,
+                "routing_and_ranking": 0.9109914998989552,
+                "queue_export": 0.08012550009880215,
+                "label_replay": 0.07491679990198463,
+                "end_to_end": 6.152877699933015
+              }
+            }
+          ],
+          "rows_per_second": 3663.209233829938,
+          "cache_entries": 4
+        },
+        "parquet_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 10.941474299994297,
+          "cache_probe_seconds": 3.800005652010441e-05,
+          "startup_seconds": 2.743499399977736,
+          "shutdown_seconds": 0.5076324000256136,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 1.212042500032112,
+              "write_input_seconds": 0.0026357000460848212,
+              "prepare_tasks_seconds": 0.002056199940852821,
+              "worker_window_seconds": 1.0275925999740139,
+              "return_after_last_worker_seconds": 0.000844899914227426,
+              "collect_output_seconds": 0.04966930008959025,
+              "cleanup_seconds": 0.0019989999709650874,
+              "shards": [
+                {
+                  "pid": 156668,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.002773400046862662,
+                  "score_seconds": 0.6976228000130504,
+                  "score_thread_cpu_seconds": 0.671875,
+                  "write_output_seconds": 0.0025833999970927835,
+                  "dispatch_seconds": 0.00047099997755140066
+                },
+                {
+                  "pid": 151980,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.002689699991606176,
+                  "score_seconds": 0.6954474000958726,
+                  "score_thread_cpu_seconds": 0.6875,
+                  "write_output_seconds": 0.0028994999593123794,
+                  "dispatch_seconds": 0.0004724999889731407
+                },
+                {
+                  "pid": 150472,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.002688799984753132,
+                  "score_seconds": 0.6858480999944732,
+                  "score_thread_cpu_seconds": 0.6875,
+                  "write_output_seconds": 0.0032097999937832355,
+                  "dispatch_seconds": 0.00044710002839565277
+                },
+                {
+                  "pid": 151516,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0026494000339880586,
+                  "score_seconds": 0.9985578000778332,
+                  "score_thread_cpu_seconds": 0.984375,
+                  "write_output_seconds": 0.024932899978011847,
+                  "dispatch_seconds": 0.0004512999439612031
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 4723.893911558014,
+              "seconds": {
+                "load_inputs": 0.7332976000616327,
+                "datajuicer": 2.2964133999776095,
+                "candidate_preparation": 3.28070999996271,
+                "routing_and_ranking": 0.9857148000737652,
+                "queue_export": 0.08149789995513856,
+                "label_replay": 0.07151749997865409,
+                "end_to_end": 7.44915120000951
+              }
+            }
+          ],
+          "rows_per_second": 3216.111379068755,
+          "cache_entries": 4
+        }
+      }
+    },
+    {
+      "round": 5,
+      "order": [
+        "inline",
+        "parquet_pool",
+        "balanced_arrow_pool",
+        "arrow_pool"
+      ],
+      "sessions": {
+        "inline": {
+          "plan": {
+            "mode": "inline",
+            "requested_mode": "inline",
+            "cache_state": null,
+            "workers": 1,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 12.065407100017183,
+          "cache_probe_seconds": 0.0,
+          "startup_seconds": 0.0,
+          "shutdown_seconds": 0.0,
+          "pool_job_profiles": [],
+          "active_workers_per_job": [
+            1
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2976.1772610412445,
+              "seconds": {
+                "load_inputs": 0.643078500055708,
+                "datajuicer": 6.7813449000241235,
+                "candidate_preparation": 3.3600707999430597,
+                "routing_and_ranking": 0.8893922000424936,
+                "queue_export": 0.07903050002641976,
+                "label_replay": 0.0706395999295637,
+                "end_to_end": 11.823556500021368
+              }
+            }
+          ],
+          "rows_per_second": 2916.519907558684,
+          "cache_entries": 4
+        },
+        "parquet_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 10.608359200065024,
+          "cache_probe_seconds": 3.870006185024977e-05,
+          "startup_seconds": 2.698483100044541,
+          "shutdown_seconds": 0.5147728000301868,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 1.1418904999736696,
+              "write_input_seconds": 0.002567899995483458,
+              "prepare_tasks_seconds": 0.002002099994570017,
+              "worker_window_seconds": 0.9954404999734834,
+              "return_after_last_worker_seconds": 0.0007882999489083886,
+              "collect_output_seconds": 0.1615231999894604,
+              "cleanup_seconds": 0.0023728000232949853,
+              "shards": [
+                {
+                  "pid": 150284,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.0018442999571561813,
+                  "score_seconds": 0.6821170001057908,
+                  "score_thread_cpu_seconds": 0.6875,
+                  "write_output_seconds": 0.0029311999678611755,
+                  "dispatch_seconds": 0.00048509996850043535
+                },
+                {
+                  "pid": 156324,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.0012830999912694097,
+                  "score_seconds": 0.6835286000277847,
+                  "score_thread_cpu_seconds": 0.6875,
+                  "write_output_seconds": 0.002754500019364059,
+                  "dispatch_seconds": 0.0004737999988719821
+                },
+                {
+                  "pid": 156620,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.0017516999505460262,
+                  "score_seconds": 0.6726283000316471,
+                  "score_thread_cpu_seconds": 0.6875,
+                  "write_output_seconds": 0.0031003999756649137,
+                  "dispatch_seconds": 0.0005087000317871571
+                },
+                {
+                  "pid": 131764,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0016234000213444233,
+                  "score_seconds": 0.9895927999168634,
+                  "score_thread_cpu_seconds": 1.0,
+                  "write_output_seconds": 0.0027169000823050737,
+                  "dispatch_seconds": 0.0006534999702125788
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 4911.015220601608,
+              "seconds": {
+                "load_inputs": 0.6191406999714673,
+                "datajuicer": 2.306241999962367,
+                "candidate_preparation": 3.2098940000869334,
+                "routing_and_ranking": 0.8752135999966413,
+                "queue_export": 0.08254849992226809,
+                "label_replay": 0.07228209997992963,
+                "end_to_end": 7.165320899919607
+              }
+            }
+          ],
+          "rows_per_second": 3317.101102664803,
+          "cache_entries": 4
+        },
+        "balanced_arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.405883200000972,
+          "cache_probe_seconds": 4.830001853406429e-05,
+          "startup_seconds": 2.6899735999759287,
+          "shutdown_seconds": 0.5116979000158608,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.013890299946069717,
+              "write_input_seconds": 0.0013654000358656049,
+              "prepare_tasks_seconds": 0.0017599000129848719,
+              "worker_window_seconds": 0.8003161000087857,
+              "return_after_last_worker_seconds": 0.001078600063920021,
+              "collect_output_seconds": 0.04658279998693615,
+              "cleanup_seconds": 0.0010134999174624681,
+              "shards": [
+                {
+                  "pid": 150300,
+                  "rows": 9915,
+                  "text_arrow_bytes": 864867,
+                  "map_input_seconds": 0.001892999978736043,
+                  "score_seconds": 0.7812163999769837,
+                  "score_thread_cpu_seconds": 0.765625,
+                  "write_output_seconds": 0.002993499976582825,
+                  "dispatch_seconds": 0.0004005000228062272
+                },
+                {
+                  "pid": 155764,
+                  "rows": 9954,
+                  "text_arrow_bytes": 864935,
+                  "map_input_seconds": 0.002334600081667304,
+                  "score_seconds": 0.7935965999495238,
+                  "score_thread_cpu_seconds": 0.78125,
+                  "write_output_seconds": 0.0028412999818101525,
+                  "dispatch_seconds": 0.00041939993388950825
+                },
+                {
+                  "pid": 150760,
+                  "rows": 10023,
+                  "text_arrow_bytes": 865407,
+                  "map_input_seconds": 0.002297899918630719,
+                  "score_seconds": 0.7839000000385568,
+                  "score_thread_cpu_seconds": 0.734375,
+                  "write_output_seconds": 0.002804999938234687,
+                  "dispatch_seconds": 0.0004529000725597143
+                },
+                {
+                  "pid": 147604,
+                  "rows": 5297,
+                  "text_arrow_bytes": 850743,
+                  "map_input_seconds": 0.002200599992647767,
+                  "score_seconds": 0.7675305999582633,
+                  "score_thread_cpu_seconds": 0.734375,
+                  "write_output_seconds": 0.002330400049686432,
+                  "dispatch_seconds": 0.0005355000030249357
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 5887.571231629265,
+              "seconds": {
+                "load_inputs": 0.7269241999601945,
+                "datajuicer": 0.8651118000270799,
+                "candidate_preparation": 3.2401007999433205,
+                "routing_and_ranking": 0.9947698001051322,
+                "queue_export": 0.08109869994223118,
+                "label_replay": 0.06882259994745255,
+                "end_to_end": 5.976827899925411
+              }
+            }
+          ],
+          "rows_per_second": 3741.169144009397,
+          "cache_entries": 4
+        },
+        "arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.599730600020848,
+          "cache_probe_seconds": 3.700004890561104e-05,
+          "startup_seconds": 2.635431300033815,
+          "shutdown_seconds": 0.5118952000048012,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.013154199928976595,
+              "write_input_seconds": 0.037815900053828955,
+              "prepare_tasks_seconds": 0.00241800001822412,
+              "worker_window_seconds": 1.0284318999620155,
+              "return_after_last_worker_seconds": 0.000763899995945394,
+              "collect_output_seconds": 0.05319160001818091,
+              "cleanup_seconds": 0.0009961000178009272,
+              "shards": [
+                {
+                  "pid": 147396,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.0018250999273732305,
+                  "score_seconds": 0.7095550000667572,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.0028917999006807804,
+                  "dispatch_seconds": 0.0005055000074207783
+                },
+                {
+                  "pid": 155736,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.0016487999819219112,
+                  "score_seconds": 0.7042135000228882,
+                  "score_thread_cpu_seconds": 0.703125,
+                  "write_output_seconds": 0.0029857000336050987,
+                  "dispatch_seconds": 0.0006296000210568309
+                },
+                {
+                  "pid": 153312,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.0016720000421628356,
+                  "score_seconds": 0.6942401999840513,
+                  "score_thread_cpu_seconds": 0.703125,
+                  "write_output_seconds": 0.0032635999377816916,
+                  "dispatch_seconds": 0.0006622000364586711
+                },
+                {
+                  "pid": 154880,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0016314999666064978,
+                  "score_seconds": 1.0224730001064017,
+                  "score_thread_cpu_seconds": 1.03125,
+                  "write_output_seconds": 0.002791999955661595,
+                  "dispatch_seconds": 0.0006936999270692468
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 5660.983761198455,
+              "seconds": {
+                "load_inputs": 0.599927100003697,
+                "datajuicer": 1.13622970005963,
+                "candidate_preparation": 3.4197180999908596,
+                "routing_and_ranking": 0.9039721000008285,
+                "queue_export": 0.08227939996868372,
+                "label_replay": 0.07393099996261299,
+                "end_to_end": 6.216057399986312
+              }
+            }
+          ],
+          "rows_per_second": 3665.623699890451,
+          "cache_entries": 4
+        }
+      }
+    },
+    {
+      "round": 6,
+      "order": [
+        "parquet_pool",
+        "arrow_pool",
+        "inline",
+        "balanced_arrow_pool"
+      ],
+      "sessions": {
+        "parquet_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 10.76698930002749,
+          "cache_probe_seconds": 4.0800077840685844e-05,
+          "startup_seconds": 2.727661499986425,
+          "shutdown_seconds": 0.5153078000294045,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 1.1323868000181392,
+              "write_input_seconds": 0.0026715999701991677,
+              "prepare_tasks_seconds": 0.0018623999785631895,
+              "worker_window_seconds": 1.0346114999847487,
+              "return_after_last_worker_seconds": 0.0007036000024527311,
+              "collect_output_seconds": 0.04804390005301684,
+              "cleanup_seconds": 0.001794199924916029,
+              "shards": [
+                {
+                  "pid": 150700,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.0015213999431580305,
+                  "score_seconds": 0.7107239000033587,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.003166800015605986,
+                  "dispatch_seconds": 0.0004437000025063753
+                },
+                {
+                  "pid": 155596,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.0016802999889478087,
+                  "score_seconds": 0.7257869000313804,
+                  "score_thread_cpu_seconds": 0.734375,
+                  "write_output_seconds": 0.0028376999543979764,
+                  "dispatch_seconds": 0.0004563999827951193
+                },
+                {
+                  "pid": 147536,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.001997100072912872,
+                  "score_seconds": 0.739978399942629,
+                  "score_thread_cpu_seconds": 0.75,
+                  "write_output_seconds": 0.002865100046619773,
+                  "dispatch_seconds": 0.000534099992364645
+                },
+                {
+                  "pid": 156164,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0015792999183759093,
+                  "score_seconds": 1.0291317000519484,
+                  "score_thread_cpu_seconds": 1.015625,
+                  "write_output_seconds": 0.002534799976274371,
+                  "dispatch_seconds": 0.0005617000861093402
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 4826.9263838183815,
+              "seconds": {
+                "load_inputs": 0.6371756999287754,
+                "datajuicer": 2.22178060002625,
+                "candidate_preparation": 3.2512115000281483,
+                "routing_and_ranking": 1.0288558000465855,
+                "queue_export": 0.07946239993907511,
+                "label_replay": 0.07166040001902729,
+                "end_to_end": 7.2901463999878615
+              }
+            }
+          ],
+          "rows_per_second": 3268.230237761094,
+          "cache_entries": 4
+        },
+        "arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.670124600059353,
+          "cache_probe_seconds": 3.69000481441617e-05,
+          "startup_seconds": 2.6746737000066787,
+          "shutdown_seconds": 0.5130787000525743,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.01611970004159957,
+              "write_input_seconds": 0.0016567000420764089,
+              "prepare_tasks_seconds": 0.0020460999803617597,
+              "worker_window_seconds": 1.0563377999933437,
+              "return_after_last_worker_seconds": 0.0007661000126972795,
+              "collect_output_seconds": 0.14819089998491108,
+              "cleanup_seconds": 0.0011606999905779958,
+              "shards": [
+                {
+                  "pid": 147304,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.002058400074020028,
+                  "score_seconds": 0.7383624999783933,
+                  "score_thread_cpu_seconds": 0.734375,
+                  "write_output_seconds": 0.0028951000422239304,
+                  "dispatch_seconds": 0.0004187999293208122
+                },
+                {
+                  "pid": 150516,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.001982300076633692,
+                  "score_seconds": 0.7242517999839038,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.002864800044335425,
+                  "dispatch_seconds": 0.0004133000038564205
+                },
+                {
+                  "pid": 156252,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.0015915000112727284,
+                  "score_seconds": 0.7180578999686986,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.0029386000242084265,
+                  "dispatch_seconds": 0.00043810007628053427
+                },
+                {
+                  "pid": 154552,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0019233999773859978,
+                  "score_seconds": 1.0499452000949532,
+                  "score_thread_cpu_seconds": 1.046875,
+                  "write_output_seconds": 0.0031413999386131763,
+                  "dispatch_seconds": 0.0004819999448955059
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 5634.654864811476,
+              "seconds": {
+                "load_inputs": 0.6280967999482527,
+                "datajuicer": 1.2257395000196993,
+                "candidate_preparation": 3.234233899973333,
+                "routing_and_ranking": 1.0011734999716282,
+                "queue_export": 0.08188419998623431,
+                "label_replay": 0.0739751000655815,
+                "end_to_end": 6.245102999964729
+              }
+            }
+          ],
+          "rows_per_second": 3638.9396678284807,
+          "cache_entries": 4
+        },
+        "inline": {
+          "plan": {
+            "mode": "inline",
+            "requested_mode": "inline",
+            "cache_state": null,
+            "workers": 1,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 12.450119699933566,
+          "cache_probe_seconds": 0.0,
+          "startup_seconds": 0.0,
+          "shutdown_seconds": 0.0,
+          "pool_job_profiles": [],
+          "active_workers_per_job": [
+            1
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2889.4127422403603,
+              "seconds": {
+                "load_inputs": 0.6392251000506803,
+                "datajuicer": 7.110068399924785,
+                "candidate_preparation": 3.2617575000040233,
+                "routing_and_ranking": 1.0096921999938786,
+                "queue_export": 0.08396910002920777,
+                "label_replay": 0.07388699997682124,
+                "end_to_end": 12.178599299979396
+              }
+            }
+          ],
+          "rows_per_second": 2826.3985285368594,
+          "cache_entries": 4
+        },
+        "balanced_arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.354135899920948,
+          "cache_probe_seconds": 3.809994086623192e-05,
+          "startup_seconds": 2.7027416999917477,
+          "shutdown_seconds": 0.5091000999091193,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.01441890001296997,
+              "write_input_seconds": 0.0017232999671250582,
+              "prepare_tasks_seconds": 0.002287300070747733,
+              "worker_window_seconds": 0.7975925999926403,
+              "return_after_last_worker_seconds": 0.0009846000466495752,
+              "collect_output_seconds": 0.05131469992920756,
+              "cleanup_seconds": 0.0010905000381171703,
+              "shards": [
+                {
+                  "pid": 156200,
+                  "rows": 9915,
+                  "text_arrow_bytes": 864867,
+                  "map_input_seconds": 0.0011888999724760652,
+                  "score_seconds": 0.7921485000988469,
+                  "score_thread_cpu_seconds": 0.796875,
+                  "write_output_seconds": 0.0028039999306201935,
+                  "dispatch_seconds": 0.00046659994404762983
+                },
+                {
+                  "pid": 152440,
+                  "rows": 9954,
+                  "text_arrow_bytes": 864935,
+                  "map_input_seconds": 0.0015472000231966376,
+                  "score_seconds": 0.7772622000193223,
+                  "score_thread_cpu_seconds": 0.78125,
+                  "write_output_seconds": 0.0030604000203311443,
+                  "dispatch_seconds": 0.0004735999973490834
+                },
+                {
+                  "pid": 151664,
+                  "rows": 10023,
+                  "text_arrow_bytes": 865407,
+                  "map_input_seconds": 0.0016296000685542822,
+                  "score_seconds": 0.7872869999846444,
+                  "score_thread_cpu_seconds": 0.765625,
+                  "write_output_seconds": 0.0030324000399559736,
+                  "dispatch_seconds": 0.0004943999228999019
+                },
+                {
+                  "pid": 156000,
+                  "rows": 5297,
+                  "text_arrow_bytes": 850743,
+                  "map_input_seconds": 0.0014448000583797693,
+                  "score_seconds": 0.7910009999759495,
+                  "score_thread_cpu_seconds": 0.78125,
+                  "write_output_seconds": 0.0019479000475257635,
+                  "dispatch_seconds": 0.0006573999999091029
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 5954.37019031549,
+              "seconds": {
+                "load_inputs": 0.6155278999358416,
+                "datajuicer": 0.8686263000126928,
+                "candidate_preparation": 3.2641558999894187,
+                "routing_and_ranking": 1.0060607000486925,
+                "queue_export": 0.08300630003213882,
+                "label_replay": 0.07239989994559437,
+                "end_to_end": 5.909776999964379
+              }
+            }
+          ],
+          "rows_per_second": 3761.8653798152945,
+          "cache_entries": 4
+        }
+      }
+    },
+    {
+      "round": 7,
+      "order": [
+        "arrow_pool",
+        "balanced_arrow_pool",
+        "parquet_pool",
+        "inline"
+      ],
+      "sessions": {
+        "arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.741898400010541,
+          "cache_probe_seconds": 3.890006337314844e-05,
+          "startup_seconds": 2.805846599978395,
+          "shutdown_seconds": 0.5210032999748364,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.016485199914313853,
+              "write_input_seconds": 0.0016934000886976719,
+              "prepare_tasks_seconds": 0.0017710999818518758,
+              "worker_window_seconds": 1.043049499974586,
+              "return_after_last_worker_seconds": 0.0008654999546706676,
+              "collect_output_seconds": 0.15718510001897812,
+              "cleanup_seconds": 0.000894299941137433,
+              "shards": [
+                {
+                  "pid": 156340,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.0021699999924749136,
+                  "score_seconds": 0.7158880999777466,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.0029920999659225345,
+                  "dispatch_seconds": 0.0004746000049635768
+                },
+                {
+                  "pid": 150760,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.002076599979773164,
+                  "score_seconds": 0.719125899951905,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.0026775000151246786,
+                  "dispatch_seconds": 0.00046280003152787685
+                },
+                {
+                  "pid": 151804,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.0020559000549837947,
+                  "score_seconds": 0.697348199901171,
+                  "score_thread_cpu_seconds": 0.703125,
+                  "write_output_seconds": 0.0031300000846385956,
+                  "dispatch_seconds": 0.0004971999442204833
+                },
+                {
+                  "pid": 153384,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0019691999768838286,
+                  "score_seconds": 1.0206127999117598,
+                  "score_thread_cpu_seconds": 1.015625,
+                  "write_output_seconds": 0.018954800092615187,
+                  "dispatch_seconds": 0.0005737000610679388
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 5694.385383587486,
+              "seconds": {
+                "load_inputs": 0.6468230999307707,
+                "datajuicer": 1.2212291000178084,
+                "candidate_preparation": 3.271703099948354,
+                "routing_and_ranking": 0.8838181000901386,
+                "queue_export": 0.08148179994896054,
+                "label_replay": 0.0745406000642106,
+                "end_to_end": 6.179595800000243
+              }
+            }
+          ],
+          "rows_per_second": 3612.1296440498622,
+          "cache_entries": 4
+        },
+        "balanced_arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.387141500017606,
+          "cache_probe_seconds": 3.720005042850971e-05,
+          "startup_seconds": 2.685520299943164,
+          "shutdown_seconds": 0.525722400052473,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.01337160007096827,
+              "write_input_seconds": 0.037682499969378114,
+              "prepare_tasks_seconds": 0.0018913999665528536,
+              "worker_window_seconds": 0.8002826999872923,
+              "return_after_last_worker_seconds": 0.0011345999082550406,
+              "collect_output_seconds": 0.15122270002029836,
+              "cleanup_seconds": 0.0013215000508353114,
+              "shards": [
+                {
+                  "pid": 156276,
+                  "rows": 9915,
+                  "text_arrow_bytes": 864867,
+                  "map_input_seconds": 0.0014798999764025211,
+                  "score_seconds": 0.7660179999656975,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.031003599986433983,
+                  "dispatch_seconds": 0.0005156000843271613
+                },
+                {
+                  "pid": 151388,
+                  "rows": 9954,
+                  "text_arrow_bytes": 864935,
+                  "map_input_seconds": 0.0009756999788805842,
+                  "score_seconds": 0.7570186000084504,
+                  "score_thread_cpu_seconds": 0.75,
+                  "write_output_seconds": 0.040455900016240776,
+                  "dispatch_seconds": 0.0005042999982833862
+                },
+                {
+                  "pid": 151076,
+                  "rows": 10023,
+                  "text_arrow_bytes": 865407,
+                  "map_input_seconds": 0.0013186000287532806,
+                  "score_seconds": 0.7631297999760136,
+                  "score_thread_cpu_seconds": 0.765625,
+                  "write_output_seconds": 0.033995000063441694,
+                  "dispatch_seconds": 0.000536999898031354
+                },
+                {
+                  "pid": 154824,
+                  "rows": 5297,
+                  "text_arrow_bytes": 850743,
+                  "map_input_seconds": 0.0012264000251889229,
+                  "score_seconds": 0.7620175000047311,
+                  "score_thread_cpu_seconds": 0.71875,
+                  "write_output_seconds": 0.03513289999682456,
+                  "dispatch_seconds": 0.0007073000306263566
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 5924.134811469625,
+              "seconds": {
+                "load_inputs": 0.6189886999782175,
+                "datajuicer": 1.0059500000206754,
+                "candidate_preparation": 3.2536859000101686,
+                "routing_and_ranking": 0.907778299995698,
+                "queue_export": 0.08357739995699376,
+                "label_replay": 0.0699587999843061,
+                "end_to_end": 5.939939099946059
+              }
+            }
+          ],
+          "rows_per_second": 3748.6384966002697,
+          "cache_entries": 4
+        },
+        "parquet_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 10.9677701999899,
+          "cache_probe_seconds": 4.1599967516958714e-05,
+          "startup_seconds": 2.7889042000751942,
+          "shutdown_seconds": 0.5078343000495806,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 1.1679527000524104,
+              "write_input_seconds": 0.0027359999949112535,
+              "prepare_tasks_seconds": 0.0018052998930215836,
+              "worker_window_seconds": 1.0181246000574902,
+              "return_after_last_worker_seconds": 0.0012103000190109015,
+              "collect_output_seconds": 0.1424805000424385,
+              "cleanup_seconds": 0.001743700006045401,
+              "shards": [
+                {
+                  "pid": 153760,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.0023231999948620796,
+                  "score_seconds": 0.7004555000457913,
+                  "score_thread_cpu_seconds": 0.6875,
+                  "write_output_seconds": 0.0029004999669268727,
+                  "dispatch_seconds": 0.0003909000661224127
+                },
+                {
+                  "pid": 156004,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.0022854000562801957,
+                  "score_seconds": 0.7083270999137312,
+                  "score_thread_cpu_seconds": 0.6875,
+                  "write_output_seconds": 0.002908300026319921,
+                  "dispatch_seconds": 0.0004512999439612031
+                },
+                {
+                  "pid": 154620,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.002280500018969178,
+                  "score_seconds": 0.6968190000625327,
+                  "score_thread_cpu_seconds": 0.671875,
+                  "write_output_seconds": 0.0032239999854937196,
+                  "dispatch_seconds": 0.00047939992509782314
+                },
+                {
+                  "pid": 26816,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.002158600022085011,
+                  "score_seconds": 1.011509499978274,
+                  "score_thread_cpu_seconds": 0.96875,
+                  "write_output_seconds": 0.0026032000314444304,
+                  "dispatch_seconds": 0.0005770999705418944
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 4729.925603123561,
+              "seconds": {
+                "load_inputs": 0.6213105999631807,
+                "datajuicer": 2.335227800067514,
+                "candidate_preparation": 3.2666537000332028,
+                "routing_and_ranking": 1.063724499894306,
+                "queue_export": 0.08243200008291751,
+                "label_replay": 0.07030329992994666,
+                "end_to_end": 7.439651899971068
+              }
+            }
+          ],
+          "rows_per_second": 3208.400555295406,
+          "cache_entries": 4
+        },
+        "inline": {
+          "plan": {
+            "mode": "inline",
+            "requested_mode": "inline",
+            "cache_state": null,
+            "workers": 1,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 12.142434799927287,
+          "cache_probe_seconds": 0.0,
+          "startup_seconds": 0.0,
+          "shutdown_seconds": 0.0,
+          "pool_job_profiles": [],
+          "active_workers_per_job": [
+            1
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2959.0038588348098,
+              "seconds": {
+                "load_inputs": 0.6289788000285625,
+                "datajuicer": 6.766181399929337,
+                "candidate_preparation": 3.4180417000316083,
+                "routing_and_ranking": 0.9174712999956682,
+                "queue_export": 0.08538609999231994,
+                "label_replay": 0.07611849997192621,
+                "end_to_end": 11.892177799949422
+              }
+            }
+          ],
+          "rows_per_second": 2898.018443567078,
+          "cache_entries": 4
+        }
+      }
+    },
+    {
+      "round": 8,
+      "order": [
+        "balanced_arrow_pool",
+        "inline",
+        "arrow_pool",
+        "parquet_pool"
+      ],
+      "sessions": {
+        "balanced_arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.454320300021209,
+          "cache_probe_seconds": 3.2400013878941536e-05,
+          "startup_seconds": 2.866860399954021,
+          "shutdown_seconds": 0.5136952999746427,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.013569700066000223,
+              "write_input_seconds": 0.0017070999601855874,
+              "prepare_tasks_seconds": 0.001978800049982965,
+              "worker_window_seconds": 0.7668955998960882,
+              "return_after_last_worker_seconds": 0.0009258999489247799,
+              "collect_output_seconds": 0.047881900100037456,
+              "cleanup_seconds": 0.0011564999585971236,
+              "shards": [
+                {
+                  "pid": 154000,
+                  "rows": 9915,
+                  "text_arrow_bytes": 864867,
+                  "map_input_seconds": 0.001704299938865006,
+                  "score_seconds": 0.7611310000065714,
+                  "score_thread_cpu_seconds": 0.75,
+                  "write_output_seconds": 0.0027544000186026096,
+                  "dispatch_seconds": 0.00037999998312443495
+                },
+                {
+                  "pid": 150868,
+                  "rows": 9954,
+                  "text_arrow_bytes": 864935,
+                  "map_input_seconds": 0.0009581999620422721,
+                  "score_seconds": 0.7611096000764519,
+                  "score_thread_cpu_seconds": 0.765625,
+                  "write_output_seconds": 0.00280449993442744,
+                  "dispatch_seconds": 0.00048150005750358105
+                },
+                {
+                  "pid": 141356,
+                  "rows": 10023,
+                  "text_arrow_bytes": 865407,
+                  "map_input_seconds": 0.0015078000724315643,
+                  "score_seconds": 0.7587051999289542,
+                  "score_thread_cpu_seconds": 0.765625,
+                  "write_output_seconds": 0.0029135000659152865,
+                  "dispatch_seconds": 0.0005147999618202448
+                },
+                {
+                  "pid": 155784,
+                  "rows": 5297,
+                  "text_arrow_bytes": 850743,
+                  "map_input_seconds": 0.0013549999566748738,
+                  "score_seconds": 0.7589825000613928,
+                  "score_thread_cpu_seconds": 0.765625,
+                  "write_output_seconds": 0.002521999995224178,
+                  "dispatch_seconds": 0.0005889000603929162
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 6028.1415142509195,
+              "seconds": {
+                "load_inputs": 0.6117734999861568,
+                "datajuicer": 0.8333620999474078,
+                "candidate_preparation": 3.3513278999598697,
+                "routing_and_ranking": 0.8890264000510797,
+                "queue_export": 0.08029269997496158,
+                "label_replay": 0.0716715999878943,
+                "end_to_end": 5.83745419990737
+              }
+            }
+          ],
+          "rows_per_second": 3722.0020988627875,
+          "cache_entries": 4
+        },
+        "inline": {
+          "plan": {
+            "mode": "inline",
+            "requested_mode": "inline",
+            "cache_state": null,
+            "workers": 1,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 12.113685599993914,
+          "cache_probe_seconds": 0.0,
+          "startup_seconds": 0.0,
+          "shutdown_seconds": 0.0,
+          "pool_job_profiles": [],
+          "active_workers_per_job": [
+            1
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2963.5257846794293,
+              "seconds": {
+                "load_inputs": 0.6198931999970227,
+                "datajuicer": 6.98356690001674,
+                "candidate_preparation": 3.2224443999584764,
+                "routing_and_ranking": 0.8968073000432923,
+                "queue_export": 0.08279719995334744,
+                "label_replay": 0.06852299999445677,
+                "end_to_end": 11.874031999963336
+              }
+            }
+          ],
+          "rows_per_second": 2904.8962604756457,
+          "cache_entries": 4
+        },
+        "arrow_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 9.527947700000368,
+          "cache_probe_seconds": 3.969995304942131e-05,
+          "startup_seconds": 2.6837378999916837,
+          "shutdown_seconds": 0.5167094001080841,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 0.014173200004734099,
+              "write_input_seconds": 0.0015457000117748976,
+              "prepare_tasks_seconds": 0.0019628999289125204,
+              "worker_window_seconds": 1.0281746999826282,
+              "return_after_last_worker_seconds": 0.0017129998886957765,
+              "collect_output_seconds": 0.14539210009388626,
+              "cleanup_seconds": 0.0011422999668866396,
+              "shards": [
+                {
+                  "pid": 154876,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.0019008000381290913,
+                  "score_seconds": 0.6924152999417856,
+                  "score_thread_cpu_seconds": 0.6875,
+                  "write_output_seconds": 0.0026509000454097986,
+                  "dispatch_seconds": 0.00043080002069473267
+                },
+                {
+                  "pid": 149184,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.0018893999513238668,
+                  "score_seconds": 0.6968021000502631,
+                  "score_thread_cpu_seconds": 0.703125,
+                  "write_output_seconds": 0.0027812999906018376,
+                  "dispatch_seconds": 0.0005239000311121345
+                },
+                {
+                  "pid": 150820,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.0009550999384373426,
+                  "score_seconds": 0.6821906000841409,
+                  "score_thread_cpu_seconds": 0.6875,
+                  "write_output_seconds": 0.0031834999099373817,
+                  "dispatch_seconds": 0.0005637999856844544
+                },
+                {
+                  "pid": 152920,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0015768000157549977,
+                  "score_seconds": 0.9848200000124052,
+                  "score_thread_cpu_seconds": 0.96875,
+                  "write_output_seconds": 0.03931320004630834,
+                  "dispatch_seconds": 0.0006871999939903617
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 5774.746991505151,
+              "seconds": {
+                "load_inputs": 0.6118733999319375,
+                "datajuicer": 1.1925671000499278,
+                "candidate_preparation": 3.247871799976565,
+                "routing_and_ranking": 0.8881625999929383,
+                "queue_export": 0.07976390002295375,
+                "label_replay": 0.07336150004994124,
+                "end_to_end": 6.093600300024264
+              }
+            }
+          ],
+          "rows_per_second": 3693.2402557162063,
+          "cache_entries": 4
+        },
+        "parquet_pool": {
+          "plan": {
+            "mode": "pooled",
+            "requested_mode": "auto",
+            "cache_state": "cold",
+            "workers": 4,
+            "suite_count": 4,
+            "expected_jobs": 1,
+            "batch_size": 4096
+          },
+          "wall_seconds": 10.590068799909204,
+          "cache_probe_seconds": 4.67000063508749e-05,
+          "startup_seconds": 2.6824237999971956,
+          "shutdown_seconds": 0.5088035999797285,
+          "pool_job_profiles": [
+            {
+              "prepare_input_seconds": 1.054469499969855,
+              "write_input_seconds": 0.002562600071541965,
+              "prepare_tasks_seconds": 0.0017327999230474234,
+              "worker_window_seconds": 1.0028942000353709,
+              "return_after_last_worker_seconds": 0.0008302000351250172,
+              "collect_output_seconds": 0.14059820002876222,
+              "cleanup_seconds": 0.0018006999744102359,
+              "shards": [
+                {
+                  "pid": 144748,
+                  "rows": 8798,
+                  "text_arrow_bytes": 765498,
+                  "map_input_seconds": 0.0016605000710114837,
+                  "score_seconds": 0.6913236000109464,
+                  "score_thread_cpu_seconds": 0.671875,
+                  "write_output_seconds": 0.002692700014449656,
+                  "dispatch_seconds": 0.0003513999981805682
+                },
+                {
+                  "pid": 156448,
+                  "rows": 8798,
+                  "text_arrow_bytes": 771002,
+                  "map_input_seconds": 0.0015756000066176057,
+                  "score_seconds": 0.6938201999291778,
+                  "score_thread_cpu_seconds": 0.703125,
+                  "write_output_seconds": 0.0028605000115931034,
+                  "dispatch_seconds": 0.0003963999915868044
+                },
+                {
+                  "pid": 154748,
+                  "rows": 8798,
+                  "text_arrow_bytes": 752096,
+                  "map_input_seconds": 0.001230300054885447,
+                  "score_seconds": 0.6876092999009416,
+                  "score_thread_cpu_seconds": 0.671875,
+                  "write_output_seconds": 0.0027357001090422273,
+                  "dispatch_seconds": 0.0004282000008970499
+                },
+                {
+                  "pid": 155708,
+                  "rows": 8795,
+                  "text_arrow_bytes": 1157356,
+                  "map_input_seconds": 0.0015749000012874603,
+                  "score_seconds": 0.9969309999141842,
+                  "score_thread_cpu_seconds": 0.953125,
+                  "write_output_seconds": 0.0029977000085636973,
+                  "dispatch_seconds": 0.0005007000872865319
+                }
+              ]
+            }
+          ],
+          "active_workers_per_job": [
+            4
+          ],
+          "same_workers_across_jobs": false,
+          "jobs": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 4909.094764571232,
+              "seconds": {
+                "load_inputs": 0.6101308999350294,
+                "datajuicer": 2.2044525000965223,
+                "candidate_preparation": 3.2238805999513716,
+                "routing_and_ranking": 0.9798917999723926,
+                "queue_export": 0.08003569999709725,
+                "label_replay": 0.06973250000737607,
+                "end_to_end": 7.168123999959789
+              }
+            }
+          ],
+          "rows_per_second": 3322.830159545488,
+          "cache_entries": 4
+        }
+      }
+    }
+  ],
+  "previous_cold_single_job_diagnostic": {
+    "reference_report": "results/multisuite-cache-aware-dispatch.json",
+    "formatter_timer": "LocalFormatter log time from load_dataset to unify_format",
+    "trials": [
+      {
+        "round": 1,
+        "formatter_load_seconds": 1.267,
+        "scoring_stage_seconds": 2.4971087999874726,
+        "session_seconds": 11.043667700025253,
+        "rows_per_second": 3186.350853341914
+      },
+      {
+        "round": 2,
+        "formatter_load_seconds": 1.021,
+        "scoring_stage_seconds": 2.224098699982278,
+        "session_seconds": 10.587509599979967,
+        "rows_per_second": 3323.6333500058013
+      },
+      {
+        "round": 3,
+        "formatter_load_seconds": 3.34,
+        "scoring_stage_seconds": 4.5642283000051975,
+        "session_seconds": 13.126846999977715,
+        "rows_per_second": 2680.6894298425004
+      }
+    ]
+  }
+}

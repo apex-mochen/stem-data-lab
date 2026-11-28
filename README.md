@@ -441,6 +441,31 @@ The cold single-job pool won two of the three pairs. Its scoring stage took 4.56
 
 All 36 jobs across 24 sessions matched the previous four-suite run's complete scores, ordered reference suggestions, and serialized queues. Label replay confirmed 83 true positives and 236 false positives, with 1.10% false positive rate and 0.60% recall. A separate CLI smoke run corrupted one index checksum and verified that the pool rebuilt only that entry, with byte-identical scores and queue files. The [cache-aware dispatch report](results/multisuite-cache-aware-dispatch.json) records all timings, choices, input hashes, and output digests.
 
+## Cold scoring handoff and shard balance
+
+The pool already receives validated rows in memory. It now builds the Arrow input table directly and writes a single memory-mapped IPC file for the workers. This removes the temporary Parquet write and the formatter read from pooled jobs. Workers take disjoint contiguous ranges balanced by UTF-8 text bytes with a small per-row weight. The parent collects results in input order.
+
+The benchmark compares inline scoring, the previous Parquet-plus-formatter pool with equal-row shards, direct Arrow with equal-row shards, and direct Arrow with byte-balanced shards. Every trial starts with a fresh reference cache and scores the same 35,189 rows with a 319-entry review queue. The timer includes cache construction, pool startup, input handoff, result collection, reranking, queue export, label replay, and pool shutdown. Model fitting happens once before timing.
+
+```bash
+python mixed_route_benchmark.py --paws runs/pair-benchmark-input/paws-test.parquet --qqp runs/pair-benchmark-input/qqp-validation.parquet --variants runs/gsm-plus/test.jsonl --math-reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --profile results/adaptive-route-profile.json --output runs/cold-pool-balanced-handoff --paws-rows 8000 --qqp-rows 24000 --suite-count 4 --review-count 319 --repeats 8 --compare-cold-pool-input --cold-index
+```
+
+In the preceding cold single-job run, the slowest pool session took 13.127 s at 2,680.7 rows/s. Logs place 3.340 s inside the formatter's load phase, versus 1.021–1.267 s in the other two trials. The new paired run observed at most 0.82 ms from task submission to worker entry. Median pool input preparation fell from 1.137 s to 14.7 ms when the formatter round trip was removed.
+
+With equal-row shards, the largest text payload was 53.9% larger than the smallest. Byte balancing brought that gap to 1.7% and reduced the median slowest worker's scoring time from 1.022 to 0.782 s. The comparison uses Arrow text bytes and measures worker scoring separately from dispatch, memory mapping, and result writing.
+
+| Cold single-job scorer | Median rows/s | Slowest rows/s | Slowest wall time |
+| --- | ---: | ---: | ---: |
+| One worker | 2,857.5 | 2,731.9 | 12.881 s |
+| Four workers, Parquet and equal rows | 3,264.8 | 3,208.4 | 10.968 s |
+| Four workers, direct Arrow and equal rows | 3,664.4 | 3,612.1 | 9.742 s |
+| Four workers, direct Arrow and balanced bytes | 3,751.5 | 3,719.1 | 9.462 s |
+
+Across eight counterbalanced rounds, direct Arrow with byte balancing won every pair against the other three modes. Median paired gains were 31.5% versus one worker, 15.2% versus the old pool, and 2.8% versus direct Arrow with equal rows. The slowest optimized session spent 2.709 s starting the pool, 13.8 ms preparing the input table, 0.824 s in the worker window, and 0.519 s shutting down. It still reached 3,719.1 rows/s versus 2,845.4 rows/s for inline scoring in the same round.
+
+All 32 sessions reproduced the previous per-suite score digest, ordered reference suggestions, and byte-identical 319-row queues. False positive rate was 1.10% and recall was 0.60%. The [raw timing report](results/multisuite-cold-pool-input.json) includes the slowest trial for each mode, individual shard times, and the preceding formatter log timings.
+
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).

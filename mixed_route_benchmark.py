@@ -328,6 +328,19 @@ def benchmark(args):
     if not args.cold_index:
         score_datajuicer(docs[:1], reference, op, cache, suite_count=args.suite_count)
     shared = (network, mean, scale), op, thresholds, provenance
+    if args.compare_cold_pool_input:
+        from profile_pool_input import compare_cold_pool_inputs
+
+        provenance["workers"] = 4
+        for filename in ("pooled_scoring.py", "profile_pool_input.py"):
+            provenance["code_sha256"][filename] = sha256(Path(__file__).with_name(filename))
+        return {
+            **provenance,
+            "model_preparation_seconds": model_seconds,
+            "warm_index": False,
+            "min_tokens_for_bounds": thresholds,
+            **compare_cold_pool_inputs(args, shared, reference, run_once, REVIEW_IDENTITY_FIELDS),
+        }
     if args.validate_pool_dispatch:
         from pool_crossover import verify_dispatch_sessions
 
@@ -440,6 +453,11 @@ if __name__ == "__main__":
         help="start each dispatch validation session with an empty reference-index directory",
     )
     parser.add_argument(
+        "--compare-cold-pool-input",
+        action="store_true",
+        help="compare fresh-cache inline, Parquet pool, and Arrow pools with row and byte partitioning",
+    )
+    parser.add_argument(
         "--compare-worker-pool",
         action="store_true",
         help="compare inline, fresh processes, and a persistent scoring pool with adaptive ranking",
@@ -485,7 +503,17 @@ if __name__ == "__main__":
         or (args.policy is not None and args.policy != "adaptive")
     ):
         parser.error("dispatch validation requires 4 or 16 suites and adaptive ranking")
-    if args.cold_index and not args.validate_pool_dispatch:
-        parser.error("cold index sessions require --validate-pool-dispatch")
+    if args.compare_cold_pool_input and (
+        not args.cold_index
+        or args.suite_count != 4
+        or args.validate_pool_dispatch
+        or args.compare_worker_pool
+        or args.pool_batch_sweep
+        or args.scoring_batch_size is not None
+        or (args.policy is not None and args.policy != "adaptive")
+    ):
+        parser.error("pool input comparison requires cold indexes, four suites, and default scoring batches")
+    if args.cold_index and not (args.validate_pool_dispatch or args.compare_cold_pool_input):
+        parser.error("cold index sessions require pool dispatch validation or pool input comparison")
     report = benchmark(args)
     write_json(args.output / "report.json", report)

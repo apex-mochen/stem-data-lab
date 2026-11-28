@@ -293,18 +293,20 @@ def execute_scoring_session(
             )
         )
     )
-    results, worker_sets = [], []
+    results, worker_sets, pool_profiles = [], [], []
     with context as scorer:
         for job in jobs:
             results.append(run_job(job, scorer, plan))
             if pooled:
                 worker_sets.append(scorer.last_workers)
+                pool_profiles.append(scorer.last_profile)
     return {
         "plan": plan,
         "wall_seconds": time.perf_counter() - start,
         "cache_probe_seconds": probe_seconds,
         "startup_seconds": scorer.startup_seconds if pooled else 0.0,
         "shutdown_seconds": scorer.shutdown_seconds if pooled else 0.0,
+        "pool_job_profiles": pool_profiles,
         "active_workers_per_job": (
             [len(group) for group in worker_sets] if pooled else [1] * len(results)
         ),
