@@ -9,7 +9,7 @@ from contextlib import contextmanager
 from pathlib import Path
 
 
-def initialize_worker(suites, cache, ready):
+def initialize_worker(suites, cache, ready, batch_size):
     from data_juicer.ops.filter.benchmark_contamination_filter import BenchmarkContaminationFilter
     from data_juicer.utils.constant import Fields
 
@@ -19,6 +19,7 @@ def initialize_worker(suites, cache, ready):
         index_cache_dir=str(cache),
         auto_op_parallelism=False,
         num_proc=None,
+        **({"batch_size": batch_size} if batch_size is not None else {}),
     )
     suite_names = tuple(sorted(suites))
     stats_key = Fields.stats
@@ -133,7 +134,7 @@ class PooledScorer:
 
 
 @contextmanager
-def scoring_pool(reference, suite_count, cache, workers):
+def scoring_pool(reference, suite_count, cache, workers, *, batch_size=None):
     from review_pipeline import write_reference_suites
 
     start = time.perf_counter()
@@ -145,7 +146,7 @@ def scoring_pool(reference, suite_count, cache, workers):
             max_workers=workers,
             mp_context=context,
             initializer=initialize_worker,
-            initargs=(suites, cache, ready),
+            initargs=(suites, cache, ready, batch_size),
         ) as executor:
             # The initializer barrier ensures all processes have loaded the index
             # when the warm-up calls return.

@@ -342,6 +342,31 @@ Pool startup and shutdown took 2.347 and 0.495 seconds at four suites, and 2.410
 
 All 18 runs matched the preceding benchmark's per-row suite counts and ratios and its 319 review rows and ordered reference suggestions. The queue files matched byte for byte within each fixed suite partition. Label replay yielded 83 true positives, 236 false positives, 1.10% false positive rate, and 0.60% recall. The [pool reuse report](results/multisuite-pooled-scoring.json) contains all timings, lifecycle measurements, and output digests.
 
+## Choose worker count by batch size and session length
+
+The sweep uses the same 35,189-row mixed corpus, 29,204 reference entries, Data-Juicer revision, and warm persistent reference cache as the pool experiment. The scoring batch size is the maximum number of rows per batch call inside a worker. Each job still processes the complete corpus and selects one global review queue of 319 rows. The sweep holds the adaptive reranker fixed and compares one inline worker with four persistent workers at batch sizes of 128, 1,000, and 4,096.
+
+For each suite count and batch size, two paired sessions run in opposite mode order. Each session processes three jobs in sequence. The three-job result includes measured startup, all three jobs, and shutdown. The one- and two-job estimates use the corresponding measured prefix and charge that session’s measured startup and shutdown in full. The raw crossover is the first tested length where median pool throughput exceeds inline throughput. The selection rule uses the pool at the first length where both pairs favor the pool by a positive amount and the median paired gain is at least 5%, with the same condition holding for every larger tested length.
+
+```bash
+python mixed_route_benchmark.py --paws runs/pair-benchmark-input/paws-test.parquet --qqp runs/pair-benchmark-input/qqp-validation.parquet --variants runs/gsm-plus/test.jsonl --math-reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --profile results/adaptive-route-profile.json --output runs/pool-crossover-suites-4 --paws-rows 8000 --qqp-rows 24000 --suite-count 4 --workers 4 --review-count 319 --repeats 2 --pool-batch-sweep 128 1000 4096 --jobs-per-session 3
+```
+
+Use `--suite-count 16` and a fresh output directory for the 16-suite comparison.
+
+| Suites | Rows per scoring batch | 1 job, inline → pool | 2 jobs, inline → pool | 3 jobs, inline → pool | Use the pool from |
+| ---: | ---: | ---: | ---: | ---: | ---: |
+| 4 | 128 | 3,224.3 → 3,238.0 | 3,182.7 → 3,722.7 | 3,173.6 → 4,041.8 | 2 jobs |
+| 4 | 1,000 | 3,328.0 → 3,407.1 | 3,381.0 → 3,967.6 | 3,387.7 → 4,263.0 | 2 jobs |
+| 4 | 4,096 | 3,406.4 → 3,572.2 | 3,430.4 → 4,082.1 | 3,398.1 → 4,314.4 | 2 jobs |
+| 16 | 128 | 2,811.0 → 3,401.8 | 2,754.5 → 3,938.6 | 2,720.9 → 4,052.6 | 1 job |
+| 16 | 1,000 | 2,895.3 → 3,408.3 | 2,883.6 → 4,036.6 | 2,894.8 → 4,257.9 | 1 job |
+| 16 | 4,096 | 2,956.3 → 3,281.2 | 2,941.7 → 3,923.1 | 2,898.8 → 4,189.1 | 1 job |
+
+Throughput is the median in rows per second on the same Windows CPU host. The raw median crossover occurs at one job in all six cells. At four suites, the single-job median paired gains were 0.2%, 2.5%, and 4.9% as batch size increased. The selection rule chooses inline for one job and the pool for two or three. A batch size of 4,096 had the highest median throughput under that rule at four suites. At 16 suites, every single-job pair favored the pool, and 1,000 had the highest median pool throughput across the tested job counts. At one job, the 128- and 1,000-row pool estimates were within 0.2% of each other.
+
+All 72 jobs across 24 sessions matched the preceding experiment's per-row suite counts and ratios and its ordered 319-row queue with reference suggestions. Queue files matched byte for byte within each suite partition. Label replay again gave 83 true positives, 236 false positives, 1.10% false positive rate, and 0.60% recall. The [crossover report](results/multisuite-pool-crossover.json) contains each job time, measured lifecycle costs, paired gains, and both crossover criteria.
+
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).

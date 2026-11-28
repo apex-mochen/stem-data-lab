@@ -139,7 +139,7 @@ def load_scoring_input(docs, root):
 
 
 def score_datajuicer(
-    docs, reference, op_class, cache_dir, *, suite_count=REFERENCE_SUITES, workers=1
+    docs, reference, op_class, cache_dir, *, suite_count=REFERENCE_SUITES, workers=1, batch_size=None
 ):
     from data_juicer.utils.constant import Fields
 
@@ -153,6 +153,7 @@ def score_datajuicer(
             threshold=OVERLAP_THRESHOLD,
             auto_op_parallelism=False,
             num_proc=workers if workers > 1 else None,
+            **({"batch_size": batch_size} if batch_size is not None else {}),
         )
         scored = operator.run(dataset, reduce=False)
         if workers > 1 and len(scored.cache_files) != workers:

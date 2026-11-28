@@ -35,6 +35,15 @@ from routing_profile import queue_ids
 
 POLICIES = ("full_reranking", "fixed_bounds", "adaptive")
 PAIR_ROWS = 4096
+REVIEW_IDENTITY_FIELDS = (
+    "datajuicer_scores_sha256",
+    "queue_identity_sha256",
+    "queue_artifact_sha256",
+    "gold_sha256",
+    "review_rows",
+    "quality",
+    "replay",
+)
 
 
 def digest(data):
@@ -78,7 +87,13 @@ def run_once(args, shared, policy, output, cache, *, scorer=None):
     loaded = time.perf_counter()
     if scorer is None:
         overlap = score_datajuicer(
-            docs, reference, op, cache, suite_count=args.suite_count, workers=args.workers
+            docs,
+            reference,
+            op,
+            cache,
+            suite_count=args.suite_count,
+            workers=args.workers,
+            batch_size=args.scoring_batch_size,
         )
     else:
         overlap = scorer(docs, reference)
@@ -198,19 +213,12 @@ def compare_worker_pool(args, shared, reference, cache):
 
     modes = ("inline", "fresh_processes", "reused_processes")
     runs = {mode: [] for mode in modes}
-    identity_fields = (
-        "datajuicer_scores_sha256",
-        "queue_identity_sha256",
-        "queue_artifact_sha256",
-        "gold_sha256",
-        "review_rows",
-        "quality",
-        "replay",
-    )
     expected = None
     worker_pids = None
     model, op, thresholds, provenance = shared
-    with scoring_pool(reference, args.suite_count, cache, args.workers) as pool:
+    with scoring_pool(
+        reference, args.suite_count, cache, args.workers, batch_size=args.scoring_batch_size
+    ) as pool:
         for trial in range(args.repeats):
             offset = trial % len(modes)
             for mode in modes[offset:] + modes[:offset]:
@@ -230,7 +238,7 @@ def compare_worker_pool(args, shared, reference, cache):
                     cache,
                     scorer=pool if mode == "reused_processes" else None,
                 )
-                identity = {key: result[key] for key in identity_fields}
+                identity = {key: result[key] for key in REVIEW_IDENTITY_FIELDS}
                 if expected is None:
                     expected = identity
                 if identity != expected or result["review_rows"] != args.review_count:
@@ -281,6 +289,7 @@ def benchmark(args):
         "review_count": args.review_count,
         "suite_count": args.suite_count,
         "workers": args.workers,
+        "scoring_batch_size": args.scoring_batch_size,
         "paws_rows": args.paws_rows,
         "qqp_rows": args.qqp_rows,
         "runtime": runtime,
@@ -318,6 +327,21 @@ def benchmark(args):
         raise ValueError("review count must fit the mixed batch")
     score_datajuicer(docs[:1], reference, op, cache, suite_count=args.suite_count)
     shared = (network, mean, scale), op, thresholds, provenance
+    if args.pool_batch_sweep:
+        from pool_crossover import compare_pool_sessions
+
+        for filename in ("pooled_scoring.py", "pool_crossover.py"):
+            provenance["code_sha256"][filename] = sha256(Path(__file__).with_name(filename))
+        return {
+            **provenance,
+            "model_preparation_seconds": model_seconds,
+            "warm_index": True,
+            "min_tokens_for_bounds": thresholds,
+            **compare_pool_sessions(
+                args, shared, reference, cache, run_once, REVIEW_IDENTITY_FIELDS
+            ),
+        }
+
     if args.compare_worker_pool:
         provenance["code_sha256"]["pooled_scoring.py"] = sha256(
             Path(__file__).with_name("pooled_scoring.py")
@@ -385,6 +409,9 @@ if __name__ == "__main__":
     parser.add_argument("--qqp-rows", type=int, default=PAIR_ROWS)
     parser.add_argument("--suite-count", type=int, default=REFERENCE_SUITES)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument("--scoring-batch-size", type=int)
+    parser.add_argument("--pool-batch-sweep", type=int, nargs="+")
+    parser.add_argument("--jobs-per-session", type=int, default=3)
     parser.add_argument(
         "--compare-worker-pool",
         action="store_true",
@@ -405,6 +432,21 @@ if __name__ == "__main__":
         parser.error("counts must be positive")
     if args.output.exists():
         parser.error("choose a new output directory")
+    if args.scoring_batch_size is not None and args.scoring_batch_size < 1:
+        parser.error("scoring batch size must be positive")
+    if args.pool_batch_sweep and (
+        min(args.pool_batch_sweep) < 1
+        or len(set(args.pool_batch_sweep)) != len(args.pool_batch_sweep)
+        or args.jobs_per_session < 2
+        or args.repeats < 2
+        or args.workers < 2
+        or args.compare_worker_pool
+        or args.scoring_batch_size is not None
+        or (args.policy is not None and args.policy != "adaptive")
+    ):
+        parser.error(
+            "select distinct positive sweep sizes, at least two paired sessions and jobs, multiple workers, and adaptive ranking"
+        )
     if args.compare_worker_pool and (
         args.workers < 2 or (args.policy is not None and args.policy != "adaptive")
     ):
