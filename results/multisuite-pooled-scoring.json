@@ -1,0 +1,1280 @@
+{
+  "cases": [
+    {
+      "schema": 1,
+      "review_count": 319,
+      "suite_count": 4,
+      "workers": 4,
+      "paws_rows": 8000,
+      "qqp_rows": 24000,
+      "runtime": {
+        "git_head": "93eb3621e633521ddb7def1e22d151d94f1e0715",
+        "operator_sha256": "4dde78dbf72fa30cd11efa2a93eef9e6f1b497d3bb9b818fb891bbc5ef3116f1",
+        "datasets": "4.7.0",
+        "python": "3.12.14",
+        "platform": "Windows",
+        "numpy": "2.2.6",
+        "torch": "2.8.0+cpu",
+        "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+      },
+      "input_sha256": {
+        "paws": "ae342ff12bb84b84b95f468abf5db6cb7c7bd578271299fe9c99be75b8132f4d",
+        "qqp": "efd86a539c412d74874ee451573d7bd142f56c47fe36de033b9f367d8bb0fa71",
+        "variants": "885c279bfa9cde767ea23f79fd462d566fa0dbf6af9f2dcf30c75aa94f3d4041",
+        "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+        "math_reference": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+        "profile": "b708ebe9c6be51029947b3afc5b7545c26f89e02056dcc7e339103fdf132716e"
+      },
+      "code_sha256": {
+        "mixed_route_benchmark.py": "ea977f864fb1f3d4ea8b26906a84ed15adb94ec56aa1f092921ddeff07776194",
+        "routing_profile.py": "1c4f33dd2ee58935e06a587a11137d75ac95611b3874307dbc1971c5dbc62f99",
+        "candidate_screen.py": "15b643a94a20e3e05d7c3cb81b867429e53941dabc8d480784314c34906d4e44",
+        "review_pipeline.py": "187d6401ec9eda5d0a02a07a6e7f2546017efea5da2c15917f1ba9a06a641288",
+        "review_replay.py": "d47b9719ebc1bda82f2a831655721b2cc11c9f7d166aa39a5de2bafa99a58e45",
+        "rerank_overlap.py": "5f69f613613a92280768d60c338d7acb61aa1b6d5ab0c34e77339aa7dfab9834",
+        "paired_screen_benchmark.py": "dc357e4bbe33416d7f6e1fe75fb2f8a34a4f2b85100c78d3358289e05110e17d",
+        "audit_gsm8k.py": "ee20f07bcffbfa72d38496fe2f66465a0ede0731a4d469f13e1b01aadba102ed",
+        "calibrate_overlap.py": "bfc39b510a8a7f3cc3c02bd85ffdc7b450ae43c8bcd26e8195e411eea3df89cd",
+        "synthetic_overlap.py": "567a18c8ee54a71fb8b02533bd27705d805bb78ee24c923dff524a757280fefd",
+        "pooled_scoring.py": "7259e75ef2b161a228a00d96913f8741a7621b4f36af8d11bae94a157c9e2417"
+      },
+      "model_preparation_seconds": 9.592610400053672,
+      "warm_index": true,
+      "min_tokens_for_bounds": {
+        "1": 32,
+        "2": 48,
+        "3": 48
+      },
+      "scoring_modes": {
+        "inline": {
+          "median_rows_per_second_with_replay": 3384.2816682295634,
+          "median_seconds": {
+            "load_inputs": 0.6210831999778748,
+            "datajuicer": 5.350387000013143,
+            "candidate_preparation": 3.2749573999317363,
+            "routing_and_ranking": 0.9917824000585824,
+            "queue_export": 0.08065209991764277,
+            "label_replay": 0.07210980006493628,
+            "end_to_end": 10.397775200079195
+          },
+          "trials": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 3602.7557615913984,
+              "seconds": {
+                "load_inputs": 0.6120162999723107,
+                "datajuicer": 4.718413700000383,
+                "candidate_preparation": 3.2869901000522077,
+                "routing_and_ranking": 0.995834399946034,
+                "queue_export": 0.08188119996339083,
+                "label_replay": 0.07210980006493628,
+                "end_to_end": 9.767245499999262
+              }
+            },
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 3209.411301084678,
+              "seconds": {
+                "load_inputs": 0.6210831999778748,
+                "datajuicer": 6.050311700091697,
+                "candidate_preparation": 3.25189709989354,
+                "routing_and_ranking": 0.8883596000960097,
+                "queue_export": 0.08065209991764277,
+                "label_replay": 0.07201240002177656,
+                "end_to_end": 10.964316099998541
+              }
+            },
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 3384.2816682295634,
+              "seconds": {
+                "load_inputs": 0.6299423000309616,
+                "datajuicer": 5.350387000013143,
+                "candidate_preparation": 3.2749573999317363,
+                "routing_and_ranking": 0.9917824000585824,
+                "queue_export": 0.07814660004805773,
+                "label_replay": 0.0725594999967143,
+                "end_to_end": 10.397775200079195
+              }
+            }
+          ]
+        },
+        "fresh_processes": {
+          "median_rows_per_second_with_replay": 2958.645751613611,
+          "median_seconds": {
+            "load_inputs": 0.624449200113304,
+            "datajuicer": 6.787743499968201,
+            "candidate_preparation": 3.3191494999919087,
+            "routing_and_ranking": 0.9895127000054345,
+            "queue_export": 0.0802784999832511,
+            "label_replay": 0.08702949993312359,
+            "end_to_end": 11.893617199966684
+          },
+          "trials": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2958.645751613611,
+              "seconds": {
+                "load_inputs": 0.6132456000195816,
+                "datajuicer": 6.787743499968201,
+                "candidate_preparation": 3.3374422000488266,
+                "routing_and_ranking": 0.9895127000054345,
+                "queue_export": 0.07864369999151677,
+                "label_replay": 0.08702949993312359,
+                "end_to_end": 11.893617199966684
+              }
+            },
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 3009.275854007509,
+              "seconds": {
+                "load_inputs": 0.624449200113304,
+                "datajuicer": 6.718041899963282,
+                "candidate_preparation": 3.255039199953899,
+                "routing_and_ranking": 0.9046938000246882,
+                "queue_export": 0.0802784999832511,
+                "label_replay": 0.11100829998031259,
+                "end_to_end": 11.693510900018737
+              }
+            },
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2942.607111271007,
+              "seconds": {
+                "load_inputs": 0.624715399928391,
+                "datajuicer": 6.849644000059925,
+                "candidate_preparation": 3.3191494999919087,
+                "routing_and_ranking": 1.0053391000255942,
+                "queue_export": 0.08415140002034605,
+                "label_replay": 0.0754437999567017,
+                "end_to_end": 11.958443199982867
+              }
+            }
+          ]
+        },
+        "reused_processes": {
+          "median_rows_per_second_with_replay": 4982.12930651321,
+          "median_seconds": {
+            "load_inputs": 0.634333600057289,
+            "datajuicer": 2.130161700071767,
+            "candidate_preparation": 3.2447583999019116,
+            "routing_and_ranking": 0.9004805999575183,
+            "queue_export": 0.08227960008662194,
+            "label_replay": 0.0719010999891907,
+            "end_to_end": 7.063044299953617
+          },
+          "trials": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 4868.409542260572,
+              "seconds": {
+                "load_inputs": 0.634333600057289,
+                "datajuicer": 2.2248966000042856,
+                "candidate_preparation": 3.3109194999560714,
+                "routing_and_ranking": 0.9004805999575183,
+                "queue_export": 0.08227960008662194,
+                "label_replay": 0.07511799992062151,
+                "end_to_end": 7.228027899982408
+              }
+            },
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 4982.12930651321,
+              "seconds": {
+                "load_inputs": 0.6965222998987883,
+                "datajuicer": 1.9720491000916809,
+                "candidate_preparation": 3.2447583999019116,
+                "routing_and_ranking": 0.9945071000838652,
+                "queue_export": 0.08433260000310838,
+                "label_replay": 0.07087479997426271,
+                "end_to_end": 7.063044299953617
+              }
+            },
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "c982348a8f08a275b70889efa62fc67999e0be01acf4bbfc9afc948365a4c0b4",
+              "datajuicer_scores_sha256": "8934291ce2e3c48d7f875061c13eb124320ea56d948ede39f0a673796bc1a69a",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 5001.327187342948,
+              "seconds": {
+                "load_inputs": 0.6335544999456033,
+                "datajuicer": 2.130161700071767,
+                "candidate_preparation": 3.229945099912584,
+                "routing_and_ranking": 0.8919154000468552,
+                "queue_export": 0.07845459994859993,
+                "label_replay": 0.0719010999891907,
+                "end_to_end": 7.0359323999146
+              }
+            }
+          ]
+        }
+      },
+      "pool": {
+        "active_workers_reused": 4,
+        "jobs": 3,
+        "startup_seconds": 2.3473061999538913,
+        "shutdown_seconds": 0.4950022000120953,
+        "first_job_rows_per_second_including_lifecycle": 3494.3222303489833,
+        "session_rows_per_second_including_lifecycle": 4367.811364799695
+      }
+    },
+    {
+      "schema": 1,
+      "review_count": 319,
+      "suite_count": 16,
+      "workers": 4,
+      "paws_rows": 8000,
+      "qqp_rows": 24000,
+      "runtime": {
+        "git_head": "93eb3621e633521ddb7def1e22d151d94f1e0715",
+        "operator_sha256": "4dde78dbf72fa30cd11efa2a93eef9e6f1b497d3bb9b818fb891bbc5ef3116f1",
+        "datasets": "4.7.0",
+        "python": "3.12.14",
+        "platform": "Windows",
+        "numpy": "2.2.6",
+        "torch": "2.8.0+cpu",
+        "processor": "Intel64 Family 6 Model 183 Stepping 1, GenuineIntel"
+      },
+      "input_sha256": {
+        "paws": "ae342ff12bb84b84b95f468abf5db6cb7c7bd578271299fe9c99be75b8132f4d",
+        "qqp": "efd86a539c412d74874ee451573d7bd142f56c47fe36de033b9f367d8bb0fa71",
+        "variants": "885c279bfa9cde767ea23f79fd462d566fa0dbf6af9f2dcf30c75aa94f3d4041",
+        "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+        "math_reference": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+        "profile": "b708ebe9c6be51029947b3afc5b7545c26f89e02056dcc7e339103fdf132716e"
+      },
+      "code_sha256": {
+        "mixed_route_benchmark.py": "ea977f864fb1f3d4ea8b26906a84ed15adb94ec56aa1f092921ddeff07776194",
+        "routing_profile.py": "1c4f33dd2ee58935e06a587a11137d75ac95611b3874307dbc1971c5dbc62f99",
+        "candidate_screen.py": "15b643a94a20e3e05d7c3cb81b867429e53941dabc8d480784314c34906d4e44",
+        "review_pipeline.py": "187d6401ec9eda5d0a02a07a6e7f2546017efea5da2c15917f1ba9a06a641288",
+        "review_replay.py": "d47b9719ebc1bda82f2a831655721b2cc11c9f7d166aa39a5de2bafa99a58e45",
+        "rerank_overlap.py": "5f69f613613a92280768d60c338d7acb61aa1b6d5ab0c34e77339aa7dfab9834",
+        "paired_screen_benchmark.py": "dc357e4bbe33416d7f6e1fe75fb2f8a34a4f2b85100c78d3358289e05110e17d",
+        "audit_gsm8k.py": "ee20f07bcffbfa72d38496fe2f66465a0ede0731a4d469f13e1b01aadba102ed",
+        "calibrate_overlap.py": "bfc39b510a8a7f3cc3c02bd85ffdc7b450ae43c8bcd26e8195e411eea3df89cd",
+        "synthetic_overlap.py": "567a18c8ee54a71fb8b02533bd27705d805bb78ee24c923dff524a757280fefd",
+        "pooled_scoring.py": "7259e75ef2b161a228a00d96913f8741a7621b4f36af8d11bae94a157c9e2417"
+      },
+      "model_preparation_seconds": 9.523139899945818,
+      "warm_index": true,
+      "min_tokens_for_bounds": {
+        "1": 32,
+        "2": 48,
+        "3": 48
+      },
+      "scoring_modes": {
+        "inline": {
+          "median_rows_per_second_with_replay": 2899.3196522767958,
+          "median_seconds": {
+            "load_inputs": 0.6310423000250012,
+            "datajuicer": 6.941607999964617,
+            "candidate_preparation": 3.4135025999275967,
+            "routing_and_ranking": 0.9321966000134125,
+            "queue_export": 0.0851558999856934,
+            "label_replay": 0.07553989998996258,
+            "end_to_end": 12.13698530010879
+          },
+          "trials": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "04e36d9d2c9c6e6e9eaf119376111fc032598e5f4027176cc5ef83b2d9d1175e",
+              "datajuicer_scores_sha256": "bb8507755d065832fa2eedb22838f305f6a54e2b5f386e566591b17326902960",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 3061.0689563534256,
+              "seconds": {
+                "load_inputs": 0.614194400026463,
+                "datajuicer": 6.406116400030442,
+                "candidate_preparation": 3.296241099946201,
+                "routing_and_ranking": 1.0184097000164911,
+                "queue_export": 0.0851558999856934,
+                "label_replay": 0.07553989998996258,
+                "end_to_end": 11.495657399995252
+              }
+            },
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "04e36d9d2c9c6e6e9eaf119376111fc032598e5f4027176cc5ef83b2d9d1175e",
+              "datajuicer_scores_sha256": "bb8507755d065832fa2eedb22838f305f6a54e2b5f386e566591b17326902960",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2893.9027043273163,
+              "seconds": {
+                "load_inputs": 0.6310423000250012,
+                "datajuicer": 7.016682400018908,
+                "candidate_preparation": 3.4135025999275967,
+                "routing_and_ranking": 0.9321966000134125,
+                "queue_export": 0.08844670001417398,
+                "label_replay": 0.0778332999907434,
+                "end_to_end": 12.159703899989836
+              }
+            },
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "04e36d9d2c9c6e6e9eaf119376111fc032598e5f4027176cc5ef83b2d9d1175e",
+              "datajuicer_scores_sha256": "bb8507755d065832fa2eedb22838f305f6a54e2b5f386e566591b17326902960",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2899.3196522767958,
+              "seconds": {
+                "load_inputs": 0.6380699001019821,
+                "datajuicer": 6.941607999964617,
+                "candidate_preparation": 3.501728200004436,
+                "routing_and_ranking": 0.8984420000342652,
+                "queue_export": 0.08439979993272573,
+                "label_replay": 0.07273740007076412,
+                "end_to_end": 12.13698530010879
+              }
+            }
+          ]
+        },
+        "fresh_processes": {
+          "median_rows_per_second_with_replay": 2489.285528353004,
+          "median_seconds": {
+            "load_inputs": 0.6242926999693736,
+            "datajuicer": 9.124168899958022,
+            "candidate_preparation": 3.3262654000427574,
+            "routing_and_ranking": 0.9157375000650063,
+            "queue_export": 0.08631769998464733,
+            "label_replay": 0.07310369994957,
+            "end_to_end": 14.136184700066224
+          },
+          "trials": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "04e36d9d2c9c6e6e9eaf119376111fc032598e5f4027176cc5ef83b2d9d1175e",
+              "datajuicer_scores_sha256": "bb8507755d065832fa2eedb22838f305f6a54e2b5f386e566591b17326902960",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2489.285528353004,
+              "seconds": {
+                "load_inputs": 0.6303749000653625,
+                "datajuicer": 9.124168899958022,
+                "candidate_preparation": 3.3197593999793753,
+                "routing_and_ranking": 0.9021824999945238,
+                "queue_export": 0.08753120002802461,
+                "label_replay": 0.07216780004091561,
+                "end_to_end": 14.136184700066224
+              }
+            },
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "04e36d9d2c9c6e6e9eaf119376111fc032598e5f4027176cc5ef83b2d9d1175e",
+              "datajuicer_scores_sha256": "bb8507755d065832fa2eedb22838f305f6a54e2b5f386e566591b17326902960",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2651.4229300529014,
+              "seconds": {
+                "load_inputs": 0.622984700021334,
+                "datajuicer": 8.140864999964833,
+                "candidate_preparation": 3.3262654000427574,
+                "routing_and_ranking": 1.0196047000354156,
+                "queue_export": 0.08631769998464733,
+                "label_replay": 0.07570409995969385,
+                "end_to_end": 13.271741600008681
+              }
+            },
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "04e36d9d2c9c6e6e9eaf119376111fc032598e5f4027176cc5ef83b2d9d1175e",
+              "datajuicer_scores_sha256": "bb8507755d065832fa2eedb22838f305f6a54e2b5f386e566591b17326902960",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 2294.470456614489,
+              "seconds": {
+                "load_inputs": 0.6242926999693736,
+                "datajuicer": 10.276757000014186,
+                "candidate_preparation": 3.3618037999840453,
+                "routing_and_ranking": 0.9157375000650063,
+                "queue_export": 0.08474159997422248,
+                "label_replay": 0.07310369994957,
+                "end_to_end": 15.336436299956404
+              }
+            }
+          ]
+        },
+        "reused_processes": {
+          "median_rows_per_second_with_replay": 4743.248251187865,
+          "median_seconds": {
+            "load_inputs": 0.6409892999799922,
+            "datajuicer": 2.3532281999941915,
+            "candidate_preparation": 3.295306099927984,
+            "routing_and_ranking": 1.0041387000819668,
+            "queue_export": 0.08640320005360991,
+            "label_replay": 0.0745680999243632,
+            "end_to_end": 7.4187556999968365
+          },
+          "trials": [
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "04e36d9d2c9c6e6e9eaf119376111fc032598e5f4027176cc5ef83b2d9d1175e",
+              "datajuicer_scores_sha256": "bb8507755d065832fa2eedb22838f305f6a54e2b5f386e566591b17326902960",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 4697.532203647417,
+              "seconds": {
+                "load_inputs": 0.6409892999799922,
+                "datajuicer": 2.364211600041017,
+                "candidate_preparation": 3.295306099927984,
+                "routing_and_ranking": 1.0041387000819668,
+                "queue_export": 0.08247199992183596,
+                "label_replay": 0.10383680008817464,
+                "end_to_end": 7.490954500040971
+              }
+            },
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "04e36d9d2c9c6e6e9eaf119376111fc032598e5f4027176cc5ef83b2d9d1175e",
+              "datajuicer_scores_sha256": "bb8507755d065832fa2eedb22838f305f6a54e2b5f386e566591b17326902960",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 4770.424231987231,
+              "seconds": {
+                "load_inputs": 0.6190415999153629,
+                "datajuicer": 2.2777808000100777,
+                "candidate_preparation": 3.2954300000565127,
+                "routing_and_ranking": 1.0219512999756262,
+                "queue_export": 0.0882776000071317,
+                "label_replay": 0.0740114999935031,
+                "end_to_end": 7.376492799958214
+              }
+            },
+            {
+              "rows": 35189,
+              "references": 29204,
+              "candidate_pairs": 41567,
+              "review_rows": 319,
+              "input_rows_by_cohort": {
+                "gsm-plus": 3189,
+                "qqp": 24000,
+                "paws": 8000
+              },
+              "review_rows_by_cohort": {
+                "gsm-plus": 23,
+                "paws": 277,
+                "qqp": 19
+              },
+              "bound_rows_by_cohort": {
+                "paws": 407,
+                "qqp": 1013,
+                "gsm-plus": 2475
+              },
+              "direct_rows": 31294,
+              "bound_rows": 3895,
+              "exactly_scored_rows": 32382,
+              "exactly_scored_pairs": 35194,
+              "queue_identity_sha256": "b97cf7ee1cc7a4b7a36cd5bfc3aeecd73db638de454c1a06f3c4b1c9103269f7",
+              "queue_artifact_sha256": "04e36d9d2c9c6e6e9eaf119376111fc032598e5f4027176cc5ef83b2d9d1175e",
+              "datajuicer_scores_sha256": "bb8507755d065832fa2eedb22838f305f6a54e2b5f386e566591b17326902960",
+              "gold_sha256": "021d9c52ad203c24a6e4e1959515901b62aa8da3594c285398f74bb3ed610867",
+              "quality": {
+                "rows": 35189,
+                "tp": 83,
+                "fp": 236,
+                "fn": 13645,
+                "tn": 21225,
+                "precision": 0.2601880877742947,
+                "recall": 0.006046037296037296,
+                "false_positive_rate": 0.010996691673267788,
+                "false_positive_kinds": {
+                  "paws": 212,
+                  "qqp": 9,
+                  "adding operation": 11,
+                  "reversing operation": 4
+                }
+              },
+              "replay": {
+                "unsure": 0,
+                "decided": 319,
+                "end_to_end_confirmed_recall": 0.006046037296037296
+              },
+              "rows_per_second_with_replay": 4743.248251187865,
+              "seconds": {
+                "load_inputs": 0.6435587001033127,
+                "datajuicer": 2.3532281999941915,
+                "candidate_preparation": 3.269313099910505,
+                "routing_and_ranking": 0.991684400010854,
+                "queue_export": 0.08640320005360991,
+                "label_replay": 0.0745680999243632,
+                "end_to_end": 7.4187556999968365
+              }
+            }
+          ]
+        }
+      },
+      "pool": {
+        "active_workers_reused": 4,
+        "jobs": 3,
+        "startup_seconds": 2.40953800000716,
+        "shutdown_seconds": 0.528791300021112,
+        "first_job_rows_per_second_including_lifecycle": 3374.0571907503727,
+        "session_rows_per_second_including_lifecycle": 4185.092462542837
+      }
+    }
+  ]
+}

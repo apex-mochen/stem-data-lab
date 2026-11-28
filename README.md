@@ -319,6 +319,29 @@ Before the change, the stats-only map launched its own four workers and manager.
 
 On this Windows host, the inline scorer retained the highest throughput after fusion at both suite counts. At 16 suites the end-to-end throughput gap fell from 26.5% to 9.3%, measured relative to one worker. The four-suite one-worker throughput samples overlap between implementations. The 24 timing runs matched the prior benchmark's input and per-suite score digests, the ordered 319-row queues and reference suggestions, and the queue bytes within each suite partition. Label replay yielded 83 true positives, 236 false positives, 1.10% false positive rate, and 0.60% recall. The [worker startup report](results/multisuite-worker-startup.json) contains the four diagnostic profiles and all end-to-end trials.
 
+## Reuse scoring workers across review jobs
+
+The benchmark uses the same 35,189 mixed rows, 29,204 reference entries, and 319 review slots as the startup study. All three modes use the same [Data-Juicer revision](https://github.com/apex-mochen/data-juicer/commit/93eb3621e633521ddb7def1e22d151d94f1e0715), warmed reference cache, formatted Parquet input, and adaptive reranker. The fresh four-worker mode uses the standard Data-Juicer map. The persistent mode opens four scoring processes for the fixed reference catalog, loads a scorer once in each process, and sends each job as four contiguous Arrow ranges. Each task receives file locations and row offsets. The parent reconstructs the suite score records and queue in input order.
+
+Each suite count uses three rounds with rotated mode order. The harness checks that the same four process IDs score every persistent job. It measures startup and shutdown separately and adds both to the first-job and three-job throughput calculations. Per-job time includes loading inputs, the Parquet and Arrow work, scoring, ranking, queue export, and label replay. Reference cache priming and model fitting precede every comparison.
+
+```bash
+python mixed_route_benchmark.py --paws runs/pair-benchmark-input/paws-test.parquet --qqp runs/pair-benchmark-input/qqp-validation.parquet --variants runs/gsm-plus/test.jsonl --math-reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --profile results/adaptive-route-profile.json --output runs/scoring-pool-suites-16 --paws-rows 8000 --qqp-rows 24000 --suite-count 16 --workers 4 --review-count 319 --repeats 3 --compare-worker-pool
+```
+
+Use the same command with `--suite-count 4` and a fresh output directory for the four-suite run. The persistent adapter belongs to the local review pipeline and uses the upstream operator's batch scoring and cached indexes.
+
+| Suites | Inline, one worker | Fresh four-worker map | Reused four-worker pool | Reused pool, three jobs with lifecycle |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 | 3,384.3 rows/s | 2,958.6 rows/s | 4,982.1 rows/s | 4,367.8 rows/s |
+| 16 | 2,899.3 rows/s | 2,489.3 rows/s | 4,743.2 rows/s | 4,185.1 rows/s |
+
+The inline, fresh-map, and warm-pool columns report per-job medians. The last column divides the total number of rows in three jobs by their combined end-to-end time plus measured startup and shutdown. The warm persistent path combines pool reuse with compact Arrow transport. Its throughput exceeds inline scoring by 47.2% with four suites and 63.6% with 16. At 16 suites, median Data-Juicer stage time was 6.942 seconds inline, 9.124 seconds with the fresh map, and 2.353 seconds with the persistent pool.
+
+Pool startup and shutdown took 2.347 and 0.495 seconds at four suites, and 2.410 and 0.529 seconds at 16. Charging both to the first measured persistent job gives 3,494.3 and 3,374.1 rows/s, respectively. The four-suite first-job estimate lies within the observed inline throughput range.
+
+All 18 runs matched the preceding benchmark's per-row suite counts and ratios and its 319 review rows and ordered reference suggestions. The queue files matched byte for byte within each fixed suite partition. Label replay yielded 83 true positives, 236 false positives, 1.10% false positive rate, and 0.60% recall. The [pool reuse report](results/multisuite-pooled-scoring.json) contains all timings, lifecycle measurements, and output digests.
+
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).

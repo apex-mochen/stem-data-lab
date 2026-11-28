@@ -70,15 +70,18 @@ def load_batch(args):
     return docs, reference, gold, math_docs, math_reference, paired
 
 
-def run_once(args, shared, policy, output, cache):
+def run_once(args, shared, policy, output, cache, *, scorer=None):
     model, op, thresholds, provenance = shared
     output.mkdir()
     start = time.perf_counter()
     docs, reference, gold, math_docs, math_reference, paired = load_batch(args)
     loaded = time.perf_counter()
-    overlap = score_datajuicer(
-        docs, reference, op, cache, suite_count=args.suite_count, workers=args.workers
-    )
+    if scorer is None:
+        overlap = score_datajuicer(
+            docs, reference, op, cache, suite_count=args.suite_count, workers=args.workers
+        )
+    else:
+        overlap = scorer(docs, reference)
     scored = time.perf_counter()
     pending = shortlists(math_docs, math_reference, with_limits=False)
     for source_docs, catalog, nominations, offset in paired:
@@ -174,6 +177,96 @@ def run_once(args, shared, policy, output, cache):
     }
 
 
+def summarize_runs(runs):
+    return {
+        name: {
+            "median_rows_per_second_with_replay": statistics.median(
+                run["rows_per_second_with_replay"] for run in trials
+            ),
+            "median_seconds": {
+                stage: statistics.median(run["seconds"][stage] for run in trials)
+                for stage in trials[0]["seconds"]
+            },
+            "trials": trials,
+        }
+        for name, trials in runs.items()
+    }
+
+
+def compare_worker_pool(args, shared, reference, cache):
+    from pooled_scoring import scoring_pool
+
+    modes = ("inline", "fresh_processes", "reused_processes")
+    runs = {mode: [] for mode in modes}
+    identity_fields = (
+        "datajuicer_scores_sha256",
+        "queue_identity_sha256",
+        "queue_artifact_sha256",
+        "gold_sha256",
+        "review_rows",
+        "quality",
+        "replay",
+    )
+    expected = None
+    worker_pids = None
+    model, op, thresholds, provenance = shared
+    with scoring_pool(reference, args.suite_count, cache, args.workers) as pool:
+        for trial in range(args.repeats):
+            offset = trial % len(modes)
+            for mode in modes[offset:] + modes[:offset]:
+                workers = 1 if mode == "inline" else args.workers
+                options = argparse.Namespace(**{**vars(args), "workers": workers})
+                case = (
+                    model,
+                    op,
+                    thresholds,
+                    {**provenance, "workers": workers, "scoring_mode": mode},
+                )
+                result = run_once(
+                    options,
+                    case,
+                    "adaptive",
+                    args.output / f"{mode}-{trial + 1}",
+                    cache,
+                    scorer=pool if mode == "reused_processes" else None,
+                )
+                identity = {key: result[key] for key in identity_fields}
+                if expected is None:
+                    expected = identity
+                if identity != expected or result["review_rows"] != args.review_count:
+                    raise ValueError(f"{mode} changed the scoring results or review queue")
+                if mode == "reused_processes":
+                    if len(pool.last_workers) != args.workers:
+                        raise RuntimeError("not all persistent scoring workers participated")
+                    if worker_pids is not None and pool.last_workers != worker_pids:
+                        raise RuntimeError("the persistent scoring workers changed between jobs")
+                    worker_pids = pool.last_workers
+                runs[mode].append(result)
+                print(
+                    f"{mode} trial {trial + 1}: {result['rows_per_second_with_replay']:.1f} rows/s "
+                    f"({result['seconds']['datajuicer']:.3f}s scoring)",
+                    flush=True,
+                )
+
+    lifetime = pool.startup_seconds + pool.shutdown_seconds
+    pooled_runs = runs["reused_processes"]
+    pooled_rows = pooled_runs[0]["rows"]
+    return {
+        "scoring_modes": summarize_runs(runs),
+        "pool": {
+            "active_workers_reused": len(worker_pids),
+            "jobs": len(pooled_runs),
+            "startup_seconds": pool.startup_seconds,
+            "shutdown_seconds": pool.shutdown_seconds,
+            "first_job_rows_per_second_including_lifecycle": pooled_rows
+            / (lifetime + pooled_runs[0]["seconds"]["end_to_end"]),
+            "session_rows_per_second_including_lifecycle": pooled_rows
+            * len(pooled_runs)
+            / (lifetime + sum(run["seconds"]["end_to_end"] for run in pooled_runs)),
+        },
+    }
+
+
 def benchmark(args):
     op, runtime = load_datajuicer()
     runtime.update(numpy=np.__version__, torch=torch.__version__, processor=platform.processor())
@@ -224,9 +317,21 @@ def benchmark(args):
     if not 0 < args.review_count <= len(docs):
         raise ValueError("review count must fit the mixed batch")
     score_datajuicer(docs[:1], reference, op, cache, suite_count=args.suite_count)
+    shared = (network, mean, scale), op, thresholds, provenance
+    if args.compare_worker_pool:
+        provenance["code_sha256"]["pooled_scoring.py"] = sha256(
+            Path(__file__).with_name("pooled_scoring.py")
+        )
+        return {
+            **provenance,
+            "model_preparation_seconds": model_seconds,
+            "warm_index": True,
+            "min_tokens_for_bounds": thresholds,
+            **compare_worker_pool(args, shared, reference, cache),
+        }
+
     policies = (args.policy,) if args.policy is not None else POLICIES
     runs = {policy: [] for policy in policies}
-    shared = (network, mean, scale), op, thresholds, provenance
     baseline = None
     for trial in range(args.repeats):
         offset = trial % len(policies)
@@ -257,19 +362,7 @@ def benchmark(args):
         "model_preparation_seconds": model_seconds,
         "warm_index": True,
         "min_tokens_for_bounds": thresholds,
-        "policies": {
-            name: {
-                "median_rows_per_second_with_replay": statistics.median(
-                    run["rows_per_second_with_replay"] for run in trials
-                ),
-                "median_seconds": {
-                    stage: statistics.median(run["seconds"][stage] for run in trials)
-                    for stage in trials[0]["seconds"]
-                },
-                "trials": trials,
-            }
-            for name, trials in runs.items()
-        },
+        "policies": summarize_runs(runs),
     }
 
 
@@ -292,6 +385,11 @@ if __name__ == "__main__":
     parser.add_argument("--qqp-rows", type=int, default=PAIR_ROWS)
     parser.add_argument("--suite-count", type=int, default=REFERENCE_SUITES)
     parser.add_argument("--workers", type=int, default=1)
+    parser.add_argument(
+        "--compare-worker-pool",
+        action="store_true",
+        help="compare inline, fresh processes, and a persistent scoring pool with adaptive ranking",
+    )
     args = parser.parse_args()
     if (
         min(
@@ -307,5 +405,9 @@ if __name__ == "__main__":
         parser.error("counts must be positive")
     if args.output.exists():
         parser.error("choose a new output directory")
+    if args.compare_worker_pool and (
+        args.workers < 2 or (args.policy is not None and args.policy != "adaptive")
+    ):
+        parser.error("pool comparison requires at least two workers and adaptive ranking")
     report = benchmark(args)
     write_json(args.output / "report.json", report)

@@ -108,37 +108,45 @@ def load_datajuicer():
     }
 
 
-def score_datajuicer(
-    docs, reference, op_class, cache_dir, *, suite_count=REFERENCE_SUITES, workers=1
-):
+def write_reference_suites(reference, root, suite_count):
+    if not 0 < suite_count <= len(reference):
+        raise ValueError("suite count must fit the reference corpus")
+    suites = {}
+    for stripe in range(suite_count):
+        name = f"reference_{stripe}"
+        path = root / f"{name}.jsonl"
+        write_jsonl(path, ({"text": question} for question in reference[stripe::suite_count]))
+        suites[name] = str(path)
+    return suites
+
+
+def load_scoring_input(docs, root):
     import pyarrow as pa
     import pyarrow.parquet as pq
     from data_juicer.format.formatter import LocalFormatter
-    from data_juicer.utils.constant import Fields
     from datasets import disable_caching, disable_progress_bars
 
     disable_caching()
     disable_progress_bars()
+    parquet = root / "input.parquet"
+    pq.write_table(
+        pa.Table.from_pylist([{"row_id": row["row_id"], "text": row["text"]} for row in docs]),
+        parquet,
+    )
+    return LocalFormatter(
+        str(parquet), type="parquet", text_keys=["text"], cache_dir=str(root / "parquet-cache")
+    ).load_dataset(num_proc=1)
+
+
+def score_datajuicer(
+    docs, reference, op_class, cache_dir, *, suite_count=REFERENCE_SUITES, workers=1
+):
+    from data_juicer.utils.constant import Fields
+
     with tempfile.TemporaryDirectory(prefix="contamination-review-") as directory:
         root = Path(directory)
-        suites = {}
-        if not 0 < suite_count <= len(reference):
-            raise ValueError("suite count must fit the reference corpus")
-        for stripe in range(suite_count):
-            name = f"reference_{stripe}"
-            path = root / f"{name}.jsonl"
-            write_jsonl(
-                path, ({"text": question} for question in reference[stripe::suite_count])
-            )
-            suites[name] = str(path)
-        parquet = root / "input.parquet"
-        pq.write_table(
-            pa.Table.from_pylist([{"row_id": row["row_id"], "text": row["text"]} for row in docs]),
-            parquet,
-        )
-        dataset = LocalFormatter(
-            str(parquet), type="parquet", text_keys=["text"], cache_dir=str(root / "parquet-cache")
-        ).load_dataset(num_proc=1)
+        suites = write_reference_suites(reference, root, suite_count)
+        dataset = load_scoring_input(docs, root)
         operator = op_class(
             benchmark_suites=suites,
             index_cache_dir=str(cache_dir) if cache_dir is not None else None,
