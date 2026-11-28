@@ -89,20 +89,20 @@ def score_bounds(features, slopes, limits, model):
     return np.nextafter(probabilities, np.float32(1.0))
 
 
-def shortlists(docs, reference):
+def shortlists(docs, reference, *, with_limits=True):
     index = CandidateIndex(reference)
     ref_tokens = [tokenize(text) for text in reference]
     ref_goals = [goal_tokens(text) for text in reference]
-    ref_counts = [Counter(tokens) for tokens in ref_tokens]
+    ref_counts = [Counter(tokens) for tokens in ref_tokens] if with_limits else None
     pending = []
     for row in docs:
         query = tokenize(row["text"])
         goal = goal_tokens(row["text"])
-        query_counts = Counter(query)
+        query_counts = Counter(query) if with_limits else None
         for ref_id, weight in index.shortlist(query):
             ref = ref_tokens[ref_id]
             features = pair_features(query, ref, goal, ref_goals[ref_id], weight, retained=0)
-            upper_count = (query_counts & ref_counts[ref_id]).total()
+            upper_count = (query_counts & ref_counts[ref_id]).total() if with_limits else None
             pending.append((row["row_id"], ref_id, query, ref, features, upper_count))
     return pending
 
@@ -115,11 +115,16 @@ def screened_matches(docs, reference, model, budget):
 
 def nominated_matches(docs, reference, reference_by_row, model, budget=None):
     """Score one designated reference per query using the existing pair features."""
+    pending = nominated_pairs(docs, reference, reference_by_row, with_limits=budget is not None)
+    return rank_prepared([row["row_id"] for row in docs], pending, model, budget)
+
+
+def nominated_pairs(docs, reference, reference_by_row, *, with_limits=False):
     terms = WeightedTermIndex(reference)
     ref_tokens = [tokenize(text) for text in reference]
     ref_goals = [goal_tokens(text) for text in reference]
     ref_features = [term_features(tokens) for tokens in ref_tokens]
-    ref_counts = [Counter(tokens) for tokens in ref_tokens] if budget is not None else None
+    ref_counts = [Counter(tokens) for tokens in ref_tokens] if with_limits else None
     pending = []
     for row in docs:
         row_id = row["row_id"]
@@ -131,64 +136,107 @@ def nominated_matches(docs, reference, reference_by_row, model, budget=None):
         common = sorted(term_features(query) & ref_features[ref_id])
         coverage = min(1.0, sum(terms.weights[term] for term in common) / terms.totals[ref_id])
         features = pair_features(
-            query, ref, goal_tokens(row["text"]), ref_goals[ref_id], coverage, retained=0
+            query,
+            ref,
+            goal_tokens(row["text"]),
+            ref_goals[ref_id],
+            coverage,
+            retained=0,
         )
-        upper_count = (Counter(query) & ref_counts[ref_id]).total() if ref_counts is not None else 0
+        upper_count = (Counter(query) & ref_counts[ref_id]).total() if with_limits else None
         pending.append((row_id, ref_id, query, ref, features, upper_count))
-    return rank_prepared([row["row_id"] for row in docs], pending, model, budget)
+    return pending
 
 
-def rank_prepared(row_ids, pending, model, budget):
+def candidate_shapes(pending):
+    shapes = {}
+    for row_id, _, query, ref, _, _ in pending:
+        count, length = shapes.get(row_id, (0, 0))
+        shapes[row_id] = count + 1, max(length, len(query), len(ref))
+    return shapes
+
+
+def select_screened_rows(pending, thresholds):
+    return {
+        row_id
+        for row_id, (count, length) in candidate_shapes(pending).items()
+        if (threshold := thresholds.get(str(count))) is not None and length >= threshold
+    }
+
+
+def exact_batch(batch, by_row, model):
+    examples = []
+    for row_id in batch:
+        candidates = []
+        for _, ref_id, query, ref, features, _ in by_row[row_id]:
+            retained = sum(
+                block.size
+                for block in SequenceMatcher(None, ref, query, autojunk=False).get_matching_blocks()
+            )
+            exact_features = (
+                features[0],
+                *alignment_features(len(query), len(ref), retained),
+                *features[4:],
+            )
+            candidates.append((ref_id, exact_features))
+        examples.append((row_id, False, "", 0.0, candidates))
+    return rank_candidate_pairs(examples, *model)
+
+
+def rank_prepared(row_ids, pending, model, budget, *, screened_rows=None):
+    """Score the direct rows first so their results seed the same global cutoff."""
     bounds = dict.fromkeys(row_ids, 0.0)
     by_row = {row_id: [] for row_id in row_ids}
     for pair in pending:
         by_row[pair[0]].append(pair)
-    if budget is not None:
-        for start in range(0, len(pending), BOUND_BATCH):
-            batch = pending[start : start + BOUND_BATCH]
-            features = np.array([pair[4] for pair in batch], dtype=np.float64)
-            slopes = np.stack(
-                [alignment_slopes(len(query), len(ref)) for _, _, query, ref, _, _ in batch]
-            )
-            limits = np.array([pair[5] for pair in batch], dtype=np.float64)
-            for pair, upper in zip(
-                batch, score_bounds(features, slopes, limits, model), strict=True
-            ):
-                row_id = pair[0]
-                bounds[row_id] = max(bounds[row_id], float(upper))
-
-    ordered = (
-        sorted(row_ids, key=lambda row_id: (-bounds[row_id], row_id))
-        if budget is not None
-        else row_ids
-    )
-    best_scores = []
     exact = {}
+    direct = (
+        row_ids
+        if budget is None
+        else [
+            row_id
+            for row_id in row_ids
+            if screened_rows is not None and row_id not in screened_rows
+        ]
+    )
+    for start in range(0, len(direct), SCORE_BATCH):
+        batch = direct[start : start + SCORE_BATCH]
+        exact.update(zip(batch, exact_batch(batch, by_row, model), strict=True))
+    if budget is None:
+        return exact
+
+    best_scores = heapq.nlargest(
+        budget, (matches[0][1] if matches else 0.0 for matches in exact.values())
+    )
+    heapq.heapify(best_scores)
+    remaining = [row_id for row_id in row_ids if row_id not in exact]
+    screened_pairs = (
+        pending if screened_rows is None else [pair for pair in pending if pair[0] in screened_rows]
+    )
+    for start in range(0, len(screened_pairs), BOUND_BATCH):
+        batch = screened_pairs[start : start + BOUND_BATCH]
+        features = np.array([pair[4] for pair in batch], dtype=np.float64)
+        slopes = np.stack(
+            [alignment_slopes(len(query), len(ref)) for _, _, query, ref, _, _ in batch]
+        )
+        limits = np.array(
+            [
+                upper if upper is not None else (Counter(query) & Counter(ref)).total()
+                for _, _, query, ref, _, upper in batch
+            ],
+            dtype=np.float64,
+        )
+        for pair, upper in zip(batch, score_bounds(features, slopes, limits, model), strict=True):
+            row_id = pair[0]
+            bounds[row_id] = max(bounds[row_id], float(upper))
+
+    ordered = sorted(remaining, key=lambda row_id: (-bounds[row_id], row_id))
     for start in range(0, len(ordered), SCORE_BATCH):
         batch = ordered[start : start + SCORE_BATCH]
-        if budget is not None and len(best_scores) == budget and bounds[batch[0]] < best_scores[0]:
+        if len(best_scores) == budget and bounds[batch[0]] < best_scores[0]:
             break
-        examples = []
-        for row_id in batch:
-            candidates = []
-            for _, ref_id, query, ref, features, _ in by_row[row_id]:
-                retained = sum(
-                    block.size
-                    for block in SequenceMatcher(
-                        None, ref, query, autojunk=False
-                    ).get_matching_blocks()
-                )
-                exact_features = (
-                    features[0],
-                    *alignment_features(len(query), len(ref), retained),
-                    *features[4:],
-                )
-                candidates.append((ref_id, exact_features))
-            examples.append((row_id, False, "", 0.0, candidates))
-        for row_id, matches in zip(batch, rank_candidate_pairs(examples, *model), strict=True):
+        for row_id, matches in zip(batch, exact_batch(batch, by_row, model), strict=True):
             exact[row_id] = matches
-            if budget is None:
-                continue
             score = matches[0][1] if matches else 0.0
             if score > bounds[row_id]:
                 raise ValueError("candidate score exceeded its pruning bound")

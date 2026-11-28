@@ -214,6 +214,36 @@ Both policies produced the same ordered 319 pairs in every run. False positive r
 
 Screening skipped 9.6% of PAWS-Wiki alignments and 63.1% of QQP alignments. Median end-to-end throughput was 1.3% and 2.5% lower, respectively. The median query contains 22 tokens for PAWS-Wiki and 11 for QQP, with one supplied reference per query. The bound computation and the remaining alignments together took longer than direct pair ranking in both cases. The separate math workflow uses a native shortlist index and up to three references per query, so its speedup covers a different execution path. The [paired-scale report](results/candidate-screening-scale.json) contains the six timing samples per cohort, the full confusion matrices, and the queue identity hashes.
 
+## Adaptive routing on a mixed review queue
+
+The router uses the number of retrieved references and the longest tokenized sequence among the query and its references. Rows below the calibrated cutover go directly to exact alignment. Their exact scores seed the heap for the global 319th-place cutoff. The remaining rows get conservative score bounds and are skipped only when their best possible score falls strictly below that cutoff. Both routes compete for the same review slots.
+
+The [calibration profile](results/adaptive-route-profile.json) covers eight lengths from 8 to 128 tokens and one to three references. Each cell uses 1,536 reproducibly perturbed sequences built from GSM8K training text, the same 319-slot budget, and three ranking-only timing samples per policy. A cutover is the shortest observed length where median bound-based ranking time is at least 5% lower at that length and all longer tested lengths. These CPU cutovers depend on the scorer and the number and score distribution of queries competing for a slot.
+
+| Retrieved references | Cutover | Previous probe, full / bounds | Cutover probe, full / bounds |
+| ---: | ---: | ---: | ---: |
+| 1 | 32 tokens | 24 tokens, 38.3 / 37.3 ms | 51.8 / 42.4 ms |
+| 2 | 48 tokens | 32 tokens, 101.0 / 98.9 ms | 156.0 / 123.8 ms |
+| 3 | 48 tokens | 32 tokens, 158.1 / 164.5 ms | 234.3 / 203.6 ms |
+
+The mixed evaluation uses all 3,189 held-out GSM-Plus queries and 4,096 rows each from PAWS-Wiki test and GLUE QQP validation, selected by the SHA-256 of the source row ID. PAWS-Wiki and QQP each supply one pre-retrieved reference per row. GSM-Plus retrieves up to three from the GSM8K test reference catalog. All policies score the same 11,381 rows with the same four-suite Data-Juicer integration and warmed reference index. The comparison rotates policy order across three runs and measures from reading inputs through queue export and automated label replay. Model fitting and index warm-up happen before timing.
+
+Each run checks the ordered review row IDs, ordered reference suggestions, Data-Juicer scores, and label-replay metrics against full reranking. False positive rate uses all 6,713 negatives and recall uses all 4,668 positives. The single global queue allocates 264 rows to PAWS-Wiki, 19 to QQP, and 36 to GSM-Plus. This allocation reflects a math-trained scorer applied to cohorts with different annotation definitions and score distributions.
+
+| Policy | Queries routed to bounds | Exact query–reference alignments | Routing and ranking | End-to-end rows/s | False positive rate | Recall |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Full reranking | 0 | 17,759 | 0.605 s | 816.3 | 3.46% | 1.86% |
+| Fixed score bounds | 11,381 | 8,124 | 0.500 s | 813.6 | 3.46% | 1.86% |
+| Adaptive routing | 2,873 | 12,576 | 0.469 s | 815.3 | 3.46% | 1.86% |
+
+All nine runs returned the same ordered 319 rows and reference suggestions, with 87 true positives and 232 false positives. Adaptive routing reduced median routing and ranking time by 22.4% versus full reranking. Data-Juicer scoring took about 11.1 of 14 seconds, and the differences between median end-to-end throughputs were within the observed run-to-run variation. The [mixed benchmark report](results/adaptive-route-mixed.json) records all nine runs, per-stage timings, and artifact hashes from a Windows CPU host with an Intel Core i9-14900HX.
+
+```bash
+python routing_profile.py --train runs/gsm8k/train.jsonl --math-reference runs/gsm8k/test.jsonl --output runs/adaptive-route-profile.json --review-count 319
+python mixed_route_benchmark.py --paws runs/pair-benchmark-input/paws-test.parquet --qqp runs/pair-benchmark-input/qqp-validation.parquet --variants runs/gsm-plus/test.jsonl --math-reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --profile results/adaptive-route-profile.json --output runs/adaptive-route-mixed --review-count 319 --repeats 3
+python review_pipeline.py run --variants runs/gsm-plus/test.jsonl --reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --routing-profile results/adaptive-route-profile.json --output runs/adaptive-review --review-count 319
+```
+
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).

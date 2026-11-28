@@ -12,7 +12,12 @@ import time
 from pathlib import Path
 
 from audit_gsm8k import read_questions
-from candidate_screen import screened_matches
+from candidate_screen import (
+    rank_prepared,
+    screened_matches,
+    select_screened_rows,
+    shortlists,
+)
 from rerank_overlap import (
     build_examples,
     evaluation_queries,
@@ -30,6 +35,25 @@ REFERENCE_SUITES = 4
 
 def write_json(path, data):
     path.write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+
+
+def load_routing_profile(path, review_count, train_digest):
+    profile = json.loads(path.read_text(encoding="utf-8"))
+    if profile.get("schema") != 1 or profile.get("review_count") != review_count:
+        raise ValueError("routing profile schema or review count does not match the run")
+    if profile.get("train_sha256") != train_digest:
+        raise ValueError("routing profile was calibrated with a different training split")
+    thresholds = profile.get("min_tokens_for_bounds")
+    if (
+        not isinstance(thresholds, dict)
+        or set(thresholds) != {"1", "2", "3"}
+        or any(
+            value is not None and (type(value) is not int or value < 1)
+            for value in thresholds.values()
+        )
+    ):
+        raise ValueError("invalid candidate-count cutovers in routing profile")
+    return thresholds
 
 
 def load_inputs(source, reference, benchmark):
@@ -179,6 +203,7 @@ def run_once(
     budget,
     review_count,
     benchmark,
+    routing_profile=None,
 ):
     output.mkdir()
     start = time.perf_counter()
@@ -212,6 +237,9 @@ def run_once(
         "review_fraction": budget if review_count is None else None,
         "review_count": review_size,
     }
+    if routing_profile is not None:
+        thresholds = load_routing_profile(routing_profile, review_size, train_digest)
+        setup.update(candidate_policy="adaptive", routing_profile_sha256=sha256(routing_profile))
     run_id = hashlib.sha256(json.dumps(setup, sort_keys=True).encode()).hexdigest()
     loaded = time.perf_counter()
     overlap = score_datajuicer(docs, reference, op, cache_dir)
@@ -219,7 +247,18 @@ def run_once(
 
     candidates = sorted(docs, key=lambda row: (-overlap[row["row_id"]]["overlap"], row["row_id"]))
     if gate is None:
-        scored_matches = screened_matches(docs, reference, model, review_size)
+        if routing_profile is None:
+            scored_matches = screened_matches(docs, reference, model, review_size)
+        else:
+            pending = shortlists(docs, reference, with_limits=False)
+            screened = select_screened_rows(pending, thresholds)
+            scored_matches = rank_prepared(
+                [row["row_id"] for row in docs],
+                pending,
+                model,
+                review_size,
+                screened_rows=screened,
+            )
         evaluated = [row for row in candidates if row["row_id"] in scored_matches]
         matches = {
             row_id: [
@@ -397,6 +436,7 @@ def main():
     selection = run.add_mutually_exclusive_group()
     selection.add_argument("--gate", type=float, default=0.5)
     selection.add_argument("--screen", action="store_true")
+    selection.add_argument("--routing-profile", type=Path)
     run.add_argument("--index-cache", type=Path)
     benchmark = commands.add_parser("benchmark")
     benchmark.add_argument("--variants", type=Path, required=True)
@@ -419,7 +459,11 @@ def main():
         write_json(args.output, reconcile(args.run_dir, args.decisions))
         return
 
-    gates = args.gates if args.command == "benchmark" else [1.0 if args.screen else args.gate]
+    gates = (
+        args.gates
+        if args.command == "benchmark"
+        else [1.0 if args.screen or args.routing_profile is not None else args.gate]
+    )
     if any(not 0 < gate <= 1 for gate in gates):
         parser.error("require 0 < gate <= 1")
     if args.review_count is None and not 0 < args.budget <= min(gates):
@@ -453,9 +497,10 @@ def main():
             **shared,
             output=args.output,
             cache_dir=args.index_cache,
-            gate=None if args.screen else args.gate,
+            gate=None if args.screen or args.routing_profile is not None else args.gate,
             budget=args.budget,
             review_count=args.review_count,
+            routing_profile=args.routing_profile,
         )
     write_json(
         args.output / "report.json",

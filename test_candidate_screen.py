@@ -7,8 +7,22 @@ from torch import nn
 
 from audit_gsm8k import tokenize
 from calibrate_overlap import WeightedTermIndex
-from candidate_screen import CandidateIndex, nominated_matches, score_bounds, screened_matches
-from rerank_overlap import FEATURES, TOP_K, build_examples, rank_candidate_pairs
+from candidate_screen import (
+    CandidateIndex,
+    nominated_matches,
+    rank_prepared,
+    score_bounds,
+    screened_matches,
+    select_screened_rows,
+)
+from rerank_overlap import (
+    FEATURES,
+    TOP_K,
+    build_examples,
+    pair_features,
+    rank_candidate_pairs,
+)
+from routing_profile import queue_ids, routing_cutovers
 
 
 def model_with_internal_peak():
@@ -93,3 +107,45 @@ class CandidateScreenTest(unittest.TestCase):
             min(full, key=lambda row: (-full[row][0][1], row)),
             min(screened, key=lambda row: (-screened[row][0][1], row)),
         )
+
+    def test_adaptive_routes_share_one_cutoff_and_preserve_ties(self):
+        short = tuple("one two three four".split())
+        long = short * 4
+        rows = ["direct", "a-bound-tie", "z-bound-tie"] + [f"low-{i:03}" for i in range(80)]
+        pending = []
+        for row_id, query, ref in [
+            (rows[0], short, ("one", "two", "x", "y")),
+            *((row_id, long, short * 2 + ("x",) * 8) for row_id in rows[1:3]),
+            *((row_id, long, ("x",) * 16) for row_id in rows[3:]),
+        ]:
+            features = pair_features(query, ref, (), (), 0, retained=0)
+            pending.append((row_id, len(pending), query, ref, features, None))
+        model = model_with_internal_peak()
+        screened = select_screened_rows(pending, {"1": 16})
+        self.assertEqual(screened, set(rows[1:]))
+        full = rank_prepared(rows, pending, model, None)
+        adaptive = rank_prepared(rows, pending, model, 2, screened_rows=screened)
+        self.assertEqual(queue_ids(adaptive, 2), ["a-bound-tie", "direct"])
+        self.assertEqual(queue_ids(adaptive, 2), queue_ids(full, 2))
+        self.assertLess(len(adaptive), len(full))
+        for row_id in queue_ids(full, 2):
+            self.assertEqual(adaptive[row_id], full[row_id])
+
+    def test_cutover_requires_a_contiguous_suffix_of_faster_probes(self):
+        cells = [
+            {
+                "candidate_count": count,
+                "tokens": length,
+                "median_full_seconds": 1.0,
+                "median_bounds_seconds": seconds,
+            }
+            for count, length, seconds in (
+                (1, 8, 0.9),
+                (1, 16, 0.97),
+                (1, 32, 0.94),
+                (1, 48, 0.8),
+                (2, 8, 0.9),
+                (2, 32, 1.1),
+            )
+        ]
+        self.assertEqual(routing_cutovers(cells), {"1": 32, "2": None, "3": None})
