@@ -134,3 +134,89 @@ def compare_pool_sessions(args, shared, reference, cache, run_once, identity_fie
             for batch, rounds in by_size.items()
         ],
     }
+
+
+def verify_dispatch_sessions(args, shared, reference, cache, run_once, identity_fields):
+    from review_pipeline import execute_scoring_session, scoring_plan
+
+    model, operator, thresholds, provenance = shared
+    by_length = {1: [], 2: []}
+    expected = None
+    for round_index in range(args.repeats):
+        order = (1, 2) if round_index % 2 == 0 else (2, 1)
+        for count in order:
+            auto = scoring_plan(args.suite_count, count, batch_size=args.scoring_batch_size)
+            alternative = "inline" if auto["mode"] == "pooled" else "pooled"
+            pair = {}
+            modes = ("auto", alternative) if round_index % 2 == 0 else (alternative, "auto")
+            for mode in modes:
+                plan = scoring_plan(
+                    args.suite_count, count, mode=mode, batch_size=auto["batch_size"]
+                )
+                options = Namespace(
+                    **{
+                        **vars(args),
+                        "workers": plan["workers"],
+                        "scoring_batch_size": plan["batch_size"],
+                    }
+                )
+                case = (model, operator, thresholds, {**provenance, "scoring_plan": plan})
+                output = args.output / f"jobs-{count}" / f"round-{round_index + 1}" / mode
+                output.mkdir(parents=True)
+
+                def run_job(job, scorer):
+                    return run_once(
+                        options, case, "adaptive", output / f"job-{job}", cache, scorer=scorer
+                    )
+
+                session = execute_scoring_session(
+                    plan, reference, operator, cache, range(1, count + 1), run_job
+                )
+                for job in session["jobs"]:
+                    identity = {key: job[key] for key in identity_fields}
+                    if expected is None:
+                        expected = identity
+                    if identity != expected or job["review_rows"] != args.review_count:
+                        raise ValueError("dispatch changed the suite scores or review queue")
+                if session["active_workers_per_job"] != [plan["workers"]] * count:
+                    raise RuntimeError("a job used a different worker count from its scoring plan")
+                if (
+                    count > 1
+                    and plan["mode"] == "pooled"
+                    and not session["same_workers_across_jobs"]
+                ):
+                    raise RuntimeError("the scoring pool changed workers within a session")
+                rate = sum(job["rows"] for job in session["jobs"]) / session["wall_seconds"]
+                pair[plan["mode"]] = {**session, "requested_mode": mode, "rows_per_second": rate}
+                print(
+                    f"{count} jobs, pair {round_index + 1}, {mode} -> {plan['mode']}: "
+                    f"{rate:.1f} rows/s, startup {session['startup_seconds']:.3f}s, "
+                    f"shutdown {session['shutdown_seconds']:.3f}s",
+                    flush=True,
+                )
+            by_length[count].append(pair)
+
+    cases = []
+    for count, pairs in by_length.items():
+        inline = [pair["inline"]["rows_per_second"] for pair in pairs]
+        pooled = [pair["pooled"]["rows_per_second"] for pair in pairs]
+        gains = [pool / single - 1 for single, pool in zip(inline, pooled, strict=True)]
+        cases.append(
+            {
+                "jobs": count,
+                "batch_size": scoring_plan(
+                    args.suite_count, count, batch_size=args.scoring_batch_size
+                )["batch_size"],
+                "automatic_mode": next(
+                    session["plan"]["mode"]
+                    for session in pairs[0].values()
+                    if session["requested_mode"] == "auto"
+                ),
+                "inline_median_rows_per_second": median(inline),
+                "pooled_median_rows_per_second": median(pooled),
+                "paired_throughput_gains": gains,
+                "pool_meets_gain_rule": min(gains) > 0 and median(gains) >= MINIMUM_GAIN,
+                "sessions": pairs,
+            }
+        )
+    return {"minimum_median_gain": MINIMUM_GAIN, "dispatch_cases": cases}

@@ -135,11 +135,22 @@ class PooledScorer:
 
 @contextmanager
 def scoring_pool(reference, suite_count, cache, workers, *, batch_size=None):
-    from review_pipeline import write_reference_suites
+    from review_pipeline import load_datajuicer, write_reference_suites
 
     start = time.perf_counter()
     with tempfile.TemporaryDirectory(prefix="contamination-scoring-pool-") as directory:
-        suites = write_reference_suites(reference, Path(directory), suite_count)
+        root = Path(directory)
+        suites = write_reference_suites(reference, root, suite_count)
+        if cache is None:
+            # Populate a session-local cache once before starting child processes.
+            cache = root / "reference-index"
+            operator, _ = load_datajuicer()
+            operator(
+                benchmark_suites=suites,
+                index_cache_dir=str(cache),
+                auto_op_parallelism=False,
+                num_proc=None,
+            )
         context = multiprocessing.get_context("spawn")
         ready = context.Barrier(workers)
         with ProcessPoolExecutor(

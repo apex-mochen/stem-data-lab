@@ -367,6 +367,33 @@ Throughput is the median in rows per second on the same Windows CPU host. The ra
 
 All 72 jobs across 24 sessions matched the preceding experiment's per-row suite counts and ratios and its ordered 319-row queue with reference suggestions. Queue files matched byte for byte within each suite partition. Label replay again gave 83 true positives, 236 false positives, 1.10% false positive rate, and 0.60% recall. The [crossover report](results/multisuite-pool-crossover.json) contains each job time, measured lifecycle costs, paired gains, and both crossover criteria.
 
+## Automatic worker selection in the review CLI
+
+`review_pipeline.py run` accepts one or more input paths with a shared reference catalog. `--suite-count` and `--expected-jobs` determine the scorer. The job estimate defaults to the number of paths. Four suites with one expected job use inline scoring with a 4,096-row batch, and two or more use four persistent workers. Sixteen suites use four persistent workers and a 1,000-row batch from the first job. Other suite counts default to inline scoring. The session report records the resolved plan, job count, wall time, and pool startup and shutdown. Multi-input runs write each queue under `job-1`, `job-2`, and subsequent job directories.
+
+```bash
+python review_pipeline.py run --input corpus-a.jsonl corpus-b.jsonl --reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --routing-profile results/adaptive-route-profile.json --output runs/review-session --index-cache runs/reference-index --suite-count 4 --expected-jobs 2 --review-count 319
+```
+
+Use the [one-pass Data-Juicer integration](https://github.com/apex-mochen/data-juicer/commit/93eb3621e633521ddb7def1e22d151d94f1e0715) for pooled scoring. The pool lives for this invocation and reuses the same reference catalog for each input. When `--index-cache` is omitted, pooled mode builds a session-local index cache before it starts the workers. `--scoring-mode` and `--scoring-batch-size` provide overrides for controlled comparisons.
+
+The dispatch benchmark executes the same selector and session function on the 35,189-row mixed corpus. Each case compares an automatic session against a forced session using the competing mode and the same batch size. Every one-job and two-job trial creates and closes its own session. Model fitting and persistent index warming precede timing. The end-to-end timer covers each entire scoring session, including result verification hashes, startup, and shutdown.
+
+```bash
+python mixed_route_benchmark.py --paws runs/pair-benchmark-input/paws-test.parquet --qqp runs/pair-benchmark-input/qqp-validation.parquet --variants runs/gsm-plus/test.jsonl --math-reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --profile results/adaptive-route-profile.json --output runs/pool-dispatch-suites-4 --paws-rows 8000 --qqp-rows 24000 --suite-count 4 --review-count 319 --repeats 3 --validate-pool-dispatch
+```
+
+Run the same command with `--suite-count 16` and a fresh output directory for the second comparison.
+
+| Suites | Jobs per session | Automatic choice | Inline rows/s | Pooled rows/s | Pool startup | Pool shutdown |
+| ---: | ---: | --- | ---: | ---: | ---: | ---: |
+| 4 | 1 | Inline | 3,324.4 | 2,854.7 | 2.266 s | 0.516 s |
+| 4 | 2 | Pooled | 2,987.6 | 3,902.4 | 2.287 s | 0.518 s |
+| 16 | 1 | Pooled | 2,525.5 | 3,117.5 | 2.490 s | 0.529 s |
+| 16 | 2 | Pooled | 2,716.6 | 3,571.8 | 2.381 s | 0.513 s |
+
+Values are medians of three counterbalanced pairs. Four suites with one job favored inline in all three pairs. The other three configurations favored the pool in every pair and exceeded the 5% median paired gain threshold. Every two-job pooled session used the same four workers for both jobs. Across 24 independent sessions and 36 jobs, per-row suite scores, ordered 319-row queues, and reference suggestions matched the preceding sweep. The serialized queue bytes also matched within each fixed suite partition. The [dispatch report](results/multisuite-pool-dispatch.json) records each automatic decision, full wall time, startup, shutdown, and output digests.
+
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).

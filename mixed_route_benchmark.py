@@ -327,6 +327,22 @@ def benchmark(args):
         raise ValueError("review count must fit the mixed batch")
     score_datajuicer(docs[:1], reference, op, cache, suite_count=args.suite_count)
     shared = (network, mean, scale), op, thresholds, provenance
+    if args.validate_pool_dispatch:
+        from pool_crossover import verify_dispatch_sessions
+
+        provenance["workers"] = 4
+        for filename in ("pooled_scoring.py", "pool_crossover.py"):
+            provenance["code_sha256"][filename] = sha256(Path(__file__).with_name(filename))
+        return {
+            **provenance,
+            "model_preparation_seconds": model_seconds,
+            "warm_index": True,
+            "min_tokens_for_bounds": thresholds,
+            **verify_dispatch_sessions(
+                args, shared, reference, cache, run_once, REVIEW_IDENTITY_FIELDS
+            ),
+        }
+
     if args.pool_batch_sweep:
         from pool_crossover import compare_pool_sessions
 
@@ -413,6 +429,11 @@ if __name__ == "__main__":
     parser.add_argument("--pool-batch-sweep", type=int, nargs="+")
     parser.add_argument("--jobs-per-session", type=int, default=3)
     parser.add_argument(
+        "--validate-pool-dispatch",
+        action="store_true",
+        help="run independently scoped one- and two-job sessions through the automatic scorer",
+    )
+    parser.add_argument(
         "--compare-worker-pool",
         action="store_true",
         help="compare inline, fresh processes, and a persistent scoring pool with adaptive ranking",
@@ -451,5 +472,12 @@ if __name__ == "__main__":
         args.workers < 2 or (args.policy is not None and args.policy != "adaptive")
     ):
         parser.error("pool comparison requires at least two workers and adaptive ranking")
+    if args.validate_pool_dispatch and (
+        args.compare_worker_pool
+        or args.pool_batch_sweep
+        or args.suite_count not in (4, 16)
+        or (args.policy is not None and args.policy != "adaptive")
+    ):
+        parser.error("dispatch validation requires 4 or 16 suites and adaptive ranking")
     report = benchmark(args)
     write_json(args.output / "report.json", report)

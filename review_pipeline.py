@@ -9,6 +9,8 @@ import statistics
 import subprocess
 import tempfile
 import time
+from contextlib import nullcontext
+from functools import partial
 from pathlib import Path
 
 from audit_gsm8k import read_questions
@@ -31,6 +33,8 @@ from review_replay import confusion, read_jsonl, reconcile, sha256, write_csv, w
 SCHEMA_VERSION = 1
 OVERLAP_THRESHOLD = 0.30
 REFERENCE_SUITES = 4
+# Minimum session length for pooling and the measured scoring batch size.
+SCORING_CUTOVERS = {4: (2, 4096), 16: (1, 1000)}
 
 
 def write_json(path, data):
@@ -139,7 +143,14 @@ def load_scoring_input(docs, root):
 
 
 def score_datajuicer(
-    docs, reference, op_class, cache_dir, *, suite_count=REFERENCE_SUITES, workers=1, batch_size=None
+    docs,
+    reference,
+    op_class,
+    cache_dir,
+    *,
+    suite_count=REFERENCE_SUITES,
+    workers=1,
+    batch_size=None,
 ):
     from data_juicer.utils.constant import Fields
 
@@ -167,6 +178,67 @@ def score_datajuicer(
         if scores.keys() != {row["row_id"] for row in docs}:
             raise ValueError("Data-Juicer must preserve every evaluation row when scoring")
         return scores
+
+
+def scoring_plan(suite_count, expected_jobs, *, mode="auto", batch_size=None):
+    if min(suite_count, expected_jobs) < 1 or (batch_size is not None and batch_size < 1):
+        raise ValueError("suite, job and batch counts must be positive")
+    cutover, default_batch = SCORING_CUTOVERS.get(suite_count, (None, 1000))
+    if mode == "auto":
+        mode = "pooled" if cutover is not None and expected_jobs >= cutover else "inline"
+    if mode not in ("inline", "pooled"):
+        raise ValueError("scoring mode must be auto, inline or pooled")
+    return {
+        "mode": mode,
+        "workers": 4 if mode == "pooled" else 1,
+        "suite_count": suite_count,
+        "expected_jobs": expected_jobs,
+        "batch_size": batch_size if batch_size is not None else default_batch,
+    }
+
+
+def execute_scoring_session(plan, reference, op_class, cache_dir, jobs, run_job):
+    from pooled_scoring import scoring_pool
+
+    start = time.perf_counter()
+    pooled = plan["mode"] == "pooled"
+    context = (
+        scoring_pool(
+            reference,
+            plan["suite_count"],
+            cache_dir,
+            plan["workers"],
+            batch_size=plan["batch_size"],
+        )
+        if pooled
+        else nullcontext(
+            partial(
+                score_datajuicer,
+                op_class=op_class,
+                cache_dir=cache_dir,
+                suite_count=plan["suite_count"],
+                batch_size=plan["batch_size"],
+            )
+        )
+    )
+    results, worker_sets = [], []
+    with context as scorer:
+        for job in jobs:
+            results.append(run_job(job, scorer))
+            if pooled:
+                worker_sets.append(scorer.last_workers)
+    return {
+        "plan": plan,
+        "wall_seconds": time.perf_counter() - start,
+        "startup_seconds": scorer.startup_seconds if pooled else 0.0,
+        "shutdown_seconds": scorer.shutdown_seconds if pooled else 0.0,
+        "active_workers_per_job": (
+            [len(group) for group in worker_sets] if pooled else [1] * len(results)
+        ),
+        "same_workers_across_jobs": len(worker_sets) > 1
+        and all(group == worker_sets[0] for group in worker_sets),
+        "jobs": results,
+    }
 
 
 def rerank(gated, reference, model):
@@ -219,6 +291,8 @@ def run_once(
     review_count,
     benchmark,
     routing_profile=None,
+    scorer=None,
+    plan=None,
 ):
     output.mkdir()
     start = time.perf_counter()
@@ -246,7 +320,7 @@ def run_once(
         "input_sha256": input_digest,
         "reference_sha256": reference_digest,
         "training_split_sha256": train_digest,
-        "suite_count": REFERENCE_SUITES,
+        "suite_count": plan["suite_count"] if plan is not None else REFERENCE_SUITES,
         "candidate_policy": "score_bounds" if gate is None else "overlap_fraction",
         "gate_fraction": gate,
         "review_fraction": budget if review_count is None else None,
@@ -255,9 +329,15 @@ def run_once(
     if routing_profile is not None:
         thresholds = load_routing_profile(routing_profile, review_size, train_digest)
         setup.update(candidate_policy="adaptive", routing_profile_sha256=sha256(routing_profile))
+    if plan is not None:
+        setup["scoring_plan"] = plan
     run_id = hashlib.sha256(json.dumps(setup, sort_keys=True).encode()).hexdigest()
     loaded = time.perf_counter()
-    overlap = score_datajuicer(docs, reference, op, cache_dir)
+    overlap = (
+        score_datajuicer(docs, reference, op, cache_dir)
+        if scorer is None
+        else scorer(docs, reference)
+    )
     scored = time.perf_counter()
 
     candidates = sorted(docs, key=lambda row: (-overlap[row["row_id"]]["overlap"], row["row_id"]))
@@ -446,13 +526,21 @@ def main():
     commands = parser.add_subparsers(dest="command", required=True)
     run = commands.add_parser("run")
     inputs = run.add_mutually_exclusive_group(required=True)
-    inputs.add_argument("--input", type=Path)
-    inputs.add_argument("--variants", type=Path)
+    inputs.add_argument("--input", type=Path, nargs="+")
+    inputs.add_argument("--variants", type=Path, nargs="+")
     selection = run.add_mutually_exclusive_group()
     selection.add_argument("--gate", type=float, default=0.5)
     selection.add_argument("--screen", action="store_true")
     selection.add_argument("--routing-profile", type=Path)
     run.add_argument("--index-cache", type=Path)
+    run.add_argument("--suite-count", type=int, default=REFERENCE_SUITES)
+    run.add_argument(
+        "--expected-jobs",
+        type=int,
+        help="planned jobs sharing the index, defaults to the number of input paths",
+    )
+    run.add_argument("--scoring-mode", choices=("auto", "inline", "pooled"), default="auto")
+    run.add_argument("--scoring-batch-size", type=int)
     benchmark = commands.add_parser("benchmark")
     benchmark.add_argument("--variants", type=Path, required=True)
     benchmark.add_argument("--gates", type=float, nargs="+", default=[0.5, 1.0])
@@ -487,6 +575,17 @@ def main():
         parser.error("review count must be positive")
     if args.command == "benchmark" and (args.repeats < 1 or len(gates) != len(set(gates))):
         parser.error("benchmark requires positive repeats and distinct gate fractions")
+    if args.command == "run":
+        sources = args.variants or args.input
+        try:
+            plan = scoring_plan(
+                args.suite_count,
+                args.expected_jobs if args.expected_jobs is not None else len(sources),
+                mode=args.scoring_mode,
+                batch_size=args.scoring_batch_size,
+            )
+        except ValueError as error:
+            parser.error(str(error))
     if args.output.exists():
         parser.error("choose a new output directory to preserve existing review decisions")
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -497,7 +596,6 @@ def main():
     model, mean, scale, _ = fit_reranker(fit + augmented)
     model_seconds = time.perf_counter() - began
     shared = {
-        "source": args.variants or args.input,
         "reference_path": args.reference,
         "train_digest": train_digest,
         "model": (model, mean, scale),
@@ -506,20 +604,41 @@ def main():
         "benchmark": args.variants is not None,
     }
     if args.command == "benchmark":
-        results = benchmark_runs(args, shared)
+        results = benchmark_runs(args, {**shared, "source": args.variants})
+        session_metadata = {}
     else:
-        results = run_once(
-            **shared,
-            output=args.output,
-            cache_dir=args.index_cache,
-            gate=None if args.screen or args.routing_profile is not None else args.gate,
-            budget=args.budget,
-            review_count=args.review_count,
-            routing_profile=args.routing_profile,
+        if len(sources) > 1:
+            args.output.mkdir()
+
+        def run_job(job, scorer):
+            index, source = job
+            return run_once(
+                **shared,
+                source=source,
+                output=args.output if len(sources) == 1 else args.output / f"job-{index}",
+                cache_dir=args.index_cache,
+                gate=None if args.screen or args.routing_profile is not None else args.gate,
+                budget=args.budget,
+                review_count=args.review_count,
+                routing_profile=args.routing_profile,
+                scorer=scorer,
+                plan=plan,
+            )
+
+        session = execute_scoring_session(
+            plan, reference, op, args.index_cache, enumerate(sources, 1), run_job
         )
+        jobs = session.pop("jobs")
+        results = jobs[0] if len(jobs) == 1 else jobs
+        session_metadata = {"scoring_session": session}
     write_json(
         args.output / "report.json",
-        {"runtime": runtime, "model_preparation_seconds": model_seconds, "results": results},
+        {
+            "runtime": runtime,
+            "model_preparation_seconds": model_seconds,
+            "results": results,
+            **session_metadata,
+        },
     )
 
 
