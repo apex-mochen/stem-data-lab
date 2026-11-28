@@ -125,6 +125,49 @@ The [reranking report](results/overlap-reranker.json) records source hashes, spl
 python rerank_overlap.py --variants runs/gsm-plus/test.jsonl --reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl
 ```
 
+## Run the Data-Juicer review pipeline
+
+The pipeline reads input into Data-Juicer, computes overlap against four reference shards, and forwards the highest-scoring fraction to the reranker. The reranker produces a fixed-size review queue, with up to three reference questions per item. A separate reconciliation step validates the exported queue hash and run ID, then imports review decisions. Scores, proposed reviews, and completed decisions are different artifacts. Blank and unsure decisions preserve their own status.
+
+Use the [Data-Juicer integration commit](https://github.com/apex-mochen/data-juicer/commit/0d6cd7eeda439bb2eb5f87df9b7f842d6742851e), which brings the two pending upstream changes together on a fork branch. This benchmark used Python 3.12, Datasets 4.7.0, and CPU PyTorch. The three dataset inputs can be obtained from the pinned links in the sections above.
+
+```bash
+git clone --branch demo/contamination-review https://github.com/apex-mochen/data-juicer.git ../data-juicer-review
+git -C ../data-juicer-review checkout 0d6cd7eeda439bb2eb5f87df9b7f842d6742851e
+python -m pip install -r requirements.txt -e ../data-juicer-review "datasets==4.7.0"
+python review_pipeline.py benchmark --variants runs/gsm-plus/test.jsonl --reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --output runs/review-bench --gates 0.5 1.0 --budget 0.10 --repeats 3
+```
+
+The benchmark sends the same 3,189 evaluation queries through separate cold and warm runs. It trains the reranker once using its existing original templates and GSM8K training-split variants. It reports this preparation time separately. The measured path begins at input loading and ends after the score, queue, and manifest files are written. A separate timing measures quality metrics and CSV label replay. GSM-Plus supplies evaluation labels. The automated replay confirms a gold positive when the relevant reference is visible in the review row and marks a positive with a missing reference as unsure.
+
+### Quality and throughput
+
+The held-out input contains 1,304 positives and 1,885 negatives. These results use the same 319-review budget throughout. False positive rate divides queued negatives by all 1,885 negatives. Recall divides queued positives by all 1,304 positives, including those missed by the initial gate.
+
+| Queue policy | Positive reviews | Negative reviews | Precision | False positive rate | Recall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Data-Juicer overlap rank | 95 | 224 | 29.78% | 11.88% | 7.29% |
+| Rerank the first 50% | 167 | 152 | 52.35% | 8.06% | 12.81% |
+| Rerank every query | 246 | 73 | 77.12% | 3.87% | 18.87% |
+
+The raw overlap threshold of 0.30 marks 588 positives and 1,777 negatives in this hard-negative workload. The 50% gate carries only 313 of the 1,304 positives into reranking. The full candidate policy produces the highest recall within this review budget. All queued positives in both reranked policies displayed their annotated reference among the candidates.
+
+| Reranking coverage | Cold input-to-queue rows/s | Warm input-to-queue rows/s | Warm rows/s including label replay |
+| --- | ---: | ---: | ---: |
+| 50% | 352.7 | 360.0 | 358.4 |
+| 100% | 268.6 | 239.4 | 239.1 |
+
+The medians use three cold and three warm runs per policy on a Windows host with an Intel Core i9-14900HX and a single CPU scoring process. The measured warm Data-Juicer stage takes roughly 4.8 seconds at either setting. Candidate retrieval and reranking take 3.84 seconds at 50% and 8.16 seconds at 100%. Index reuse produced the same scores and queue bytes on each run. These end-to-end samples show variable cache timing. Model preparation took 11.65 seconds once before the timed runs. CSV replay uses existing labels and measures software time.
+
+The [benchmark report](results/review-pipeline.json) contains raw per-stage timings, full confusion matrices, and artifact hashes. A separate five-row AI-reviewed CSV exercise left 314 of the 319 rows pending and validated partial reconciliation. The exercise demonstrates the review interface, and the metrics above use the benchmark labels.
+
+To run on an unlabeled corpus, use a JSONL file with a `text` field and an optional `id` field. Choose a new output directory for each scoring run. Fill the `decision` column in `review.csv` with `same_problem`, `same_template`, `different`, or `unsure`. The `note` column can hold a rationale. The original queue and IDs bind the CSV to its source run.
+
+```bash
+python review_pipeline.py run --input corpus.jsonl --reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --output runs/review-job --index-cache runs/reference-index
+python review_pipeline.py reconcile --run-dir runs/review-job --decisions runs/review-job/review.csv --output runs/review-job/review-result.json
+```
+
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).

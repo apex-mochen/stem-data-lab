@@ -160,18 +160,29 @@ def fit_reranker(examples):
 
 
 @torch.inference_mode()
-def score_queries(examples, model, mean, scale):
+def rank_candidate_pairs(examples, model, mean, scale):
     vectors = [features for _, _, _, _, candidates in examples for _, features in candidates]
+    if not vectors:
+        return [[] for _ in examples]
     probabilities = iter(
         torch.sigmoid(model((torch.tensor(vectors) - mean) / scale)).flatten().tolist()
     )
+    return [
+        sorted(
+            [(candidate, next(probabilities)) for candidate, _ in candidates],
+            key=lambda pair: (-pair[1], pair[0]),
+        )
+        for _, _, _, _, candidates in examples
+    ]
+
+
+def score_queries(examples, model, mean, scale):
     queries = []
     source_found, positive_count = 0, 0
-    for source, positive, kind, baseline, candidates in examples:
-        scored = [(candidate, next(probabilities)) for candidate, _ in candidates]
-        best_candidate, best_score = max(
-            scored, key=lambda pair: (pair[1], -pair[0]), default=(-1, 0.0)
-        )
+    for (source, positive, kind, baseline, candidates), scored in zip(
+        examples, rank_candidate_pairs(examples, model, mean, scale), strict=True
+    ):
+        best_candidate, best_score = scored[0] if scored else (-1, 0.0)
         queries.append((best_score, positive, kind, best_candidate == source, baseline))
         source_found += positive and any(candidate == source for candidate, _ in candidates)
         positive_count += positive
@@ -231,7 +242,7 @@ def split_examples(examples, reference):
     return fit, tune
 
 
-def run(variants_path, reference_path, train_path):
+def training_partitions(train_path, reference):
     torch.set_num_threads(1)
     synthetic_reference, synthetic_queries = synthetic_pairs(count=480, seed=GENERATION_SEED)
     examples = list(build_examples(synthetic_reference, synthetic_queries))
@@ -242,13 +253,19 @@ def run(variants_path, reference_path, train_path):
     )
     family_examples = list(build_examples(additional_reference, additional_queries))
     augmented_fit, augmented_tune = split_examples(family_examples, additional_reference)
-
-    variants_blob = variants_path.read_bytes()
-    variants = [json.loads(line) for line in variants_blob.splitlines() if line.strip()]
-    reference, reference_hash = read_questions(reference_path)
     official_reference = {tokenize(question) for question in reference}
     if any(tokenize(question) in official_reference for question in additional_reference):
         raise ValueError("reranker training questions intersect evaluation sources")
+    return fit, tune, augmented_fit, augmented_tune, train_hash
+
+
+def run(variants_path, reference_path, train_path):
+    variants_blob = variants_path.read_bytes()
+    variants = [json.loads(line) for line in variants_blob.splitlines() if line.strip()]
+    reference, reference_hash = read_questions(reference_path)
+    fit, tune, augmented_fit, augmented_tune, train_hash = training_partitions(
+        train_path, reference
+    )
     heldout = list(build_examples(reference, evaluation_queries(reference, variants)))
     baseline = [(score, label, kind) for _, label, kind, score, _ in heldout]
     return {
