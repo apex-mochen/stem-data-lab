@@ -213,13 +213,16 @@ def benchmark(args):
     if not 0 < args.review_count <= len(docs):
         raise ValueError("review count must fit the mixed batch")
     score_datajuicer(docs[:1], reference, op, cache)
-    runs = {policy: [] for policy in POLICIES}
+    policies = (args.policy,) if args.policy is not None else POLICIES
+    runs = {policy: [] for policy in policies}
     shared = (network, mean, scale), op, thresholds, provenance
+    baseline = None
     for trial in range(args.repeats):
-        offset = trial % len(POLICIES)
-        for policy in POLICIES[offset:] + POLICIES[:offset]:
+        offset = trial % len(policies)
+        for policy in policies[offset:] + policies[:offset]:
             result = run_once(args, shared, policy, args.output / f"{policy}-{trial + 1}", cache)
-            baseline = runs["full_reranking"][0] if runs["full_reranking"] else result
+            if baseline is None:
+                baseline = result
             for key in (
                 "queue_identity_sha256",
                 "datajuicer_scores_sha256",
@@ -273,6 +276,7 @@ if __name__ == "__main__":
         parser.add_argument(f"--{flag}", type=Path, required=True)
     parser.add_argument("--review-count", type=int, default=319)
     parser.add_argument("--repeats", type=int, default=3)
+    parser.add_argument("--policy", choices=POLICIES, help="measure a single ranking policy")
     args = parser.parse_args()
     if args.repeats < 1 or args.review_count < 1 or args.output.exists():
         parser.error("choose a new output directory and positive repeats and review count")

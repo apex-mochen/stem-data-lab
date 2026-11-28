@@ -244,6 +244,25 @@ python mixed_route_benchmark.py --paws runs/pair-benchmark-input/paws-test.parqu
 python review_pipeline.py run --variants runs/gsm-plus/test.jsonl --reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --routing-profile results/adaptive-route-profile.json --output runs/adaptive-review --review-count 319
 ```
 
+## Batch multi-suite contamination scoring
+
+Data-Juicer groups rows into Arrow batches during the multi-suite audit. Within each scoring block of up to 65,536 distinct-hash entries across rows, it searches each suite index block once per shared hash and maps the hits back to each row. Each row retains its original distinct n-gram denominator and its own count and ratio for every suite. The reference index cache and the signatures for reusing previously computed row statistics are shared by the two implementations.
+
+The benchmark compares two Data-Juicer checkouts while keeping the adaptive reranker, four reference suites, 11,381 mixed inputs, and 319 global review slots fixed. Each trial warms the reference index, then measures the same input-to-replay workflow as the routing benchmark. Three pairs alternate checkout order. Start with the [baseline integration](https://github.com/apex-mochen/data-juicer/commit/0d6cd7eeda439bb2eb5f87df9b7f842d6742851e) and the [batched integration](https://github.com/apex-mochen/data-juicer/commit/4889fc85418c7ff0a857818dcab7b50420408072) as separate local checkouts.
+
+```bash
+python compare_scoring.py --baseline ../data-juicer-scoring-baseline --optimized ../data-juicer-review-integration --paws runs/pair-benchmark-input/paws-test.parquet --qqp runs/pair-benchmark-input/qqp-validation.parquet --variants runs/gsm-plus/test.jsonl --math-reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --profile results/adaptive-route-profile.json --output runs/multisuite-scoring-comparison --review-count 319 --repeats 3
+```
+
+The optimized operator enables batching by default when row-level error skipping is disabled. An explicit `batch_mode` setting takes precedence. The benchmark uses one CPU worker and the default strict error handling of the Python operator.
+
+| Scoring implementation | Data-Juicer stage | End-to-end time | End-to-end throughput | False positive rate | Recall |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Per-row scoring | 10.664 s | 13.459 s | 845.6 rows/s | 3.46% | 1.86% |
+| Batched scoring | 2.308 s | 5.075 s | 2,242.6 rows/s | 3.46% | 1.86% |
+
+Median Data-Juicer stage time fell by 78.4%, and median end-to-end throughput reached 2.65 times the baseline. All six runs matched the previous benchmark's input hashes, the 45,524 row-by-suite count and ratio results, and the ordered 319-row queue with its reference suggestions. The six serialized review queues also matched each other byte for byte. Label replay found 87 true positives and 232 false positives. The [scoring report](results/multisuite-scoring.json) records the raw paired trials, revision and input hashes, and confusion matrices.
+
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).
