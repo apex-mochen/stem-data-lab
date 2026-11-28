@@ -7,7 +7,7 @@ from torch import nn
 
 from audit_gsm8k import tokenize
 from calibrate_overlap import WeightedTermIndex
-from candidate_screen import CandidateIndex, score_bounds, screened_matches
+from candidate_screen import CandidateIndex, nominated_matches, score_bounds, screened_matches
 from rerank_overlap import FEATURES, TOP_K, build_examples, rank_candidate_pairs
 
 
@@ -77,3 +77,19 @@ class CandidateScreenTest(unittest.TestCase):
             self.assertEqual(
                 [ref_id for ref_id, _ in screened[row_id]], [ref_id for ref_id, _ in full[row_id]]
             )
+
+    def test_nominated_pairs_keep_labels_bound_to_the_supplied_reference(self):
+        reference = ["Ana bought 12 pears.", "Bo sold 7 books."]
+        docs = [
+            {"row_id": "a", "text": "Ana bought 12 pears."},
+            {"row_id": "b", "text": "Bo sold 8 books."},
+        ]
+        nominated = {"a": 1, "b": 0}
+        model = model_with_internal_peak()
+        full = nominated_matches(docs, reference, nominated, model)
+        screened = nominated_matches(docs, reference, nominated, model, budget=1)
+        self.assertEqual({row: scores[0][0] for row, scores in full.items()}, nominated)
+        self.assertEqual(
+            min(full, key=lambda row: (-full[row][0][1], row)),
+            min(screened, key=lambda row: (-screened[row][0][1], row)),
+        )

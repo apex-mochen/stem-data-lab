@@ -1,0 +1,486 @@
+{
+  "workload": "one designated reference per labeled query",
+  "cpu": "Intel Core i9-14900HX",
+  "numpy": "2.2.6",
+  "torch": "2.8.0+cpu",
+  "review_count_per_cohort": 319,
+  "verification": {
+    "original_gsm_plus_queue_and_metrics_reproduced": true
+  },
+  "cohorts": {
+    "paws": {
+      "source": {
+        "release": "google-research-datasets/paws",
+        "revision": "161ece9501cf0a11f3e48bd356eaa82de46d6a09",
+        "splits": [
+          "labeled_final/validation",
+          "labeled_final/test"
+        ]
+      },
+      "positive_pairs": 7075,
+      "negative_pairs": 8925,
+      "median_query_tokens": 22.0,
+      "ordered_queue_matches_across_policies": true,
+      "dataset": "paws",
+      "input_sha256": [
+        "7760d829453764ba342a6f562809a8ed21c2c3eec3fd9ffa544089f145d42f6d",
+        "ae342ff12bb84b84b95f468abf5db6cb7c7bd578271299fe9c99be75b8132f4d"
+      ],
+      "model_training_split_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "model_preparation_seconds": 9.58867550001014,
+      "runtime": {
+        "git_head": "0d6cd7eeda439bb2eb5f87df9b7f842d6742851e",
+        "operator_sha256": "767e7b001294c0e17cf56a2b7906b9111249fa077764e554399fa78cbd874a81",
+        "datasets": "4.7.0",
+        "python": "3.12.14",
+        "platform": "Windows"
+      },
+      "warm_index": true,
+      "review_count": 319,
+      "policies": {
+        "full_reranking": {
+          "median_pairs_per_second": 967.3288665549031,
+          "median_pair_ranking_seconds": 1.7781082999426872,
+          "trials": [
+            {
+              "input_rows": 16000,
+              "skipped_rows": 0,
+              "unique_references": 9910,
+              "exactly_scored_rows": 16000,
+              "review_count": 319,
+              "queue_identity_sha256": "6af3404233afb4e0dcc1ce9e205c854df803cc7831c0cb5865c7081622ab0ed4",
+              "evaluation_labels_sha256": "2f17a6852490abdf5c00cb249cd1d47cead9501d3327bfdea93c72bb62d91820",
+              "datajuicer_scores_sha256": "d83c0ef994e71b30aba48899cdf2934740455c1fbca74ed28d993eb6f4eab95b",
+              "quality": {
+                "rows": 16000,
+                "tp": 87,
+                "fp": 232,
+                "fn": 6988,
+                "tn": 8693,
+                "precision": 0.2727272727272727,
+                "recall": 0.012296819787985866,
+                "false_positive_rate": 0.02599439775910364,
+                "false_positive_kinds": {
+                  "paws": 232
+                }
+              },
+              "rows_per_second": 1002.4271203993636,
+              "seconds": {
+                "load_pairs": 0.1910005999961868,
+                "datajuicer": 13.799387299921364,
+                "pair_ranking": 1.8683798999991268,
+                "queue_export": 0.037655899999663234,
+                "label_replay": 0.06483640009537339,
+                "end_to_end": 15.961260100011714
+              }
+            },
+            {
+              "input_rows": 16000,
+              "skipped_rows": 0,
+              "unique_references": 9910,
+              "exactly_scored_rows": 16000,
+              "review_count": 319,
+              "queue_identity_sha256": "6af3404233afb4e0dcc1ce9e205c854df803cc7831c0cb5865c7081622ab0ed4",
+              "evaluation_labels_sha256": "2f17a6852490abdf5c00cb249cd1d47cead9501d3327bfdea93c72bb62d91820",
+              "datajuicer_scores_sha256": "d83c0ef994e71b30aba48899cdf2934740455c1fbca74ed28d993eb6f4eab95b",
+              "quality": {
+                "rows": 16000,
+                "tp": 87,
+                "fp": 232,
+                "fn": 6988,
+                "tn": 8693,
+                "precision": 0.2727272727272727,
+                "recall": 0.012296819787985866,
+                "false_positive_rate": 0.02599439775910364,
+                "false_positive_kinds": {
+                  "paws": 232
+                }
+              },
+              "rows_per_second": 967.0794899325789,
+              "seconds": {
+                "load_pairs": 0.18243409995920956,
+                "datajuicer": 14.520752500044182,
+                "pair_ranking": 1.7781082999426872,
+                "queue_export": 0.0360962999984622,
+                "label_replay": 0.0272674000589177,
+                "end_to_end": 16.54465860000346
+              }
+            },
+            {
+              "input_rows": 16000,
+              "skipped_rows": 0,
+              "unique_references": 9910,
+              "exactly_scored_rows": 16000,
+              "review_count": 319,
+              "queue_identity_sha256": "6af3404233afb4e0dcc1ce9e205c854df803cc7831c0cb5865c7081622ab0ed4",
+              "evaluation_labels_sha256": "2f17a6852490abdf5c00cb249cd1d47cead9501d3327bfdea93c72bb62d91820",
+              "datajuicer_scores_sha256": "d83c0ef994e71b30aba48899cdf2934740455c1fbca74ed28d993eb6f4eab95b",
+              "quality": {
+                "rows": 16000,
+                "tp": 87,
+                "fp": 232,
+                "fn": 6988,
+                "tn": 8693,
+                "precision": 0.2727272727272727,
+                "recall": 0.012296819787985866,
+                "false_positive_rate": 0.02599439775910364,
+                "false_positive_kinds": {
+                  "paws": 232
+                }
+              },
+              "rows_per_second": 967.3288665549031,
+              "seconds": {
+                "load_pairs": 0.1775770999956876,
+                "datajuicer": 14.606561600114219,
+                "pair_ranking": 1.6942216999595985,
+                "queue_export": 0.03578499995637685,
+                "label_replay": 0.0262479999801144,
+                "end_to_end": 16.540393400005996
+              }
+            }
+          ],
+          "median_datajuicer_seconds": 14.520752500044182
+        },
+        "score_bounds": {
+          "median_pairs_per_second": 954.4764258344559,
+          "median_pair_ranking_seconds": 1.9296164999250323,
+          "trials": [
+            {
+              "input_rows": 16000,
+              "skipped_rows": 0,
+              "unique_references": 9910,
+              "exactly_scored_rows": 14464,
+              "review_count": 319,
+              "queue_identity_sha256": "6af3404233afb4e0dcc1ce9e205c854df803cc7831c0cb5865c7081622ab0ed4",
+              "evaluation_labels_sha256": "2f17a6852490abdf5c00cb249cd1d47cead9501d3327bfdea93c72bb62d91820",
+              "datajuicer_scores_sha256": "d83c0ef994e71b30aba48899cdf2934740455c1fbca74ed28d993eb6f4eab95b",
+              "quality": {
+                "rows": 16000,
+                "tp": 87,
+                "fp": 232,
+                "fn": 6988,
+                "tn": 8693,
+                "precision": 0.2727272727272727,
+                "recall": 0.012296819787985866,
+                "false_positive_rate": 0.02599439775910364,
+                "false_positive_kinds": {
+                  "paws": 232
+                }
+              },
+              "rows_per_second": 955.668720137706,
+              "seconds": {
+                "load_pairs": 0.18061819998547435,
+                "datajuicer": 14.59939630003646,
+                "pair_ranking": 1.901763999951072,
+                "queue_export": 0.0346760000102222,
+                "label_replay": 0.02574880002066493,
+                "end_to_end": 16.742203300003894
+              }
+            },
+            {
+              "input_rows": 16000,
+              "skipped_rows": 0,
+              "unique_references": 9910,
+              "exactly_scored_rows": 14464,
+              "review_count": 319,
+              "queue_identity_sha256": "6af3404233afb4e0dcc1ce9e205c854df803cc7831c0cb5865c7081622ab0ed4",
+              "evaluation_labels_sha256": "2f17a6852490abdf5c00cb249cd1d47cead9501d3327bfdea93c72bb62d91820",
+              "datajuicer_scores_sha256": "d83c0ef994e71b30aba48899cdf2934740455c1fbca74ed28d993eb6f4eab95b",
+              "quality": {
+                "rows": 16000,
+                "tp": 87,
+                "fp": 232,
+                "fn": 6988,
+                "tn": 8693,
+                "precision": 0.2727272727272727,
+                "recall": 0.012296819787985866,
+                "false_positive_rate": 0.02599439775910364,
+                "false_positive_kinds": {
+                  "paws": 232
+                }
+              },
+              "rows_per_second": 954.4764258344559,
+              "seconds": {
+                "load_pairs": 0.1735445000231266,
+                "datajuicer": 14.5956056000432,
+                "pair_ranking": 1.9296164999250323,
+                "queue_export": 0.03551130008418113,
+                "label_replay": 0.02883909991942346,
+                "end_to_end": 16.763116999994963
+              }
+            },
+            {
+              "input_rows": 16000,
+              "skipped_rows": 0,
+              "unique_references": 9910,
+              "exactly_scored_rows": 14464,
+              "review_count": 319,
+              "queue_identity_sha256": "6af3404233afb4e0dcc1ce9e205c854df803cc7831c0cb5865c7081622ab0ed4",
+              "evaluation_labels_sha256": "2f17a6852490abdf5c00cb249cd1d47cead9501d3327bfdea93c72bb62d91820",
+              "datajuicer_scores_sha256": "d83c0ef994e71b30aba48899cdf2934740455c1fbca74ed28d993eb6f4eab95b",
+              "quality": {
+                "rows": 16000,
+                "tp": 87,
+                "fp": 232,
+                "fn": 6988,
+                "tn": 8693,
+                "precision": 0.2727272727272727,
+                "recall": 0.012296819787985866,
+                "false_positive_rate": 0.02599439775910364,
+                "false_positive_kinds": {
+                  "paws": 232
+                }
+              },
+              "rows_per_second": 941.2333266189091,
+              "seconds": {
+                "load_pairs": 0.18272449995856732,
+                "datajuicer": 14.798263399978168,
+                "pair_ranking": 1.9541062000207603,
+                "queue_export": 0.03658800001721829,
+                "label_replay": 0.0272910000057891,
+                "end_to_end": 16.998973099980503
+              }
+            }
+          ],
+          "median_datajuicer_seconds": 14.59939630003646
+        }
+      }
+    },
+    "qqp": {
+      "source": {
+        "release": "nyu-mll/glue",
+        "revision": "bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c",
+        "splits": [
+          "qqp/validation"
+        ]
+      },
+      "positive_pairs": 14885,
+      "negative_pairs": 25545,
+      "median_query_tokens": 11.0,
+      "ordered_queue_matches_across_policies": true,
+      "dataset": "qqp",
+      "input_sha256": [
+        "efd86a539c412d74874ee451573d7bd142f56c47fe36de033b9f367d8bb0fa71"
+      ],
+      "model_training_split_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "model_preparation_seconds": 9.515392999979667,
+      "runtime": {
+        "git_head": "0d6cd7eeda439bb2eb5f87df9b7f842d6742851e",
+        "operator_sha256": "767e7b001294c0e17cf56a2b7906b9111249fa077764e554399fa78cbd874a81",
+        "datasets": "4.7.0",
+        "python": "3.12.14",
+        "platform": "Windows"
+      },
+      "warm_index": true,
+      "review_count": 319,
+      "policies": {
+        "full_reranking": {
+          "median_pairs_per_second": 1122.698540535425,
+          "median_pair_ranking_seconds": 3.1761929000495,
+          "trials": [
+            {
+              "input_rows": 40430,
+              "skipped_rows": 0,
+              "unique_references": 37736,
+              "exactly_scored_rows": 40430,
+              "review_count": 319,
+              "queue_identity_sha256": "5489ca7ad95c7b35d1fee9f259fc8afbc6dadf1145f890b3068f57d8b4434e26",
+              "evaluation_labels_sha256": "affea5bd9810c0fbb1420df218fa53271ce4f358364c744517a1cd07eadd0f5e",
+              "datajuicer_scores_sha256": "07530e509792d007ecf4ca922c53fb7235505d3fe5c4f31b0ffafec21f93add5",
+              "quality": {
+                "rows": 40430,
+                "tp": 204,
+                "fp": 115,
+                "fn": 14681,
+                "tn": 25430,
+                "precision": 0.6394984326018809,
+                "recall": 0.013705072220356064,
+                "false_positive_rate": 0.004501859463691525,
+                "false_positive_kinds": {
+                  "qqp": 115
+                }
+              },
+              "rows_per_second": 1122.698540535425,
+              "seconds": {
+                "load_pairs": 0.27818390005268157,
+                "datajuicer": 32.127512800041586,
+                "pair_ranking": 3.466467099962756,
+                "queue_export": 0.08049930003471673,
+                "label_replay": 0.058784799999557436,
+                "end_to_end": 36.0114479000913
+              }
+            },
+            {
+              "input_rows": 40430,
+              "skipped_rows": 0,
+              "unique_references": 37736,
+              "exactly_scored_rows": 40430,
+              "review_count": 319,
+              "queue_identity_sha256": "5489ca7ad95c7b35d1fee9f259fc8afbc6dadf1145f890b3068f57d8b4434e26",
+              "evaluation_labels_sha256": "affea5bd9810c0fbb1420df218fa53271ce4f358364c744517a1cd07eadd0f5e",
+              "datajuicer_scores_sha256": "07530e509792d007ecf4ca922c53fb7235505d3fe5c4f31b0ffafec21f93add5",
+              "quality": {
+                "rows": 40430,
+                "tp": 204,
+                "fp": 115,
+                "fn": 14681,
+                "tn": 25430,
+                "precision": 0.6394984326018809,
+                "recall": 0.013705072220356064,
+                "false_positive_rate": 0.004501859463691525,
+                "false_positive_kinds": {
+                  "qqp": 115
+                }
+              },
+              "rows_per_second": 1110.7889710140682,
+              "seconds": {
+                "load_pairs": 0.28069370007142425,
+                "datajuicer": 32.6988704999676,
+                "pair_ranking": 3.175354399951175,
+                "queue_export": 0.07425710000097752,
+                "label_replay": 0.16837690002284944,
+                "end_to_end": 36.39755260001402
+              }
+            },
+            {
+              "input_rows": 40430,
+              "skipped_rows": 0,
+              "unique_references": 37736,
+              "exactly_scored_rows": 40430,
+              "review_count": 319,
+              "queue_identity_sha256": "5489ca7ad95c7b35d1fee9f259fc8afbc6dadf1145f890b3068f57d8b4434e26",
+              "evaluation_labels_sha256": "affea5bd9810c0fbb1420df218fa53271ce4f358364c744517a1cd07eadd0f5e",
+              "datajuicer_scores_sha256": "07530e509792d007ecf4ca922c53fb7235505d3fe5c4f31b0ffafec21f93add5",
+              "quality": {
+                "rows": 40430,
+                "tp": 204,
+                "fp": 115,
+                "fn": 14681,
+                "tn": 25430,
+                "precision": 0.6394984326018809,
+                "recall": 0.013705072220356064,
+                "false_positive_rate": 0.004501859463691525,
+                "false_positive_kinds": {
+                  "qqp": 115
+                }
+              },
+              "rows_per_second": 1124.9395637160374,
+              "seconds": {
+                "load_pairs": 0.28172800003085285,
+                "datajuicer": 32.34376939991489,
+                "pair_ranking": 3.1761929000495,
+                "queue_export": 0.07954099995549768,
+                "label_replay": 0.05847719998564571,
+                "end_to_end": 35.93970849993639
+              }
+            }
+          ],
+          "median_datajuicer_seconds": 32.34376939991489
+        },
+        "score_bounds": {
+          "median_pairs_per_second": 1094.8491307495592,
+          "median_pair_ranking_seconds": 3.585445399978198,
+          "trials": [
+            {
+              "input_rows": 40430,
+              "skipped_rows": 0,
+              "unique_references": 37736,
+              "exactly_scored_rows": 14912,
+              "review_count": 319,
+              "queue_identity_sha256": "5489ca7ad95c7b35d1fee9f259fc8afbc6dadf1145f890b3068f57d8b4434e26",
+              "evaluation_labels_sha256": "affea5bd9810c0fbb1420df218fa53271ce4f358364c744517a1cd07eadd0f5e",
+              "datajuicer_scores_sha256": "07530e509792d007ecf4ca922c53fb7235505d3fe5c4f31b0ffafec21f93add5",
+              "quality": {
+                "rows": 40430,
+                "tp": 204,
+                "fp": 115,
+                "fn": 14681,
+                "tn": 25430,
+                "precision": 0.6394984326018809,
+                "recall": 0.013705072220356064,
+                "false_positive_rate": 0.004501859463691525,
+                "false_positive_kinds": {
+                  "qqp": 115
+                }
+              },
+              "rows_per_second": 1094.8491307495592,
+              "seconds": {
+                "load_pairs": 0.2933183000423014,
+                "datajuicer": 33.11874830001034,
+                "pair_ranking": 3.3769130000146106,
+                "queue_export": 0.07893349998630583,
+                "label_replay": 0.059549199999310076,
+                "end_to_end": 36.927462300052866
+              }
+            },
+            {
+              "input_rows": 40430,
+              "skipped_rows": 0,
+              "unique_references": 37736,
+              "exactly_scored_rows": 14912,
+              "review_count": 319,
+              "queue_identity_sha256": "5489ca7ad95c7b35d1fee9f259fc8afbc6dadf1145f890b3068f57d8b4434e26",
+              "evaluation_labels_sha256": "affea5bd9810c0fbb1420df218fa53271ce4f358364c744517a1cd07eadd0f5e",
+              "datajuicer_scores_sha256": "07530e509792d007ecf4ca922c53fb7235505d3fe5c4f31b0ffafec21f93add5",
+              "quality": {
+                "rows": 40430,
+                "tp": 204,
+                "fp": 115,
+                "fn": 14681,
+                "tn": 25430,
+                "precision": 0.6394984326018809,
+                "recall": 0.013705072220356064,
+                "false_positive_rate": 0.004501859463691525,
+                "false_positive_kinds": {
+                  "qqp": 115
+                }
+              },
+              "rows_per_second": 1089.2018284563453,
+              "seconds": {
+                "load_pairs": 0.2745414999080822,
+                "datajuicer": 33.113873500027694,
+                "pair_ranking": 3.585445399978198,
+                "queue_export": 0.08119659998919815,
+                "label_replay": 0.06386710004881024,
+                "end_to_end": 37.11892409995198
+              }
+            },
+            {
+              "input_rows": 40430,
+              "skipped_rows": 0,
+              "unique_references": 37736,
+              "exactly_scored_rows": 14912,
+              "review_count": 319,
+              "queue_identity_sha256": "5489ca7ad95c7b35d1fee9f259fc8afbc6dadf1145f890b3068f57d8b4434e26",
+              "evaluation_labels_sha256": "affea5bd9810c0fbb1420df218fa53271ce4f358364c744517a1cd07eadd0f5e",
+              "datajuicer_scores_sha256": "07530e509792d007ecf4ca922c53fb7235505d3fe5c4f31b0ffafec21f93add5",
+              "quality": {
+                "rows": 40430,
+                "tp": 204,
+                "fp": 115,
+                "fn": 14681,
+                "tn": 25430,
+                "precision": 0.6394984326018809,
+                "recall": 0.013705072220356064,
+                "false_positive_rate": 0.004501859463691525,
+                "false_positive_kinds": {
+                  "qqp": 115
+                }
+              },
+              "rows_per_second": 1103.715582752503,
+              "seconds": {
+                "load_pairs": 0.2777665000176057,
+                "datajuicer": 32.586682999972254,
+                "pair_ranking": 3.5928746999707073,
+                "queue_export": 0.07742260000668466,
+                "label_replay": 0.09606700006406754,
+                "end_to_end": 36.63081380003132
+              }
+            }
+          ],
+          "median_datajuicer_seconds": 33.113873500027694
+        }
+      }
+    }
+  }
+}

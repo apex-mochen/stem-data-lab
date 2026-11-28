@@ -190,6 +190,30 @@ The same 3,189 queries and 319-review budget were used for all three policies. T
 
 False positive rate uses all 1,885 negatives, and recall uses all 1,304 positives. The screened policy evaluates fewer rows than the 50% overlap gate and returns the same ordered queue and reference suggestions as full reranking. Its warm candidate retrieval and reranking stage takes 1.33 seconds, compared with 3.33 seconds for the half-pool policy and 6.40 seconds for the full policy. The [screening report](results/candidate-screening.json) contains all cold and warm samples, confusion matrices, and identity hashes.
 
+## Scale and domain transfer on labeled text pairs
+
+The paired benchmark evaluates incoming candidates with a designated reference. Each benchmark label applies to that exact pair. Data-Juicer still computes the four-shard lexical audit before ranking, and the review queue shows the designated reference. This measures screening of pre-retrieved pairs. Open-corpus reference retrieval is covered separately by the GSM-Plus workflow above.
+
+Download the two `labeled_final` Parquet files for PAWS-Wiki dev and test from the [pinned PAWS revision](https://huggingface.co/datasets/google-research-datasets/paws/tree/161ece9501cf0a11f3e48bd356eaa82de46d6a09/labeled_final). Download the labeled QQP validation file from the [pinned GLUE revision](https://huggingface.co/datasets/nyu-mll/glue/tree/bcdcba79d07bc864c1c254ccfcedcce55bcc9a8c/qqp). Keep those inputs local. The queue files contain source text and the committed results contain timings, counts and hashes.
+
+```bash
+python paired_screen_benchmark.py --kind paws --input runs/pair-benchmark-input/paws-validation.parquet runs/pair-benchmark-input/paws-test.parquet --train runs/gsm8k/train.jsonl --math-reference runs/gsm8k/test.jsonl --output runs/paws-scale-benchmark --review-count 319 --repeats 3
+python paired_screen_benchmark.py --kind qqp --input runs/pair-benchmark-input/qqp-validation.parquet --train runs/gsm8k/train.jsonl --math-reference runs/gsm8k/test.jsonl --output runs/qqp-scale-benchmark --review-count 319 --repeats 3
+```
+
+The two policies use the same scorer and the same pair files. Each cohort selects 319 pairs. Timed runs alternate policy order and use a warmed reference index. Timing includes reading the pair files, Data-Juicer scoring, exact or screened ranking, queue export, and automated label replay. Fitting the original math reranker is measured separately. Neither PAWS nor QQP provides training labels to that reranker.
+
+| Cohort | Input pairs | Policy | Exact alignments | Median pairs/s | True positives / false positives | False positive rate | Recall |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| PAWS-Wiki dev + test | 16,000 | Full | 16,000 | 967.3 | 87 / 232 | 2.60% | 1.23% |
+| PAWS-Wiki dev + test | 16,000 | Score bounds | 14,464 | 954.5 | 87 / 232 | 2.60% | 1.23% |
+| GLUE QQP validation | 40,430 | Full | 40,430 | 1,122.7 | 204 / 115 | 0.45% | 1.37% |
+| GLUE QQP validation | 40,430 | Score bounds | 14,912 | 1,094.8 | 204 / 115 | 0.45% | 1.37% |
+
+Both policies produced the same ordered 319 pairs in every run. False positive rate uses all negatives in each cohort, and recall uses all positives. With this fixed budget, maximum possible recall is 4.51% on PAWS-Wiki and 2.14% on QQP.
+
+Screening skipped 9.6% of PAWS-Wiki alignments and 63.1% of QQP alignments. Median end-to-end throughput was 1.3% and 2.5% lower, respectively. The median query contains 22 tokens for PAWS-Wiki and 11 for QQP, with one supplied reference per query. The bound computation and the remaining alignments together took longer than direct pair ranking in both cases. The separate math workflow uses a native shortlist index and up to three references per query, so its speedup covers a different execution path. The [paired-scale report](results/candidate-screening-scale.json) contains the six timing samples per cohort, the full confusion matrices, and the queue identity hashes.
+
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).
