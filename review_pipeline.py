@@ -108,7 +108,9 @@ def load_datajuicer():
     }
 
 
-def score_datajuicer(docs, reference, op_class, cache_dir):
+def score_datajuicer(
+    docs, reference, op_class, cache_dir, *, suite_count=REFERENCE_SUITES, workers=1
+):
     import pyarrow as pa
     import pyarrow.parquet as pq
     from data_juicer.format.formatter import LocalFormatter
@@ -120,11 +122,13 @@ def score_datajuicer(docs, reference, op_class, cache_dir):
     with tempfile.TemporaryDirectory(prefix="contamination-review-") as directory:
         root = Path(directory)
         suites = {}
-        for stripe in range(REFERENCE_SUITES):
+        if not 0 < suite_count <= len(reference):
+            raise ValueError("suite count must fit the reference corpus")
+        for stripe in range(suite_count):
             name = f"reference_{stripe}"
             path = root / f"{name}.jsonl"
             write_jsonl(
-                path, ({"text": question} for question in reference[stripe::REFERENCE_SUITES])
+                path, ({"text": question} for question in reference[stripe::suite_count])
             )
             suites[name] = str(path)
         parquet = root / "input.parquet"
@@ -140,9 +144,11 @@ def score_datajuicer(docs, reference, op_class, cache_dir):
             index_cache_dir=str(cache_dir) if cache_dir is not None else None,
             threshold=OVERLAP_THRESHOLD,
             auto_op_parallelism=False,
-            num_proc=None,
+            num_proc=workers if workers > 1 else None,
         )
         scored = operator.run(dataset, reduce=False)
+        if workers > 1 and len(scored.cache_files) != workers:
+            raise RuntimeError("scored Arrow shards do not match the requested worker count")
         scores = {}
         for row_id, stats in zip(scored["row_id"], scored[Fields.stats], strict=True):
             scores[row_id] = {

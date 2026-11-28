@@ -263,6 +263,29 @@ The optimized operator enables batching by default when row-level error skipping
 
 Median Data-Juicer stage time fell by 78.4%, and median end-to-end throughput reached 2.65 times the baseline. All six runs matched the previous benchmark's input hashes, the 45,524 row-by-suite count and ratio results, and the ordered 319-row queue with its reference suggestions. The six serialized review queues also matched each other byte for byte. Label replay found 87 true positives and 232 false positives. The [scoring report](results/multisuite-scoring.json) records the raw paired trials, revision and input hashes, and confusion matrices.
 
+## Scale by suite and worker count
+
+The larger batch contains 35,189 rows, about 3.1 times the batch above. It includes 3,189 held-out GSM-Plus rows, 8,000 PAWS-Wiki test pairs, and 24,000 GLUE QQP validation pairs. Pair selection uses the SHA-256 order of the source row IDs. Each experiment uses the same 29,204 reference entries and partitions them into either 4 or 16 suites. Each suite count is tested with one scoring worker and with four local scoring processes. The four-process runs check that the Data-Juicer map produces four Arrow shards.
+
+Each cell compares the same baseline and batched Data-Juicer revisions as the smaller scoring experiment. Each side uses a warmed persistent reference index and the fixed adaptive review policy with one global budget of 319. Three pairs alternate baseline and optimized order within each cell. Timings include loading the inputs, initializing and running the Data-Juicer scorer, candidate ranking, queue export, and replaying the evaluation labels. The worker count applies to the Data-Juicer scorer.
+
+Within each suite partition, the harness compares digests of all per-row suite counts and ratios and the serialized queues across implementations, worker counts, and trials. The cross-partition check compares ordered review row IDs and reference suggestions. Each suite partition has its own scores and exported score fields.
+
+```bash
+python compare_scoring.py --baseline ../data-juicer-scoring-baseline --optimized ../data-juicer-review-integration --paws runs/pair-benchmark-input/paws-test.parquet --qqp runs/pair-benchmark-input/qqp-validation.parquet --variants runs/gsm-plus/test.jsonl --math-reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --profile results/adaptive-route-profile.json --output runs/multisuite-scaling --paws-rows 8000 --qqp-rows 24000 --suite-counts 4 16 --workers 4 1 --review-count 319 --repeats 3
+```
+
+| Suites | Workers | Data-Juicer stage, baseline → batched | End-to-end rows/s, baseline → batched | Throughput ratio |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 | 1 | 30.021 → 5.298 s | 1,003.4 → 3,405.3 | 3.39× |
+| 4 | 4 | 17.095 → 10.167 s | 1,598.3 → 2,269.1 | 1.42× |
+| 16 | 1 | 62.489 → 6.967 s | 514.7 → 2,928.2 | 5.69× |
+| 16 | 4 | 24.457 → 11.135 s | 1,199.1 → 2,175.9 | 1.81× |
+
+Values are medians of three runs per implementation on Windows with an Intel Core i9-14900HX and Datasets 4.7.0. The baseline reached its highest throughput with four workers at both suite counts. Batched scoring reached its highest throughput with one worker at both suite counts. At 16 suites and one worker, the per-trial throughput ranged from 511.4 to 602.0 rows/s for the baseline and from 2,330.4 to 2,939.0 rows/s for batched scoring.
+
+All 24 runs produced the same ordered 319 review rows and reference suggestions. At a fixed suite count, the scores and queue files matched across all runs, covering 140,756 row-by-suite results per 4-suite run and 563,024 per 16-suite run. The review queue contained 83 true positives and 236 false positives. False positive rate was 1.10% of 21,461 negatives and recall was 0.60% of 13,728 positives. The [scaling report](results/multisuite-scaling.json) records all trials, revision and input hashes, and confusion matrices.
+
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).

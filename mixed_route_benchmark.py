@@ -22,6 +22,7 @@ from candidate_screen import (
 from paired_screen_benchmark import load_pairs
 from rerank_overlap import fit_reranker, training_partitions
 from review_pipeline import (
+    REFERENCE_SUITES,
     load_datajuicer,
     load_inputs,
     load_routing_profile,
@@ -45,13 +46,16 @@ def load_batch(args):
     math_docs, gold = load_inputs(args.variants, math_reference, benchmark=True)
     docs, reference = list(math_docs), list(math_reference)
     paired = []
-    for kind, path in (("paws", args.paws), ("qqp", args.qqp)):
+    for kind, path, count in (
+        ("paws", args.paws, args.paws_rows),
+        ("qqp", args.qqp, args.qqp_rows),
+    ):
         candidates, catalog, proposals, labels, _ = load_pairs(kind, [path])
-        if len(candidates) < PAIR_ROWS:
-            raise ValueError(f"{kind} has fewer than {PAIR_ROWS} eligible examples")
+        if len(candidates) < count:
+            raise ValueError(f"{kind} has fewer than {count} eligible examples")
         picked = sorted(
             candidates, key=lambda row: hashlib.sha256(row["row_id"].encode()).digest()
-        )[:PAIR_ROWS]
+        )[:count]
         indices = sorted({proposals[row["row_id"]] for row in picked})
         compact = [catalog[index] for index in indices]
         ids = {source: target for target, source in enumerate(indices)}
@@ -72,7 +76,9 @@ def run_once(args, shared, policy, output, cache):
     start = time.perf_counter()
     docs, reference, gold, math_docs, math_reference, paired = load_batch(args)
     loaded = time.perf_counter()
-    overlap = score_datajuicer(docs, reference, op, cache)
+    overlap = score_datajuicer(
+        docs, reference, op, cache, suite_count=args.suite_count, workers=args.workers
+    )
     scored = time.perf_counter()
     pending = shortlists(math_docs, math_reference, with_limits=False)
     for source_docs, catalog, nominations, offset in paired:
@@ -148,6 +154,7 @@ def run_once(args, shared, policy, output, cache):
         "queue_identity_sha256": digest(
             [(row_id, [ref_id for ref_id, _ in matches[row_id]]) for row_id in selected]
         ),
+        "queue_artifact_sha256": artifacts["queue.jsonl"],
         "datajuicer_scores_sha256": digest(overlap),
         "gold_sha256": artifacts["gold.jsonl"],
         "quality": quality,
@@ -179,6 +186,10 @@ def benchmark(args):
     provenance = {
         "schema": 1,
         "review_count": args.review_count,
+        "suite_count": args.suite_count,
+        "workers": args.workers,
+        "paws_rows": args.paws_rows,
+        "qqp_rows": args.qqp_rows,
         "runtime": runtime,
         "input_sha256": {
             name: sha256(getattr(args, name))
@@ -212,7 +223,7 @@ def benchmark(args):
     docs, reference, *_ = load_batch(args)
     if not 0 < args.review_count <= len(docs):
         raise ValueError("review count must fit the mixed batch")
-    score_datajuicer(docs[:1], reference, op, cache)
+    score_datajuicer(docs[:1], reference, op, cache, suite_count=args.suite_count)
     policies = (args.policy,) if args.policy is not None else POLICIES
     runs = {policy: [] for policy in policies}
     shared = (network, mean, scale), op, thresholds, provenance
@@ -277,8 +288,24 @@ if __name__ == "__main__":
     parser.add_argument("--review-count", type=int, default=319)
     parser.add_argument("--repeats", type=int, default=3)
     parser.add_argument("--policy", choices=POLICIES, help="measure a single ranking policy")
+    parser.add_argument("--paws-rows", type=int, default=PAIR_ROWS)
+    parser.add_argument("--qqp-rows", type=int, default=PAIR_ROWS)
+    parser.add_argument("--suite-count", type=int, default=REFERENCE_SUITES)
+    parser.add_argument("--workers", type=int, default=1)
     args = parser.parse_args()
-    if args.repeats < 1 or args.review_count < 1 or args.output.exists():
-        parser.error("choose a new output directory and positive repeats and review count")
+    if (
+        min(
+            args.repeats,
+            args.review_count,
+            args.paws_rows,
+            args.qqp_rows,
+            args.suite_count,
+            args.workers,
+        )
+        < 1
+    ):
+        parser.error("counts must be positive")
+    if args.output.exists():
+        parser.error("choose a new output directory")
     report = benchmark(args)
     write_json(args.output / "report.json", report)
