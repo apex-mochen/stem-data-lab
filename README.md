@@ -286,6 +286,39 @@ Values are medians of three runs per implementation on Windows with an Intel Cor
 
 All 24 runs produced the same ordered 319 review rows and reference suggestions. At a fixed suite count, the scores and queue files matched across all runs, covering 140,756 row-by-suite results per 4-suite run and 563,024 per 16-suite run. The review queue contained 83 true positives and 236 false positives. False positive rate was 1.10% of 21,461 negatives and recall was 0.60% of 13,728 positives. The [scaling report](results/multisuite-scaling.json) records all trials, revision and input hashes, and confusion matrices.
 
+## Profile worker startup and fuse stats initialization
+
+The comparison uses the same 35,189 mixed rows, 29,204 reference entries, warmed persistent index, and 319-slot review queue as the scaling run. The baseline is the [previous batched integration](https://github.com/apex-mochen/data-juicer/commit/4889fc85418c7ff0a857818dcab7b50420408072). The [one-pass integration](https://github.com/apex-mochen/data-juicer/commit/93eb3621e633521ddb7def1e22d151d94f1e0715) creates missing stats inside the scoring batch. The prior pipeline ran a separate map to materialize empty stats before scoring. Existing stats fields continue to pass through the same cache validation and update rules.
+
+The phase profiler instruments the local Datasets 4.7.0 map path after warming the reference cache. Index setup includes loading the per-suite indexes and preparing their combined lookup structures. For each process pool it records time to the last worker initializer, manager startup, time from manager readiness to the first shard entering its task, and time from the last shard finishing to map return. Worker and manager startup can overlap. Batch scoring time is the sum of scorer calls within each worker, with the slowest worker reported for the parallel comparison.
+
+```bash
+PYTHONPATH=../data-juicer-worker-baseline python profile_scoring_workers.py --paws runs/pair-benchmark-input/paws-test.parquet --qqp runs/pair-benchmark-input/qqp-validation.parquet --variants runs/gsm-plus/test.jsonl --math-reference runs/gsm8k/test.jsonl --output runs/worker-phases-baseline-16-4 --suite-count 16 --workers 4
+python compare_scoring.py --baseline ../data-juicer-worker-baseline --optimized ../data-juicer-review-integration --paws runs/pair-benchmark-input/paws-test.parquet --qqp runs/pair-benchmark-input/qqp-validation.parquet --variants runs/gsm-plus/test.jsonl --math-reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --profile results/adaptive-route-profile.json --output runs/worker-init-e2e --paws-rows 8000 --qqp-rows 24000 --suite-counts 16 4 --workers 4 1 --review-count 319 --repeats 3
+```
+
+The profiler command runs one instrumented sample. Select the integration checkout in `PYTHONPATH` for the one-pass implementation and pass `--workers 1` for the inline path. End-to-end trials run without timing hooks.
+
+| Profiled phase at 16 suites | Before, 1 worker | Before, 4 workers | Fused, 1 worker | Fused, 4 workers |
+| --- | ---: | ---: | ---: | ---: |
+| Index setup, including cache loads | 0.195 s | 0.194 s | 0.198 s | 0.196 s |
+| Stats-only map | 0.571 s | 3.672 s | 0 | 0 |
+| Scoring pool launch to last worker ready | — | 1.112 s | — | 1.198 s |
+| Batch calls on the slowest scoring worker | 3.025 s | 1.091 s | 2.982 s | 1.084 s |
+| Scoring map wall time | 3.408 s | 4.448 s | 3.372 s | 4.516 s |
+| Data-Juicer stage wall time | 7.016 s | 11.196 s | 6.456 s | 7.546 s |
+
+Before the change, the stats-only map launched its own four workers and manager. That map cost 3.101 seconds more with four workers than inline. The parallel batch calls took 1.091 seconds on the slowest worker, and scoring-map wall time reached 4.448 seconds. For the scoring map, manager startup took 1.102 seconds, the first shard entered its task 1.014 seconds after the manager was ready, and the map returned 0.915 seconds after the last shard task finished. Warm loads of the suite indexes accounted for about 0.019 seconds of index setup in every profile.
+
+| Suites | Workers | Median Data-Juicer stage, before → fused | Median end-to-end rows/s, before → fused | Throughput gain |
+| ---: | ---: | ---: | ---: | ---: |
+| 4 | 1 | 5.282 → 4.790 s | 3,416.5 → 3,476.8 | 1.8% |
+| 4 | 4 | 9.704 → 5.964 s | 2,400.8 → 3,217.4 | 34.0% |
+| 16 | 1 | 6.902 → 6.352 s | 2,944.4 → 3,089.3 | 4.9% |
+| 16 | 4 | 11.194 → 7.458 s | 2,165.0 → 2,802.4 | 29.4% |
+
+On this Windows host, the inline scorer retained the highest throughput after fusion at both suite counts. At 16 suites the end-to-end throughput gap fell from 26.5% to 9.3%, measured relative to one worker. The four-suite one-worker throughput samples overlap between implementations. The 24 timing runs matched the prior benchmark's input and per-suite score digests, the ordered 319-row queues and reference suggestions, and the queue bytes within each suite partition. Label replay yielded 83 true positives, 236 false positives, 1.10% false positive rate, and 0.60% recall. The [worker startup report](results/multisuite-worker-startup.json) contains the four diagnostic profiles and all end-to-end trials.
+
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).
