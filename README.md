@@ -2,6 +2,8 @@
 
 STEM Data Lab measures how answer verification, problem-level deduplication, and difficulty sampling affect a small model at a fixed training budget. It generates a synthetic arithmetic corpus, audits train/evaluation overlap, produces versioned recipe files, and runs controlled PyTorch experiments on CPU.
 
+For mixed-source contamination review, see [Calibrate a shared review queue](#calibrate-a-shared-review-queue).
+
 ## Run the experiment
 
 Use Python 3.11 or 3.12. The generator and corpus tests use only the standard library. Training uses PyTorch and runs on CPU.
@@ -243,6 +245,36 @@ python routing_profile.py --train runs/gsm8k/train.jsonl --math-reference runs/g
 python mixed_route_benchmark.py --paws runs/pair-benchmark-input/paws-test.parquet --qqp runs/pair-benchmark-input/qqp-validation.parquet --variants runs/gsm-plus/test.jsonl --math-reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --profile results/adaptive-route-profile.json --output runs/adaptive-route-mixed --review-count 319 --repeats 3
 python review_pipeline.py run --variants runs/gsm-plus/test.jsonl --reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --routing-profile results/adaptive-route-profile.json --output runs/adaptive-review --review-count 319
 ```
+
+## Calibrate a shared review queue
+
+The mixed-corpus scorer assigns lexical and model scores before allocating a fixed review budget. Its raw reranker scores come from a model fit on math examples. The calibrated policy fits score bands for each source on a separate labeled calibration set. Each band estimates the positive fraction, with 32 pseudo-observations at the source's overall positive rate. This smooths sparse bands and handles identical scores without splitting ties. The queue keeps the original candidate scores and reference suggestions alongside the priority used to order the rows.
+
+A review job can set a minimum number of slots per source within the global budget. It reserves each present source's highest priorities up to the requested minimum and then assigns the remaining slots by calibrated priority. A source with fewer available rows contributes all of its rows. Equal priorities are resolved by the original score and then the row ID.
+
+`review_calibration.py fit` accepts scored JSONL rows with a `cohort` string, a `score` from zero to one, and a boolean `positive` label. Use an independent calibration set scored with the same model and retrieval policy as the production input. `queue` accepts rows with the same cohort and score fields, unique string `row_id` values, and any review payload. Fit a source's calibration before applying it to that source's rows.
+
+```bash
+python review_calibration.py fit --input calibration.jsonl --output calibrator.json
+python review_calibration.py queue --input scored.jsonl --calibrator calibrator.json --review-count 319 --minimum-per-cohort 32 --output queue.jsonl
+```
+
+The benchmark uses the same 35,189 held-out rows as the [suite and worker scaling experiment](#scale-by-suite-and-worker-count). Calibration uses the other GSM-Plus source-question partition, PAWS-Wiki dev, and QQP validation rows outside the benchmark sample. It excludes PAWS and QQP calibration pairs if either normalized question occurs among the corresponding evaluation endpoints. It also excludes exact normalized math query overlap. The reranker and the Data-Juicer reference catalog are shared across policies. The labels are dataset-specific proxies for review relevance, including paraphrase and duplicate-question labels.
+
+```bash
+python cohort_review_benchmark.py --paws runs/pair-benchmark-input/paws-test.parquet --paws-dev runs/pair-benchmark-input/paws-validation.parquet --qqp runs/pair-benchmark-input/qqp-validation.parquet --variants runs/gsm-plus/test.jsonl --math-reference runs/gsm8k/test.jsonl --train runs/gsm8k/train.jsonl --output runs/cohort-review --review-count 319 --minimum-per-cohort 32
+```
+
+| Queue policy | GSM-Plus / PAWS / QQP slots | Positives / negatives reviewed | False positive rate | Recall | Rows/s |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Raw reranker score | 23 / 277 / 19 | 83 / 236 | 1.10% | 0.60% | 2,811 |
+| Pooled calibration | 21 / 99 / 199 | 154 / 165 | 0.77% | 1.12% | 2,804 |
+| Per-source calibration | 0 / 319 / 0 | 241 / 78 | 0.36% | 1.76% | 2,808 |
+| Per-source calibration, 32-slot minimum | 32 / 255 / 32 | 224 / 95 | 0.44% | 1.63% | 2,796 |
+
+The source minimum gives all three datasets representation and recovers 141 more labeled positives than raw-score ranking. Unconstrained per-source calibration recovers another 17 positives and assigns the full queue to PAWS. Across all 35,189 queries, the Brier score is 0.408 for raw scores, 0.230 for pooled calibration, and 0.217 for per-source calibration. The labeled evaluation contains 13,728 positives and 21,461 negatives.
+
+Throughput is the median of four rotated trials, using the measured shared input-to-exact-score time plus each policy's measured queue export and label replay time. Calibration fitting is measured separately. All four trials reproduced the same per-suite Data-Juicer scores and exact reranker results, and each policy reproduced its own ordered queue. The raw queue also matches the existing 319-item scaling baseline. The [report](results/cohort-review-calibration.json) records input and code hashes, calibration counts, per-cohort metrics, and the timing samples. The timing uses a Windows CPU host with the [one-pass Data-Juicer integration](https://github.com/apex-mochen/data-juicer/commit/93eb3621e633521ddb7def1e22d151d94f1e0715) and Datasets 4.7.0.
 
 ## Batch multi-suite contamination scoring
 
