@@ -17,6 +17,27 @@ The sized writer improved in all four pairs (+43.3% to +116.3%). The default wri
 
 This patch is published on a personal experiment branch. An upstream submission requires a contributor's personal review and testing under [Ray's contribution instructions](https://github.com/ray-project/ray/blob/5628a8332dd9f1f8e1b4f4664eeb61f25e6bb798/AGENTS.md#L38-L46).
 
+## When the writer target is smaller than the expression bundle
+
+With a 128 KiB minimum writer input and a 512 KiB expression target, bundling improved throughput in all four alternating pairs on the same 6,144 FineWeb records. Median throughput rose from 815.18 to 1,404.62 input rows/s (+72.3%). Median wall time fell from 7.540 to 4.434 s. The paired throughput gains ranged from 34.4% to 132.0%. Timing covers the Parquet read through completion of worker writes on the four-slot Windows node. Each condition shared the same warmed cluster and the same patched Ray revision above. [Eight timed runs and shard statistics](writer-128k-results.json)
+
+| Per export | Baseline | 512 KiB expression bundles |
+|---|---:|---:|
+| Upstream actor tasks | 384 | 384 |
+| Arrow filter and projection tasks | 384 | 34 |
+| Writer tasks / Parquet files | 111 / 111 | 34 / 34 |
+| Median file size on disk | 119.7 KiB | 386.6 KiB |
+| Median rows per file | 39 | 132 |
+
+All eight exports matched the independent Arrow reference on all 4,307 retained rows and their schema. Source IDs increased within every file and the ID ranges of different files were disjoint. The physical shard boundaries changed. Here the larger expression bundles left fewer, larger inputs for the writer. This matters for training readers that distribute whole files across ranks. The default fused writer results above show why the physical plan matters when selecting this option.
+
+With the environment and fixture prepared below, run:
+
+```powershell
+& $python ./replay.py ../fineweb.parquet ../writer128k --ray-commit $commit --writer-bytes 131072 --pairs 4
+& $python ./inspect_shards.py ../writer128k ./writer-128k-results.json
+```
+
 ## Original end-to-end results
 
 One Windows Ray node, four CPU slots, 6,144 FineWeb rows, and an untimed warmup per sink. Each measured pair alternated its condition order. Timings cover building the lazy Parquet read through completion of Ray worker Parquet writes.
