@@ -119,10 +119,16 @@ class Block(nn.Module):
 
 
 class Decoder(nn.Module):
-    def __init__(self, context, width=96, heads=3, layers=2):
+    def __init__(self, context, width=96, heads=3, layers=2, *, fixed_positions=False):
         super().__init__()
         self.tokens = nn.Embedding(EOS + 1, width)
-        self.positions = nn.Embedding(context, width)
+        if fixed_positions:
+            frequencies = 10000 ** (-torch.arange(0, width, 2, dtype=torch.float32) / width)
+            angles = torch.arange(context, dtype=torch.float32)[:, None] * frequencies
+            encoding = torch.stack((angles.sin(), angles.cos()), dim=-1).flatten(1)[:, :width]
+            self.positions = nn.Embedding.from_pretrained(encoding, freeze=True)
+        else:
+            self.positions = nn.Embedding(context, width)
         self.layers = nn.Sequential(
             *(Block(width, heads) for _ in range(layers)), nn.LayerNorm(width)
         )
@@ -232,28 +238,36 @@ def greedy_check(model, rows, context, batch, device, *, with_work, limit):
     }
 
 
-def train_one(documents, windows, greedy_rows, seed, args, device):
-    torch.manual_seed(seed)
-    model = Decoder(args.context).to(device)
-    params = sum(p.numel() for p in model.parameters())
+def fit(model, stream, steps, batch, context, device):
+    """Optimize against the supplied ordered stream, exactly once per target."""
+    chunk = batch * context
+    if len(stream) != steps * chunk + 1:
+        raise ValueError("training stream length does not match the requested optimizer updates")
     optimizer = torch.optim.AdamW(model.parameters(), lr=0.001)
-    chunk = args.batch * args.context
-    stream, coverage = token_stream(documents, seed, chunk * args.steps)
     stream = stream.to(device)
     if device.type == "cuda":
         torch.cuda.synchronize()
     started = time.perf_counter()
-    for step in range(args.steps):
+    for step in range(steps):
         start = step * chunk
-        x = stream[start : start + chunk].reshape(args.batch, args.context)
-        y = stream[start + 1 : start + chunk + 1].reshape(args.batch, args.context)
+        x = stream[start : start + chunk].reshape(batch, context)
+        y = stream[start + 1 : start + chunk + 1].reshape(batch, context)
         loss = F.cross_entropy(model(x).flatten(0, 1), y.flatten())
         optimizer.zero_grad(set_to_none=True)
         loss.backward()
         optimizer.step()
     if device.type == "cuda":
         torch.cuda.synchronize()
-    duration = time.perf_counter() - started
+    return time.perf_counter() - started
+
+
+def train_one(documents, windows, greedy_rows, seed, args, device):
+    torch.manual_seed(seed)
+    model = Decoder(args.context).to(device)
+    params = sum(p.numel() for p in model.parameters())
+    chunk = args.batch * args.context
+    stream, coverage = token_stream(documents, seed, chunk * args.steps)
+    duration = fit(model, stream, args.steps, args.batch, args.context, device)
     return {
         "seed": seed,
         "parameters": params,

@@ -1,0 +1,1250 @@
+{
+  "source": {
+    "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+    "sha256": {
+      "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "test": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+    }
+  },
+  "split": {
+    "eligible_training_questions": 7470,
+    "excluded": {
+      "exact": 0,
+      "same_number_template": 0,
+      "reference_5gram_containment": 3
+    },
+    "evaluation_rows": 512,
+    "evaluation_questions_sha256": "be0e59f0113f8d781c8b138333e6171257f5f232b8638ea3cbaa361087fd269d"
+  },
+  "budget": {
+    "tokens_per_update": 4096,
+    "updates": 256,
+    "seeds": [
+      17,
+      29,
+      43
+    ]
+  },
+  "target_counts": {
+    "annotated": {
+      "solution_bytes": 156474,
+      "number_bytes": 1186
+    },
+    "plain": {
+      "solution_bytes": 135475,
+      "number_bytes": 1186
+    }
+  },
+  "initial_and_decode_coverage": {
+    "128": {
+      "questions": 128,
+      "full_prompt_at_first_prediction": 1,
+      "full_prompt_through_decode_limit": 0,
+      "maximum_initial_prompt_tokens": 553
+    },
+    "1024": {
+      "questions": 128,
+      "full_prompt_at_first_prediction": 128,
+      "full_prompt_through_decode_limit": 128,
+      "maximum_initial_prompt_tokens": 553
+    }
+  },
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.8.0+cu128",
+    "device": "cuda",
+    "hardware": "NVIDIA GeForce RTX 5070 Laptop GPU"
+  },
+  "paired_format_effects": [
+    {
+      "training_context": 128,
+      "evaluation_context": 128,
+      "plain_training_minus_annotated_training_nll": {
+        "annotated": {
+          "solution": {
+            "per_seed": [
+              0.6228266821167767,
+              0.5916842809233138,
+              0.5601282703705364
+            ],
+            "mean": 0.5915464111368757
+          },
+          "final_number": {
+            "per_seed": [
+              0.024690020471359375,
+              0.04269075710295045,
+              0.38103667223232396
+            ],
+            "mean": 0.14947248326887794
+          }
+        },
+        "plain": {
+          "solution": {
+            "per_seed": [
+              -0.06753304627314449,
+              -0.03689390286631378,
+              -0.04786177628171284
+            ],
+            "mean": -0.0507629084737237
+          },
+          "final_number": {
+            "per_seed": [
+              -0.0176796036164637,
+              0.02534167543933119,
+              0.40362492158481267
+            ],
+            "mean": 0.13709566446922672
+          }
+        }
+      }
+    },
+    {
+      "training_context": 128,
+      "evaluation_context": 1024,
+      "plain_training_minus_annotated_training_nll": {
+        "annotated": {
+          "solution": {
+            "per_seed": [
+              0.39526499306578433,
+              0.2917400337485523,
+              0.2849002133214831
+            ],
+            "mean": 0.32396841337860655
+          },
+          "final_number": {
+            "per_seed": [
+              0.028620205304473956,
+              -0.4273192071643286,
+              0.0160126819276889
+            ],
+            "mean": -0.12756210664405523
+          }
+        },
+        "plain": {
+          "solution": {
+            "per_seed": [
+              -0.021194357267520836,
+              -0.062053610493205014,
+              -0.0029426835793442407
+            ],
+            "mean": -0.028730217113356698
+          },
+          "final_number": {
+            "per_seed": [
+              0.035293789778350515,
+              -0.4919377366115434,
+              -0.07804933248141133
+            ],
+            "mean": -0.17823109310486807
+          }
+        }
+      }
+    },
+    {
+      "training_context": 1024,
+      "evaluation_context": 128,
+      "plain_training_minus_annotated_training_nll": {
+        "annotated": {
+          "solution": {
+            "per_seed": [
+              0.49137337095567446,
+              0.46239715353615685,
+              0.4890574107673986
+            ],
+            "mean": 0.48094264508641
+          },
+          "final_number": {
+            "per_seed": [
+              -0.02879763971291771,
+              -0.3811559128319031,
+              -0.10012146780301912
+            ],
+            "mean": -0.1700250067826133
+          }
+        },
+        "plain": {
+          "solution": {
+            "per_seed": [
+              -0.011052954433110163,
+              -0.016687138340672814,
+              -0.010083144963816348
+            ],
+            "mean": -0.012607745912533108
+          },
+          "final_number": {
+            "per_seed": [
+              -0.05880011982499633,
+              -0.5026591017113571,
+              -0.19369108017540304
+            ],
+            "mean": -0.25171676723725217
+          }
+        }
+      }
+    },
+    {
+      "training_context": 1024,
+      "evaluation_context": 1024,
+      "plain_training_minus_annotated_training_nll": {
+        "annotated": {
+          "solution": {
+            "per_seed": [
+              0.5026086611392757,
+              0.4583323057352149,
+              0.4822091086246787
+            ],
+            "mean": 0.4810500251663898
+          },
+          "final_number": {
+            "per_seed": [
+              -0.10030755852969442,
+              -0.33085487096948896,
+              -0.04524121824243643
+            ],
+            "mean": -0.15880121591387328
+          }
+        },
+        "plain": {
+          "solution": {
+            "per_seed": [
+              -0.010293934574372443,
+              -0.01532624142754857,
+              -0.008944729624979608
+            ],
+            "mean": -0.011521635208966874
+          },
+          "final_number": {
+            "per_seed": [
+              -0.13137887863043396,
+              -0.44199454447672304,
+              -0.12107165773441553
+            ],
+            "mean": -0.2314816936138575
+          }
+        }
+      }
+    }
+  ],
+  "runs": [
+    {
+      "seed": 17,
+      "style": "annotated",
+      "training_context": 128,
+      "batch": 32,
+      "trainable_parameters": 199554,
+      "initial_trainable_weights_sha256": "d3ae4ea0f65b67f7a020b0c563855877b87b1ded0375d5c67be2528f4b8b5266",
+      "ordered_stream_u16le_sha256": "b6fef27cedd05ce586c76a6a75a25228617ebd200c74014187b6a561cf6427ed",
+      "training_targets": 1048576,
+      "distinct_documents_started": 1903,
+      "draws": 1903,
+      "training_seconds": 0.9177931000012904,
+      "evaluation_by_context": {
+        "128": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.2878362318717977,
+                "perplexity": 9.85359370578503
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.486205785285562,
+                "perplexity": 12.01559975687565
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.5022488212045664,
+                "perplexity": 12.209921039185964
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.550735528764596,
+                "perplexity": 12.816527241073867
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
+          }
+        },
+        "1024": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.849831801696469,
+                "perplexity": 17.284874309517996
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.815204196896963,
+                "perplexity": 45.386023121882374
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.772353412356983,
+                "perplexity": 15.996235484806414
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.7345281934858776,
+                "perplexity": 41.868267181211486
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "style": "plain",
+      "training_context": 128,
+      "batch": 32,
+      "trainable_parameters": 199554,
+      "initial_trainable_weights_sha256": "d3ae4ea0f65b67f7a020b0c563855877b87b1ded0375d5c67be2528f4b8b5266",
+      "ordered_stream_u16le_sha256": "d38865d36a9de68b1ab2022129d7758ede57528cb5a629a9ea59dad41485b38d",
+      "training_targets": 1048576,
+      "distinct_documents_started": 2057,
+      "draws": 2057,
+      "training_seconds": 0.8147684999275953,
+      "evaluation_by_context": {
+        "128": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.9106629139885745,
+                "perplexity": 18.368971579957933
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.5108958057569213,
+                "perplexity": 12.31595782632773
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.434715774931422,
+                "perplexity": 11.412574512573695
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.5330559251481324,
+                "perplexity": 12.591927388102444
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
+          }
+        },
+        "1024": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 3.2450967947622535,
+                "perplexity": 25.664194099571624
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.843824402201437,
+                "perplexity": 46.703747242824285
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.7511590550894622,
+                "perplexity": 15.66077306757067
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.769821983264228,
+                "perplexity": 43.372343145627404
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "style": "annotated",
+      "training_context": 1024,
+      "batch": 4,
+      "trainable_parameters": 199554,
+      "initial_trainable_weights_sha256": "d3ae4ea0f65b67f7a020b0c563855877b87b1ded0375d5c67be2528f4b8b5266",
+      "ordered_stream_u16le_sha256": "b6fef27cedd05ce586c76a6a75a25228617ebd200c74014187b6a561cf6427ed",
+      "training_targets": 1048576,
+      "distinct_documents_started": 1903,
+      "draws": 1903,
+      "training_seconds": 1.001087100012228,
+      "evaluation_by_context": {
+        "128": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.4825029143624837,
+                "perplexity": 11.971189814797164
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.153835449562507,
+                "perplexity": 23.42574074389728
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.5114008273858,
+                "perplexity": 12.322179222247906
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.2384947351420306,
+                "perplexity": 25.495315646241014
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
+          }
+        },
+        "1024": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.4890640893083766,
+                "perplexity": 12.049993123931099
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.2916702072294726,
+                "perplexity": 26.887734262010863
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.513170954276892,
+                "perplexity": 12.344010359287047
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.365498329947811,
+                "perplexity": 28.947919320413305
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 17,
+      "style": "plain",
+      "training_context": 1024,
+      "batch": 4,
+      "trainable_parameters": 199554,
+      "initial_trainable_weights_sha256": "d3ae4ea0f65b67f7a020b0c563855877b87b1ded0375d5c67be2528f4b8b5266",
+      "ordered_stream_u16le_sha256": "d38865d36a9de68b1ab2022129d7758ede57528cb5a629a9ea59dad41485b38d",
+      "training_targets": 1048576,
+      "distinct_documents_started": 2057,
+      "draws": 2057,
+      "training_seconds": 1.0134465999435633,
+      "evaluation_by_context": {
+        "128": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.973876285318158,
+                "perplexity": 19.567622465955562
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.1250378098495895,
+                "perplexity": 22.76075565800569
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.50034787295269,
+                "perplexity": 12.186732658070047
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.1796946153170342,
+                "perplexity": 24.039411163038277
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
+          }
+        },
+        "1024": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.9916727504476524,
+                "perplexity": 19.918974112378418
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.191362648699778,
+                "perplexity": 24.321546596930833
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.5028770197025194,
+                "perplexity": 12.217593702968513
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.234119451317377,
+                "perplexity": 25.384010078376075
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "style": "plain",
+      "training_context": 1024,
+      "batch": 4,
+      "trainable_parameters": 199554,
+      "initial_trainable_weights_sha256": "5d8ed464348f3b6804b3ec01450bfa4ea266b850453591fbea9fe3500bf8063b",
+      "ordered_stream_u16le_sha256": "9b492f266368727a32c51eea066a70bdf701a3f7f0779c23beb675fc7a2e2730",
+      "training_targets": 1048576,
+      "distinct_documents_started": 2068,
+      "draws": 2068,
+      "training_seconds": 1.0128927000332624,
+      "evaluation_by_context": {
+        "128": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.9444380482641934,
+                "perplexity": 18.999982312865537
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.1083538556380375,
+                "perplexity": 22.38416648642973
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.4973153083654465,
+                "perplexity": 12.14983158490074
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.130589177747199,
+                "perplexity": 22.887460353083952
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
+          }
+        },
+        "1024": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.9508049141362602,
+                "perplexity": 19.121338571382466
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.1107147799877053,
+                "perplexity": 22.437076243525073
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.500008371638007,
+                "perplexity": 12.182595948559834
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.144202322973972,
+                "perplexity": 23.201161056851515
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "style": "annotated",
+      "training_context": 1024,
+      "batch": 4,
+      "trainable_parameters": 199554,
+      "initial_trainable_weights_sha256": "5d8ed464348f3b6804b3ec01450bfa4ea266b850453591fbea9fe3500bf8063b",
+      "ordered_stream_u16le_sha256": "40b8b5505f69b94f0a378a31d72f20d2f28283fb3a90346ebf1ee7066cb9c63a",
+      "training_targets": 1048576,
+      "distinct_documents_started": 1918,
+      "draws": 1918,
+      "training_seconds": 1.0140642998740077,
+      "evaluation_by_context": {
+        "128": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.4820408947280366,
+                "perplexity": 11.965660167556196
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.4895097684699405,
+                "perplexity": 32.769878939953166
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.5140024467061193,
+                "perplexity": 12.354278578828902
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.633248279458556,
+                "perplexity": 37.835517560312134
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
+          }
+        },
+        "1024": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.4924726084010453,
+                "perplexity": 12.09113583358323
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.4415696509571942,
+                "perplexity": 31.235949246437965
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.5153346130655554,
+                "perplexity": 12.370747500382784
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.586196867450695,
+                "perplexity": 36.0965346425743
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "style": "plain",
+      "training_context": 128,
+      "batch": 32,
+      "trainable_parameters": 199554,
+      "initial_trainable_weights_sha256": "5d8ed464348f3b6804b3ec01450bfa4ea266b850453591fbea9fe3500bf8063b",
+      "ordered_stream_u16le_sha256": "9b492f266368727a32c51eea066a70bdf701a3f7f0779c23beb675fc7a2e2730",
+      "training_targets": 1048576,
+      "distinct_documents_started": 2068,
+      "draws": 2068,
+      "training_seconds": 0.875462600030005,
+      "evaluation_by_context": {
+        "128": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.8821863083826007,
+                "perplexity": 17.853263281056662
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.4617969303770373,
+                "perplexity": 11.725863179895596
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.4323057188577626,
+                "perplexity": 11.385102685672427
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.4782551284785215,
+                "perplexity": 11.920446613115047
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
+          }
+        },
+        "1024": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 3.0193669280922433,
+                "perplexity": 20.478323328458004
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.3394117561399836,
+                "perplexity": 28.20253185877598
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.589866589823111,
+                "perplexity": 13.3279933946265
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.3860552776824764,
+                "perplexity": 29.549158836659814
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 29,
+      "style": "annotated",
+      "training_context": 128,
+      "batch": 32,
+      "trainable_parameters": 199554,
+      "initial_trainable_weights_sha256": "5d8ed464348f3b6804b3ec01450bfa4ea266b850453591fbea9fe3500bf8063b",
+      "ordered_stream_u16le_sha256": "40b8b5505f69b94f0a378a31d72f20d2f28283fb3a90346ebf1ee7066cb9c63a",
+      "training_targets": 1048576,
+      "distinct_documents_started": 1918,
+      "draws": 1918,
+      "training_seconds": 0.8372412999160588,
+      "evaluation_by_context": {
+        "128": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.290502027459287,
+                "perplexity": 9.87989641565417
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.419106173274087,
+                "perplexity": 11.235811956238111
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.4691996217240764,
+                "perplexity": 11.81298820776952
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.4529134530391903,
+                "perplexity": 11.622158053142016
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
+          }
+        },
+        "1024": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.727626894343691,
+                "perplexity": 15.296543599437108
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.7667309633043122,
+                "perplexity": 43.2384853523889
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.651920200316316,
+                "perplexity": 14.181243345737895
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.8779930142940198,
+                "perplexity": 48.32712582482821
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "style": "annotated",
+      "training_context": 128,
+      "batch": 32,
+      "trainable_parameters": 199554,
+      "initial_trainable_weights_sha256": "799cd71ade423243ab0a2d9533760c5fddd39c7e0a551afba6f8bb17e252a35a",
+      "ordered_stream_u16le_sha256": "60ce098dbe14ea4899704d0800dfad37ee4724651e7e2aa035994b8c19e2ba3d",
+      "training_targets": 1048576,
+      "distinct_documents_started": 1939,
+      "draws": 1939,
+      "training_seconds": 0.7678958000615239,
+      "evaluation_by_context": {
+        "128": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.26930583298491,
+                "perplexity": 9.672684024858354
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.151591123306329,
+                "perplexity": 8.598528838249786
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.457386141781133,
+                "perplexity": 11.674256772448402
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.1443544541301858,
+                "perplexity": 8.536528737330801
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
+          }
+        },
+        "1024": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.771676061624212,
+                "perplexity": 15.985404091719351
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.567761486587798,
+                "perplexity": 13.036609129315186
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.7285490295675507,
+                "perplexity": 15.31065558667372
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.6578359932310462,
+                "perplexity": 14.26538528239098
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "style": "plain",
+      "training_context": 128,
+      "batch": 32,
+      "trainable_parameters": 199554,
+      "initial_trainable_weights_sha256": "799cd71ade423243ab0a2d9533760c5fddd39c7e0a551afba6f8bb17e252a35a",
+      "ordered_stream_u16le_sha256": "cfeb791ef2af61c0d6964658f6e2ecb38904c7ec0e6dd072687791fd42d81ff0",
+      "training_targets": 1048576,
+      "distinct_documents_started": 2095,
+      "draws": 2095,
+      "training_seconds": 0.7889423000160605,
+      "evaluation_by_context": {
+        "128": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.8294341033554464,
+                "perplexity": 16.93587415790707
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.532627795538653,
+                "perplexity": 12.58653756500094
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.4095243654994203,
+                "perplexity": 11.128666708224822
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.5479793757149984,
+                "perplexity": 12.781251565344364
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
+          }
+        },
+        "1024": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 3.0565762749456953,
+                "perplexity": 21.254662327365477
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.583774168515487,
+                "perplexity": 13.247040493668504
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.7256063459882065,
+                "perplexity": 15.265667397356976
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 2.579786660749635,
+                "perplexity": 13.194322992399925
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "style": "annotated",
+      "training_context": 1024,
+      "batch": 4,
+      "trainable_parameters": 199554,
+      "initial_trainable_weights_sha256": "799cd71ade423243ab0a2d9533760c5fddd39c7e0a551afba6f8bb17e252a35a",
+      "ordered_stream_u16le_sha256": "60ce098dbe14ea4899704d0800dfad37ee4724651e7e2aa035994b8c19e2ba3d",
+      "training_targets": 1048576,
+      "distinct_documents_started": 1939,
+      "draws": 1939,
+      "training_seconds": 1.0112172001972795,
+      "evaluation_by_context": {
+        "128": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.463888658650864,
+                "perplexity": 11.750416169583094
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.244325128564545,
+                "perplexity": 25.64439754764089
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.506304523647739,
+                "perplexity": 12.259541400469837
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.367676000671483,
+                "perplexity": 29.011027045812234
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
+          }
+        },
+        "1024": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.4725198029298627,
+                "perplexity": 11.852274652168457
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.203615962705162,
+                "perplexity": 24.621399488555248
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.508236113119211,
+                "perplexity": 12.283244686703302
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.3009712871471906,
+                "perplexity": 27.138985871524007
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 0
+          }
+        }
+      }
+    },
+    {
+      "seed": 43,
+      "style": "plain",
+      "training_context": 1024,
+      "batch": 4,
+      "trainable_parameters": 199554,
+      "initial_trainable_weights_sha256": "799cd71ade423243ab0a2d9533760c5fddd39c7e0a551afba6f8bb17e252a35a",
+      "ordered_stream_u16le_sha256": "cfeb791ef2af61c0d6964658f6e2ecb38904c7ec0e6dd072687791fd42d81ff0",
+      "training_targets": 1048576,
+      "distinct_documents_started": 2095,
+      "draws": 2095,
+      "training_seconds": 1.001886999933049,
+      "evaluation_by_context": {
+        "128": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.9529460694182625,
+                "perplexity": 19.162324189091088
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.144203660761526,
+                "perplexity": 23.20119209509678
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.4962213786839227,
+                "perplexity": 12.136547790597644
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.17398492049608,
+                "perplexity": 23.902544566697767
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
+          }
+        },
+        "1024": {
+          "teacher_forced": {
+            "annotated": {
+              "solution": {
+                "bytes": 156474,
+                "nll": 2.9547289115545414,
+                "perplexity": 19.196518060164337
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.1583747444627255,
+                "perplexity": 23.53231880100033
+              }
+            },
+            "plain": {
+              "solution": {
+                "bytes": 135475,
+                "nll": 2.4992913834942314,
+                "perplexity": 12.173864302321784
+              },
+              "final_number": {
+                "bytes": 1186,
+                "nll": 3.179899629412775,
+                "perplexity": 24.04434008641213
+              }
+            }
+          },
+          "greedy_question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 0
+          }
+        }
+      }
+    }
+  ]
+}

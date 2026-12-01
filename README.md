@@ -24,6 +24,28 @@ python -m unittest -v test_calculator_ablation test_audit_gsm8k
 python calculator_ablation.py --data runs/gsm8k --device cuda
 ```
 
+### Does the result survive a full question in context?
+
+The 128-token window above cut off part of 127 of the 128 generation prompts. We retrained both solution formats at 128 and 1,024 tokens and evaluated every trained model at both window sizes. The longest initial question prompt was 553 tokens. At 1,024 all 128 questions fit throughout the 256-token decoding allowance. At 128 only one question fit at the first prediction.
+
+Each paired seed started from identical weights. Both training lengths used fixed sinusoidal positions, 199,554 trainable parameters, the same ordered stream within each format, and 256 updates of 4,096 targets. This packs 32 sequences of length 128 or four of length 1,024 into each update. These absolute loss values belong to the fixed-position control. The preceding experiment used learned positional embeddings. All comparisons below score exactly the same 512 held-out questions and solution bytes within each evaluation format.
+
+| Training window | Evaluation window | Plain solution NLL, train with → without tags | Tagged solution NLL, train with → without tags |
+| ---: | ---: | ---: | ---: |
+| 128 | 128 | 2.476 → 2.426 | 2.283 → 2.874 |
+| 128 | 1,024 | 2.718 → 2.689 | 2.783 → 3.107 |
+| 1,024 | 128 | 2.511 → 2.498 | 2.476 → 2.957 |
+| 1,024 | 1,024 | 2.512 → 2.501 | 2.485 → 2.966 |
+
+At matched training and evaluation windows, removing tags reduced plain-solution loss at every seed. The mean advantage narrowed from 0.051 to 0.012 nats per byte at the longer window. Retaining tags favored the tagged evaluation text at both lengths. Evaluating the short-trained models at 1,024 also increased plain-solution loss for both recipes. Those models encountered sequence positions beyond their training window.
+
+Free decoding from the question produced **0/128 correct** in every condition and seed, including with the entire prompt available. No generation produced a complete final number in the benchmark’s expected format before the cap. Teacher-forced losses measure the next reference byte given prior reference text. The report includes those loss denominators, per-seed effects, prompt coverage and initialization and stream fingerprints. [Raw results](results/context-ablation.json)
+
+```bash
+python -m unittest -v test_context_ablation test_calculator_ablation
+python context_ablation.py --data runs/gsm8k --device cuda
+```
+
 ## Run the experiment
 
 Use Python 3.11 or 3.12. The generator and corpus tests use only the standard library. Training uses PyTorch and runs on CPU.
