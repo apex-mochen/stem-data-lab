@@ -1,0 +1,211 @@
+{
+  "ray_commit": "8ac9c86ee5dc101bb73844675381fa28e15e6e5b",
+  "ray_build": "3.0.0.dev0",
+  "python": "3.12.14",
+  "pyarrow": "26.0.1",
+  "platform": "Windows 11",
+  "ray_cpus": 4,
+  "ray_object_store_bytes": 201326592,
+  "fineweb_fixture_sha256": "22a10c07caf6c3873bb96f5fb60e241789bbd8e4d218fa3a738543ef4f3cf928",
+  "output_hash_format": "row_id-ordered Arrow IPC",
+  "cases": {
+    "sized": {
+      "input_rows": 6144,
+      "target_rows_per_block": 16,
+      "writer_target_bytes": 2097152,
+      "median_input_rows_per_second": {
+        "baseline": 933.94089155002,
+        "bundled": 1298.7923441817798
+      },
+      "runs": [
+        {
+          "pair": 1,
+          "expression_target_bytes": 0,
+          "seconds": 6.232463200110942,
+          "output_rows": 4307,
+          "output_files": 9,
+          "output_bytes": 13540277,
+          "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+          "stage_tasks": {
+            "Write": 9,
+            "Filter(col('text_bytes') >= 1000)->Project": 384
+          }
+        },
+        {
+          "pair": 1,
+          "expression_target_bytes": 524288,
+          "seconds": 4.256016400177032,
+          "output_rows": 4307,
+          "output_files": 8,
+          "output_bytes": 13539959,
+          "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+          "stage_tasks": {
+            "Write": 8,
+            "Filter(col('text_bytes') >= 1000)->Project": 34
+          }
+        },
+        {
+          "pair": 2,
+          "expression_target_bytes": 524288,
+          "seconds": 4.7559485998936,
+          "output_rows": 4307,
+          "output_files": 8,
+          "output_bytes": 13539959,
+          "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+          "stage_tasks": {
+            "Write": 8,
+            "Filter(col('text_bytes') >= 1000)->Project": 34
+          }
+        },
+        {
+          "pair": 2,
+          "expression_target_bytes": 0,
+          "seconds": 7.2096255999058485,
+          "output_rows": 4307,
+          "output_files": 9,
+          "output_bytes": 13540277,
+          "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+          "stage_tasks": {
+            "Write": 9,
+            "Filter(col('text_bytes') >= 1000)->Project": 384
+          }
+        },
+        {
+          "pair": 3,
+          "expression_target_bytes": 0,
+          "seconds": 5.676245899870992,
+          "output_rows": 4307,
+          "output_files": 9,
+          "output_bytes": 13540277,
+          "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+          "stage_tasks": {
+            "Write": 9,
+            "Filter(col('text_bytes') >= 1000)->Project": 384
+          }
+        },
+        {
+          "pair": 3,
+          "expression_target_bytes": 524288,
+          "seconds": 4.9460534998215735,
+          "output_rows": 4307,
+          "output_files": 8,
+          "output_bytes": 13539959,
+          "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+          "stage_tasks": {
+            "Write": 8,
+            "Filter(col('text_bytes') >= 1000)->Project": 34
+          }
+        },
+        {
+          "pair": 4,
+          "expression_target_bytes": 524288,
+          "seconds": 4.705417999997735,
+          "output_rows": 4307,
+          "output_files": 8,
+          "output_bytes": 13539959,
+          "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+          "stage_tasks": {
+            "Write": 8,
+            "Filter(col('text_bytes') >= 1000)->Project": 34
+          }
+        },
+        {
+          "pair": 4,
+          "expression_target_bytes": 0,
+          "seconds": 6.96538840001449,
+          "output_rows": 4307,
+          "output_files": 9,
+          "output_bytes": 13540277,
+          "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+          "stage_tasks": {
+            "Write": 9,
+            "Filter(col('text_bytes') >= 1000)->Project": 384
+          }
+        }
+      ]
+    },
+    "default": {
+      "input_rows": 6144,
+      "target_rows_per_block": 16,
+      "writer_target_bytes": null,
+      "median_input_rows_per_second": {
+        "baseline": 819.9226907714088,
+        "bundled": 804.5259192277371
+      },
+      "runs": [
+        {
+          "pair": 1,
+          "expression_target_bytes": 0,
+          "seconds": 7.585779699962586,
+          "output_rows": 4307,
+          "output_files": 384,
+          "output_bytes": 13712026,
+          "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+          "stage_tasks": {
+            "Filter(col('text_bytes') >= 1000)->Project->Write": 384
+          }
+        },
+        {
+          "pair": 1,
+          "expression_target_bytes": 524288,
+          "seconds": 7.426650200039148,
+          "output_rows": 4307,
+          "output_files": 384,
+          "output_bytes": 13712026,
+          "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+          "stage_tasks": {
+            "Filter(col('text_bytes') >= 1000)->Project->Write": 384
+          }
+        },
+        {
+          "pair": 2,
+          "expression_target_bytes": 524288,
+          "seconds": 7.6367955999448895,
+          "output_rows": 4307,
+          "output_files": 384,
+          "output_bytes": 13712026,
+          "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+          "stage_tasks": {
+            "Filter(col('text_bytes') >= 1000)->Project->Write": 384
+          }
+        },
+        {
+          "pair": 2,
+          "expression_target_bytes": 0,
+          "seconds": 7.26016389997676,
+          "output_rows": 4307,
+          "output_files": 384,
+          "output_bytes": 13712026,
+          "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+          "stage_tasks": {
+            "Filter(col('text_bytes') >= 1000)->Project->Write": 384
+          }
+        },
+        {
+          "pair": 3,
+          "expression_target_bytes": 0,
+          "seconds": 7.49338940018788,
+          "output_rows": 4307,
+          "output_files": 384,
+          "output_bytes": 13712026,
+          "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+          "stage_tasks": {
+            "Filter(col('text_bytes') >= 1000)->Project->Write": 384
+          }
+        },
+        {
+          "pair": 3,
+          "expression_target_bytes": 524288,
+          "seconds": 8.024380200076848,
+          "output_rows": 4307,
+          "output_files": 384,
+          "output_bytes": 13712026,
+          "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+          "stage_tasks": {
+            "Filter(col('text_bytes') >= 1000)->Project->Write": 384
+          }
+        }
+      ]
+    }
+  }
+}
