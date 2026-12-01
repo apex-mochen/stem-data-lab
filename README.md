@@ -46,6 +46,27 @@ python -m unittest -v test_context_ablation test_calculator_ablation
 python context_ablation.py --data runs/gsm8k --device cuda
 ```
 
+### Can the model distinguish two answers when the rationale contains the answer?
+
+The zero free-generation score leaves two questions open. Can the model rank the right number given two choices? Does that preference change when the numbers in the supplied solution change?
+
+We used the same 128 held-out questions and paired 122 of them. Each pair has two distinct gold answers with matching digit counts, signs and punctuation. Each answer is the distractor for its partner, so a fixed preference for one number gets exactly one of the two questions right. Six questions had no available partner. The two training formats and three seeds reproduced the initialization and ordered training-stream fingerprints from the 1,024-context experiment. Each model received 1,048,576 target tokens.
+
+| Input before the final answer | Last matching number in input, correct / abstentions | Model correct, range across six runs |
+| --- | ---: | ---: |
+| Question plus a final-answer delimiter | 6 / 113 | 58–64 of 122 |
+| Question and plain reference solution | 118 / 4 | 59–63 of 122 |
+| Same input, with the two numeric literals exchanged in the solution | 0 / 4 | 58–63 of 122 |
+
+Both alternatives were scored through their end-of-sequence token. The edit left the question intact and changed visible input bytes on 118 questions. Two rationale prefixes required left truncation. On the original solutions, the models preferred the same number for both partners in **53–61 of 61 pairs**. Switching the literals changed three decisions across the six runs, all on one seed with annotated training. Each of the other five models kept every choice. The copy rule shows how easily an evaluator with access to the reference solution can recover the final answer. These models showed little sensitivity to that signal. The diagnostic measures two-choice preferences on this matched subset. Open-ended accuracy is reported separately above. [Per-question margins, pair assignments and controls](results/answer-choice-probe.json)
+
+A second run from initialization on the same GPU reproduced all 2,196 binary decisions (122 questions × three inputs × six models). The maximum absolute difference in a gold-minus-distractor log-probability margin was 0.0000054 nats.
+
+```bash
+python -m unittest -v test_answer_choice_probe
+python answer_choice_probe.py --data runs/gsm8k --device cuda
+```
+
 ## Run the experiment
 
 Use Python 3.11 or 3.12. The generator and corpus tests use only the standard library. Training uses PyTorch and runs on CPU.
