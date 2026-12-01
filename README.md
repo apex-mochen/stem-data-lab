@@ -1,6 +1,28 @@
 # STEM Data Lab
 
-STEM Data Lab measures how answer verification, problem-level deduplication, and difficulty sampling affect a small model at a fixed training budget. It generates a synthetic arithmetic corpus, audits train/evaluation overlap, produces versioned recipe files, and runs controlled PyTorch experiments on CPU.
+STEM Data Lab measures how training-data decisions affect small causal language models at a fixed token budget. It includes worked-solution ablations on real GSM8K data, controlled arithmetic experiments, and reproducible contamination audits.
+
+## Do calculator annotations earn their training tokens?
+
+GSM8K solutions often write an equation twice. In `<<20+3=23>>23`, the marked calculation is followed by the answer in ordinary prose. We compared keeping the original markup with removing only the double-angle-bracket spans. Both models saw the same seeded document order and exactly **1,048,576 next-token targets**. The shorter format reached 2,057–2,095 distinct documents across three seeds, compared with 1,903–1,939 for the original. This experiment measures the whole recipe, including that extra document exposure.
+
+We checked the official 7,473 training questions against all 1,319 official test questions before training. The screen rejected 3 training questions using normalized exact match, numeric-template match and reference 5-gram containment at 0.5. Model evaluation used 512 test questions selected by the hash of the question. Each training arm was evaluated on both renderings of those same solutions. [Pinned public split files](https://github.com/openai/grade-school-math/tree/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data)
+
+| Held-out rendering and target | Train with annotations | Train without annotations | Paired NLL change |
+| --- | ---: | ---: | ---: |
+| Plain worked solution | 2.539 | 2.511 | −0.028 |
+| Annotated worked solution | 2.443 | 2.992 | +0.549 |
+| Final number after the plain worked solution | 3.077 | 3.073 | −0.004 |
+
+Each cell is the mean across seeds 17, 29 and 43. Within each seed, loss is teacher-forced negative log-likelihood in nats per UTF-8 byte, weighted over 135,475 plain solution bytes, 156,474 annotated solution bytes, or 1,186 final-number bytes. Lower values are better. Removing markup improved the plain-solution result in every seed, with paired changes of −0.020, −0.027 and −0.036. The final-number effect changed sign across seeds. Each of the six models scored **0/128** on a separate question-only greedy exact-answer check with a 256-byte output cap. The measurable benefit here is format-specific language modeling. The screening rule can miss paraphrases, and this small experiment provides no evidence of improved mathematical reasoning. [Individual trials, generation counts and source checksums](results/calculator-ablation.json)
+
+To reproduce, use Python 3.12 with PyTorch 2.8.0, then download `train.jsonl` and `test.jsonl` from the pinned source into `runs/gsm8k/`. The runner checks both original files by SHA-256. It trains a two-layer, 211,842-parameter causal Transformer from scratch. Its 128-token contexts contain UTF-8 bytes plus document boundaries. Each arm uses 256 AdamW updates, 32 sequences per update, and the same initialization for a given seed. The full solution loss excludes prompt, padding and boundary tokens. Overlapping evaluation windows score each target once. The published run used one RTX 5070 Laptop GPU. CPU execution is available with `--device cpu`. [Experiment code](calculator_ablation.py)
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest -v test_calculator_ablation test_audit_gsm8k
+python calculator_ablation.py --data runs/gsm8k --device cuda
+```
 
 ## Run the experiment
 

@@ -1,0 +1,370 @@
+{
+  "source": {
+    "revision": "3101c7d5072418e28b9008a6636bde82a006892c",
+    "sha256": {
+      "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+      "test": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+    },
+    "train_rows": 7473,
+    "test_rows": 1319
+  },
+  "split": {
+    "train_after_screening": 7470,
+    "excluded_by_first_match": {
+      "exact": 0,
+      "same_number_template": 0,
+      "reference_5gram_containment": 3
+    },
+    "evaluation_rows": 512,
+    "evaluation_questions_sha256": "be0e59f0113f8d781c8b138333e6171257f5f232b8638ea3cbaa361087fd269d"
+  },
+  "budget": {
+    "steps": 256,
+    "batch": 32,
+    "context": 128,
+    "seeds": [
+      17,
+      29,
+      43
+    ]
+  },
+  "environment": {
+    "python": "3.12.14",
+    "torch": "2.8.0+cu128",
+    "device": "cuda",
+    "hardware": "NVIDIA GeForce RTX 5070 Laptop GPU",
+    "threads": 4
+  },
+  "runs": {
+    "annotated": [
+      {
+        "seed": 17,
+        "parameters": 211842,
+        "distinct_documents_started": 1903,
+        "draws": 1903,
+        "training_target_tokens": 1048576,
+        "train_seconds": 0.8750242001842707,
+        "evaluation": {
+          "annotated": {
+            "solution": {
+              "bytes": 156474,
+              "nll": 2.447866919554704,
+              "perplexity": 11.56365418838329
+            },
+            "final_number": {
+              "bytes": 1186,
+              "nll": 2.948231725251494,
+              "perplexity": 19.07219900531532
+            }
+          },
+          "plain": {
+            "solution": {
+              "bytes": 135475,
+              "nll": 2.5375415168458697,
+              "perplexity": 12.648536500818944
+            },
+            "final_number": {
+              "bytes": 1186,
+              "nll": 2.9710685555488623,
+              "perplexity": 19.51275892688186
+            }
+          }
+        },
+        "greedy_plain": {
+          "question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256
+          },
+          "gold_work_prefix": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 16
+          }
+        }
+      },
+      {
+        "seed": 29,
+        "parameters": 211842,
+        "distinct_documents_started": 1918,
+        "draws": 1918,
+        "training_target_tokens": 1048576,
+        "train_seconds": 0.7237839000299573,
+        "evaluation": {
+          "annotated": {
+            "solution": {
+              "bytes": 156474,
+              "nll": 2.4473231661741623,
+              "perplexity": 11.557368121516882
+            },
+            "final_number": {
+              "bytes": 1186,
+              "nll": 3.219809766915355,
+              "perplexity": 25.023359457670775
+            }
+          },
+          "plain": {
+            "solution": {
+              "bytes": 135475,
+              "nll": 2.53669835300517,
+              "perplexity": 12.637876207022368
+            },
+            "final_number": {
+              "bytes": 1186,
+              "nll": 3.0592821726911588,
+              "perplexity": 21.312253152540247
+            }
+          }
+        },
+        "greedy_plain": {
+          "question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256
+          },
+          "gold_work_prefix": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 16
+          }
+        }
+      },
+      {
+        "seed": 43,
+        "parameters": 211842,
+        "distinct_documents_started": 1939,
+        "draws": 1939,
+        "training_target_tokens": 1048576,
+        "train_seconds": 0.7512107000220567,
+        "evaluation": {
+          "annotated": {
+            "solution": {
+              "bytes": 156474,
+              "nll": 2.433220594283816,
+              "perplexity": 11.395523402444647
+            },
+            "final_number": {
+              "bytes": 1186,
+              "nll": 3.055478087665661,
+              "perplexity": 21.231333539589706
+            }
+          },
+          "plain": {
+            "solution": {
+              "bytes": 135475,
+              "nll": 2.5416807540076607,
+              "perplexity": 12.701000298289063
+            },
+            "final_number": {
+              "bytes": 1186,
+              "nll": 3.20023564996848,
+              "perplexity": 24.538311968287378
+            }
+          }
+        },
+        "greedy_plain": {
+          "question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256
+          },
+          "gold_work_prefix": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 16
+          }
+        }
+      }
+    ],
+    "plain": [
+      {
+        "seed": 17,
+        "parameters": 211842,
+        "distinct_documents_started": 2057,
+        "draws": 2057,
+        "training_target_tokens": 1048576,
+        "train_seconds": 0.7757849998306483,
+        "evaluation": {
+          "annotated": {
+            "solution": {
+              "bytes": 156474,
+              "nll": 2.9613100302241846,
+              "perplexity": 19.323269248390147
+            },
+            "final_number": {
+              "bytes": 1186,
+              "nll": 2.9750461590933357,
+              "perplexity": 19.590527509713734
+            }
+          },
+          "plain": {
+            "solution": {
+              "bytes": 135475,
+              "nll": 2.5171412584440094,
+              "perplexity": 12.393117255204942
+            },
+            "final_number": {
+              "bytes": 1186,
+              "nll": 3.025245249070365,
+              "perplexity": 20.599055991092076
+            }
+          }
+        },
+        "greedy_plain": {
+          "question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256
+          },
+          "gold_work_prefix": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 16
+          }
+        }
+      },
+      {
+        "seed": 29,
+        "parameters": 211842,
+        "distinct_documents_started": 2068,
+        "draws": 2068,
+        "training_target_tokens": 1048576,
+        "train_seconds": 0.7380117001011968,
+        "evaluation": {
+          "annotated": {
+            "solution": {
+              "bytes": 156474,
+              "nll": 3.0231485027285125,
+              "perplexity": 20.555910244447325
+            },
+            "final_number": {
+              "bytes": 1186,
+              "nll": 2.946560427069061,
+              "perplexity": 19.040350295541533
+            }
+          },
+          "plain": {
+            "solution": {
+              "bytes": 135475,
+              "nll": 2.5097194609420503,
+              "perplexity": 12.301478531190128
+            },
+            "final_number": {
+              "bytes": 1186,
+              "nll": 3.00922159134437,
+              "perplexity": 20.271614182215476
+            }
+          }
+        },
+        "greedy_plain": {
+          "question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256
+          },
+          "gold_work_prefix": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 16
+          }
+        }
+      },
+      {
+        "seed": 43,
+        "parameters": 211842,
+        "distinct_documents_started": 2095,
+        "draws": 2095,
+        "training_target_tokens": 1048576,
+        "train_seconds": 0.7377743001561612,
+        "evaluation": {
+          "annotated": {
+            "solution": {
+              "bytes": 156474,
+              "nll": 2.991321013579505,
+              "perplexity": 19.911969106839
+            },
+            "final_number": {
+              "bytes": 1186,
+              "nll": 3.1526176957617724,
+              "perplexity": 23.397231321323332
+            }
+          },
+          "plain": {
+            "solution": {
+              "bytes": 135475,
+              "nll": 2.505698770959976,
+              "perplexity": 12.252117399097166
+            },
+            "final_number": {
+              "bytes": 1186,
+              "nll": 3.185081176271326,
+              "perplexity": 24.169250295834317
+            }
+          }
+        },
+        "greedy_plain": {
+          "question_only": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 256
+          },
+          "gold_work_prefix": {
+            "examples": 128,
+            "generated_number": 0,
+            "exact_correct": 0,
+            "max_new_bytes": 16
+          }
+        }
+      }
+    ]
+  },
+  "paired_nll": {
+    "annotated": {
+      "solution": {
+        "paired_plain_minus_annotated": [
+          0.5134431106694808,
+          0.5758253365543502,
+          0.5581004192956893
+        ],
+        "mean": 0.5491229555065068
+      },
+      "final_number": {
+        "paired_plain_minus_annotated": [
+          0.0268144338418419,
+          -0.27324933984629407,
+          0.09713960809611155
+        ],
+        "mean": -0.049765099302780204
+      }
+    },
+    "plain": {
+      "solution": {
+        "paired_plain_minus_annotated": [
+          -0.020400258401860327,
+          -0.02697889206311954,
+          -0.03598198304768463
+        ],
+        "mean": -0.027787044504221498
+      },
+      "final_number": {
+        "paired_plain_minus_annotated": [
+          0.054176693521502894,
+          -0.0500605813467887,
+          -0.01515447369715428
+        ],
+        "mean": -0.0036794538408133626
+      }
+    }
+  }
+}
