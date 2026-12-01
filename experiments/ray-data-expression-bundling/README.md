@@ -2,7 +2,22 @@
 
 This experiment addresses [Ray #59711](https://github.com/ray-project/ray/issues/59711). A small-block `MapBatches` stage can leave a lightweight Arrow filter and projection with one Ray task per block. The candidate reuses the existing byte-based queue to bundle inputs to an eligible terminal expression stage.
 
-## End-to-end results
+## Current source and wheel replay
+
+The same patch applies cleanly to Ray commit `5628a8332dd9f1f8e1b4f4664eeb61f25e6bb798`. Both the source checkout and the official Windows CPython 3.12 wheel report this revision. The verifier checks the patch fingerprint and compares the three patched modules in the installed wheel with the checkout. The focused test run passed all four cases, covering strict and tolerated block errors, downstream batch boundaries, and eligibility for native Arrow expressions. It runs the three parametrized cases from the checkout with local fixtures plus one eligibility test. Ray's full monorepo CI suite remains untested. [Source and wheel fingerprints, timings and task counts](current-results.json)
+
+Each timed trial reads six input Parquet shards, splits them into 16-row blocks, computes byte length, filters and projects the rows, then writes Parquet. Both arms use the same patched wheel. The baseline leaves the new option disabled. The candidate sets the expression input target to 512 KiB. The runs used one Windows node, four Ray CPU slots, 6,144 FineWeb rows, and an untimed warmup per sink. Each pair alternated condition order. Timing excludes cluster startup, fixture preparation, and output verification.
+
+| Writer configuration | Pairs | Baseline → enabled, median input rows/s | Baseline → enabled, median wall time | Completed tasks |
+|---|---:|---:|---:|---|
+| 2 MiB writer input target | 4 | 784.05 → 1,365.05 (+74.1%) | 7.837 → 4.504 s | Arrow stage 384 → 34, writer 9 → 8 |
+| Default fused writer | 3 | 783.47 → 745.39 (−4.9%) | 7.842 → 8.243 s | 384 fused tasks in both arms |
+
+The sized writer improved in all four pairs (+43.3% to +116.3%). The default writer leaves the filter and writer fused and submits the same number of tasks. Its paired changes ranged from −4.9% to +2.7%. All 14 outputs matched the independent Arrow reference after sorting by source row ID, yielding 4,307 records with the same schema, values and canonical SHA-256. The sized writer produced nine baseline files and eight bundled files. These comparisons cover row equivalence and throughput on this host. Physical shard layout and within-shard order can differ. [Earlier revision below](#original-end-to-end-results)
+
+This patch is published on a personal experiment branch. An upstream submission requires a contributor's personal review and testing under [Ray's contribution instructions](https://github.com/ray-project/ray/blob/5628a8332dd9f1f8e1b4f4664eeb61f25e6bb798/AGENTS.md#L38-L46).
+
+## Original end-to-end results
 
 One Windows Ray node, four CPU slots, 6,144 FineWeb rows, and an untimed warmup per sink. Each measured pair alternated its condition order. Timings cover building the lazy Parquet read through completion of Ray worker Parquet writes.
 
@@ -21,20 +36,21 @@ The fixture uses the first 6,144 distinct raw texts with at least 128 characters
 
 ## Run the replay
 
-The tested build was Python 3.12 and the official Windows x86-64 Ray nightly at `8ac9c86ee5dc101bb73844675381fa28e15e6e5b`. The commands below use a fresh virtual environment and install the Python implementation from the patch into that wheel. On another OS, use a Ray build of the same source commit and apply the same patch.
+For the current result, start in this experiment directory with Python 3.12, Git and short, writable paths. The commands below install the official Windows x86-64 nightly and copy the candidate's three Python modules from the matching source checkout. On another OS, use a Ray build of the same source commit and apply the same patch.
 
 ```powershell
 py -3.12 -m venv ../ray-replay-venv
 $python = "../ray-replay-venv/Scripts/python.exe"
-$commit = "8ac9c86ee5dc101bb73844675381fa28e15e6e5b"
-$hash = "67c92da6a8c54c83d5ee3f55062af1d5d6f9ef17bd39fd03700c00a2c14310cb"
+$commit = "5628a8332dd9f1f8e1b4f4664eeb61f25e6bb798"
+$hash = "0c8845fefaaedaa370ce7d23e24d3f11576f772343d6a0e98ba46057aa750245"
 $wheel = "https://ray-wheels.s3.us-west-2.amazonaws.com/master/$commit/ray-3.0.0.dev0-cp312-cp312-win_amd64.whl#sha256=$hash"
-& $python -m pip install "ray[data] @ $wheel" "pyarrow==26.0.1" "huggingface_hub==0.36.0" "fsspec==2026.2.0"
+& $python -m pip install "ray[data] @ $wheel" "pyarrow==26.0.1" "huggingface_hub==0.36.0" "fsspec==2026.2.0" pytest
 
 git init ../ray-replay-source
 git -C ../ray-replay-source fetch --depth=1 https://github.com/ray-project/ray.git $commit
 git -C ../ray-replay-source checkout --detach FETCH_HEAD
 $patch = (Resolve-Path ./ray-expression-bundling.patch).Path
+git -C ../ray-replay-source apply --check $patch
 git -C ../ray-replay-source apply $patch
 $installedRay = & $python -c "import pathlib, ray; print(pathlib.Path(ray.__file__).parent)"
 $source = "../ray-replay-source/python/ray"
@@ -44,12 +60,16 @@ Copy-Item "$source/data/_internal/logical/rules/bundle_expression_inputs.py" "$i
 
 $env:OPENBLAS_NUM_THREADS = "1"
 $env:OMP_NUM_THREADS = "1"
+$env:RAY_REVIEW_CHECKOUT = (Resolve-Path ../ray-replay-source).Path
+& $python -m pytest --noconftest -q ./verify_candidate.py
 & $python ./prepare_fineweb.py ../fineweb.parquet
-& $python ./replay.py ../fineweb.parquet ../sized --pairs 4
-& $python ./replay.py ../fineweb.parquet ../default --pairs 3 --default-writer
+& $python ./replay.py ../fineweb.parquet ../sized --ray-commit $commit --pairs 4
+& $python ./replay.py ../fineweb.parquet ../default --ray-commit $commit --pairs 3 --default-writer
 ```
 
 Use fresh, short output paths. Each execution writes the per-run timings, stage task counts, output shards, and validation digests under the specified directory. A smoke run can use `--rows 512 --pairs 1`.
+
+For the historical benchmark, the original [replay instructions and results](https://github.com/apex-mochen/stem-data-lab/tree/eeaac7b5450e6da953445a43feeb5c5f5333edf7/experiments/ray-data-expression-bundling) pin the earlier source and Windows wheel.
 
 The changes in the Ray patch are provided under Ray's [Apache-2.0 license](https://github.com/ray-project/ray/blob/8ac9c86ee5dc101bb73844675381fa28e15e6e5b/LICENSE). AI assistance was used to prepare the patch, benchmark harness, analysis, and documentation.
 
