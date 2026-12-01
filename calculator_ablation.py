@@ -188,12 +188,13 @@ def evaluate(model, windows, batch, device):
 def greedy_check(model, rows, context, batch, device, *, with_work, limit):
     """Generate freely from the question, or complete a number after the gold rationale."""
     model.eval()
-    found = correct = 0
+    found = correct = truncated = 0
     for left in range(0, len(rows), batch):
         prompts, answers = [], []
         for row in rows[left : left + batch]:
             tokens, solution_start, number_start = document(row, "plain")
             prompts.append(tokens[: number_start if with_work else solution_start])
+            truncated += len(prompts[-1]) > context
             answers.append(bytes(tokens[number_start:-1]).decode().replace(",", ""))
         outputs = [[] for _ in prompts]
         active = list(range(len(prompts)))
@@ -227,6 +228,7 @@ def greedy_check(model, rows, context, batch, device, *, with_work, limit):
         "generated_number": found,
         "exact_correct": correct,
         "max_new_bytes": limit,
+        "initial_prompts_truncated": truncated,
     }
 
 

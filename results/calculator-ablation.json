@@ -43,7 +43,7 @@
         "distinct_documents_started": 1903,
         "draws": 1903,
         "training_target_tokens": 1048576,
-        "train_seconds": 0.8750242001842707,
+        "train_seconds": 0.88801070000045,
         "evaluation": {
           "annotated": {
             "solution": {
@@ -75,13 +75,15 @@
             "examples": 128,
             "generated_number": 0,
             "exact_correct": 0,
-            "max_new_bytes": 256
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
           },
           "gold_work_prefix": {
             "examples": 128,
             "generated_number": 0,
             "exact_correct": 0,
-            "max_new_bytes": 16
+            "max_new_bytes": 16,
+            "initial_prompts_truncated": 128
           }
         }
       },
@@ -91,30 +93,30 @@
         "distinct_documents_started": 1918,
         "draws": 1918,
         "training_target_tokens": 1048576,
-        "train_seconds": 0.7237839000299573,
+        "train_seconds": 0.7384826999623328,
         "evaluation": {
           "annotated": {
             "solution": {
               "bytes": 156474,
-              "nll": 2.4473231661741623,
-              "perplexity": 11.557368121516882
+              "nll": 2.4473231670404068,
+              "perplexity": 11.557368131528388
             },
             "final_number": {
               "bytes": 1186,
-              "nll": 3.219809766915355,
-              "perplexity": 25.023359457670775
+              "nll": 3.219809794657146,
+              "perplexity": 25.023360151863596
             }
           },
           "plain": {
             "solution": {
               "bytes": 135475,
-              "nll": 2.53669835300517,
-              "perplexity": 12.637876207022368
+              "nll": 2.5366983538770076,
+              "perplexity": 12.637876218040544
             },
             "final_number": {
               "bytes": 1186,
-              "nll": 3.0592821726911588,
-              "perplexity": 21.312253152540247
+              "nll": 3.0592821690977927,
+              "perplexity": 21.31225307595752
             }
           }
         },
@@ -123,13 +125,15 @@
             "examples": 128,
             "generated_number": 0,
             "exact_correct": 0,
-            "max_new_bytes": 256
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
           },
           "gold_work_prefix": {
             "examples": 128,
             "generated_number": 0,
             "exact_correct": 0,
-            "max_new_bytes": 16
+            "max_new_bytes": 16,
+            "initial_prompts_truncated": 128
           }
         }
       },
@@ -139,7 +143,7 @@
         "distinct_documents_started": 1939,
         "draws": 1939,
         "training_target_tokens": 1048576,
-        "train_seconds": 0.7512107000220567,
+        "train_seconds": 0.7316145999357104,
         "evaluation": {
           "annotated": {
             "solution": {
@@ -171,13 +175,15 @@
             "examples": 128,
             "generated_number": 0,
             "exact_correct": 0,
-            "max_new_bytes": 256
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
           },
           "gold_work_prefix": {
             "examples": 128,
             "generated_number": 0,
             "exact_correct": 0,
-            "max_new_bytes": 16
+            "max_new_bytes": 16,
+            "initial_prompts_truncated": 128
           }
         }
       }
@@ -189,7 +195,7 @@
         "distinct_documents_started": 2057,
         "draws": 2057,
         "training_target_tokens": 1048576,
-        "train_seconds": 0.7757849998306483,
+        "train_seconds": 0.719766000052914,
         "evaluation": {
           "annotated": {
             "solution": {
@@ -221,13 +227,15 @@
             "examples": 128,
             "generated_number": 0,
             "exact_correct": 0,
-            "max_new_bytes": 256
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
           },
           "gold_work_prefix": {
             "examples": 128,
             "generated_number": 0,
             "exact_correct": 0,
-            "max_new_bytes": 16
+            "max_new_bytes": 16,
+            "initial_prompts_truncated": 128
           }
         }
       },
@@ -237,30 +245,30 @@
         "distinct_documents_started": 2068,
         "draws": 2068,
         "training_target_tokens": 1048576,
-        "train_seconds": 0.7380117001011968,
+        "train_seconds": 0.8609193998854607,
         "evaluation": {
           "annotated": {
             "solution": {
               "bytes": 156474,
-              "nll": 3.0231485027285125,
-              "perplexity": 20.555910244447325
+              "nll": 3.0231484945377973,
+              "perplexity": 20.55591007607972
             },
             "final_number": {
               "bytes": 1186,
-              "nll": 2.946560427069061,
-              "perplexity": 19.040350295541533
+              "nll": 2.946560414153046,
+              "perplexity": 19.040350049616084
             }
           },
           "plain": {
             "solution": {
               "bytes": 135475,
-              "nll": 2.5097194609420503,
-              "perplexity": 12.301478531190128
+              "nll": 2.509719458859009,
+              "perplexity": 12.30147850556564
             },
             "final_number": {
               "bytes": 1186,
-              "nll": 3.00922159134437,
-              "perplexity": 20.271614182215476
+              "nll": 3.0092215945608096,
+              "perplexity": 20.271614247417897
             }
           }
         },
@@ -269,13 +277,15 @@
             "examples": 128,
             "generated_number": 0,
             "exact_correct": 0,
-            "max_new_bytes": 256
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
           },
           "gold_work_prefix": {
             "examples": 128,
             "generated_number": 0,
             "exact_correct": 0,
-            "max_new_bytes": 16
+            "max_new_bytes": 16,
+            "initial_prompts_truncated": 128
           }
         }
       },
@@ -285,7 +295,7 @@
         "distinct_documents_started": 2095,
         "draws": 2095,
         "training_target_tokens": 1048576,
-        "train_seconds": 0.7377743001561612,
+        "train_seconds": 0.7352843000553548,
         "evaluation": {
           "annotated": {
             "solution": {
@@ -317,13 +327,15 @@
             "examples": 128,
             "generated_number": 0,
             "exact_correct": 0,
-            "max_new_bytes": 256
+            "max_new_bytes": 256,
+            "initial_prompts_truncated": 127
           },
           "gold_work_prefix": {
             "examples": 128,
             "generated_number": 0,
             "exact_correct": 0,
-            "max_new_bytes": 16
+            "max_new_bytes": 16,
+            "initial_prompts_truncated": 128
           }
         }
       }
@@ -334,36 +346,36 @@
       "solution": {
         "paired_plain_minus_annotated": [
           0.5134431106694808,
-          0.5758253365543502,
+          0.5758253274973906,
           0.5581004192956893
         ],
-        "mean": 0.5491229555065068
+        "mean": 0.5491229524875202
       },
       "final_number": {
         "paired_plain_minus_annotated": [
           0.0268144338418419,
-          -0.27324933984629407,
+          -0.2732493805041001,
           0.09713960809611155
         ],
-        "mean": -0.049765099302780204
+        "mean": -0.04976511285538221
       }
     },
     "plain": {
       "solution": {
         "paired_plain_minus_annotated": [
           -0.020400258401860327,
-          -0.02697889206311954,
+          -0.02697889501799855,
           -0.03598198304768463
         ],
-        "mean": -0.027787044504221498
+        "mean": -0.027787045489181168
       },
       "final_number": {
         "paired_plain_minus_annotated": [
           0.054176693521502894,
-          -0.0500605813467887,
+          -0.05006057453698309,
           -0.01515447369715428
         ],
-        "mean": -0.0036794538408133626
+        "mean": -0.0036794515708781597
       }
     }
   }
