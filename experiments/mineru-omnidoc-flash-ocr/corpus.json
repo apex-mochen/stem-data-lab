@@ -1,0 +1,114 @@
+{
+  "pages": [
+    {
+      "image": "docstructbench_dianzishu_zhongwenzaixian-o.O-60599898.pdf_30.jpg",
+      "sha256": "c395358f7b52298b01e242028caa9ef039636cdda71d082d9fb47ce1b1e8eb4e",
+      "category": "book"
+    },
+    {
+      "image": "docstructbench_dianzishu_zhongwenzaixian-o.O-61520814.pdf_185.jpg",
+      "sha256": "f261e2e45e7834d3a4b872a0e48bf8260d8b80ae0e363d7bd63de5b831fd13df",
+      "category": "magazine"
+    },
+    {
+      "image": "docstructbench_dianzishu_zhongwenzaixian-o.O-61522235.pdf_170.jpg",
+      "sha256": "5160457645e8c9dfba857867f30217147f3ec862b622ef9e5d5e64478b100da7",
+      "category": "book"
+    },
+    {
+      "image": "docstructbench_dianzishu_zhongwenzaixian-o.O-61569294.pdf_128.jpg",
+      "sha256": "0c00019978f99830ea45581f9b3258c573bc74649a33bdb765aa768f93a63fff",
+      "category": "magazine"
+    },
+    {
+      "image": "docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.jpg",
+      "sha256": "4e9058bfe130253081875f7c2b3c0577d72bbb854978ad16b9792b23732f3b58",
+      "category": "academic_literature"
+    },
+    {
+      "image": "docstructbench_llm-raw-scihub-o.O-j.physletb.2004.06.101.pdf_3.jpg",
+      "sha256": "72973d16afd94a4466b4070af16e7c6ad5ea6f58a4dab739c5be9a2abceffe32",
+      "category": "academic_literature"
+    },
+    {
+      "image": "eastmoney_62b4149b1612ce28d20f26cd5c5b2e18f80b26fca6e4452e090376a2fe72eae3.pdf_0.jpg",
+      "sha256": "6daff9df78a43b55350b4dea32f77748736e2e6da67b96c8738c14a19e5c9569",
+      "category": "research_report"
+    },
+    {
+      "image": "jiaocaineedrop_Chapter9.pdf_46.jpg",
+      "sha256": "1d51e20cb23995b6f77869c9e230cb330a314759487e71dd9d45c010a60ab7d5",
+      "category": "exam_paper"
+    },
+    {
+      "image": "jiaocaineedrop_Evans_PDE_Solution_Chapter_6_Second-Order_Elliptic_Equations.pdf_5.jpg",
+      "sha256": "343f7425daf6e5f73d4784900650fe477756f84a230108af251e35585d854dee",
+      "category": "exam_paper"
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_1898.jpg",
+      "sha256": "564ae7b92c1fa1e7321e56b4d5e7051c2f6036f3fa852e916ba30aa9d630e9c9",
+      "category": "colorful_textbook"
+    },
+    {
+      "image": "jiaocaineedrop_jiaocai_needrop_en_3361.jpg",
+      "sha256": "1054948e0b128fc47b09e6b31b4fc7a0a93a6de811b60b96ceec98902fd4c63f",
+      "category": "colorful_textbook"
+    },
+    {
+      "image": "newspaper_1cddf9d22ca549f3a86cf1512a3110cc_1.jpg",
+      "sha256": "34a36a432af567a7cc3f90634fe49e05dd7742baa34dd14e6a4a1996965c1ffe",
+      "category": "newspaper"
+    },
+    {
+      "image": "newspaper_5e266dfd9c498cab274e12a7b4a75755_4.jpg",
+      "sha256": "4084808923e8735f1ef837903f79d9eafc37833cd72be42868f6a5bfb67e49ee",
+      "category": "newspaper"
+    },
+    {
+      "image": "notes_1ba14cb325bc448f7201b20502ecf2b5_15.jpg",
+      "sha256": "08cef981592fb283c2f65a9505567861ffd02aa47f1a1c786cc02e2df4884506",
+      "category": "note"
+    },
+    {
+      "image": "notes_f7f010b78016aeebd76e56d9283eb67f_49.jpg",
+      "sha256": "4d07d9ca8b2260b96e9eb4b25b11d722e0f3a2f181489329f29ee40455f6dba5",
+      "category": "note"
+    },
+    {
+      "image": "yanbaopptmerge_0c79d327060dbf9f1582d03c235dadb039533a19091d2c0d24f2ad95d267f79b.pdf_2.jpg",
+      "sha256": "db3b09727089da556f740c9e06674265d7e0603bd024aa1f15e5c0d75127ce8c",
+      "category": "research_report"
+    },
+    {
+      "image": "yanbaopptmerge_SE05.pdf_7.jpg",
+      "sha256": "660a25910840a721a7a44d85793b39f2e1bc7cf97273a181be1cc891fcce45d9",
+      "category": "PPT2PDF"
+    },
+    {
+      "image": "yanbaopptmerge_yanbaoPPT_145.jpg",
+      "sha256": "9e9e9eea20bd765b1d17191e5fd9c8be8bd566ad0572bba1bebc273b6c0a27fa",
+      "category": "PPT2PDF"
+    }
+  ],
+  "combined_pdf_sha256": "ae7614c3f76839682e432afa518cffb1d2099c36488ae853045ca8fd0c06b6aa",
+  "annotation_categories": {
+    "text_block": 201,
+    "title": 56,
+    "page_footnote": 1,
+    "footer": 6,
+    "page_number": 15,
+    "table_caption": 9,
+    "table": 10,
+    "table_footnote": 1,
+    "figure": 10,
+    "figure_caption": 7,
+    "header": 24,
+    "figure_footnote": 1,
+    "equation_isolated": 17,
+    "equation_caption": 12,
+    "abandon": 4
+  },
+  "repeated_pdf_sha256": "7b5690791dc89897937ab20862cfed3bad62718c91ec647be6553d95d39259f8",
+  "annotation_sha256": "a45cd84b04ad8b793e775089640e6b681209abea33ead54c1828ddca35fae496"
+}

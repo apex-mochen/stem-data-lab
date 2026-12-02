@@ -1,0 +1,332 @@
+{
+  "mixed-18": {
+    "same_middle_json_bytes": true,
+    "runs": [
+      {
+        "mode": "baseline",
+        "input": "mixed-corpus.pdf",
+        "n_pages": 18,
+        "seconds": 59.32163810000202,
+        "pages_per_second": 0.30343059592616656,
+        "peak_tree_rss_mib": 2709.265625,
+        "peak_tree_private_mib": 3339.0703125,
+        "output_sha256": "cf72fa972509c516a0b0df9fa87255fcedb00547f05f9d57fb8202fb5983a6a5",
+        "stages": {
+          "model.initialize": 1.5930790000000001,
+          "pdf.prepare": 1.443808,
+          "pdf.render": 1.027344,
+          "pdf.layout": 11.986394,
+          "pdf.table_orientation": 0.166471,
+          "pdf.ocr_detection": 4.771089,
+          "pdf.ocr_recognition": 33.21718,
+          "pdf.text_fill": 0.065952,
+          "pdf.image_assets": 0.127533,
+          "pdf.geometry": 5.7e-05,
+          "pdf.cleanup": 0.033698
+        },
+        "sample_interval_seconds": 0.05,
+        "tag": "warm-baseline"
+      },
+      {
+        "mode": "baseline",
+        "input": "mixed-corpus.pdf",
+        "n_pages": 18,
+        "seconds": 57.966892099997494,
+        "pages_per_second": 0.31052208162115313,
+        "peak_tree_rss_mib": 2683.84765625,
+        "peak_tree_private_mib": 3320.9140625,
+        "output_sha256": "cf72fa972509c516a0b0df9fa87255fcedb00547f05f9d57fb8202fb5983a6a5",
+        "stages": {
+          "model.initialize": 1.509079,
+          "pdf.prepare": 1.313391,
+          "pdf.render": 0.891676,
+          "pdf.layout": 12.800173,
+          "pdf.table_orientation": 0.18425,
+          "pdf.ocr_detection": 4.373558,
+          "pdf.ocr_recognition": 31.261391,
+          "pdf.text_fill": 0.088264,
+          "pdf.image_assets": 0.106284,
+          "pdf.geometry": 4.5e-05,
+          "pdf.cleanup": 0.023124
+        },
+        "sample_interval_seconds": 0.05,
+        "tag": "mixed-a3"
+      },
+      {
+        "mode": "lazy",
+        "input": "mixed-corpus.pdf",
+        "n_pages": 18,
+        "seconds": 59.22526300000027,
+        "pages_per_second": 0.3039243574148403,
+        "peak_tree_rss_mib": 2544.05078125,
+        "peak_tree_private_mib": 3175.6640625,
+        "output_sha256": "cf72fa972509c516a0b0df9fa87255fcedb00547f05f9d57fb8202fb5983a6a5",
+        "stages": {
+          "model.initialize": 1.503983,
+          "pdf.prepare": 1.310244,
+          "pdf.render": 0.89168,
+          "pdf.layout": 12.818282,
+          "pdf.table_orientation": 0.187507,
+          "pdf.ocr_detection": 4.350945,
+          "pdf.ocr_recognition": 32.643966,
+          "pdf.text_fill": 0.073316,
+          "pdf.image_assets": 0.120813,
+          "pdf.geometry": 4.8e-05,
+          "pdf.cleanup": 0.025045
+        },
+        "sample_interval_seconds": 0.05,
+        "tag": "lazy-18-b1"
+      },
+      {
+        "mode": "lazy",
+        "input": "mixed-corpus.pdf",
+        "n_pages": 18,
+        "seconds": 60.58084360000066,
+        "pages_per_second": 0.29712362737715003,
+        "peak_tree_rss_mib": 2545.6875,
+        "peak_tree_private_mib": 3175.0703125,
+        "output_sha256": "cf72fa972509c516a0b0df9fa87255fcedb00547f05f9d57fb8202fb5983a6a5",
+        "stages": {
+          "model.initialize": 1.4539360000000001,
+          "pdf.prepare": 1.282949,
+          "pdf.render": 0.895288,
+          "pdf.layout": 13.216757,
+          "pdf.table_orientation": 0.167247,
+          "pdf.ocr_detection": 4.1416,
+          "pdf.ocr_recognition": 32.891874,
+          "pdf.text_fill": 0.085374,
+          "pdf.image_assets": 0.127159,
+          "pdf.geometry": 7.3e-05,
+          "pdf.cleanup": 0.043259
+        },
+        "sample_interval_seconds": 0.05,
+        "tag": "lazy-18-b2"
+      }
+    ],
+    "median_by_arm": {
+      "baseline": {
+        "seconds": 58.64426509999976,
+        "pages_per_second": 0.3069763387736598,
+        "peak_tree_rss_mib": 2696.556640625,
+        "peak_tree_private_mib": 3329.9921875,
+        "ocr_det_s": 4.5723234999999995
+      },
+      "lazy": {
+        "seconds": 59.903053300000465,
+        "pages_per_second": 0.30052399239599514,
+        "peak_tree_rss_mib": 2544.869140625,
+        "peak_tree_private_mib": 3175.3671875,
+        "ocr_det_s": 4.2462725
+      }
+    }
+  },
+  "repeated-mixed-54": {
+    "same_middle_json_bytes": true,
+    "runs": [
+      {
+        "mode": "baseline",
+        "input": "mixed-corpus-x3.pdf",
+        "n_pages": 54,
+        "seconds": 167.33056009999564,
+        "pages_per_second": 0.32271451172893917,
+        "peak_tree_rss_mib": 3974.60546875,
+        "peak_tree_private_mib": 4435.28515625,
+        "output_sha256": "e704469de81a87a86e36d4f451f8edf34b96d73b57d39e176ff408046b8b4016",
+        "stages": {
+          "model.initialize": 1.635663,
+          "pdf.prepare": 1.473176,
+          "pdf.render": 1.748826,
+          "pdf.layout": 43.261076,
+          "pdf.table_orientation": 0.205944,
+          "pdf.ocr_detection": 12.935851,
+          "pdf.ocr_recognition": 91.068804,
+          "pdf.text_fill": 0.195982,
+          "pdf.image_assets": 0.26438,
+          "pdf.geometry": 7.2e-05,
+          "pdf.cleanup": 0.024633
+        },
+        "sample_interval_seconds": 0.05,
+        "tag": "big-a1"
+      },
+      {
+        "mode": "lazy",
+        "input": "mixed-corpus-x3.pdf",
+        "n_pages": 54,
+        "seconds": 164.66249219999736,
+        "pages_per_second": 0.32794353637264373,
+        "peak_tree_rss_mib": 3548.52734375,
+        "peak_tree_private_mib": 4008.43359375,
+        "output_sha256": "e704469de81a87a86e36d4f451f8edf34b96d73b57d39e176ff408046b8b4016",
+        "stages": {
+          "model.initialize": 1.56558,
+          "pdf.prepare": 1.302159,
+          "pdf.render": 1.597571,
+          "pdf.layout": 39.357797,
+          "pdf.table_orientation": 0.241794,
+          "pdf.ocr_detection": 13.459432,
+          "pdf.ocr_recognition": 92.839338,
+          "pdf.text_fill": 0.204818,
+          "pdf.image_assets": 0.270119,
+          "pdf.geometry": 7.4e-05,
+          "pdf.cleanup": 0.025096
+        },
+        "sample_interval_seconds": 0.05,
+        "tag": "big-b1"
+      }
+    ],
+    "median_by_arm": {
+      "baseline": {
+        "seconds": 167.33056009999564,
+        "pages_per_second": 0.32271451172893917,
+        "peak_tree_rss_mib": 3974.60546875,
+        "peak_tree_private_mib": 4435.28515625,
+        "ocr_det_s": 12.935851
+      },
+      "lazy": {
+        "seconds": 164.66249219999736,
+        "pages_per_second": 0.32794353637264373,
+        "peak_tree_rss_mib": 3548.52734375,
+        "peak_tree_private_mib": 4008.43359375,
+        "ocr_det_s": 13.459432
+      }
+    }
+  },
+  "quality": {
+    "baseline_tag": "warm-baseline",
+    "candidate_tag": "lazy-18-b2",
+    "pages": 18,
+    "same_page_markdown_bytes": true,
+    "same_stats": true,
+    "match_and_page_report_equal": {
+      "_text_block_per_page_edit.json": true,
+      "_text_block_result.json": true,
+      "_display_formula_per_page_edit.json": true,
+      "_display_formula_result.json": true,
+      "_table_per_page_edit.json": true,
+      "_table_result.json": true,
+      "_reading_order_per_page_edit.json": true,
+      "_reading_order_result.json": true,
+      "_table_per_table_TEDS.json": true
+    },
+    "aggregate": {
+      "text_block": {
+        "baseline": {
+          "Edit_dist": {
+            "ALL_page_avg": 0.022304636085264482,
+            "edit_whole": 0.02599545354550121,
+            "edit_sample_avg": 0.0355924394569389
+          }
+        },
+        "candidate": {
+          "Edit_dist": {
+            "ALL_page_avg": 0.022304636085264482,
+            "edit_whole": 0.02599545354550121,
+            "edit_sample_avg": 0.0355924394569389
+          }
+        }
+      },
+      "display_formula": {
+        "baseline": {
+          "Edit_dist": {
+            "ALL_page_avg": 1.0,
+            "edit_whole": 1.0,
+            "edit_sample_avg": 1.0
+          }
+        },
+        "candidate": {
+          "Edit_dist": {
+            "ALL_page_avg": 1.0,
+            "edit_whole": 1.0,
+            "edit_sample_avg": 1.0
+          }
+        }
+      },
+      "table": {
+        "baseline": {
+          "TEDS": {
+            "all": 0.0
+          },
+          "TEDS_structure_only": {
+            "all": 0.0
+          },
+          "Edit_dist": {
+            "ALL_page_avg": 1.0,
+            "edit_whole": 1.0,
+            "edit_sample_avg": 1.0
+          }
+        },
+        "candidate": {
+          "TEDS": {
+            "all": 0.0
+          },
+          "TEDS_structure_only": {
+            "all": 0.0
+          },
+          "Edit_dist": {
+            "ALL_page_avg": 1.0,
+            "edit_whole": 1.0,
+            "edit_sample_avg": 1.0
+          }
+        }
+      },
+      "reading_order": {
+        "baseline": {
+          "Edit_dist": {
+            "ALL_page_avg": 0.14155782398429456,
+            "edit_whole": 0.12455516014234876,
+            "edit_sample_avg": 0.14155782398429456
+          }
+        },
+        "candidate": {
+          "Edit_dist": {
+            "ALL_page_avg": 0.14155782398429456,
+            "edit_whole": 0.12455516014234876,
+            "edit_sample_avg": 0.14155782398429456
+          }
+        }
+      }
+    },
+    "markdown_sha256": {
+      "warm-baseline": {
+        "docstructbench_dianzishu_zhongwenzaixian-o.O-60599898.pdf_30.md": "ed3d82e688a5bca9ab342176009e42a860d4f228b56884a2a7c5f83f9f51589a",
+        "docstructbench_dianzishu_zhongwenzaixian-o.O-61520814.pdf_185.md": "137774ab8960b89a7f911a71fb3fbe9f12cbe29c76c6ed4a28ab80d95be779d9",
+        "docstructbench_dianzishu_zhongwenzaixian-o.O-61522235.pdf_170.md": "a0383684fd062a70d5f1589881be9e307c423e5e2cafc75d0e1c63c465f71bda",
+        "docstructbench_dianzishu_zhongwenzaixian-o.O-61569294.pdf_128.md": "c2951cf839e39c19b0d7883575a739d0f2eacc2c0801ea5cd812208c20ad08e1",
+        "docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.md": "d97489c2e48457f361bda41caca91a9dbfd63e4af2372116c5df427bed40bc03",
+        "docstructbench_llm-raw-scihub-o.O-j.physletb.2004.06.101.pdf_3.md": "9acfa59aa46660389399e09684582fd60dac702d985ba1ea503c671acd39dbae",
+        "eastmoney_62b4149b1612ce28d20f26cd5c5b2e18f80b26fca6e4452e090376a2fe72eae3.pdf_0.md": "a81e6c2dcc0e98b2e659d9ece941fa99be56d28274a0ee0751c00a0f4978f33c",
+        "jiaocaineedrop_Chapter9.pdf_46.md": "6b019c121ca4fb3d2926a920c141914bfb4f4ae34c4f0a1eb29f97a11e3dcdf4",
+        "jiaocaineedrop_Evans_PDE_Solution_Chapter_6_Second-Order_Elliptic_Equations.pdf_5.md": "1f6c654172c8ce4d74de48c5a173a8202aa0212a27818e1c59338d025485f873",
+        "jiaocaineedrop_jiaocai_needrop_en_1898.md": "652018ff98779aaa9f85ae200c2b2277479d94ed23a4fb5f35567d8a6faae19f",
+        "jiaocaineedrop_jiaocai_needrop_en_3361.md": "515477c45eae9ed42d8ffcb412c1fc7aa7b67763a9e528aedf1b71adf954c062",
+        "newspaper_1cddf9d22ca549f3a86cf1512a3110cc_1.md": "8258f3143e6ec570b98732037697a6f9dd1d9b33cd63881fb507395d0840b381",
+        "newspaper_5e266dfd9c498cab274e12a7b4a75755_4.md": "8fd614f2d616cb811965e3d68bb65ec649ef102718f907c25c50034c508d9f8d",
+        "notes_1ba14cb325bc448f7201b20502ecf2b5_15.md": "6e5b1eae20be76e45e44699115caaff5187909df9dcb121861d27a51815d862f",
+        "notes_f7f010b78016aeebd76e56d9283eb67f_49.md": "1672b77789d715295907e249003337ef666761633cbe438e3838833a4cf88e3b",
+        "yanbaopptmerge_0c79d327060dbf9f1582d03c235dadb039533a19091d2c0d24f2ad95d267f79b.pdf_2.md": "6e1c303d1f1d53ef01c0f876c77f8ff95d33a7a85498692c594c7c7b45b6faea",
+        "yanbaopptmerge_SE05.pdf_7.md": "5a072200a219db18cd1e4e24c3664f5b99b67eff8a6d3c2cfb4dd8dca3526ac5",
+        "yanbaopptmerge_yanbaoPPT_145.md": "e338cdcb01effc4c7dcfe1e59d733a81bac7d0fbc491b370ace0fc96c76f1145"
+      },
+      "lazy-18-b2": {
+        "docstructbench_dianzishu_zhongwenzaixian-o.O-60599898.pdf_30.md": "ed3d82e688a5bca9ab342176009e42a860d4f228b56884a2a7c5f83f9f51589a",
+        "docstructbench_dianzishu_zhongwenzaixian-o.O-61520814.pdf_185.md": "137774ab8960b89a7f911a71fb3fbe9f12cbe29c76c6ed4a28ab80d95be779d9",
+        "docstructbench_dianzishu_zhongwenzaixian-o.O-61522235.pdf_170.md": "a0383684fd062a70d5f1589881be9e307c423e5e2cafc75d0e1c63c465f71bda",
+        "docstructbench_dianzishu_zhongwenzaixian-o.O-61569294.pdf_128.md": "c2951cf839e39c19b0d7883575a739d0f2eacc2c0801ea5cd812208c20ad08e1",
+        "docstructbench_llm-raw-scihub-o.O-j.chroma.2005.05.085.pdf_4.md": "d97489c2e48457f361bda41caca91a9dbfd63e4af2372116c5df427bed40bc03",
+        "docstructbench_llm-raw-scihub-o.O-j.physletb.2004.06.101.pdf_3.md": "9acfa59aa46660389399e09684582fd60dac702d985ba1ea503c671acd39dbae",
+        "eastmoney_62b4149b1612ce28d20f26cd5c5b2e18f80b26fca6e4452e090376a2fe72eae3.pdf_0.md": "a81e6c2dcc0e98b2e659d9ece941fa99be56d28274a0ee0751c00a0f4978f33c",
+        "jiaocaineedrop_Chapter9.pdf_46.md": "6b019c121ca4fb3d2926a920c141914bfb4f4ae34c4f0a1eb29f97a11e3dcdf4",
+        "jiaocaineedrop_Evans_PDE_Solution_Chapter_6_Second-Order_Elliptic_Equations.pdf_5.md": "1f6c654172c8ce4d74de48c5a173a8202aa0212a27818e1c59338d025485f873",
+        "jiaocaineedrop_jiaocai_needrop_en_1898.md": "652018ff98779aaa9f85ae200c2b2277479d94ed23a4fb5f35567d8a6faae19f",
+        "jiaocaineedrop_jiaocai_needrop_en_3361.md": "515477c45eae9ed42d8ffcb412c1fc7aa7b67763a9e528aedf1b71adf954c062",
+        "newspaper_1cddf9d22ca549f3a86cf1512a3110cc_1.md": "8258f3143e6ec570b98732037697a6f9dd1d9b33cd63881fb507395d0840b381",
+        "newspaper_5e266dfd9c498cab274e12a7b4a75755_4.md": "8fd614f2d616cb811965e3d68bb65ec649ef102718f907c25c50034c508d9f8d",
+        "notes_1ba14cb325bc448f7201b20502ecf2b5_15.md": "6e5b1eae20be76e45e44699115caaff5187909df9dcb121861d27a51815d862f",
+        "notes_f7f010b78016aeebd76e56d9283eb67f_49.md": "1672b77789d715295907e249003337ef666761633cbe438e3838833a4cf88e3b",
+        "yanbaopptmerge_0c79d327060dbf9f1582d03c235dadb039533a19091d2c0d24f2ad95d267f79b.pdf_2.md": "6e1c303d1f1d53ef01c0f876c77f8ff95d33a7a85498692c594c7c7b45b6faea",
+        "yanbaopptmerge_SE05.pdf_7.md": "5a072200a219db18cd1e4e24c3664f5b99b67eff8a6d3c2cfb4dd8dca3526ac5",
+        "yanbaopptmerge_yanbaoPPT_145.md": "e338cdcb01effc4c7dcfe1e59d733a81bac7d0fbc491b370ace0fc96c76f1145"
+      }
+    }
+  }
+}
