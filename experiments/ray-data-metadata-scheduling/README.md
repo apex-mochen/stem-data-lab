@@ -29,3 +29,22 @@ Three alternating pairs per topology, with the same four total Ray CPUs.
 | Two local nodes | 669.83 → 923.32 | 3.964 → 3.459 |
 
 The single-node comparison varied from −3.8% to +2.3% across pairs. The two-node pairs improved by +37.8%, +0.5%, and +128.3%. The ratios of median throughput were −3.4% and +37.8%, respectively. This workload shows a topology-dependent effect and considerable run-to-run variation. In one two-node pair the candidate took longer to return the first batch even though it finished the pipeline slightly faster. All 12 trials matched all 4,307 retained records and the canonical Arrow digest after sorting by source ID. [Per-trial data, module identifiers and shard checksums](results.json)
+
+## Controlled delay in metadata publication
+
+The follow-up uses the same wheel, pinned PR changes, two local nodes and FineWeb input. A wrapper in the driver's threaded metadata fetcher delays each successful batched metadata fetch by 20 ms before the fetcher can publish the results. The paired control uses the same wrappers with zero added delay. Neither wrapper changes the workers, their outputs, or bulk object transfer. This tests a slow publication path under controlled conditions. It does not emulate the latency distribution, network bandwidth, or scheduling of a physical cluster.
+
+Both cases use three alternating pairs. The test counts the metadata refs and successful batch fetches and uses the same independently verified 4,307 output records. The candidate additionally records time spent in calls to its scheduler wait method, including calls that return immediately. That cumulative time is descriptive, because other parts of execution run concurrently.
+
+With the same prepared input and two runtime trees above, run:
+
+```powershell
+python ./measure_delayed.py E:/replay/runtime E:/replay/inputs E:/replay/metadata-delay
+```
+
+| Added delay per metadata fetch | Median input rows/s, baseline → PR | Median first batch, baseline → PR | Candidate cumulative wait |
+| --- | ---: | ---: | ---: |
+| 0 ms | 839.99 → 1137.64 (+35.4%) | 2.247 → 1.812 s | 0.020 s |
+| 20 ms | 640.14 → 534.00 (-16.6%) | 1.962 → 2.582 s | 4.163 s |
+
+Paired throughput changes were +19.1%, +35.4%, +69.3% without additional delay and -5.2%, -20.9%, -11.7% at 20 ms. Each trial processed 770 metadata refs and produced the same canonical result. [Per-run results](delayed-results.json)

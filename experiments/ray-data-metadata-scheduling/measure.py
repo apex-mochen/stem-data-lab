@@ -25,7 +25,7 @@ modules = {
 }
 for name, expected in modules.items():
     for arm, blob in zip(("a", "b"), expected):
-        content = (repo / arm / execution / name).read_bytes()
+        content = (repo / arm / execution / name).read_bytes().replace(b"\r\n", b"\n")
         header = f"blob {len(content)}\0".encode()
         assert hashlib.sha1(header + content).hexdigest() == blob, (arm, name)
 fixtures = []

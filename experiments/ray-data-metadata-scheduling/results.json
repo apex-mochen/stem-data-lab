@@ -199,11 +199,11 @@
   "runtime_module_blobs": {
     "metadata_fetcher.py": [
       "07b9a23339e60338f08b47476fe64af110b440f1",
-      "d0f1c6dbf3613872dff8bf15f5e0d93102bde1aa"
+      "e6556ede4ff4eed81e29d569346cbcf661cca1e6"
     ],
     "streaming_executor_state.py": [
       "188cb044898a5f24ddfa6d386743f32c5df6deb7",
-      "ae52024f9e544db14f4b063460e2324275fdf5d6"
+      "c733a12e45025e28ade8a37ed723a903245d45c3"
     ]
   },
   "shard_sha256": {
