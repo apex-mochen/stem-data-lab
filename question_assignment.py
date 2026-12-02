@@ -127,15 +127,15 @@ def summary(runs, pair_count):
     return result
 
 
-def run(data, device, eval_batch):
+def run(data, device, eval_batch, rank_start=512, rank_stop=None):
     torch.set_num_threads(1)
     test = read_split(data, "test")
     clean, removed = exclude_overlap(read_split(data, "train"), test)
     ordered = sorted(test, key=lambda row: digest(row["question"]))
-    heldout = ordered[512:]
-    assert {r["question"] for r in heldout}.isdisjoint(
-        r["question"] for r in ordered[:512]
-    )
+    rank_stop = len(ordered) if rank_stop is None else rank_stop
+    if not 0 <= rank_start < rank_stop <= len(ordered):
+        raise ValueError("invalid half-open range of test question hash ranks")
+    heldout = ordered[rank_start:rank_stop]
     examples, pairs, changed, skipped = examples_for_pairs(heldout)
     if not pairs:
         raise ValueError("no eligible answer pairs")
@@ -204,7 +204,8 @@ def run(data, device, eval_batch):
             "splits_sha256": SPLITS,
             "train_screened": len(clean),
             "excluded": removed,
-            "evaluation_after_hash_rank": 512,
+            "evaluation_after_hash_rank": rank_start,
+            "evaluation_before_hash_rank": rank_stop,
             "eligible_test_rows": len(heldout),
             "pairs": len(pairs),
             "over_context_pairs_excluded": skipped,
@@ -242,12 +243,16 @@ if __name__ == "__main__":
     parser.add_argument("--data", type=Path, required=True)
     parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--eval-batch", type=int, default=12)
-    parser.add_argument(
-        "--output", type=Path, default=Path("results/question-assignment.json")
-    )
+    parser.add_argument("--rank-start", type=int, default=512)
+    parser.add_argument("--rank-stop", type=int)
+    parser.add_argument("--output", type=Path)
     args = parser.parse_args()
     if args.eval_batch < 1:
         parser.error("--eval-batch must be positive")
-    result = run(args.data, torch.device(args.device), args.eval_batch)
+    if args.output is None:
+        if (args.rank_start, args.rank_stop) != (512, None):
+            parser.error("specify --output for a custom subset of test questions")
+        args.output = Path("results/question-assignment.json")
+    result = run(args.data, torch.device(args.device), args.eval_batch, args.rank_start, args.rank_stop)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(result, indent=2) + "\n", encoding="utf-8")

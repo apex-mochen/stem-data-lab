@@ -87,6 +87,28 @@ python -m unittest -v test_question_assignment
 python question_assignment.py --data runs/gsm8k --device cuda
 ```
 
+## Can numbers in the question give away an answer assignment?
+
+A data curator can screen a numerical benchmark for a shortcut before using it to choose a training recipe. For a reciprocal pair of questions with two different answers of the same printed shape, we count the candidate values that occur in each question. We compare the match count for the gold assignment with the count after exchanging the two answers. Equal counts give an uninformative pair. We match numeric literals by value, including signed decimals and comma-separated thousands. Spelled-out numbers and the meaning of the quantities are outside this rule.
+
+We joined the original question-only model scores to the official test questions by SHA-256. The primary panel contains 402 disjoint pairs. Two further panels use different questions and the same three training seeds. For the new 384-question panel, we reran all six 199,554-parameter models at 1,048,576 next-token targets per run, verified the initial weights and training-stream hashes, and scored both assignments. Four of the 384 questions lacked a distinct reciprocal partner of the same answer shape. [New validation scores and training fingerprints](results/numeric-cues-validation-margins.json)
+
+| Held-out panel by question hash rank | Pairs with a directional cue / all | Annotated model follows the cue | Plain model follows the cue | Plain minus annotated, percentage points (95% interval) |
+|---|---:|---:|---:|---:|
+| Primary, 512–1,318 | 70 / 402 | 53.33% | 58.10% | +4.76 [−1.90, +11.43] |
+| New validation, 128–511 | 32 / 190 | 52.08% | 53.13% | +1.04 [−9.38, +11.46] |
+| Earlier probe, 0–127 | 7 / 61 | 61.90% | 38.10% | −23.81 [−52.38, +9.52] |
+
+The primary panel contains 34 pairs where matching the printed numbers favors the correct assignment and 36 where it favors the wrong one. An answer-only prior cancels across the reciprocal pair. Cues concentrate on shorter answers, however. The primary panel's average printed answer width was 1.47 characters when the cue favored gold, 1.44 when it favored the foil and 2.44 when the cue was neutral. To compare like with like, the audit also pairs a gold-favoring example with a foil-favoring example of the same answer width, number-count band and reference calculator-step band. This produced 23 balanced doublets in the primary panel and 12 in the new validation panel. The paired recipe effects were +5.07 points [−2.90, +13.04] and +1.39 [−8.33, +11.11], respectively.
+
+The published manifest identifies usable hard negatives by question hash and records both candidates' presence on each side. It supports balanced evaluation without changing training data or rewriting question text. Across all three panels, the uncertainty in the recipe contrast includes zero. The data support reporting shortcut coverage alongside model accuracy. They provide little evidence for choosing a calculator annotation policy on that basis. Intervals use 5,000 bootstrap draws over pairs or matched doublets with the three seeds kept together. All panels share one dataset and the same training recipes. The outcome is forced-choice answer assignment. [Strata, per-seed estimates and hard-negative manifest](results/numeric-cues.json) · [Audit implementation](audit_numeric_cues.py)
+
+```bash
+python question_assignment.py --data runs/gsm8k --device cuda --rank-start 128 --rank-stop 512 --output results/numeric-cues-validation-margins.json
+python audit_numeric_cues.py runs/gsm8k/test.jsonl --output results/numeric-cues.json
+python -m unittest test_audit_numeric_cues test_question_assignment
+```
+
 ## Run the experiment
 
 Use Python 3.11 or 3.12. The generator and corpus tests use only the standard library. Training uses PyTorch and runs on CPU.
