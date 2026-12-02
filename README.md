@@ -275,6 +275,46 @@ python review_pipeline.py run --input corpus.jsonl --reference runs/gsm8k/test.j
 python review_pipeline.py reconcile --run-dir runs/review-job --decisions runs/review-job/review.csv --output runs/review-job/review-result.json
 ```
 
+### Which sources gain when 319 review slots are reserved?
+
+On the same 35,189 scored queries, reserving 24 seats per assigned source increased the number of whole-reference copies in the queue from 80 to 92. The 17 additional hits among IDs assigned to GSM8K can look like greater coverage of math questions. Grouping by the domain of the actual text shows that all four policies already recovered every one of the 26 GSM8K-text copies.
+
+| Group reservations | Exact hits / 319 | Precision | Coverage of 1,450 copies | GSM8K ID hits / 26 | QQP ID hits / 158 | PAWS-X zh ID hits / 1,266 |
+|---|---:|---:|---:|---:|---:|---:|
+| None | 80 | 25.08% | 5.52% | 7 | 31 | 42 |
+| 24 per source | 92 | 28.84% | 6.34% | 24 | 31 | 37 |
+| 1 per hash bucket | 78 | 24.45% | 5.38% | 7 | 31 | 40 |
+| 32 per source | 94 | 29.47% | 6.48% | 26 | 31 | 37 |
+
+Comparing by **text domain**, the same four queues cover respectively **26, 26, 26, 26** of 26 GSM8K copies, **38, 51, 38, 52** of 153 QQP copies, and **16, 15, 14, 16** of 1,271 PAWS-X zh copies. The benchmark mixes public data with injected copies. In 191 rows, the retained query ID names a different source from the text's recorded domain. The exact-copy label requires an identical nonblank full reference text. Partial copies and paraphrases remain outside this experiment.
+
+Switching from no group reservations to 24 per source replaced 17 of the 319 reviews. The 17 incoming IDs were all exact copies; five of the outgoing IDs were exact copies. Switching instead to the hash buckets replaced four reviews, dropped two exact copies and added none. The 32-per-source control and the bucket policy each reserve 96 group seats for labels present in the corpus. They shared 300 reviews, and replacing 19 bucket selections with 19 source selections gained 16 exact copies. The [full results](results/review-quota-coverage.json) include per-source precision, recall, queue sizes and every pairwise exchange.
+
+Every arm reads the same four interleaved Parquet files in the same order. Each retains the same 0.30 threshold, 48 reserved seats for each of three reference suites, global fill, tie ordering, and total budget of 319 unique IDs. “None” refers to the group reservations. The hash policy uses SHA-256 of the stable ID modulo 96 plus one absent label that can claim no seat. The matched control raises the three source reservations to 32 each. These are finite-corpus measurements of a queue allocation decision.
+
+**Offline replay.** The compressed input contains only integer source/domain codes, hash bucket, a binary exact-copy label and precomputed rank positions. A row's position is its physical input ordinal; −1 denotes ineligibility for a ranking. Queue selection reads the ranks and group assignments. The separate scoring pass reads text-domain and copy labels. Python's standard library is sufficient.
+
+```bash
+python review_replay.py compare-quotas --output replay.json
+python -m unittest -q test_review_replay
+```
+
+**Rebuild from the original artifacts.** Follow the pinned [scoring and group-routing replay](https://github.com/apex-mochen/data-juicer/tree/f30390e79ece567585d5733453221e7c584e3f4e/benchmarks/contamination_ngram/group-routing) and [exact-copy witness recipe](https://github.com/apex-mochen/data-juicer/tree/a0ee960de296989a17bc39b45c5ce90329444251/benchmarks/contamination_ngram/saved-score-correctness/decoder/exact-copy). These produce the scored interleaved shards, archived scored Parquet and archived witness JSONL. The builder checks their published hashes and compares all four ordered ID lists against the Data-Juicer queue implementation and the independent full-sort oracle. Run from this repository with a Data-Juicer environment and supply the actual generated input paths:
+
+```bash
+git clone https://github.com/apex-mochen/data-juicer.git ../dj-quota
+git -C ../dj-quota fetch origin f30390e79ece567585d5733453221e7c584e3f4e d78b89f427bbb5488658e3bffbfd8d2343f5d592
+git -C ../dj-quota worktree add --detach ../dj-quota-evidence f30390e79ece567585d5733453221e7c584e3f4e
+git -C ../dj-quota checkout --detach d78b89f427bbb5488658e3bffbfd8d2343f5d592
+evidence=../dj-quota-evidence/benchmarks/contamination_ngram
+python review_replay.py prepare-quota-ranks --dj ../dj-quota \
+  --oracle "$evidence/review-reservations/reason_oracle.py" --shards ./bounded-routing-runs/interleaved \
+  --archive ./alias-check/after/scores.parquet --witnesses ./copy-check-default/witnesses.jsonl \
+  --timing-receipt "$evidence/group-routing/results.json" --exact-receipt "$evidence/group-routing/exact-copy/results.json" \
+  --ranks ./rebuilt.jsonl.gz
+python review_replay.py compare-quotas --ranks ./rebuilt.jsonl.gz --output rebuilt-coverage.json
+```
+
 ## Screen candidates using reranker score bounds
 
 The score-bounds policy searches the same weighted reference index with vectorized posting-list accumulation. For each of the three candidate references, the multiset intersection of the two token lists bounds the number of tokens that ordered alignment could retain. The three features that need alignment are linear in that count. The remaining features can be computed before alignment.

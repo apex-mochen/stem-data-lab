@@ -1,9 +1,37 @@
+import gzip
 import json
 import tempfile
 import unittest
 from pathlib import Path
 
-from review_replay import confusion, reconcile, sha256, write_csv, write_jsonl
+from review_replay import (
+    POLICIES,
+    confusion,
+    quota_report,
+    quota_selection,
+    reconcile,
+    sha256,
+    write_csv,
+    write_jsonl,
+)
+
+
+class QuotaReplayTest(unittest.TestCase):
+    def test_published_result_and_labels_stay_out_of_selection(self):
+        results = Path(__file__).parent / "results"
+        fixture = results / "review-quota-ranks.jsonl.gz"
+        with gzip.open(fixture, "rt", encoding="utf-8") as stream:
+            rows = [json.loads(line) for line in stream]
+        expected = json.loads((results / "review-quota-coverage.json").read_text())
+        self.assertEqual(expected.pop("ranks_sha256"), sha256(fixture))
+        self.assertEqual(json.loads(json.dumps(quota_report(rows))), expected)
+        altered = [list(row) for row in rows]
+        for row in altered:
+            row[1] = (row[1] + 1) % 3
+            row[3] = 1 - row[3]
+        for policy in POLICIES:
+            with self.subTest(policy=policy):
+                self.assertEqual(quota_selection(rows, policy), quota_selection(altered, policy))
 
 
 class ReviewReplayTest(unittest.TestCase):
