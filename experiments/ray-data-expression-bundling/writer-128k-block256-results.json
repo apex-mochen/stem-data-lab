@@ -1,0 +1,575 @@
+{
+  "ray": "3.0.0.dev0",
+  "ray_commit": "5628a8332dd9f1f8e1b4f4664eeb61f25e6bb798",
+  "system": "Windows",
+  "source_sha256": "22a10c07caf6c3873bb96f5fb60e241789bbd8e4d218fa3a738543ef4f3cf928",
+  "input_rows": 6144,
+  "block_rows": 256,
+  "writer_target_bytes": 131072,
+  "median_input_rows_per_second": {
+    "baseline": 2979.773003546469,
+    "bundled": 2357.9301854601135
+  },
+  "runs": [
+    {
+      "pair": 1,
+      "expression_target_bytes": 0,
+      "seconds": 1.7522238000000243,
+      "input_rows_per_second": 3506.4014083132047,
+      "output_rows": 4307,
+      "output_files": 24,
+      "output_bytes": 10981650,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=256,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateSize"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "physical_layout": {
+        "file_count": 24,
+        "file_bytes_min_median_max": [
+          375560,
+          449470.5,
+          575657
+        ],
+        "file_rows_min_median_max": [
+          167,
+          178.5,
+          194
+        ],
+        "row_ids_strictly_increasing_within_files": true,
+        "source_id_ranges_disjoint_between_files": true
+      }
+    },
+    {
+      "pair": 1,
+      "expression_target_bytes": 524288,
+      "seconds": 3.2176349000000073,
+      "input_rows_per_second": 1909.4770509854882,
+      "output_rows": 4307,
+      "output_files": 24,
+      "output_bytes": 10981650,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=256,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateBytes"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "physical_layout": {
+        "file_count": 24,
+        "file_bytes_min_median_max": [
+          375560,
+          449470.5,
+          575657
+        ],
+        "file_rows_min_median_max": [
+          167,
+          178.5,
+          194
+        ],
+        "row_ids_strictly_increasing_within_files": true,
+        "source_id_ranges_disjoint_between_files": true
+      }
+    },
+    {
+      "pair": 2,
+      "expression_target_bytes": 524288,
+      "seconds": 2.8022485999999844,
+      "input_rows_per_second": 2192.5249601338132,
+      "output_rows": 4307,
+      "output_files": 24,
+      "output_bytes": 10981650,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=256,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateBytes"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "physical_layout": {
+        "file_count": 24,
+        "file_bytes_min_median_max": [
+          375560,
+          449470.5,
+          575657
+        ],
+        "file_rows_min_median_max": [
+          167,
+          178.5,
+          194
+        ],
+        "row_ids_strictly_increasing_within_files": true,
+        "source_id_ranges_disjoint_between_files": true
+      }
+    },
+    {
+      "pair": 2,
+      "expression_target_bytes": 0,
+      "seconds": 1.6129361999999219,
+      "input_rows_per_second": 3809.202124671948,
+      "output_rows": 4307,
+      "output_files": 24,
+      "output_bytes": 10981650,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=256,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateSize"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "physical_layout": {
+        "file_count": 24,
+        "file_bytes_min_median_max": [
+          375560,
+          449470.5,
+          575657
+        ],
+        "file_rows_min_median_max": [
+          167,
+          178.5,
+          194
+        ],
+        "row_ids_strictly_increasing_within_files": true,
+        "source_id_ranges_disjoint_between_files": true
+      }
+    },
+    {
+      "pair": 3,
+      "expression_target_bytes": 0,
+      "seconds": 2.504540499999962,
+      "input_rows_per_second": 2453.1445987797338,
+      "output_rows": 4307,
+      "output_files": 24,
+      "output_bytes": 10981650,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=256,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateSize"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "physical_layout": {
+        "file_count": 24,
+        "file_bytes_min_median_max": [
+          375560,
+          449470.5,
+          575657
+        ],
+        "file_rows_min_median_max": [
+          167,
+          178.5,
+          194
+        ],
+        "row_ids_strictly_increasing_within_files": true,
+        "source_id_ranges_disjoint_between_files": true
+      }
+    },
+    {
+      "pair": 3,
+      "expression_target_bytes": 524288,
+      "seconds": 1.9568762000000106,
+      "input_rows_per_second": 3139.69785109552,
+      "output_rows": 4307,
+      "output_files": 24,
+      "output_bytes": 10981650,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=256,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateBytes"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "physical_layout": {
+        "file_count": 24,
+        "file_bytes_min_median_max": [
+          375560,
+          449470.5,
+          575657
+        ],
+        "file_rows_min_median_max": [
+          167,
+          178.5,
+          194
+        ],
+        "row_ids_strictly_increasing_within_files": true,
+        "source_id_ranges_disjoint_between_files": true
+      }
+    },
+    {
+      "pair": 4,
+      "expression_target_bytes": 524288,
+      "seconds": 2.434872499999983,
+      "input_rows_per_second": 2523.335410786414,
+      "output_rows": 4307,
+      "output_files": 24,
+      "output_bytes": 10981650,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=256,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateBytes"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "physical_layout": {
+        "file_count": 24,
+        "file_bytes_min_median_max": [
+          375560,
+          449470.5,
+          575657
+        ],
+        "file_rows_min_median_max": [
+          167,
+          178.5,
+          194
+        ],
+        "row_ids_strictly_increasing_within_files": true,
+        "source_id_ranges_disjoint_between_files": true
+      }
+    },
+    {
+      "pair": 4,
+      "expression_target_bytes": 0,
+      "seconds": 3.1167441000000053,
+      "input_rows_per_second": 1971.2879219054234,
+      "output_rows": 4307,
+      "output_files": 24,
+      "output_bytes": 10981650,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=256,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateSize"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 24,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "physical_layout": {
+        "file_count": 24,
+        "file_bytes_min_median_max": [
+          375560,
+          449470.5,
+          575657
+        ],
+        "file_rows_min_median_max": [
+          167,
+          178.5,
+          194
+        ],
+        "row_ids_strictly_increasing_within_files": true,
+        "source_id_ranges_disjoint_between_files": true
+      }
+    }
+  ]
+}

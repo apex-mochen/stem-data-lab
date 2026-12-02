@@ -38,6 +38,38 @@ With the environment and fixture prepared below, run:
 & $python ./inspect_shards.py ../writer128k ./writer-128k-results.json
 ```
 
+## Does bundling help when the input blocks already exceed the target?
+
+The new run used the same source file, 6,144 FineWeb rows, four Ray CPU slots, 128 KiB writer target and 512 KiB expression target as the preceding experiment. We changed the strict repartition from 16 to 256 rows per block. On each block-size configuration, the baseline and candidate ran four alternating pairs after an untimed warmup. The two block sizes were measured in separate sessions on one Windows host. Times span Parquet input through completion of worker writes. [256-row block timings, task counts and shard sizes](writer-128k-block256-results.json)
+
+| Rows per input block | Reference Arrow blocks at or above 512 KiB | Expression tasks, off → on | Output files, off → on | Median input rows/s, off → on | Pairs faster with bundling |
+|---|---:|---:|---:|---:|---:|
+| 16 | 0 / 384 | 384 → 34 | 111 → 34 | 815.18 → 1,404.62 (+72.3%) | 4 / 4 |
+| 256 | 24 / 24 | 24 → 24 | 24 → 24 | 2,979.77 → 2,357.93 (−20.9%) | 2 / 4 |
+
+Pre-filter Arrow blocks reconstructed from the input and the actor's text-length column ranged from 660,500 to 974,087 bytes in the 256-row case. With every block already above 524,288 bytes, the bundled queue produced the same task and file counts. Median wall time was 2.128 s with the option disabled and 2.619 s enabled. Paired throughput changes ranged from −45.5% to +28.0%. These four pairs offer no consistent speed advantage for bundling with this input layout.
+
+### Consequences for a reader that partitions whole files
+
+We checked 16 actual exports across both block sizes. In all 16, reading the Parquet files in lexicographic filename order returned the exact 4,307 source row IDs retained by an independent Arrow filter, in order. The replay also compared the full schema and values by source ID. We then assigned the ordered filenames round-robin to reader ranks and counted each rank's rows. This models whole-file assignment only. The measurements cover neither training step time nor loaders that split files by row group. [Reader audit and distributions for 4, 8, 32 and 64 ranks](reader-fanout-results.json)
+
+| Rows per block | 64 ranks receiving rows, off → on | Rows on busiest rank out of 32, off → on |
+|---|---:|---:|
+| 16 | 64 → 34 | 172 → 279 |
+| 256 | 24 → 24 | 194 → 194 |
+
+For this corpus the faster 16-row write produced 34 files, leaving 30 of 64 whole-file readers idle. The 256-row write produced 24 files with either setting. For this workload, the number of expression tasks that can be combined and the number of files the consumer needs both matter when choosing the threshold.
+
+To reproduce after preparing the wheel, fixture and 16-row export above:
+
+```powershell
+& $python ./replay.py ../fineweb.parquet ../writer128k-block256 --ray-commit $commit --block-rows 256 --writer-bytes 131072 --pairs 4
+& $python ./inspect_shards.py ../writer128k-block256 ./writer-128k-block256-results.json
+& $python ./inspect_reader_fanout.py ./reader-fanout-results.json ../writer128k ../writer128k-block256
+```
+
+Codex ran these local experiments and inspected the exported shards.
+
 ## Original end-to-end results
 
 One Windows Ray node, four CPU slots, 6,144 FineWeb rows, and an untimed warmup per sink. Each measured pair alternated its condition order. Timings cover building the lazy Parquet read through completion of Ray worker Parquet writes.
