@@ -1,0 +1,113 @@
+{
+  "ray_sha": "6a8a764ffccb0a4389c76824d9fe43263d7c1707",
+  "ray": "3.0.0.dev0",
+  "pyarrow": "26.0.1",
+  "runs": [
+    {
+      "zero_divisor_at": null,
+      "error_budget": 0,
+      "target": null,
+      "rows": 57,
+      "skipped_ids": [],
+      "sha256": "517413ae89c64eb9443e24a30b75f928fb0c67ce416820d4a3ea3a885d2c54c6",
+      "finished_tasks": {
+        "ReadRange": "19",
+        "MapBatches(AddScore)": "19",
+        "Filter((col('id') / col('score')) >= 0)->Project": "19"
+      }
+    },
+    {
+      "zero_divisor_at": null,
+      "error_budget": 0,
+      "target": 256,
+      "rows": 57,
+      "skipped_ids": [],
+      "sha256": "517413ae89c64eb9443e24a30b75f928fb0c67ce416820d4a3ea3a885d2c54c6",
+      "finished_tasks": {
+        "ReadRange": "19",
+        "MapBatches(AddScore)": "19",
+        "Filter((col('id') / col('score')) >= 0)->Project": "5"
+      }
+    },
+    {
+      "zero_divisor_at": 25,
+      "error_budget": 1,
+      "target": null,
+      "rows": 54,
+      "skipped_ids": [
+        24,
+        25,
+        26
+      ],
+      "sha256": "d716500446599e32ff1b30587d04ee1ef7e861e310f656d2729520244d7e57d4",
+      "finished_tasks": {
+        "ReadRange": "19",
+        "MapBatches(AddScore)": "19",
+        "Filter((col('id') / col('score')) >= 0)->Project": "18"
+      }
+    },
+    {
+      "zero_divisor_at": 25,
+      "error_budget": 1,
+      "target": 256,
+      "rows": 54,
+      "skipped_ids": [
+        24,
+        25,
+        26
+      ],
+      "sha256": "d716500446599e32ff1b30587d04ee1ef7e861e310f656d2729520244d7e57d4",
+      "finished_tasks": {
+        "ReadRange": "19",
+        "MapBatches(AddScore)": "19",
+        "Filter((col('id') / col('score')) >= 0)->Project": "18"
+      }
+    },
+    {
+      "zero_divisor_at": 25,
+      "error_budget": -1,
+      "target": null,
+      "rows": 54,
+      "skipped_ids": [
+        24,
+        25,
+        26
+      ],
+      "sha256": "d716500446599e32ff1b30587d04ee1ef7e861e310f656d2729520244d7e57d4",
+      "finished_tasks": {
+        "ReadRange": "19",
+        "MapBatches(AddScore)": "19",
+        "Filter((col('id') / col('score')) >= 0)->Project": "18"
+      }
+    },
+    {
+      "zero_divisor_at": 25,
+      "error_budget": -1,
+      "target": 256,
+      "rows": 54,
+      "skipped_ids": [
+        24,
+        25,
+        26
+      ],
+      "sha256": "d716500446599e32ff1b30587d04ee1ef7e861e310f656d2729520244d7e57d4",
+      "finished_tasks": {
+        "ReadRange": "19",
+        "MapBatches(AddScore)": "19",
+        "Filter((col('id') / col('score')) >= 0)->Project": "18"
+      }
+    },
+    {
+      "zero_divisor_at": 25,
+      "error_budget": 0,
+      "target": null,
+      "raised_on_divide_by_zero": true
+    },
+    {
+      "zero_divisor_at": 25,
+      "error_budget": 0,
+      "target": 256,
+      "raised_on_divide_by_zero": true
+    }
+  ]
+}

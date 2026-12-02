@@ -10,6 +10,19 @@ Codex reran the focused checks on the official Windows CPython 3.12 wheel built 
 
 To reproduce, use the Windows setup below with `$commit = "6a8a764ffccb0a4389c76824d9fe43263d7c1707"` for both the source and wheel. Set `$hash = "6d6ed88c3c6a9a72c429d4384eed8eb56b4db280d0633b7ac53516abe62dce0c"` before constructing the wheel URL, add `pandas==2.3.3` to the install command and set `$env:RAY_REVIEW_EXPECTED_COMMIT = $commit` before running `verify_candidate.py`.
 
+### Failure granularity after an actor
+
+If Ray can skip failed blocks, merging several blocks into one task risks discarding healthy neighbors. The candidate keeps the original task boundaries whenever `max_errored_blocks` is nonzero. Codex exercised that guard with a real Arrow filter failure on the December 2 wheel. A single actor processed 57 ordered rows in 19 three-row batches and recorded the first source ID of each batch. The actor emitted a zero divisor at ID 25. The downstream integer division in the filter raised during execution. Each condition was materialized with bundling disabled and with a 256-byte target. [Eight executions and ordered output digests](actor-error-granularity.json)
+
+| Input and error budget | Disabled | 256-byte target |
+|---|---|---|
+| Healthy input, budget 0 | 57 rows, 19 expression tasks | Same ordered rows and batch markers, 5 expression tasks |
+| Zero divisor, budget 1 | 54 rows, skipped IDs 24–26 | Same ordered rows, markers and skipped IDs |
+| Zero divisor, budget −1 (unlimited) | 54 rows, skipped IDs 24–26 | Same ordered rows, markers and skipped IDs |
+| Zero divisor, budget 0 | Raised divide-by-zero | Raised divide-by-zero |
+
+Ray completed 19 actor tasks in every successful execution. The script checks the complete ordered output against source IDs and expected actor-batch markers. To reproduce on the patched two-CPU setup above, run `& $python ./check_error_granularity.py ./actor-error-granularity.json`. The [FineWeb writer trial](writer-128k-results.json) contains the separate end-to-end throughput measurements on revision `5628a833`.
+
 ## Current source and wheel replay
 
 The same patch applies cleanly to Ray commit `5628a8332dd9f1f8e1b4f4664eeb61f25e6bb798`. Both the source checkout and the official Windows CPython 3.12 wheel report this revision. The verifier checks the patch fingerprint and compares the three patched modules in the installed wheel with the checkout. The focused test run passed all four cases, covering strict and tolerated block errors, downstream batch boundaries, and eligibility for native Arrow expressions. It runs the three parametrized cases from the checkout with local fixtures plus one eligibility test. Ray's full monorepo CI suite remains untested. [Source and wheel fingerprints, timings and task counts](current-results.json)
