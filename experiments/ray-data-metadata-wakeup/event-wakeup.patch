@@ -1,0 +1,106 @@
+--- a/ray/data/_internal/execution/metadata_fetcher.py
++++ b/ray/data/_internal/execution/metadata_fetcher.py
+@@ -82,6 +82,9 @@
+     def submit(self, op_key: Hashable, tasks: List[DataOpTask]) -> None:
+         """Hand the operator's deferred pairs off for processing, and record
+         any end-of-stream/failed tasks whose completion is postponed."""
++
++    def has_pairs_in_flight(self) -> bool:
++        return False
+ 
+     def emit_ready_and_fire_done_callbacks(self) -> List[Tuple[str, BaseException]]:
+         """Run once at the end of ``process_completed_tasks``. Returns
+@@ -180,6 +183,7 @@
+         get_objects: Optional[Callable] = None,
+         wait_for_objects: Optional[Callable] = None,
+         get_object_locations: Optional[Callable] = None,
++        on_results_ready: Optional[Callable[[], None]] = None,
+     ):
+         """Create a ThreadedMetadataFetcher.
+ 
+@@ -192,6 +196,7 @@
+             get_object_locations: Returns per-ref location info (including
+                 ``object_size``), like ``get_local_object_locations``.
+         """
++        self._on_results_ready = on_results_ready
+         self._get_objects: Callable = get_objects or ray.get
+         self._wait_for_objects: Callable = wait_for_objects or ray.wait
+         self._get_object_locations: Callable = (
+@@ -314,6 +319,9 @@
+         for task in tasks:
+             if task.is_drained():
+                 self._drained_tasks.add(task)
++
++    def has_pairs_in_flight(self) -> bool:
++        return any(self._fifos.values())
+ 
+     def emit_ready_and_fire_done_callbacks(self) -> List[Tuple[str, BaseException]]:
+         """Emit ready metadata and fire postponed task callbacks.
+@@ -406,6 +414,8 @@
+         except Exception as exc:  # noqa: BLE001
+             with self._thread_failure_lock:
+                 self._thread_failure = exc
++            if self._on_results_ready is not None:
++                self._on_results_ready()
+ 
+             # Propagate unexpected thread failures to the executor.
+             logger.exception(
+@@ -492,12 +502,16 @@
+         if results:
+             with self._results_lock:
+                 self._results.update(results)
++            if self._on_results_ready is not None:
++                self._on_results_ready()
+         return not_ready + retry
+ 
+ 
+-def make_metadata_fetcher() -> MetadataFetcher:
++def make_metadata_fetcher(
++    on_results_ready: Optional[Callable[[], None]] = None,
++) -> MetadataFetcher:
+     """Build the metadata fetcher for the configured mode (see module
+     docstring)."""
+     if _PREFETCH_ON_THREAD:
+-        return ThreadedMetadataFetcher()
++        return ThreadedMetadataFetcher(on_results_ready=on_results_ready)
+     return InlineMetadataFetcher()
+--- a/ray/data/_internal/execution/streaming_executor.py
++++ b/ray/data/_internal/execution/streaming_executor.py
+@@ -252,7 +252,7 @@
+         # The threaded fetcher (default) fetches metadata on a background thread
+         # so the scheduling loop never blocks on ``ray.get(meta_refs)``; the
+         # inline fetcher reproduces the synchronous, master-identical path.
+-        self._metadata_fetcher = make_metadata_fetcher()
++        self._metadata_fetcher = make_metadata_fetcher(self._scheduler_wakeup.set)
+ 
+         Executor.__init__(self, self._data_context.execution_options)
+         thread_name = f"StreamingExecutor-{self._dataset_id}"
+--- a/ray/data/_internal/execution/streaming_executor_state.py
++++ b/ray/data/_internal/execution/streaming_executor_state.py
+@@ -975,6 +975,8 @@
+                 logger.error(error_message, exc_info=e)
+             raise e from None
+ 
++    # In-flight metadata can wake the executor event but not a blocking ray.wait.
++    metadata_pending = metadata_fetcher.has_pairs_in_flight()
+     if active_tasks:
+         # A task whose operator may read 0 bytes this iteration can't make
+         # progress, yet its streaming generator usually has its next output
+@@ -997,7 +999,7 @@
+                 waitables,
+                 num_returns=len(waitables),
+                 fetch_local=False,
+-                timeout=WAIT_FOR_TASK_COMPLETION_TIMEOUT_S,
++                timeout=0 if metadata_pending else WAIT_FOR_TASK_COMPLETION_TIMEOUT_S,
+             )
+         ready += output_backpressured
+ 
+@@ -1102,7 +1104,7 @@
+             op_state.add_output(op.get_next())
+ 
+     return CompletedTasks(
+-        num_errored_blocks, idle=not waitables and num_bytes_read == 0
++        num_errored_blocks, idle=(metadata_pending or not waitables) and num_bytes_read == 0
+     )
+ 
+ 
