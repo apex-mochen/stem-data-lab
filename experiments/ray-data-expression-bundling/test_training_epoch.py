@@ -12,6 +12,7 @@ from consume_training_epoch import (
     consume_batch,
     row_hash,
 )
+from shared_group_epoch import select_shared_groups
 
 
 def positions(spans):
@@ -35,6 +36,25 @@ class TrainingEpochTest(unittest.TestCase):
                     sorted(p for spans in plan for p in positions(spans)), [0, 1]
                 )
                 self.assertEqual(sum(not spans for spans in plan), 3)
+
+    def test_shared_groups_only_count_distinct_rank_readers(self):
+        plan = [
+            [("large", 0, 0, 1, 0), ("one_rank", 0, 0, 1, 1), ("one_rank", 0, 1, 2, 2)],
+            [("large", 0, 1, 2, 3)],
+        ]
+        sizes = {("large", 0): 8, ("one_rank", 0): 8}
+        self.assertEqual(select_shared_groups(plan, sizes, 16, 1), [("large", 0)])
+
+    def test_shared_groups_stay_within_budget_and_size_threshold(self):
+        plan = [
+            [("big", 0, 0, 1, 0), ("small", 0, 0, 1, 1), ("tiny", 0, 0, 1, 2)],
+            [("big", 0, 1, 2, 3), ("small", 0, 1, 2, 4), ("tiny", 0, 1, 2, 5)],
+            [("big", 0, 2, 3, 6)],
+        ]
+        sizes = {("big", 0): 16, ("small", 0): 8, ("tiny", 0): 4}
+        self.assertEqual(select_shared_groups(plan, sizes, 16, 8), [("big", 0)])
+        self.assertEqual(select_shared_groups(plan, sizes, 8, 8), [("small", 0)])
+        self.assertEqual(select_shared_groups(plan, sizes, 7, 8), [])
 
     def test_mask_eos_and_truncation(self):
         rows = [(3, b""), (4, b"A"), (5, b"AB"), (6, b"ABC")]

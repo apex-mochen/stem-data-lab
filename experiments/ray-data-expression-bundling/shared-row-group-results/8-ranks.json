@@ -1,0 +1,461 @@
+{
+  "ray": "3.0.0.dev0",
+  "ray_commit": "6a8a764ffccb0a4389c76824d9fe43263d7c1707",
+  "source_digest": "99e8ba8bc8194f82455a40828e759a34e6e9350c89e5897f675815927f030051",
+  "ranks": 8,
+  "cpus": 4,
+  "batch": 16,
+  "context": 2048,
+  "byte_budget": 67108864,
+  "min_group_bytes": 1048576,
+  "layouts": {
+    "original_writer": {
+      "runs": {
+        "rank_reads": [
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 41,
+            "decoded_rows": 4400,
+            "row_group_reads": 391,
+            "seconds": 0.048272599997289944,
+            "plan_and_footer_seconds": 0.009060499996849103,
+            "rows_per_second": 89222.45746534882,
+            "shared_groups": 0,
+            "estimated_shared_bytes": 0,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          },
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 41,
+            "decoded_rows": 4400,
+            "row_group_reads": 391,
+            "seconds": 0.04713079999783076,
+            "plan_and_footer_seconds": 0.009344999998575076,
+            "rows_per_second": 91383.97820954096,
+            "shared_groups": 0,
+            "estimated_shared_bytes": 0,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          },
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 41,
+            "decoded_rows": 4400,
+            "row_group_reads": 391,
+            "seconds": 0.048991099996783305,
+            "plan_and_footer_seconds": 0.008588999997300562,
+            "rows_per_second": 87913.92722928843,
+            "shared_groups": 0,
+            "estimated_shared_bytes": 0,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          },
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 41,
+            "decoded_rows": 4400,
+            "row_group_reads": 391,
+            "seconds": 0.04600429999845801,
+            "plan_and_footer_seconds": 0.007782999997289153,
+            "rows_per_second": 93621.68319362242,
+            "shared_groups": 0,
+            "estimated_shared_bytes": 0,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          }
+        ],
+        "shared_groups": [
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 41,
+            "decoded_rows": 4400,
+            "row_group_reads": 391,
+            "seconds": 0.04695250000077067,
+            "plan_and_footer_seconds": 0.009106499997869832,
+            "rows_per_second": 91731.00473732615,
+            "shared_groups": 0,
+            "estimated_shared_bytes": 0,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          },
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 41,
+            "decoded_rows": 4400,
+            "row_group_reads": 391,
+            "seconds": 0.04628740000043763,
+            "plan_and_footer_seconds": 0.008096100002148887,
+            "rows_per_second": 93049.08031039288,
+            "shared_groups": 0,
+            "estimated_shared_bytes": 0,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          },
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 41,
+            "decoded_rows": 4400,
+            "row_group_reads": 391,
+            "seconds": 0.04736169999887352,
+            "plan_and_footer_seconds": 0.00953069999741274,
+            "rows_per_second": 90938.45871458246,
+            "shared_groups": 0,
+            "estimated_shared_bytes": 0,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          },
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 41,
+            "decoded_rows": 4400,
+            "row_group_reads": 391,
+            "seconds": 0.04519320000326843,
+            "plan_and_footer_seconds": 0.008096900000964524,
+            "rows_per_second": 95301.94807379234,
+            "shared_groups": 0,
+            "estimated_shared_bytes": 0,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          }
+        ]
+      },
+      "medians": {
+        "rank_reads": {
+          "seconds": 0.047701699997560354,
+          "rows_per_second": 90303.21783744488,
+          "decoded_rows": 4400.0,
+          "row_group_reads": 391.0,
+          "estimated_shared_bytes": 0.0
+        },
+        "shared_groups": {
+          "seconds": 0.04661995000060415,
+          "rows_per_second": 92390.0425238595,
+          "decoded_rows": 4400.0,
+          "row_group_reads": 391.0,
+          "estimated_shared_bytes": 0.0
+        }
+      }
+    },
+    "1024_row_groups": {
+      "runs": {
+        "rank_reads": [
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 8,
+            "decoded_rows": 11475,
+            "row_group_reads": 12,
+            "seconds": 0.042174600002908846,
+            "plan_and_footer_seconds": 0.0005703000024368521,
+            "rows_per_second": 102123.07881290966,
+            "shared_groups": 0,
+            "estimated_shared_bytes": 0,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          },
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 8,
+            "decoded_rows": 11475,
+            "row_group_reads": 12,
+            "seconds": 0.04114149999804795,
+            "plan_and_footer_seconds": 0.0005239999991317745,
+            "rows_per_second": 104687.48101562547,
+            "shared_groups": 0,
+            "estimated_shared_bytes": 0,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          },
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 8,
+            "decoded_rows": 11475,
+            "row_group_reads": 12,
+            "seconds": 0.03971559999990859,
+            "plan_and_footer_seconds": 0.0005032000008213799,
+            "rows_per_second": 108446.05142588587,
+            "shared_groups": 0,
+            "estimated_shared_bytes": 0,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          },
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 8,
+            "decoded_rows": 11475,
+            "row_group_reads": 12,
+            "seconds": 0.03872559999945224,
+            "plan_and_footer_seconds": 0.000532599999132799,
+            "rows_per_second": 111218.41882529698,
+            "shared_groups": 0,
+            "estimated_shared_bytes": 0,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          }
+        ],
+        "shared_groups": [
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 5,
+            "decoded_rows": 4307,
+            "row_group_reads": 5,
+            "seconds": 0.03661169999759295,
+            "plan_and_footer_seconds": 0.0005163999994692858,
+            "rows_per_second": 117639.98941002919,
+            "shared_groups": 4,
+            "estimated_shared_bytes": 16830776,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          },
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 5,
+            "decoded_rows": 4307,
+            "row_group_reads": 5,
+            "seconds": 0.03634799999781535,
+            "plan_and_footer_seconds": 0.0005721999987144955,
+            "rows_per_second": 118493.45219156121,
+            "shared_groups": 4,
+            "estimated_shared_bytes": 16830776,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          },
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 5,
+            "decoded_rows": 4307,
+            "row_group_reads": 5,
+            "seconds": 0.03450659999725758,
+            "plan_and_footer_seconds": 0.000543199999810895,
+            "rows_per_second": 124816.70174234203,
+            "shared_groups": 4,
+            "estimated_shared_bytes": 16830776,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          },
+          {
+            "rows_consumed": 4307,
+            "valid_targets": 7903256,
+            "nonempty_ranks": 8,
+            "synchronized_full_steps": 33,
+            "rows_in_synchronized_steps": 4224,
+            "file_opens": 5,
+            "decoded_rows": 4307,
+            "row_group_reads": 5,
+            "seconds": 0.03562510000119801,
+            "plan_and_footer_seconds": 0.0005549999987124465,
+            "rows_per_second": 120897.90624742565,
+            "shared_groups": 4,
+            "estimated_shared_bytes": 16830776,
+            "rank_digests": [
+              "8771300571088b8f6cef3af30cdf7cd4cd097677b14199277d53a033ee9b5fb6",
+              "06cfc8e0196f9f1153d98abb645aad03eab47eeebc5f3c0e5077ca3318973703",
+              "634de1a866777bc000522a1f1d3f4c5009f868d2c43ef76de8f8e02c25ba3b9f",
+              "3cb576318b563443d9deb3042af930c1cbd91489efa6d9ab06eae458db7a6d68",
+              "df67d9fa4d433690fc19090e6017e2c17267d3f14742a3edfc3744707844a4d6",
+              "1be6b6ab904f5c2a6dbe176f3e4ac0f2bf17f6fd9a9e6ace904fdb6c418926e0",
+              "894078e22cf59876c6cfd8274b4fd8dbb864ec30461e472df27646da05b8a5db",
+              "94fcfd993ac9dbbb94308177e8607c38dde34ed022c119799423c572e7ff8f91"
+            ]
+          }
+        ]
+      },
+      "medians": {
+        "rank_reads": {
+          "seconds": 0.04042854999897827,
+          "rows_per_second": 106566.76622075567,
+          "decoded_rows": 11475.0,
+          "row_group_reads": 12.0,
+          "estimated_shared_bytes": 0.0
+        },
+        "shared_groups": {
+          "seconds": 0.03598654999950668,
+          "rows_per_second": 119695.67921949344,
+          "decoded_rows": 4307.0,
+          "row_group_reads": 5.0,
+          "estimated_shared_bytes": 16830776.0
+        }
+      }
+    }
+  }
+}

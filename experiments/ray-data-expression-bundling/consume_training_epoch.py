@@ -13,17 +13,20 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import ray
 
-
 BOS, EOS, PAD, IGNORE = 256, 257, 258, -100
 SOURCE_DIGEST = "22a10c07caf6c3873bb96f5fb60e241789bbd8e4d218fa3a738543ef4f3cf928"
 
 
-def inventory(folder):
+def inventory(folder, *, group_bytes=None):
     files = []
     for path in sorted(folder.glob("*.parquet")):
         metadata = pq.read_metadata(path)
         sizes = [metadata.row_group(i).num_rows for i in range(metadata.num_row_groups)]
-        files.append((str(path.resolve()), sizes))
+        name = str(path.resolve())
+        files.append((name, sizes))
+        if group_bytes is not None:
+            for index in range(metadata.num_row_groups):
+                group_bytes[name, index] = metadata.row_group(index).total_byte_size
     if not files:
         raise ValueError("empty export")
     return files
@@ -74,24 +77,27 @@ def consume_batch(rows, context, evidence):
 
 
 @ray.remote(num_cpus=1)
-def consume_rank(spans, batch_size, context):
+def consume_rank(spans, batch_size, context, shared_keys=(), *shared_groups):
+    shared = dict(zip(shared_keys, shared_groups, strict=True))
     ids, pending = [], []
     evidence = hashlib.sha256()
     targets = groups = decoded = opened = full_batches = 0
     previous_path, reader = None, None
     try:
         for path, group, begin, end, _ in spans:
-            if path != previous_path:
-                if reader is not None:
-                    reader.close()
-                reader = pq.ParquetFile(path)
-                previous_path = path
-                opened += 1
-            arr = reader.read_row_group(
-                group, columns=["row_id", "text", "text_bytes"], use_threads=False
-            )
-            groups += 1
-            decoded += len(arr)
+            arr = shared.get((path, group))
+            if arr is None:
+                if path != previous_path:
+                    if reader is not None:
+                        reader.close()
+                    reader = pq.ParquetFile(path)
+                    previous_path = path
+                    opened += 1
+                arr = reader.read_row_group(
+                    group, columns=["row_id", "text", "text_bytes"], use_threads=False
+                )
+                groups += 1
+                decoded += len(arr)
             for row in arr.slice(begin, end - begin).to_pylist():
                 raw = row["text"].encode()
                 if len(raw) != row["text_bytes"]:
@@ -150,6 +156,15 @@ def epoch(folder, ranks, batch_size, context, policy, oracle):
         [consume_rank.remote(spans, batch_size, context) for spans in plan]
     )
     elapsed = time.perf_counter() - started
+    return {
+        "seconds": elapsed,
+        "plan_and_footer_seconds": planned - started,
+        "rows_per_second": len(oracle) / elapsed,
+        **validate_epoch(plan, results, oracle, batch_size),
+    }
+
+
+def validate_epoch(plan, results, oracle, batch_size):
     seen = []
     for spans, result in zip(plan, results):
         expected = [
@@ -174,14 +189,11 @@ def epoch(folder, ranks, batch_size, context, policy, oracle):
         raise ValueError("incomplete or duplicate epoch coverage")
     steps = min(r["full_batches"] for r in results)
     return {
-        "seconds": elapsed,
-        "plan_and_footer_seconds": planned - started,
-        "rows_per_second": len(seen) / elapsed,
         "rows_consumed": len(seen),
         "valid_targets": sum(r["valid_targets"] for r in results),
         "nonempty_ranks": sum(r["rows"] > 0 for r in results),
         "synchronized_full_steps": steps,
-        "rows_in_synchronized_steps": steps * ranks * batch_size,
+        "rows_in_synchronized_steps": steps * len(plan) * batch_size,
         "file_opens": sum(r["file_opens"] for r in results),
         "decoded_rows": sum(r["rows_decoded"] for r in results),
         "rank_results": results,

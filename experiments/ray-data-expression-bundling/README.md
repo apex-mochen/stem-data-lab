@@ -187,5 +187,6 @@ For the historical benchmark, the original [replay instructions and results](htt
 
 The changes in the Ray patch are provided under Ray's [Apache-2.0 license](https://github.com/ray-project/ray/blob/8ac9c86ee5dc101bb73844675381fa28e15e6e5b/LICENSE). AI assistance was used to prepare the patch, benchmark harness, analysis, and documentation.
 
+## Shared training reads
 
-
+[Share Parquet row-group decoding across ranks](SHARED_ROW_GROUPS.md) measures complete training batch reads from the same FineWeb output and records the replay against current Ray master.

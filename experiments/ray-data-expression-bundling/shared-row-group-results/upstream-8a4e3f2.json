@@ -1,0 +1,23 @@
+{
+  "ray_commit": "8a4e3f26144001559cbfa19f1b570c026a0d0f6d",
+  "wheel_sha256": "be031e8ca2f1c25915a95eff038f2ef18a8f8831c932d2742dae0c4008654f2c",
+  "normalized_patch_sha256": "0e406632db623dcc4912dd70994b20f4389f0d0ed1bd464b5b1a4bfed0fa30e5",
+  "apply_check": "pass after normalizing the CRLF patch file to LF",
+  "reverse_apply_check": "pass",
+  "modules": {
+    "ray/data/context.py": {
+      "stock_sha256": "ebb67099701181ca650e39399073ce546f5975ea7cf2649c3c24db658f53232f",
+      "patched_sha256": "3254697cec17fe506006d5dbcc7ee6ef98eabca820cea737f9b0e18b8d7de7c0"
+    },
+    "ray/data/_internal/logical/optimizers.py": {
+      "stock_sha256": "2ec82998cf0ac3904c21ccdc129a557ec381aedafd6785982b8635a46d0f4b43",
+      "patched_sha256": "84ce602de176631310479df7017d245299989dc562e351084a1fb30bf5d5b40f"
+    },
+    "ray/data/_internal/logical/rules/bundle_expression_inputs.py": {
+      "stock_sha256": null,
+      "patched_sha256": "163d21ccd80f6f4e5dbe9da8e60ce3919763643480e0932fcf805f0de35e5f7c"
+    }
+  },
+  "focused_optimizer_tests_passed": 4,
+  "source_test_fixture": "Ray's optimizer integration test was downloaded from the exact commit. The tests use the existing Windows adapter with a two-CPU Ray fixture."
+}
