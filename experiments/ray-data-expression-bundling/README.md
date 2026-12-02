@@ -211,3 +211,22 @@ To replay this case, generate the pinned FineWeb input as described above and ru
 ```
 
 These runs were executed with AI assistance. The official Ray contribution policy requires the submitting human to review the change and run the relevant tests locally before requesting upstream review.
+
+## Two logical nodes
+
+Codex replayed the same 6,144 FineWeb records on two Ray nodes on one Windows host, with three CPU slots and a 128 MiB object store per node. The two actors requested two CPU slots each. Both nodes produced actor outputs in every timed run. The source was repartitioned to 16 rows per block and the Parquet writer used a 128 KiB minimum input size. Both arms ran revision `8a4e3f2` with the same applied patch. The baseline left expression bundling disabled and the candidate used a 512 KiB target. Four pairs alternated order after an untimed warmup. Timing spans reading Parquet through completion of the Ray write. [Per-run timings, task counts, placements and input checksums](two-node-results.json)
+
+| Metric | Disabled | 512 KiB |
+|---|---:|---:|
+| Median input rows/s | 403.69 | 837.75 |
+| Filter and projection tasks per run | 384 | 34 |
+| Output Parquet files per run | 109–113 | 34 |
+| Median expression input from another producer node, MiB | 9.15 | 10.58 |
+
+The candidate was faster in all four pairs. All eight exports matched the independent Arrow reference for all 4,307 retained rows and schema after sorting on source row ID. The placement metric compares each input block's recorded producer with the receiving task's first output node. It estimates the amount of data placed away from its producer and does not measure actual transferred bytes or cache hits. This run covers local Ray node scheduling and loopback transport. Throughput over a physical multi-host network remains unmeasured.
+
+Prepare the six input shards from the pinned FineWeb fixture as described above and use the patched CPython 3.12 wheel for `8a4e3f2`. With the same Python environment, run:
+
+```powershell
+& $python ./replay_two_nodes.py ../sized-writer/shards ../two-node-replay
+```

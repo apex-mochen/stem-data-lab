@@ -1,0 +1,663 @@
+{
+  "ray_commit": "8a4e3f26144001559cbfa19f1b570c026a0d0f6d",
+  "logical_nodes": [
+    "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c",
+    "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335"
+  ],
+  "cpus_per_node": 3,
+  "object_store_bytes_per_node": 134217728,
+  "input_rows": 6144,
+  "output_rows": 4307,
+  "settings": {
+    "rows": 6144,
+    "block_rows": 16,
+    "writer_bytes": 131072,
+    "actor_cpus": 2
+  },
+  "shard_sha256": {
+    "00000.parquet": "472caf70d826d6eb6ab171a229406e4cd59368b0e902d9f8d4f64e130dd89a7b",
+    "00001.parquet": "52443de0610f34870e8a9f9acde5988f00168b34ff0efcc059c72c42e66ae657",
+    "00002.parquet": "e5c22f9656b9f0f88c0df65422ace687342972b11c01dc7c7294bfacd1bd4f3c",
+    "00003.parquet": "f7ceb043f88fb21bdf59555df3f3729233f285417f2e7d163974c4ccfa32c6c2",
+    "00004.parquet": "d1a1cd1397558d0bd23d6e2cdc8d8ab7dfc58a38ab179cd16b9f729fdcc85e66",
+    "00005.parquet": "f815a34cacf30d6078f7d92cfba796876f3b7637e321b2ff1e6a05b17b520528"
+  },
+  "median_input_rows_per_second": {
+    "baseline": 403.68644442549953,
+    "bundled": 837.754878126339
+  },
+  "trials": [
+    {
+      "expression_target_bytes": 0,
+      "seconds": 16.384805399997276,
+      "input_rows_per_second": 374.98156676313175,
+      "output_rows": 4307,
+      "output_files": 113,
+      "output_bytes": 13587388,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=16,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 384,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 384,
+          "queue_strategy": "EstimateSize"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 113,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "pair": 1,
+      "locations": {
+        "MapBatches(AddTextLength)": {
+          "input_bytes_by_producer_location": {
+            "local": 11812965,
+            "different_node": 7051291,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 239,
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 145
+          }
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "input_bytes_by_producer_location": {
+            "different_node": 9044285,
+            "local": 9845315,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 145,
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 239
+          }
+        }
+      }
+    },
+    {
+      "expression_target_bytes": 524288,
+      "seconds": 7.6017247999989195,
+      "input_rows_per_second": 808.2376252295891,
+      "output_rows": 4307,
+      "output_files": 34,
+      "output_bytes": 13551083,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=16,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 384,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 34,
+          "queue_strategy": "EstimateBytes"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 34,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "pair": 1,
+      "locations": {
+        "MapBatches(AddTextLength)": {
+          "input_bytes_by_producer_location": {
+            "local": 11816128,
+            "different_node": 7048128,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 235,
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 149
+          }
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "input_bytes_by_producer_location": {
+            "different_node": 11783866,
+            "local": 7105734,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 33,
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 1
+          }
+        }
+      }
+    },
+    {
+      "expression_target_bytes": 524288,
+      "seconds": 7.664820099998906,
+      "input_rows_per_second": 801.5843711714613,
+      "output_rows": 4307,
+      "output_files": 34,
+      "output_bytes": 13551088,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=16,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 384,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 34,
+          "queue_strategy": "EstimateBytes"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 34,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "pair": 2,
+      "locations": {
+        "MapBatches(AddTextLength)": {
+          "input_bytes_by_producer_location": {
+            "local": 11188768,
+            "different_node": 7675488,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 225,
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 159
+          }
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "input_bytes_by_producer_location": {
+            "different_node": 10998808,
+            "local": 7890792,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 33,
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 1
+          }
+        }
+      }
+    },
+    {
+      "expression_target_bytes": 0,
+      "seconds": 11.649117599998135,
+      "input_rows_per_second": 527.4219224983173,
+      "output_rows": 4307,
+      "output_files": 109,
+      "output_bytes": 13585546,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=16,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 384,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 384,
+          "queue_strategy": "EstimateSize"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 109,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "pair": 2,
+      "locations": {
+        "MapBatches(AddTextLength)": {
+          "input_bytes_by_producer_location": {
+            "local": 11943886,
+            "different_node": 6920370,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 239,
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 145
+          }
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "input_bytes_by_producer_location": {
+            "different_node": 11235335,
+            "local": 7654265,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 320,
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 64
+          }
+        }
+      }
+    },
+    {
+      "expression_target_bytes": 0,
+      "seconds": 15.219906600003014,
+      "input_rows_per_second": 403.6818465100688,
+      "output_rows": 4307,
+      "output_files": 113,
+      "output_bytes": 13587388,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=16,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 384,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 384,
+          "queue_strategy": "EstimateSize"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 113,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "pair": 3,
+      "locations": {
+        "MapBatches(AddTextLength)": {
+          "input_bytes_by_producer_location": {
+            "local": 12242504,
+            "different_node": 6621752,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 247,
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 137
+          }
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "input_bytes_by_producer_location": {
+            "different_node": 9529136,
+            "local": 9360464,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 147,
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 237
+          }
+        }
+      }
+    },
+    {
+      "expression_target_bytes": 524288,
+      "seconds": 7.084281600000395,
+      "input_rows_per_second": 867.2721310230888,
+      "output_rows": 4307,
+      "output_files": 34,
+      "output_bytes": 13551085,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=16,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 384,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 34,
+          "queue_strategy": "EstimateBytes"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 34,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "pair": 3,
+      "locations": {
+        "MapBatches(AddTextLength)": {
+          "input_bytes_by_producer_location": {
+            "local": 10923923,
+            "different_node": 7940333,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 222,
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 162
+          }
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "input_bytes_by_producer_location": {
+            "different_node": 10757000,
+            "local": 8132600,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 33,
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 1
+          }
+        }
+      }
+    },
+    {
+      "expression_target_bytes": 524288,
+      "seconds": 5.982819099997869,
+      "input_rows_per_second": 1026.940627371165,
+      "output_rows": 4307,
+      "output_files": 34,
+      "output_bytes": 13551085,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=16,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 384,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 34,
+          "queue_strategy": "EstimateBytes"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 34,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "pair": 4,
+      "locations": {
+        "MapBatches(AddTextLength)": {
+          "input_bytes_by_producer_location": {
+            "local": 11115845,
+            "different_node": 7748411,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 227,
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 157
+          }
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "input_bytes_by_producer_location": {
+            "different_node": 11190575,
+            "local": 7699025,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 33,
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 1
+          }
+        }
+      }
+    },
+    {
+      "expression_target_bytes": 0,
+      "seconds": 15.219559899996966,
+      "input_rows_per_second": 403.69104234093027,
+      "output_rows": 4307,
+      "output_files": 113,
+      "output_bytes": 13587388,
+      "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+      "stages": {
+        "ListFiles": {
+          "logical_ops": [
+            "ListFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "ReadFilesParquetV2": {
+          "logical_ops": [
+            "ReadFiles"
+          ],
+          "tasks": 1,
+          "queue_strategy": "EstimateSize"
+        },
+        "StreamingRepartition[num_rows_per_block=16,strict=True]": {
+          "logical_ops": [
+            "StreamingRepartition"
+          ],
+          "tasks": 1,
+          "queue_strategy": "ExactMultipleSize"
+        },
+        "MapBatches(AddTextLength)": {
+          "logical_ops": [
+            "MapBatches"
+          ],
+          "tasks": 384,
+          "queue_strategy": "EstimateSize"
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "logical_ops": [
+            "Filter",
+            "Project"
+          ],
+          "tasks": 384,
+          "queue_strategy": "EstimateSize"
+        },
+        "Write": {
+          "logical_ops": [
+            "Write"
+          ],
+          "tasks": 113,
+          "queue_strategy": "EstimateBytes"
+        }
+      },
+      "pair": 4,
+      "locations": {
+        "MapBatches(AddTextLength)": {
+          "input_bytes_by_producer_location": {
+            "local": 12172766,
+            "different_node": 6691490,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 250,
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 134
+          }
+        },
+        "Filter(col('text_bytes') >= 1000)->Project": {
+          "input_bytes_by_producer_location": {
+            "different_node": 9659026,
+            "local": 9230574,
+            "no_output_node": 0
+          },
+          "output_tasks_by_node": {
+            "6ef50e81a5a9da9d544db872a1e69878f23084dce34569d5d9577335": 151,
+            "041f46e0735934763b141f2f7c9e8c8365d0de6402b56c4dfcfcab7c": 233
+          }
+        }
+      }
+    }
+  ]
+}

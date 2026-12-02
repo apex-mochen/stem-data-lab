@@ -75,7 +75,9 @@ def prepare_inputs(source, shard_dir, rows):
     return files, reference.filter(pc.greater_equal(reference["text_bytes"], 1000))
 
 
-def run(inputs, reference, destination, *, rows, block_rows, target_bytes, writer_bytes):
+def run(
+    inputs, reference, destination, *, rows, block_rows, target_bytes, writer_bytes, actor_cpus=1
+):
     context = ray.data.DataContext.get_current()
     if target_bytes:
         context.set_config(BUNDLE_KEY, target_bytes)
@@ -92,7 +94,7 @@ def run(inputs, reference, destination, *, rows, block_rows, target_bytes, write
             batch_format="pyarrow",
             batch_size=None,
             compute=ray.data.ActorPoolStrategy(size=2),
-            num_cpus=1,
+            num_cpus=actor_cpus,
         )
         .filter(expr=col("text_bytes") >= 1000)
         .select_columns(["row_id", "text", "text_bytes"])
