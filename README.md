@@ -613,6 +613,29 @@ Across eight counterbalanced rounds, direct Arrow with byte balancing won every 
 
 All 32 sessions reproduced the previous per-suite score digest, ordered reference suggestions, and byte-identical 319-row queues. False positive rate was 1.10% and recall was 0.60%. The [raw timing report](results/multisuite-cold-pool-input.json) includes the slowest trial for each mode, individual shard times, and the preceding formatter log timings.
 
+### How many whole-document copies remain after a 319-seat review?
+
+We kept the first 319, 287, 255, 191 or zero entries of the published source-quota queue and filled the remaining seats by simple random sampling from **all** other queries. That pool includes below-threshold documents and the displaced tail of the priority queue. A shortened prefix can therefore drop some original reserved seats. Each experiment uses the same 35,189 queries and the same 1,450 whole-document copy labels. The label is read only after selecting a row. We repeated the draw with seeds 0 through 511.
+
+| Priority + random seats | Mean copies found | Mean absolute error in estimated copies left | Random samples with zero copies |
+| --- | ---: | ---: | ---: |
+| 319 + 0 | 92.0 | unavailable | — |
+| 287 + 32 | 82.4 | 1,036.5 | 139 / 512 |
+| 255 + 64 | 71.6 | 679.3 | 41 / 512 |
+| 191 + 128 | 64.1 | 462.7 | 1 / 512 |
+| 0 + 319 | 13.2 | 321.8 | 0 / 512 |
+
+The fully targeted queue left 1,358 known copies. A reviewer seeing only its 319 labels has no probability sample from which to estimate that count. Given a remaining pool of size M, a random sample of size n with x copies estimates the number **still unreviewed after sampling** as x(M−n)/n. Every pool member has the same inclusion probability. Exhaustive enumeration on a small fixture checks the estimator, and the result file includes the exact design RMSE computed from the full replay labels. Individual estimates can be far off. With 64 random seats the mean absolute error was hundreds of documents and 41 draws estimated zero residual copies.
+
+This replay uses a semi-synthetic corpus and automatic whole-document equality labels. Human judgments about paraphrases, partial quotations and semantic leakage require a separate evaluation. The observed errors describe this finite corpus.
+
+```sh
+python residual_audit.py --output results/residual-audit.json
+python -m unittest test_review_replay test_residual_audit
+```
+
+The compressed, text-free rank fixture is checked into the repository. [Counts, observed errors and design RMSE](results/residual-audit.json)
+
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).
