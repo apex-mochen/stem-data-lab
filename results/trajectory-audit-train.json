@@ -1,0 +1,23 @@
+{
+  "cohorts_by_action_count": {
+    "0": {
+      "rows": 95,
+      "rows_without_numeric_final_annotation": 0
+    },
+    "1-2": {
+      "new_verified_action": 4630,
+      "repeated_verified_action": 2,
+      "rows": 2579,
+      "rows_without_numeric_final_annotation": 0,
+      "unsupported": 122
+    },
+    "3+": {
+      "new_verified_action": 18183,
+      "repeated_verified_action": 49,
+      "rows": 4799,
+      "rows_without_numeric_final_annotation": 0,
+      "unsupported": 730
+    }
+  },
+  "source_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+}

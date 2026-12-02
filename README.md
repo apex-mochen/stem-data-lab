@@ -651,3 +651,30 @@ The 64-seat split gained half a confirmed copy per run and increased the residua
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).
+
+## Audit calculator actions and trace a training sample
+
+Run the audit on the original GSM8K JSONL split. The command checks the input hash
+and emits a cohort summary on stdout and one annotated case per line in JSONL.
+
+~~~bash
+python trajectory_audit.py runs/gsm8k/train.jsonl --split train --output runs/gsm8k/train-actions.jsonl
+python trajectory_audit.py runs/gsm8k/test.jsonl --split test --output runs/gsm8k/test-actions.jsonl
+~~~
+
+Review goes from an action-count cohort (0, 1–2, or 3+) to a case ID, then to
+the exact source revision, split, row, and character span of the calculator
+annotation. Arithmetic is replayed with exact fractions. Repetition means an
+already verified expression with the same parsed structure. The numeric final
+annotation is captured independently. These are signals about annotated calculator
+actions. Judging whether an action mattered to solving the problem requires
+the problem context and review. Do not use test split audit rows in training.
+
+| Split | Rows | New verified | Repeated verified | Unsupported |
+| --- | ---: | ---: | ---: | ---: |
+| [Train](results/trajectory-audit-train.json) | 7,473 | 22,813 | 51 | 852 |
+| [Test](results/trajectory-audit-test.json) | 1,319 | 4,122 | 7 | 153 |
+
+The train audit can feed the LLM Data Curation Lab release replay. The replay
+publishes a reviewed revision of one real training case and verifies both
+versions against their pinned manifest and the original source row.
