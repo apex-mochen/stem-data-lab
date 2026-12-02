@@ -81,5 +81,88 @@
       "exact_design_rmse_with_oracle_labels": 389.83734872778984,
       "zero_hit_random_audits": 0
     }
+  ],
+  "stratified_allocations": [
+    {
+      "random_seats": 32,
+      "priority_seats": 287,
+      "bands": {
+        "top_2048": {
+          "rows": 1761,
+          "seats": 8,
+          "oracle_copies": 257
+        },
+        "other_eligible": {
+          "rows": 24440,
+          "seats": 8,
+          "oracle_copies": 1112
+        },
+        "below_threshold": {
+          "rows": 8701,
+          "seats": 16,
+          "oracle_copies": 0
+        }
+      },
+      "mean_confirmed_copies": 82.5625,
+      "mean_recall": 0.05693965517241379,
+      "mean_estimation_error": 4.80224609375,
+      "mean_absolute_error": 1515.044921875,
+      "root_mean_squared_error": 1792.9295987861915,
+      "exact_design_rmse_with_oracle_labels": 1813.777016833309
+    },
+    {
+      "random_seats": 64,
+      "priority_seats": 255,
+      "bands": {
+        "top_2048": {
+          "rows": 1793,
+          "seats": 16,
+          "oracle_copies": 269
+        },
+        "other_eligible": {
+          "rows": 24440,
+          "seats": 16,
+          "oracle_copies": 1112
+        },
+        "below_threshold": {
+          "rows": 8701,
+          "seats": 32,
+          "oracle_copies": 0
+        }
+      },
+      "mean_confirmed_copies": 72.0546875,
+      "mean_recall": 0.049692887931034484,
+      "mean_estimation_error": -24.1029052734375,
+      "mean_absolute_error": 1057.3643798828125,
+      "root_mean_squared_error": 1276.3412697941235,
+      "exact_design_rmse_with_oracle_labels": 1282.8517725060155
+    },
+    {
+      "random_seats": 128,
+      "priority_seats": 191,
+      "bands": {
+        "top_2048": {
+          "rows": 1857,
+          "seats": 32,
+          "oracle_copies": 279
+        },
+        "other_eligible": {
+          "rows": 24440,
+          "seats": 32,
+          "oracle_copies": 1112
+        },
+        "below_threshold": {
+          "rows": 8701,
+          "seats": 64,
+          "oracle_copies": 0
+        }
+      },
+      "mean_confirmed_copies": 65.369140625,
+      "mean_recall": 0.04508216594827586,
+      "mean_estimation_error": 19.2686767578125,
+      "mean_absolute_error": 734.7537841796875,
+      "root_mean_squared_error": 903.9911574547328,
+      "exact_design_rmse_with_oracle_labels": 907.2751027704402
+    }
   ]
 }

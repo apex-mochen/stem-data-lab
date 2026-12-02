@@ -31,6 +31,66 @@ def remaining_estimate(copies_in_audit, audits, frame_size):
     return copies_in_audit * (frame_size - audits) / audits
 
 
+def stratified_summary(rows, seeds, allocations):
+    """Sample scores by prespecified rank bands, with no labels used for allocation."""
+    if seeds < 1:
+        raise ValueError("expected at least one seed")
+    order = quota_selection(rows, "source_24")
+    if len(order) != BUDGET:
+        raise ValueError("expected a complete priority queue")
+    copies = {i for i, row in enumerate(rows) if row[3]}
+    result = []
+    for seats in allocations:
+        head, frame = audit_split(order, len(rows), seats)
+        bands = {name: [] for name in ("top_2048", "other_eligible", "below_threshold")}
+        for i in frame:
+            rank = rows[i][4]
+            band = "below_threshold" if rank < 0 else "top_2048" if rank < 2048 else "other_eligible"
+            bands[band].append(i)
+        # Keep half for records below threshold and reserve a quarter for each ranked band.
+        sample_sizes = dict(zip(bands, (seats // 4, seats // 4, seats - 2 * (seats // 4))))
+        if any(not 0 < sample_sizes[name] <= len(band) for name, band in bands.items()):
+            raise ValueError("each rank band needs a nonempty sample within its population")
+        counts = {name: len(copies.intersection(band)) for name, band in bands.items()}
+        fixed_hits = len(copies.intersection(head))
+        trials = []
+        for seed in range(seeds):
+            rng = random.Random(seed)
+            found = 0
+            remaining = 0.0
+            for name, band in bands.items():
+                sample_size = sample_sizes[name]
+                hits = len(copies.intersection(rng.sample(band, sample_size)))
+                found += hits
+                remaining += remaining_estimate(hits, sample_size, len(band))
+            trials.append((fixed_hits + found, remaining - (sum(counts.values()) - found)))
+        errors = [err for _, err in trials]
+        mean_hits = fmean(hits for hits, _ in trials)
+        variance = sum(
+            counts[name] * (len(band) - counts[name]) * (len(band) - sample_sizes[name])
+            / (sample_sizes[name] * (len(band) - 1))
+            for name, band in bands.items()
+            if len(band) > 1
+        )
+        result.append(
+            {
+                "random_seats": seats,
+                "priority_seats": len(head),
+                "bands": {
+                    name: {"rows": len(band), "seats": sample_sizes[name], "oracle_copies": counts[name]}
+                    for name, band in bands.items()
+                },
+                "mean_confirmed_copies": mean_hits,
+                "mean_recall": mean_hits / len(copies) if copies else None,
+                "mean_estimation_error": fmean(errors),
+                "mean_absolute_error": fmean(abs(err) for err in errors),
+                "root_mean_squared_error": math.sqrt(fmean(err * err for err in errors)),
+                "exact_design_rmse_with_oracle_labels": math.sqrt(variance),
+            }
+        )
+    return result
+
+
 def summarize(rows, seeds, allocations):
     order = quota_selection(rows, "source_24")
     if seeds < 1 or len(order) != BUDGET:
@@ -95,6 +155,7 @@ def main():
     with gzip.open(args.ranks, "rt", encoding="utf-8") as reader:
         rows = [json.loads(line) for line in reader]
     report = {"ranks_sha256": sha256(args.ranks), **summarize(rows, args.seeds, (0, 32, 64, 128, 319))}
+    report["stratified_allocations"] = stratified_summary(rows, args.seeds, (32, 64, 128))
     args.output.write_text(json.dumps(report, indent=2, allow_nan=False) + "\n", encoding="utf-8")
 
 

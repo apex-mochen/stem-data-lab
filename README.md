@@ -636,6 +636,18 @@ python -m unittest test_review_replay test_residual_audit
 
 The compressed, text-free rank fixture is checked into the repository. [Counts, observed errors and design RMSE](results/residual-audit.json)
 
+#### Does reserving review seats by score band improve the estimate?
+
+On the same 35,189 rows, keep the original priority prefix and the 319-seat cap. Split the remaining rows into global ranks below 2,048, other eligible rows, and rows below the review threshold. Randomly draw a quarter of the audit seats from each eligible band and half from below threshold. Sum the design-weighted estimates across bands. The exact-copy labels are used only to evaluate the estimates and the observed recall.
+
+| Audit seats | Mean copies found, uniform / by band | Mean absolute residual error, uniform / by band |
+| ---: | ---: | ---: |
+| 32 | 82.35 / 82.56 | 1,036.5 / 1,515.0 |
+| 64 | 71.56 / 72.05 | 679.3 / 1,057.4 |
+| 128 | 64.12 / 65.37 | 462.7 / 734.7 |
+
+The 64-seat split gained half a confirmed copy per run and increased the residual estimate's mean absolute error by 56%. In this fixture the below-threshold band contributed zero exact copies among 8,701 records, while the middle band contained 1,112 of the 1,381 copies outside the priority prefix. Spending only 16 draws on that middle band drove the error. Uniform sampling gave the lower residual error across these allocations. The allocation decision for semantic contamination would need independently collected labels. [Per-band populations and all 512-seed results](results/residual-audit.json)
+
 ## Related work
 
 The project uses controlled data ablations as in [FineWeb](https://arxiv.org/abs/2406.17557) and takes math corpus construction as a research direction from [OpenWebMath](https://arxiv.org/abs/2310.06786). Related Data-Juicer contributions cover [multi-suite text overlap audits](https://github.com/datajuicer/data-juicer/pull/1277) and [reusable reference indexes for independent corpus jobs](https://github.com/datajuicer/data-juicer/pull/1279).
