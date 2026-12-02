@@ -1,0 +1,86 @@
+{
+  "runtime_commit": "8a4e3f26144001559cbfa19f1b570c026a0d0f6d",
+  "logical_nodes": 1,
+  "results": [
+    {
+      "trial": 1,
+      "target_bytes": 0,
+      "initial_files": 384,
+      "new_files": 384,
+      "rows": 8614,
+      "append_task_count": 384,
+      "queue_strategy": "EstimateSize",
+      "first_seconds": 13.111368600002606,
+      "append_seconds_with_retry": 8.909648200002266,
+      "same_retry_filename": true,
+      "failed_attempt": {
+        "filename": "0357lELJUsO8RWgTAfGdHl_bb11559ef3ed486da74ee37f7ed64a04_000000.parquet",
+        "task_id": "b8f631a490cce1f4ffffffffffffffffffffffff01000000",
+        "pid": 62864
+      },
+      "retried_attempt": {
+        "filename": "0357lELJUsO8RWgTAfGdHl_bb11559ef3ed486da74ee37f7ed64a04_000000.parquet",
+        "task_id": "b8f631a490cce1f4ffffffffffffffffffffffff01000000",
+        "pid": 62864
+      },
+      "worker_replaced": false,
+      "initial_files_preserved": true,
+      "canonical_sha256": "80218f420b9cce8ecbcc5d3f8cd54e15fb86f946f3a113b12f9b68d85a0a6694",
+      "core_retry_attempt": 1
+    },
+    {
+      "trial": 2,
+      "target_bytes": 524288,
+      "initial_files": 34,
+      "new_files": 34,
+      "rows": 8614,
+      "append_task_count": 34,
+      "queue_strategy": "EstimateBytes",
+      "first_seconds": 5.718371500006469,
+      "append_seconds_with_retry": 5.92202219999308,
+      "same_retry_filename": true,
+      "failed_attempt": {
+        "filename": "0357lEievbu0xkwgdtvHIq_b5bbc4e0097f4ee9986953b574421913_000000.parquet",
+        "task_id": "9500cbea39c9c66bffffffffffffffffffffffff01000000",
+        "pid": 52284
+      },
+      "retried_attempt": {
+        "filename": "0357lEievbu0xkwgdtvHIq_b5bbc4e0097f4ee9986953b574421913_000000.parquet",
+        "task_id": "9500cbea39c9c66bffffffffffffffffffffffff01000000",
+        "pid": 52284
+      },
+      "worker_replaced": false,
+      "initial_files_preserved": true,
+      "canonical_sha256": "80218f420b9cce8ecbcc5d3f8cd54e15fb86f946f3a113b12f9b68d85a0a6694",
+      "core_retry_attempt": 1
+    }
+  ],
+  "aborted_worker_exit_observations": [
+    {
+      "logical_nodes": 2,
+      "bundling": false,
+      "fault": "worker exited after file write",
+      "attempt": {
+        "filename": "0357l8qjH4A8kLTA2zl0bZ_b7d41824d31945f0a7c09df2c8a6ca69_000000.parquet",
+        "task_id": "0e5baad2041f0bb9ffffffffffffffffffffffff01000000",
+        "pid": 42556
+      },
+      "ray_driver_error": "0e5baad2041f0bb9ffffffffffffffffffffffff01000000 failed with error NODE_DIED Fail immediately? 0,",
+      "retry_marker_observed": false,
+      "run_completed": false
+    },
+    {
+      "logical_nodes": 1,
+      "bundling": false,
+      "fault": "worker exited after file write",
+      "attempt": {
+        "filename": "0357lCpIEfFmRNuU32gi6y_0ce5bf8a79bc4e73bdfa89756601e5ac_000000.parquet",
+        "task_id": "07924306e2a524baffffffffffffffffffffffff01000000",
+        "pid": 46092
+      },
+      "ray_driver_error": "07924306e2a524baffffffffffffffffffffffff01000000 failed with error NODE_DIED Fail immediately? 0,",
+      "retry_marker_observed": false,
+      "run_completed": false
+    }
+  ]
+}

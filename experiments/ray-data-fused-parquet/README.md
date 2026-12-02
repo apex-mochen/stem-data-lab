@@ -46,3 +46,28 @@ Use a disposable copy of the patched runtime and the previously prepared Parquet
 | Bundled | 2 | 34 | 34 | 8,614 |
 
 In all four runs, the retry used the same filename and the original Parquet files were byte-identical after append. Each resulting directory matched the same Arrow reference. Codex ran all four paired append checks locally. [Raw append and retry results](append-retry-results.json)
+
+## Append after a worker exit
+
+The task-level fault replay uses the same shards and append scenario, with a separate test fault. As soon as the first append task finishes its physical write, its disposable Ray worker records the task ID, filename and PID and exits. The same task on its next attempt records the same fields. The check requires the task ID and filename to stay the same, and the PID to change. The driver independently compares all output records to the expected two generations and hashes every original file before and after append.
+
+The fault is injected only for the selected task in a test runtime. Production code is unchanged. This exercises default Ray task recovery after the file write returns, using two logical nodes on one Windows host. It does not exercise loss of an entire node, a partial file stream, or an unrecoverable storage error.
+
+Use a separate disposable copy of the patched runtime, without the previous I/O fault hook:
+
+```powershell
+& $python ./instrument_worker_exit.py E:/replay/runtime
+& $python ./verify_append.py E:/replay/fineweb-shards E:/replay/worker-exit --worker-exit
+```
+
+
+Two unbundled control runs attempted actual worker exit, first on two logical nodes and then on one. In each case the driver reported `NODE_DIED`, and no successful retry marker was observed. The test harness was stopped after the cluster failed to resume progress. These runs provide no successful worker-loss result for either placement.
+
+A separate one-node control injects a `RaySystemError` after the write returns. In both the unbundled and bundled variants, Ray Core logged the same task being resubmitted as attempt 1. Both retries used the same filename, preserved the original files byte-for-byte, and read back the same 8,614 unique records. The unbundled append added 384 Parquet files and the bundled append added 34. Both retries happened on the same PID as the initial task attempt. The simulated system exception therefore verifies task-level retry without establishing recovery after worker loss.
+
+```powershell
+& $python ./instrument_worker_exit.py E:/replay/runtime --task-error
+& $python ./verify_append.py E:/replay/fineweb-shards E:/replay/task-retry --task-error --nodes 1 --pairs 1
+```
+
+Use a fresh disposable runtime for each fault mode. Codex ran the two observed worker-exit controls and the two completed task-error retries. [Raw outcomes and retry identifiers](worker-exit-results.json)

@@ -77,7 +77,23 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("shards", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument(
+        "--worker-exit",
+        action="store_true",
+        help="verify task retry with the worker-exit instrumentation",
+    )
+    parser.add_argument("--nodes", type=int, choices=(1, 2), default=2)
+    parser.add_argument("--pairs", type=int, default=2)
+    parser.add_argument(
+        "--task-error",
+        action="store_true",
+        help="use the injected RaySystemError instead of exiting the worker",
+    )
     args = parser.parse_args()
+    if args.worker_exit and args.task_error:
+        parser.error("select only one injected task fault")
+    if args.pairs < 1:
+        parser.error("--pairs must be positive")
     output = args.output.resolve()
     output.mkdir()
     original = sorted(args.shards.resolve().glob("*.parquet"))
@@ -101,19 +117,31 @@ def main():
     os.environ.setdefault("RAY_ENABLE_WINDOWS_OR_OSX_CLUSTER", "1")
     cluster = Cluster()
     try:
-        cluster.add_node(
-            num_cpus=3, include_dashboard=False, object_store_memory=128 << 20
-        )
-        cluster.add_node(num_cpus=3, object_store_memory=128 << 20)
-        ray.init(address=cluster.address, log_to_driver=False)
-        assert sum(node["Alive"] for node in ray.nodes()) == 2
+        if args.nodes == 1:
+            ray.init(
+                num_cpus=6,
+                include_dashboard=False,
+                object_store_memory=256 << 20,
+                log_to_driver=False,
+            )
+        else:
+            cluster.add_node(
+                num_cpus=3, include_dashboard=False, object_store_memory=128 << 20
+            )
+            cluster.add_node(num_cpus=3, object_store_memory=128 << 20)
+            ray.init(address=cluster.address, log_to_driver=False)
+        assert sum(node["Alive"] for node in ray.nodes()) == args.nodes
         context = ray.data.DataContext.get_current()
         context.enable_progress_bars = False
         context.enable_tensor_extension_casting = False
         context.retried_io_errors = [*context.retried_io_errors, ERROR]
         get_physical_ruleset().add(replay.MeasureTaskCounts)
         results = []
-        for target in (0, 512 << 10, 512 << 10, 0):
+        targets = [
+            (0, 512 << 10) if pair % 2 == 0 else (512 << 10, 0)
+            for pair in range(args.pairs)
+        ]
+        for target in (target for pair in targets for target in pair):
             trial = len(results) + 1
             dest = output / f"output-{trial}"
             marker = output / f"retry-{trial}"
@@ -136,7 +164,14 @@ def main():
             ) == len(actual)
             failure = marker.read_text(encoding="utf-8")
             retry = Path(str(marker) + ".retried").read_text(encoding="utf-8")
-            assert failure == retry, (failure, retry)
+            if args.worker_exit or args.task_error:
+                failed_attempt, retried_attempt = json.loads(failure), json.loads(retry)
+                assert failed_attempt["filename"] == retried_attempt["filename"]
+                assert failed_attempt["task_id"] == retried_attempt["task_id"]
+                if args.worker_exit:
+                    assert failed_attempt["pid"] != retried_attempt["pid"]
+            else:
+                assert failure == retry, (failure, retry)
             assert first[1:] == second[1:], (first, second)
             sink = pa.BufferOutputStream()
             with pa.ipc.new_stream(sink, actual.schema) as stream:
@@ -152,6 +187,16 @@ def main():
                 "first_seconds": first[0],
                 "append_seconds_with_retry": second[0],
                 "same_retry_filename": True,
+                **(
+                    {
+                        "failed_attempt": failed_attempt,
+                        "retried_attempt": retried_attempt,
+                        "worker_replaced": failed_attempt["pid"]
+                        != retried_attempt["pid"],
+                    }
+                    if args.worker_exit or args.task_error
+                    else {}
+                ),
                 "initial_files_preserved": True,
                 "canonical_sha256": hashlib.sha256(sink.getvalue()).hexdigest(),
             }
@@ -160,7 +205,7 @@ def main():
         assert len({row["canonical_sha256"] for row in results}) == 1
         receipt = {
             "runtime_commit": ray.__commit__,
-            "logical_nodes": 2,
+            "logical_nodes": args.nodes,
             "results": results,
         }
         (output / "results.json").write_text(
