@@ -70,6 +70,30 @@ To reproduce after preparing the wheel, fixture and 16-row export above:
 
 Codex ran these local experiments and inspected the exported shards.
 
+### Full training-batch reads on the 16-row writer exports
+
+The 34-file bundled export lets a whole-file reader drain an epoch quickly, but 30 of 64 ranks receive zero examples. Even the 111-file baseline gives its lightest rank only 12 rows. With 16 examples per rank and no cross-rank padding, repetition or redistribution, neither whole-file layout supplies a single full synchronized step. Splitting the sorted stream into 64 contiguous row ranges gives every rank 67 or 68 examples. Both writer layouts then supply four complete steps, or 4,096 of the 4,307 examples. The consumer drains and validates the final 211 examples as well. [Per-epoch timings, rank counters and tensor digests](training-epoch-results.json)
+
+| Writer | Rank assignment | Rows per rank | Full synchronized steps available | Data-file opens | Rows decoded | Median rows/s | Epoch range (ms) |
+|---|---|---:|---:|---:|---:|---:|---:|
+| Baseline (111 files) | Whole files | 12–96 | 0 | 111 | 4,307 | 58,106 | 67.8–88.1 |
+| Bundled (34 files) | Whole files | 0–151 | 0 | 34 | 4,307 | 82,946 | 51.2–56.3 |
+| Baseline (111 files) | Row ranges | 67–68 | 4 | 172 | 4,994 | 49,140 | 77.4–101.2 |
+| Bundled (34 files) | Row ranges | 67–68 | 4 | 97 | 4,994 | 65,036 | 63.2–74.7 |
+
+On the bundled output, row ranges cost 687 additional decoded rows (+16.0%) because adjacent ranks open and decode the row group crossing their boundary. Whole-file assignment reads each group once. Among the two layouts that support four full steps, bundled output sustained 32.3% higher median consumer throughput on this host. A reader choosing between these layouts can use the examples available at its smallest rank as well as its raw drain rate.
+
+Each measured epoch inventories all Parquet footers, assigns work, submits 64 Ray tasks on four CPU slots and awaits every result. Each task decodes source IDs, full UTF-8 texts and byte lengths, and constructs padded 2,048-position next-byte input/target arrays. EOS is emitted only when the full text fits. Each task hashes the text, ID, input and target of each example in order. A scalar reference built separately from the source shards verifies per-rank ordering, tensor digests, complete ID coverage and all 7,903,256 unmasked targets in every epoch. File-open counts in the table refer to data reads. Footer planning is timed separately inside each epoch.
+
+The four exported pairs came from the preceding 128 KiB writer trial. One shared Ray session warmed each of the four settings once, then rotated their order across pairs. Startup took 2.657 s and shutdown 0.485 s, outside the epoch measurements. Data files were local and OS cache state was uncontrolled. All timers include evidence hashing and returning rank results. The measurements cover CPU preparation of model inputs on one machine. The full-step count comes from the observed rank batches. No model forward/backward passes, GPU barriers or networked training ran. Codex executed the checks.
+
+To rerun on the retained writer exports:
+
+```powershell
+& $python -m unittest -v test_training_epoch
+& $python ./consume_training_epoch.py ../writer128k --output ./training-epoch-results.json
+```
+
 ## Original end-to-end results
 
 One Windows Ray node, four CPU slots, 6,144 FineWeb rows, and an untimed warmup per sink. Each measured pair alternated its condition order. Timings cover building the lazy Parquet read through completion of Ray worker Parquet writes.
