@@ -189,3 +189,25 @@ The changes in the Ray patch are provided under Ray's [Apache-2.0 license](https
 
 
 
+## Default unordered execution
+
+The [same four-file patch](ray-expression-bundling.patch) was tested with Ray Data's default unordered execution. The pipeline read the same six public FineWeb Parquet shards, repartitioned to 16 rows per block, ran a two-actor text-length UDF, filtered and projected with Arrow, and wrote Parquet. End-to-end timing starts at the read and ends when the distributed write returns. Cluster startup and independent Arrow verification are outside timing.
+
+The driver used four local CPU slots and the official Windows CPython 3.12 nightly at `8a4e3f26144001559cbfa19f1b570c026a0d0f6d`. The patch applied to master at `ab84bfe3ef3f162a919bbff404491f794330833e`. The one intervening commit changed two GPU accelerator files. The existing patched Ray Data modules were compared against the originals in that wheel and the current master source before testing. The [runtime receipt](unordered-current-runtime.json) records the verified digests.
+
+| Writer configuration | Alternating pairs | Baseline rows/s | Bundled rows/s | Downstream tasks |
+| --- | ---: | ---: | ---: | --- |
+| 128 KiB writer target | 4 | 852.87 | 1,329.07 | 384 → 34–35 |
+| Default writer | 3 | 667.55 | 755.18 | 384 → 384 |
+
+The 128 KiB writer case improved median throughput by 55.8% and reduced output files from 111–112 to 34–35. Each pair improved. The default writer fused filtering, projection, and writing. It made the same 384 tasks and wrote 384 files in both arms. The observed timing variation in that case carries no bundling effect.
+
+All 14 runs exported the same 4,307 rows and Arrow schema and matched one independent reference digest after sorting by row ID. Physical write order is outside this check. The [raw results](unordered-current-results.json) include each trial and the input shard hashes.
+
+To replay this case, generate the pinned FineWeb input as described above and run the earlier `replay.py` once to obtain the six prepared shards. Use the original patch with the revision-matched runtime, then run:
+
+```powershell
+& $python ./replay_unordered.py ./replay.py ../sized-6a8a764/shards ../unordered-fineweb
+```
+
+These runs were executed with AI assistance. The official Ray contribution policy requires the submitting human to review the change and run the relevant tests locally before requesting upstream review.

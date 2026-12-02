@@ -1,0 +1,11 @@
+{
+  "upstream_head": "ab84bfe3ef3f162a919bbff404491f794330833e",
+  "runtime_commit": "8a4e3f26144001559cbfa19f1b570c026a0d0f6d",
+  "wheel_sha256": "be031e8ca2f1c25915a95eff038f2ef18a8f8831c932d2742dae0c4008654f2c",
+  "patch_sha256": "0e406632db623dcc4912dd70994b20f4389f0d0ed1bd464b5b1a4bfed0fa30e5",
+  "patched_modules": {
+    "ray/data/context.py": "53b32fac79b32930e4ed60e6a9dfeb317721160bb63ad3a585b7a820679c3179",
+    "ray/data/_internal/logical/optimizers.py": "fb4153538c44d9b5d42378903564b9f800d2356c16ad379c2effabb9c18206f0",
+    "ray/data/_internal/logical/rules/bundle_expression_inputs.py": "8a6a5428fbd53609bd888d43cbeed843f8c410c16190d25c9e0759fcb07989a3"
+  }
+}
