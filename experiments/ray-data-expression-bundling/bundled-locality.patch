@@ -1,0 +1,9 @@
+--- a/ray/data/_internal/logical/rules/bundle_expression_inputs.py
++++ b/ray/data/_internal/logical/rules/bundle_expression_inputs.py
+@@ -69,4 +69,6 @@
+                 and not bundler.min_rows_per_bundle
+             ):
+                 op._block_ref_bundler = RebundleQueue(EstimateBytes(min_bytes))
++                if plan.context.get_config("expression_bundle_prefer_locality", False):
++                    op._ray_remote_args.setdefault("scheduling_strategy", "DEFAULT")
+         return plan

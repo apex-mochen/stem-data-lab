@@ -230,3 +230,26 @@ Prepare the six input shards from the pinned FineWeb fixture as described above 
 ```powershell
 & $python ./replay_two_nodes.py ../sized-writer/shards ../two-node-replay
 ```
+
+## Bundled expression placement
+
+Ray Data uses `SPREAD` for small task arguments. This prototype lets the existing Ray `DEFAULT` scheduler consider locality for the terminal Arrow expression stage when byte bundling is enabled. It uses `setdefault` to preserve explicit per-operator placement. Both switches are opt-in. This experiment does not alter bundling, task input order, the writer, the actor UDF, or placement for those other stages.
+
+The replay uses the same six FineWeb shards, 16-row upstream blocks and 128 KiB writer on two Ray nodes on one Windows host. It rotates an unbundled baseline, 512 KiB bundles with original placement, and 512 KiB bundles with Ray locality scheduling. Every output is read back and compared against the independent reference. We estimate off-node input from the producing node and the task's first output node. This is an input-placement metric and does not measure actual network bytes or cross-machine throughput.
+
+Apply the [placement experiment patch](bundled-locality.patch) to the runtime used for the two-node replay. Keep the same patched wheel setup and run:
+
+```powershell
+& $python ./measure_locality.py ../sized-writer/shards ../locality-replay
+```
+
+| Variant | Median input rows/s | Median off-node expression input, MiB | Expression tasks |
+| --- | ---: | ---: | ---: |
+| unbundled | 393.69 | 8.25 | 384–384 |
+| bundled | 921.47 | 10.71 | 34–34 |
+| bundled-locality | 1094.87 | 10.42 | 34–34 |
+
+The locality variant changes median throughput by +18.8% and the median off-node input estimate by -2.7% relative to original bundled placement.
+All nine exports contain the same 4,307 complete records after sorting on source ID. [Per-run placement and timing data](locality-results.json)
+
+Three focused placement tests passed, including preservation of an explicit per-operator strategy. The existing five expression-bundling regressions also passed with this runtime. Codex ran the replay and tests.
