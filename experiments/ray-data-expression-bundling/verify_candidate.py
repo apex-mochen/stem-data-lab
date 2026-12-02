@@ -16,7 +16,7 @@ from ray.data._internal.logical.rules.bundle_expression_inputs import _is_arrow_
 from ray.data.expressions import col
 
 
-SOURCE_COMMIT = "5628a8332dd9f1f8e1b4f4664eeb61f25e6bb798"
+SOURCE_COMMIT = os.environ.get("RAY_REVIEW_EXPECTED_COMMIT", "5628a8332dd9f1f8e1b4f4664eeb61f25e6bb798")
 PATCH_SHA256 = "0e406632db623dcc4912dd70994b20f4389f0d0ed1bd464b5b1a4bfed0fa30e5"
 MODULES = (
     "data/context.py",

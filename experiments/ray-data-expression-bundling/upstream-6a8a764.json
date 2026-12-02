@@ -1,0 +1,130 @@
+{
+  "date_utc": "2026-12-02",
+  "scope": "Agent-run source compatibility replay of the existing patch. Timed FineWeb trials were not repeated at this revision.",
+  "issue": {
+    "url": "https://github.com/ray-project/ray/issues/59711",
+    "state": "open",
+    "assignees": [],
+    "milestone": "Data issue and PR backlog"
+  },
+  "checkout": "https://github.com/ray-project/ray/tree/6a8a764ffccb0a4389c76824d9fe43263d7c1707",
+  "wheel_url": "https://ray-wheels.s3.us-west-2.amazonaws.com/master/6a8a764ffccb0a4389c76824d9fe43263d7c1707/ray-3.0.0.dev0-cp312-cp312-win_amd64.whl",
+  "receipt": {
+    "head": "6a8a764ffccb0a4389c76824d9fe43263d7c1707",
+    "wheel_bytes": 32142609,
+    "wheel_sha256": "6d6ed88c3c6a9a72c429d4384eed8eb56b4db280d0633b7ac53516abe62dce0c",
+    "patch_lf_sha256": "0e406632db623dcc4912dd70994b20f4389f0d0ed1bd464b5b1a4bfed0fa30e5",
+    "modules": {
+      "ray/data/context.py": {
+        "original_lf_sha256": "ebb67099701181ca650e39399073ce546f5975ea7cf2649c3c24db658f53232f",
+        "patched_lf_sha256": "53b32fac79b32930e4ed60e6a9dfeb317721160bb63ad3a585b7a820679c3179"
+      },
+      "ray/data/_internal/logical/optimizers.py": {
+        "original_lf_sha256": "2ec82998cf0ac3904c21ccdc129a557ec381aedafd6785982b8635a46d0f4b43",
+        "patched_lf_sha256": "fb4153538c44d9b5d42378903564b9f800d2356c16ad379c2effabb9c18206f0"
+      },
+      "ray/data/_internal/logical/rules/bundle_expression_inputs.py": {
+        "original_lf_sha256": null,
+        "patched_lf_sha256": "8a6a5428fbd53609bd888d43cbeed843f8c410c16190d25c9e0759fcb07989a3"
+      }
+    }
+  },
+  "apply_check": [
+    "git apply --check --verbose ray-expression-bundling.patch",
+    "Four file paths checked. The context.py hunk applied at an offset of four lines. Exit code 0."
+  ],
+  "runtime": {
+    "windows_python": "3.12.14",
+    "ray": "3.0.0.dev0",
+    "ray_commit": "6a8a764ffccb0a4389c76824d9fe43263d7c1707",
+    "pandas": "2.3.3",
+    "pyarrow": "26.0.1",
+    "ray_cpu_slots": 2,
+    "object_store_mib": 128
+  },
+  "pytest": {
+    "command": "python -m pytest --noconftest -v -p no:cacheprovider verify_candidate.py",
+    "harness": "Three parametrized checkout cases and one eligibility test, with local Ray fixtures. Windows wheel lacks ray.data.tests.",
+    "passed": [
+      "test_expression_eligibility_boundaries",
+      "test_bundle_arrow_expression_inputs[strict]",
+      "test_bundle_arrow_expression_inputs[tolerant]",
+      "test_expression_bundling_keeps_downstream_batch_boundaries"
+    ],
+    "summary": "4 passed, 3 deprecation warnings in 10.85s"
+  },
+  "open_pr_search": {
+    "repository": "ray-project/ray",
+    "query_counts": [
+      {
+        "query": "is:pr 59711",
+        "total": 0
+      },
+      {
+        "query": "is:pr is:open \"bundling\"",
+        "total": 1
+      },
+      {
+        "query": "is:pr is:open \"non-UDF\"",
+        "total": 2
+      },
+      {
+        "query": "is:pr is:open \"min_rows_per_bundle\"",
+        "total": 0
+      },
+      {
+        "query": "is:pr is:open \"rebundle\"",
+        "total": 0
+      },
+      {
+        "query": "is:pr is:open \"expression\" \"blocks\"",
+        "total": 14
+      },
+      {
+        "query": "is:pr is:open \"EstimateBytes\"",
+        "total": 1
+      },
+      {
+        "query": "is:pr \"bundle blocks\"",
+        "total": 99
+      },
+      {
+        "query": "is:pr is:open \"bundle\" in:title",
+        "total": 7
+      }
+    ],
+    "conclusion": "No matching proposal found by these queries or the issue timeline.",
+    "related": [
+      {
+        "number": 68357,
+        "url": "https://github.com/ray-project/ray/pull/68357",
+        "title": "[data] make project use the target max block size",
+        "state": "closed"
+      },
+      {
+        "number": 68718,
+        "url": "https://github.com/ray-project/ray/pull/68718",
+        "title": "[Data] Allow map_batches to skip incomplete per-task batches",
+        "state": "open"
+      },
+      {
+        "number": 68666,
+        "url": "https://github.com/ray-project/ray/pull/68666",
+        "title": "[Data] Dequeue zero-row bundles from input metrics after rebundling",
+        "state": "open"
+      },
+      {
+        "number": 66776,
+        "url": "https://github.com/ray-project/ray/pull/66776",
+        "title": "[Data] Fix unsafe fusion of writes with custom initialization hooks",
+        "state": "open"
+      },
+      {
+        "number": 67840,
+        "url": "https://github.com/ray-project/ray/pull/67840",
+        "title": "[Data] Pack Parquet read tasks by estimated decoded size in DSv2 [5/6]",
+        "state": "closed"
+      }
+    ]
+  }
+}
