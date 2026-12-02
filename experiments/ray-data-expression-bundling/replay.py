@@ -22,6 +22,7 @@ from ray.data.expressions import col
 
 RAY_COMMIT = "8ac9c86ee5dc101bb73844675381fa28e15e6e5b"
 REVIEW_COMMIT = "5628a8332dd9f1f8e1b4f4664eeb61f25e6bb798"
+LATEST_TESTED_COMMIT = "6a8a764ffccb0a4389c76824d9fe43263d7c1707"
 BUNDLE_KEY = "expression_min_bytes_per_bundle"
 MEASURED_PLAN = {}
 
@@ -147,7 +148,7 @@ def main():
     parser.add_argument("--expression-bytes", type=int, default=512 << 10)
     parser.add_argument("--writer-bytes", type=int, default=2 << 20)
     parser.add_argument("--default-writer", action="store_true")
-    parser.add_argument("--ray-commit", choices=(RAY_COMMIT, REVIEW_COMMIT), default=RAY_COMMIT)
+    parser.add_argument("--ray-commit", choices=(RAY_COMMIT, REVIEW_COMMIT, LATEST_TESTED_COMMIT), default=RAY_COMMIT)
     args = parser.parse_args()
     if min(args.pairs, args.rows, args.block_rows, args.expression_bytes, args.writer_bytes) < 1:
         parser.error("pairs, rows, block rows, and byte targets must be positive")

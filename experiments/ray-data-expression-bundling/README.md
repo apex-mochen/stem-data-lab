@@ -6,7 +6,7 @@ This experiment addresses [Ray #59711](https://github.com/ray-project/ray/issues
 
 The same four-file patch applied cleanly to Ray master at `6a8a764f`. In that checkout the Project and Filter planners carry the output block size into their transforms. Their map operators still use the default input queue, and the physical optimizer has no rule to bundle a terminal Arrow expression after a separate `map_batches` stage. The merged change to Project in #68357 concerns the size of blocks emitted by an already scheduled task. [Project and Filter planner](https://github.com/ray-project/ray/blob/6a8a764ffccb0a4389c76824d9fe43263d7c1707/python/ray/data/_internal/planner/plan_udf_map_op.py#L151) · [Physical rules](https://github.com/ray-project/ray/blob/6a8a764ffccb0a4389c76824d9fe43263d7c1707/python/ray/data/_internal/logical/optimizers.py#L55) · [Project output sizing](https://github.com/ray-project/ray/pull/68357)
 
-Codex reran the focused checks on the official Windows CPython 3.12 wheel built from that exact commit. The harness checks the source and wheel revisions, the patch hash and all three patched runtime modules. Four cases passed, covering native-expression eligibility, task reduction in strict mode, the fallback when block errors are tolerated, and downstream UDF batch boundaries. The wheel omits Ray's monorepo test packages. The harness executes the exact checkout test bodies with local fixtures on a two-CPU Ray instance. This is an agent-run compatibility check. The FineWeb throughput results below belong to their original revisions. [Wheel fingerprints, test summary and related open proposals](upstream-6a8a764.json)
+Codex reran the focused checks on the official Windows CPython 3.12 wheel built from that exact commit. The harness checks the source and wheel revisions, the patch hash and all three patched runtime modules. Four cases passed, covering native-expression eligibility, task reduction in strict mode, the fallback when block errors are tolerated, and downstream UDF batch boundaries. The wheel omits Ray's monorepo test packages. The harness executes the exact checkout test bodies with local fixtures on a two-CPU Ray instance. [Wheel fingerprints, test summary and related open proposals](upstream-6a8a764.json)
 
 To reproduce, use the Windows setup below with `$commit = "6a8a764ffccb0a4389c76824d9fe43263d7c1707"` for both the source and wheel. Set `$hash = "6d6ed88c3c6a9a72c429d4384eed8eb56b4db280d0633b7ac53516abe62dce0c"` before constructing the wheel URL, add `pandas==2.3.3` to the install command and set `$env:RAY_REVIEW_EXPECTED_COMMIT = $commit` before running `verify_candidate.py`.
 
@@ -22,6 +22,22 @@ If Ray can skip failed blocks, merging several blocks into one task risks discar
 | Zero divisor, budget 0 | Raised divide-by-zero | Raised divide-by-zero |
 
 Ray completed 19 actor tasks in every successful execution. The script checks the complete ordered output against source IDs and expected actor-batch markers. To reproduce on the patched two-CPU setup above, run `& $python ./check_error_granularity.py ./actor-error-granularity.json`. The [FineWeb writer trial](writer-128k-results.json) contains the separate end-to-end throughput measurements on revision `5628a833`.
+
+### FineWeb read through Parquet write on 6a8a764
+
+Codex repeated the comparison on the same 6,144-row FineWeb input using 16-row actor blocks and a 512 KiB expression target. Each layout got its own local four-CPU cluster and an untimed warmup, followed by alternating pairs. Timing covers the read and completed Parquet write. All 14 timed exports contained 4,307 rows and matched the independent Arrow reference after sorting by source ID.
+
+| Writer | Pairs | Median input rows/s, disabled → enabled | Expression or fused tasks | Files |
+|---|---:|---:|---:|---:|
+| 128 KiB writer target | 4 | 629.85 → 1,278.97 | 384 → 34 | 111 → 34 |
+| Default writer | 3 | 715.66 → 745.56 | 384 → 384 | 384 → 384 |
+
+The 128 KiB configuration improved in 4/4 pairs. The default plan fused filtering, projection and writing, leaving the new rule inactive and improving in 1/3 pairs. These results measure this local read/write workload. [Sized writer](upstream-6a8a764-writer-128k.json) · [Default writer](upstream-6a8a764-writer-default.json)
+
+```powershell
+& $python ./replay.py ../fineweb.parquet ../sized-6a8a764 --ray-commit $commit --pairs 4 --writer-bytes 131072
+& $python ./replay.py ../fineweb.parquet ../default-6a8a764 --ray-commit $commit --pairs 3 --default-writer
+```
 
 ## Current source and wheel replay
 
