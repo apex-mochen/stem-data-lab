@@ -26,3 +26,23 @@ Use the [prior experiment](../ray-data-expression-bundling/README.md) to prepare
 All nine exports contained the same 4,307 complete records after sorting on source ID. [Per-run timings, plan stages, and checksums](results.json)
 
 Seven scope controls and five existing bundling regressions passed. The scope controls check that partitioned writes, explicit sizing, overwrite mode and custom filename providers remain ineligible. Codex ran the local replay and test suite.
+
+## Append to an existing directory and retry a write
+
+This replay exercises the built-in Parquet I/O retry on the same bundled fused stage. It writes the original FineWeb rows to a new directory, then appends the same payloads with disjoint row IDs. In append task 0, the test raises a retriable `OSError` immediately after the first successful physical write. The retry callback records the generated filename again. The hook only applies to a write with an explicit test marker and is kept separately from the production patch.
+
+The checker hashes the original files before and after the append. It then reads the complete directory, checks all 8,614 records and schema against the independent reference, asserts row IDs are unique, and requires the failed attempt and retry to use the same filename. The instrumented error is raised after a completed file write. It does not model a worker crash, an interrupted file stream, or an unrecoverable write. Tests use two logical Ray nodes on one Windows host.
+
+Use a disposable copy of the patched runtime and the previously prepared Parquet shards. Keep that runtime first on `PYTHONPATH`:
+
+```powershell
+& $python ./instrument_retry.py E:/replay/runtime
+& $python ./verify_append.py E:/replay/fineweb-shards E:/replay/append-retry
+```
+
+| Variant | Runs | Initial files | Files appended | Final rows |
+| --- | ---: | ---: | ---: | ---: |
+| Unbundled | 2 | 384 | 384 | 8,614 |
+| Bundled | 2 | 34 | 34 | 8,614 |
+
+In all four runs, the retry used the same filename and the original Parquet files were byte-identical after append. Each resulting directory matched the same Arrow reference. Codex ran all four paired append checks locally. [Raw append and retry results](append-retry-results.json)

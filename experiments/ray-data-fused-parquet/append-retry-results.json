@@ -1,0 +1,70 @@
+{
+  "runtime_commit": "8a4e3f26144001559cbfa19f1b570c026a0d0f6d",
+  "logical_nodes": 2,
+  "results": [
+    {
+      "trial": 1,
+      "target_bytes": 0,
+      "initial_files": 384,
+      "new_files": 384,
+      "rows": 8614,
+      "append_task_count": 384,
+      "queue_strategy": "EstimateSize",
+      "first_seconds": 13.929548899999645,
+      "append_seconds_with_retry": 15.030648200001451,
+      "same_retry_filename": true,
+      "initial_files_preserved": true,
+      "canonical_sha256": "80218f420b9cce8ecbcc5d3f8cd54e15fb86f946f3a113b12f9b68d85a0a6694"
+    },
+    {
+      "trial": 2,
+      "target_bytes": 524288,
+      "initial_files": 34,
+      "new_files": 34,
+      "rows": 8614,
+      "append_task_count": 34,
+      "queue_strategy": "EstimateBytes",
+      "first_seconds": 6.334101499996905,
+      "append_seconds_with_retry": 8.050354599996353,
+      "same_retry_filename": true,
+      "initial_files_preserved": true,
+      "canonical_sha256": "80218f420b9cce8ecbcc5d3f8cd54e15fb86f946f3a113b12f9b68d85a0a6694"
+    },
+    {
+      "trial": 3,
+      "target_bytes": 524288,
+      "initial_files": 34,
+      "new_files": 34,
+      "rows": 8614,
+      "append_task_count": 34,
+      "queue_strategy": "EstimateBytes",
+      "first_seconds": 6.454423399998632,
+      "append_seconds_with_retry": 8.113237400000799,
+      "same_retry_filename": true,
+      "initial_files_preserved": true,
+      "canonical_sha256": "80218f420b9cce8ecbcc5d3f8cd54e15fb86f946f3a113b12f9b68d85a0a6694"
+    },
+    {
+      "trial": 4,
+      "target_bytes": 0,
+      "initial_files": 384,
+      "new_files": 384,
+      "rows": 8614,
+      "append_task_count": 384,
+      "queue_strategy": "EstimateSize",
+      "first_seconds": 14.4347326000061,
+      "append_seconds_with_retry": 15.560568200002308,
+      "same_retry_filename": true,
+      "initial_files_preserved": true,
+      "canonical_sha256": "80218f420b9cce8ecbcc5d3f8cd54e15fb86f946f3a113b12f9b68d85a0a6694"
+    }
+  ],
+  "shard_sha256": {
+    "00000.parquet": "472caf70d826d6eb6ab171a229406e4cd59368b0e902d9f8d4f64e130dd89a7b",
+    "00001.parquet": "52443de0610f34870e8a9f9acde5988f00168b34ff0efcc059c72c42e66ae657",
+    "00002.parquet": "e5c22f9656b9f0f88c0df65422ace687342972b11c01dc7c7294bfacd1bd4f3c",
+    "00003.parquet": "f7ceb043f88fb21bdf59555df3f3729233f285417f2e7d163974c4ccfa32c6c2",
+    "00004.parquet": "d1a1cd1397558d0bd23d6e2cdc8d8ab7dfc58a38ab179cd16b9f729fdcc85e66",
+    "00005.parquet": "f815a34cacf30d6078f7d92cfba796876f3b7637e321b2ff1e6a05b17b520528"
+  }
+}
