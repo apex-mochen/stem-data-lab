@@ -253,3 +253,25 @@ The locality variant changes median throughput by +18.8% and the median off-node
 All nine exports contain the same 4,307 complete records after sorting on source ID. [Per-run placement and timing data](locality-results.json)
 
 Three focused placement tests passed, including preservation of an explicit per-operator strategy. The existing five expression-bundling regressions also passed with this runtime. Codex ran the replay and tests.
+
+## CC-News scale check
+
+This replay uses 32,768 CC-News articles, 5.3 times the row count of the earlier FineWeb trial. It derives 16 input Parquet shards from the public [CC-News fixture](https://github.com/apex-mochen/data-juicer/tree/ffce6eb698bed8d9ffaf169956270a9960fb5873/benchmarks/document_minhash/quality-representative/ccnews). The pipeline still measures from reading Parquet through distributed writes, excluding cluster startup and independent readback. It uses 32-row upstream blocks, two actors, and 256 MiB per logical node for the object store. The writer and bundling targets remain 128 KiB and 512 KiB respectively. All three variants share the same settings and warmed cluster, with a rotated run order. Differences between the CC-News and FineWeb experiments combine input, block size and object-store changes.
+
+The same runtime with the placement patch is used for all variants. Prepare and run the larger fixture as follows:
+
+```powershell
+& $python ./prepare_ccnews_shards.py ../fixture/cc-news.parquet ../ccnews-shards
+& $python ./measure_locality.py ../ccnews-shards ../locality-ccnews --block-rows 32 --object-store-mib 256
+```
+
+The four-file bundling patch and the optional placement patch apply in sequence to [Ray master at b43cef7](https://github.com/ray-project/ray/commit/b43cef7854c04807d110503e702765528e7cdd33). The measurements use the Windows wheel at `8a4e3f2`. The two intervening commits changed Train documentation and the NVIDIA accelerator module and its test.
+
+| Variant | Median input rows/s | Median off-node expression input, MiB | Expression tasks per run |
+| --- | ---: | ---: | ---: |
+| unbundled | 1003.49 | 43.07 | 1024–1024 |
+| bundled | 1069.63 | 41.94 | 151–151 |
+| bundled-locality | 1135.28 | 34.90 | 151–152 |
+
+Relative to original bundled placement, locality changes the throughput median by +6.1% and the off-node input estimate by -16.8%.
+All nine runs produced 23,953 identical complete rows after sorting by source ID. The placement metric estimates off-node inputs from block producers and task output locations. Codex ran all nine trials on one physical Windows host. [Raw CC-News results](locality-ccnews-results.json)

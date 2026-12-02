@@ -13,6 +13,7 @@ import pyarrow.parquet as pq
 import ray
 from ray.cluster_utils import Cluster
 from ray.data._internal.logical.optimizers import get_physical_ruleset
+
 from replay import MeasureTaskCounts, run
 
 WHEEL_COMMIT = "8a4e3f26144001559cbfa19f1b570c026a0d0f6d"
@@ -75,24 +76,26 @@ class ObserveTasks(MeasureTaskCounts):
         return plan
 
 
-def compare(shards, output, pairs):
+def compare(shards, output, pairs, block_rows=16, object_store_mib=128):
     inputs = sorted(shards.glob("*.parquet"))
     table = (
         pq.read_table([str(path) for path in inputs]).sort_by("row_id").combine_chunks()
     )
-    assert table["row_id"].to_pylist() == list(range(6144))
+    assert table["row_id"].to_pylist() == list(range(len(table)))
     reference = table.append_column("text_bytes", pc.binary_length(table["text"]))
     reference = reference.filter(pc.greater_equal(reference["text_bytes"], 1000))
-    assert len(reference) == 4307
+    assert 0 < len(reference) < len(table)
     assert ray.__commit__ == WHEEL_COMMIT, ray.__commit__
 
     output.mkdir()
     cluster = Cluster()
     try:
         cluster.add_node(
-            num_cpus=3, include_dashboard=False, object_store_memory=128 << 20
+            num_cpus=3,
+            include_dashboard=False,
+            object_store_memory=object_store_mib << 20,
         )
-        cluster.add_node(num_cpus=3, object_store_memory=128 << 20)
+        cluster.add_node(num_cpus=3, object_store_memory=object_store_mib << 20)
         ray.init(address=cluster.address, log_to_driver=False)
         nodes = sorted(node["NodeID"] for node in ray.nodes() if node["Alive"])
         assert len(nodes) == 2 and ray.cluster_resources()["CPU"] == 6
@@ -103,7 +106,7 @@ def compare(shards, output, pairs):
         get_physical_ruleset().add(ObserveTasks)
         common = {
             "rows": len(table),
-            "block_rows": 16,
+            "block_rows": block_rows,
             "writer_bytes": 128 << 10,
             "actor_cpus": 2,
         }
@@ -145,7 +148,7 @@ def compare(shards, output, pairs):
             "ray_commit": ray.__commit__,
             "logical_nodes": nodes,
             "cpus_per_node": 3,
-            "object_store_bytes_per_node": 128 << 20,
+            "object_store_bytes_per_node": object_store_mib << 20,
             "input_rows": len(table),
             "output_rows": len(reference),
             "settings": common,
@@ -172,15 +175,23 @@ def compare(shards, output, pairs):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("shards", type=Path, help="six prepared FineWeb Parquet shards")
+    parser.add_argument(
+        "shards", type=Path, help="prepared Parquet shards with contiguous row IDs"
+    )
     parser.add_argument("output", type=Path)
     parser.add_argument("--pairs", type=int, default=3)
+    parser.add_argument("--block-rows", type=int, default=16)
+    parser.add_argument("--object-store-mib", type=int, default=128)
     args = parser.parse_args()
-    if args.pairs < 1:
-        parser.error("--pairs must be positive")
+    if min(args.pairs, args.block_rows, args.object_store_mib) < 1:
+        parser.error(
+            "pair count, rows per block and object store size must be positive"
+        )
     if os.name == "nt":
         os.environ.setdefault("RAY_ENABLE_WINDOWS_OR_OSX_CLUSTER", "1")
-    compare(args.shards, args.output, args.pairs)
+    compare(
+        args.shards, args.output, args.pairs, args.block_rows, args.object_store_mib
+    )
 
 
 if __name__ == "__main__":
