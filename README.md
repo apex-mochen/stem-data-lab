@@ -67,6 +67,26 @@ python -m unittest -v test_answer_choice_probe
 python answer_choice_probe.py --data runs/gsm8k --device cuda
 ```
 
+## Does question word order help assign the right number?
+
+We held out the 807 official GSM8K test questions outside the earlier 512-question model evaluation, using the same SHA-256 question ordering. The training overlap screen still covered all 1,319 test questions and kept 7,470 training rows. We paired 804 of the 807 new questions into 402 disjoint pairs with different answers of the same printed shape. Each of the six models reproduced its earlier initialization and training-stream fingerprints and saw 1,048,576 targets. Every scoring prompt contained only the question and fixed answer delimiter, and all 804 prompts fit the 1,024-token window.
+
+For two questions with gold answers A and B, we score both candidate strings through EOS on both questions. We compare the total log probability of assigning A and B to their own questions with the total under the exchanged assignment. Any question-independent preference for one number cancels. The baseline estimated from training-set answer frequencies got 50% ordinary choice accuracy and tied every assignment. Ties within 0.00001 nats earn half credit. The control shuffles ASCII words among equal-length slots within each question, retaining the word multiset and the exact byte positions of digits, punctuation and whitespace. All 804 questions changed.
+
+| Training recipe | Original assignment accuracy | Shuffled assignment accuracy | Original minus shuffled, percentage points (95% interval) |
+| --- | ---: | ---: | ---: |
+| Calculator annotations retained | 51.49% | 51.45% | +0.04 [−0.95, +1.08] |
+| Calculator annotations removed | 48.59% | 49.50% | −0.91 [−1.99, +0.08] |
+
+The original word order gave no clear advantage for either recipe. One annotated model (seed 43) reached 57.96% on the original questions and 57.71% on the shuffled questions. Ordinary single-question choice accuracy across all six models ranged from 48.76% to 50.75%. The shuffled control retains number order and lexical information, so performance surviving the shuffle can still reflect those cues. Assignment requires knowing both candidate answers and measures a different capability from generating an answer independently.
+
+Each estimate averages the three matched seeds. The 5,000 bootstrap draws resample entire reciprocal pairs, keeping both input conditions, training formats and seeds aligned. These intervals reflect variation across pairs conditional on the three trained seeds. Removing annotations reduced original assignment accuracy by 2.90 percentage points [−5.72, −0.08] on average, with paired seed effects of −1.24, +2.24 and −9.70 points. That spread limits any general claim about annotation policy. A second full training and scoring run reproduced all 4,824 assignment outcomes (402 pairs × 2 conditions × 6 models). The maximum change in the 9,648 underlying question-level margins was 0.0000074 nats. [Per-pair margins, splits, seeds and estimates](results/question-assignment.json) · [Scoring and bootstrap implementation](question_assignment.py)
+
+```bash
+python -m unittest -v test_question_assignment
+python question_assignment.py --data runs/gsm8k --device cuda
+```
+
 ## Run the experiment
 
 Use Python 3.11 or 3.12. The generator and corpus tests use only the standard library. Training uses PyTorch and runs on CPU.
