@@ -1,0 +1,775 @@
+{
+  "baseline": "bd1cea0dabbd028e1758941a9e5f851a000e081f",
+  "candidate": "77070e8f6f825391dae04853ef6fdb0d27bc2815",
+  "runtime": {
+    "platform": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.14",
+    "tokenizer_files": {
+      "config.json": "98d2ff8cc47488d08a2b0b3acf4eb99ef210779b42bd48605f6b8e36acdbf670",
+      "merges.txt": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3",
+      "revision.txt": "84c68d9f58f3aafc5fc475e64b262308c658f8fcd529138916f8c8837b66e29b",
+      "tokenizer.json": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+      "tokenizer_config.json": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583",
+      "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+    },
+    "gsm8k_train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "cpu": "Intel Core i9-14900HX",
+    "transformers": "4.56.1",
+    "tokenizers": "0.22.1"
+  },
+  "rayon_thread_runs": {
+    "4": {
+      "cases": {
+        "rollouts": {
+          "rows": 74,
+          "matched_outputs": {
+            "stats": {
+              "fixed_training_data_sha256": "8f96a70f9b60d31206be2b89f3ef22f8d3882826b3bae8752f9d347f36a512e2",
+              "source_rows": 74,
+              "training_rows": 74,
+              "truncated_rows": 0,
+              "cutoff_len": 16384
+            },
+            "selected_ids": [
+              "openthoughts-0050",
+              "openthoughts-0051",
+              "openthoughts-0052",
+              "openthoughts-0053",
+              "openthoughts-0054",
+              "openthoughts-0055",
+              "openthoughts-0056",
+              "openthoughts-0057",
+              "openthoughts-0058",
+              "openthoughts-0059",
+              "openthoughts-0060",
+              "openthoughts-0061",
+              "openthoughts-0062",
+              "openthoughts-0063",
+              "openthoughts-0064",
+              "openthoughts-0065",
+              "openthoughts-0066",
+              "openthoughts-0067",
+              "openthoughts-0068",
+              "openthoughts-0069",
+              "openthoughts-0070",
+              "openthoughts-0071",
+              "openthoughts-0072",
+              "openthoughts-0073"
+            ],
+            "fingerprints": {
+              "run://ade-pool-benchmark/selection.py": "a20f1591e5c29861bab38a504b7cd866b58ceea87a9f1a2c6d62e3b7326c38e3",
+              "run://ade-pool-benchmark/source/candidate_inventory.jsonl": "fc5ad0b4cdfb757d2c395376e226d9407430f6bd2c5e4ad67ec733f5e8d1e452",
+              "run://ade-pool-benchmark/source/training_dataset.jsonl": "a340dd5c4f682888bbe04f01ea497ed20a93b72235033987bc3e3337e9c1d2b4",
+              "run://ade-pool-benchmark/final-realization/selection.py": "a20f1591e5c29861bab38a504b7cd866b58ceea87a9f1a2c6d62e3b7326c38e3",
+              "run://ade-pool-benchmark/final-realization/selection-result.json": "edb047a19e5c6abaefd892b8f33ff92c712c5acdb001a319ecc905fb99e9940a",
+              "run://ade-pool-benchmark/final-realization/selected-examples.json": "d5fc98f00e6b68dbf5056b9ea7e4189b8867a17317b0076f6ed5d374192e3555",
+              "run://ade-pool-benchmark/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://ade-pool-benchmark/final-realization/realization-report.json": "d021c6bfbf376b603c15737def4ae9d36e74b0478516ca5f049bcc6132d6c140",
+              "run://ade-pool-benchmark/final-realization/training-binding.json": "b912ad8450043a3065aaf7161c85729c77a3d84b662ae9c3d211d70c7b8ec34e",
+              "input_payload": "a2f23cee73411a30d6719b0cc80169caf0ea574d9d31f16f28089e8672acc169",
+              "final_payload": "44c8c93a6186e69805f70fa76a803e17576727ca479d432fa456c8c7366a4b45"
+            },
+            "selected_u2028_count": 0
+          },
+          "variants": {
+            "baseline": {
+              "cold_seconds": [
+                0.8163438000046881,
+                0.8628454999998212,
+                0.8681606000027386,
+                0.8643172000010964,
+                0.8456377999973483
+              ],
+              "warm_seconds": [
+                0.0055159999974421225,
+                0.009071300002688076,
+                0.009319799995864742,
+                0.010672700002032798,
+                0.005901999997149687
+              ],
+              "cold_compile_seconds": [
+                0.8118919999978971,
+                0.8581704000025638,
+                0.8453246000062791,
+                0.8557292999976198,
+                0.8403761000008672
+              ],
+              "cold_initial_engine_seconds": [
+                0.8122235999981058,
+                0.8585311999995611,
+                0.8456580999991274,
+                0.8565224999983911,
+                0.8408337000000756
+              ],
+              "process_peak_working_set_mib": [
+                130.6875,
+                131.2578125,
+                131.03125,
+                131.234375,
+                131.4765625
+              ],
+              "median_cold_rows_per_second": 85.76274663310562
+            },
+            "candidate": {
+              "cold_seconds": [
+                0.9045401999974274,
+                0.8763371000022744,
+                0.6923115000026883,
+                0.8061728000029689,
+                0.7854177000044729
+              ],
+              "warm_seconds": [
+                0.027860400005010888,
+                0.0055529000019305386,
+                0.004884399997536093,
+                0.005368099999031983,
+                0.007251800001540687
+              ],
+              "cold_compile_seconds": [
+                0.9003676999927848,
+                0.8720229000027757,
+                0.6884980000031646,
+                0.8019944000043324,
+                0.7794434000024921
+              ],
+              "cold_initial_engine_seconds": [
+                0.9006606999973883,
+                0.8723783000023104,
+                0.6887835000015912,
+                0.8023226000004797,
+                0.7798805000056745
+              ],
+              "process_peak_working_set_mib": [
+                130.765625,
+                131.1484375,
+                130.90234375,
+                131.0703125,
+                131.17578125
+              ],
+              "median_cold_rows_per_second": 91.79173497261068
+            }
+          }
+        },
+        "gsm8k_train": {
+          "rows": 7473,
+          "matched_outputs": {
+            "stats": {
+              "fixed_training_data_sha256": "bf87608d599ca1ace7a91f18e0cb0d9adb7049bc153d7cd4b62eb08adc3dce37",
+              "source_rows": 7473,
+              "training_rows": 7473,
+              "truncated_rows": 0,
+              "cutoff_len": 16384
+            },
+            "selected_ids": [
+              "openthoughts-2381",
+              "openthoughts-7450",
+              "openthoughts-7451",
+              "openthoughts-7452",
+              "openthoughts-7453",
+              "openthoughts-7454",
+              "openthoughts-7455",
+              "openthoughts-7456",
+              "openthoughts-7457",
+              "openthoughts-7458",
+              "openthoughts-7459",
+              "openthoughts-7460",
+              "openthoughts-7461",
+              "openthoughts-7462",
+              "openthoughts-7463",
+              "openthoughts-7464",
+              "openthoughts-7465",
+              "openthoughts-7466",
+              "openthoughts-7467",
+              "openthoughts-7468",
+              "openthoughts-7469",
+              "openthoughts-7470",
+              "openthoughts-7471",
+              "openthoughts-7472"
+            ],
+            "fingerprints": {
+              "run://ade-pool-benchmark/selection.py": "41da13023c993af20b9929aa2d1f2540a7e7d3a88038e9f579c18b703a7d1881",
+              "run://ade-pool-benchmark/source/candidate_inventory.jsonl": "29bc4ecab472ae5e83d2bd1542c7f53c3a1c1b0a1575c129ddeebb69c8bb4b6a",
+              "run://ade-pool-benchmark/source/training_dataset.jsonl": "ef034990a3b903bc0ff118b2fb6fa318805d87c1d7ef7e098c24cd76ebf46ac5",
+              "run://ade-pool-benchmark/final-realization/selection.py": "41da13023c993af20b9929aa2d1f2540a7e7d3a88038e9f579c18b703a7d1881",
+              "run://ade-pool-benchmark/final-realization/selection-result.json": "94f6e066e68aca1626311b8c738631fba33e3a08c250ee5241d953d3d07c992f",
+              "run://ade-pool-benchmark/final-realization/selected-examples.json": "8580f0f671de7bb8fab0eedd641284f637203defd8549f469e4ebbcb3eccdc9b",
+              "run://ade-pool-benchmark/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://ade-pool-benchmark/final-realization/realization-report.json": "1f28de8cefd19301f5ab43c611c7efc1cfaf509e4d6ee06ed909f75ad8e73014",
+              "run://ade-pool-benchmark/final-realization/training-binding.json": "7a56980e0427118aeffaacaf43509a0fe9a353960b39fc99e0e81b249ac7e286",
+              "input_payload": "1743a403c79b53ae2b24e099a7c32564c5e165b99f3d5a1bc462008262be7a61",
+              "final_payload": "dc583b07c2388b90dd61e1347531332e841afb940fdad1bcb21f454fa80938fa"
+            },
+            "selected_u2028_count": 0
+          },
+          "variants": {
+            "baseline": {
+              "cold_seconds": [
+                6.241450100002112,
+                4.649817099998472,
+                4.926815499995428,
+                5.440109299997857,
+                4.948250500005088
+              ],
+              "warm_seconds": [
+                0.9506774000037694,
+                0.7505891000037082,
+                0.9139501000026939,
+                0.9519866999980877,
+                0.770183000000543
+              ],
+              "cold_compile_seconds": [
+                5.503278100004536,
+                4.068681099997775,
+                4.304657299995597,
+                4.65272879999975,
+                4.329295499999716
+              ],
+              "cold_initial_engine_seconds": [
+                5.507145499999751,
+                4.072110799999791,
+                4.308147999996436,
+                4.6563593999962904,
+                4.3344102000046405
+              ],
+              "process_peak_working_set_mib": [
+                151.2734375,
+                150.74609375,
+                150.96484375,
+                150.73046875,
+                150.91796875
+              ],
+              "median_cold_rows_per_second": 1510.2307371044203
+            },
+            "candidate": {
+              "cold_seconds": [
+                2.585348900000099,
+                2.514025099997525,
+                2.7833115000030375,
+                2.93369939999684,
+                2.607565099999192
+              ],
+              "warm_seconds": [
+                0.7247461000006297,
+                0.7368581000046106,
+                0.7828657999998541,
+                0.7952117999957409,
+                1.1123477000001003
+              ],
+              "cold_compile_seconds": [
+                2.0661164999983157,
+                1.9985880999956862,
+                2.203128100001777,
+                2.279276300003403,
+                1.984350099999574
+              ],
+              "cold_initial_engine_seconds": [
+                2.0697297000006074,
+                2.0024150000026566,
+                2.206722399998398,
+                2.2832832999993116,
+                1.9880627999955323
+              ],
+              "process_peak_working_set_mib": [
+                158.078125,
+                158.80859375,
+                159.546875,
+                160.01953125,
+                159.83984375
+              ],
+              "median_cold_rows_per_second": 2865.892015506081
+            }
+          }
+        },
+        "edges": {
+          "rows": 130,
+          "matched_outputs": {
+            "stats": {
+              "fixed_training_data_sha256": "95a332d3324d57efe3439c50c1c32f95b48911be0c48e0b921d130e1a33bfddc",
+              "source_rows": 130,
+              "training_rows": 130,
+              "truncated_rows": 1,
+              "cutoff_len": 16384
+            },
+            "selected_ids": [
+              "openthoughts-0106",
+              "openthoughts-0107",
+              "openthoughts-0108",
+              "openthoughts-0109",
+              "openthoughts-0110",
+              "openthoughts-0111",
+              "openthoughts-0112",
+              "openthoughts-0113",
+              "openthoughts-0114",
+              "openthoughts-0115",
+              "openthoughts-0116",
+              "openthoughts-0117",
+              "openthoughts-0118",
+              "openthoughts-0119",
+              "openthoughts-0120",
+              "openthoughts-0121",
+              "openthoughts-0122",
+              "openthoughts-0123",
+              "openthoughts-0124",
+              "openthoughts-0125",
+              "openthoughts-0126",
+              "openthoughts-0127",
+              "openthoughts-0129",
+              "openthoughts-0130"
+            ],
+            "fingerprints": {
+              "run://ade-pool-benchmark/selection.py": "a20f1591e5c29861bab38a504b7cd866b58ceea87a9f1a2c6d62e3b7326c38e3",
+              "run://ade-pool-benchmark/source/candidate_inventory.jsonl": "c6f539cd0bbb294c857c99e6434d1048b29ab5a2a25b577793b5d64b2042047a",
+              "run://ade-pool-benchmark/source/training_dataset.jsonl": "2879fa560adc52ee610a925c0b019e0a283e71461481453f457ecfdb4a2116c6",
+              "run://ade-pool-benchmark/final-realization/selection.py": "a20f1591e5c29861bab38a504b7cd866b58ceea87a9f1a2c6d62e3b7326c38e3",
+              "run://ade-pool-benchmark/final-realization/selection-result.json": "f50c6e8c5d55ad96c7d907c6a07f5d0c01b707e0020d1f3d0cc75a091411c67a",
+              "run://ade-pool-benchmark/final-realization/selected-examples.json": "55ed377bc85043f434f7fe6ca163e6ffa93b0f88f045378db0f914e44d419f0e",
+              "run://ade-pool-benchmark/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://ade-pool-benchmark/final-realization/realization-report.json": "f744de3cd205a942d2c4d9f917721d33c5f4d8bcac18411790f6a24d141a41f0",
+              "run://ade-pool-benchmark/final-realization/training-binding.json": "aeae8743dac57a5a248a2e1384009a00975d9371c2594be3606aacbf009ba6d4",
+              "input_payload": "35afac35c9e69872cd210c578368842fa3290eb1746bb5f12277ac58d9be8632",
+              "final_payload": "fffa22f7dbcc17e4389556b86e40b0a711e794abdc37095bf4f622b472057809"
+            },
+            "selected_u2028_count": 0
+          },
+          "variants": {
+            "baseline": {
+              "cold_seconds": [
+                1.261022500002582
+              ],
+              "warm_seconds": [
+                0.01801569999952335
+              ],
+              "cold_compile_seconds": [
+                1.2486694999970496
+              ],
+              "cold_initial_engine_seconds": [
+                1.2492436999964411
+              ],
+              "process_peak_working_set_mib": [
+                200.90234375
+              ],
+              "median_cold_rows_per_second": 103.09094405510909
+            },
+            "candidate": {
+              "cold_seconds": [
+                1.1399660000024596
+              ],
+              "warm_seconds": [
+                0.015742700001283083
+              ],
+              "cold_compile_seconds": [
+                1.1284320000049775
+              ],
+              "cold_initial_engine_seconds": [
+                1.1291735000049812
+              ],
+              "process_peak_working_set_mib": [
+                204.26171875
+              ],
+              "median_cold_rows_per_second": 114.03848886696578
+            }
+          }
+        }
+      },
+      "raw_unicode": {
+        "rows": 7473,
+        "u2028_count": 2,
+        "raw_source_sha256": "63663c4b83dc6fb467afb246bcdb1f0d99370663011c06bfdb47510e3b1d44da",
+        "escaped_source_sha256": "962889837443a5dbce275161e55e0db5efc109bb111e16a904434e3491a2867c",
+        "baseline_error": "json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 42 (char 41)",
+        "inventory_training_and_selection_bytes_match": true
+      }
+    },
+    "1": {
+      "cases": {
+        "rollouts": {
+          "rows": 74,
+          "matched_outputs": {
+            "stats": {
+              "fixed_training_data_sha256": "8f96a70f9b60d31206be2b89f3ef22f8d3882826b3bae8752f9d347f36a512e2",
+              "source_rows": 74,
+              "training_rows": 74,
+              "truncated_rows": 0,
+              "cutoff_len": 16384
+            },
+            "selected_ids": [
+              "openthoughts-0050",
+              "openthoughts-0051",
+              "openthoughts-0052",
+              "openthoughts-0053",
+              "openthoughts-0054",
+              "openthoughts-0055",
+              "openthoughts-0056",
+              "openthoughts-0057",
+              "openthoughts-0058",
+              "openthoughts-0059",
+              "openthoughts-0060",
+              "openthoughts-0061",
+              "openthoughts-0062",
+              "openthoughts-0063",
+              "openthoughts-0064",
+              "openthoughts-0065",
+              "openthoughts-0066",
+              "openthoughts-0067",
+              "openthoughts-0068",
+              "openthoughts-0069",
+              "openthoughts-0070",
+              "openthoughts-0071",
+              "openthoughts-0072",
+              "openthoughts-0073"
+            ],
+            "fingerprints": {
+              "run://ade-pool-benchmark/selection.py": "a20f1591e5c29861bab38a504b7cd866b58ceea87a9f1a2c6d62e3b7326c38e3",
+              "run://ade-pool-benchmark/source/candidate_inventory.jsonl": "fc5ad0b4cdfb757d2c395376e226d9407430f6bd2c5e4ad67ec733f5e8d1e452",
+              "run://ade-pool-benchmark/source/training_dataset.jsonl": "a340dd5c4f682888bbe04f01ea497ed20a93b72235033987bc3e3337e9c1d2b4",
+              "run://ade-pool-benchmark/final-realization/selection.py": "a20f1591e5c29861bab38a504b7cd866b58ceea87a9f1a2c6d62e3b7326c38e3",
+              "run://ade-pool-benchmark/final-realization/selection-result.json": "edb047a19e5c6abaefd892b8f33ff92c712c5acdb001a319ecc905fb99e9940a",
+              "run://ade-pool-benchmark/final-realization/selected-examples.json": "d5fc98f00e6b68dbf5056b9ea7e4189b8867a17317b0076f6ed5d374192e3555",
+              "run://ade-pool-benchmark/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://ade-pool-benchmark/final-realization/realization-report.json": "d021c6bfbf376b603c15737def4ae9d36e74b0478516ca5f049bcc6132d6c140",
+              "run://ade-pool-benchmark/final-realization/training-binding.json": "b912ad8450043a3065aaf7161c85729c77a3d84b662ae9c3d211d70c7b8ec34e",
+              "input_payload": "a2f23cee73411a30d6719b0cc80169caf0ea574d9d31f16f28089e8672acc169",
+              "final_payload": "44c8c93a6186e69805f70fa76a803e17576727ca479d432fa456c8c7366a4b45"
+            },
+            "selected_u2028_count": 0
+          },
+          "variants": {
+            "baseline": {
+              "cold_seconds": [
+                0.7249319999973522,
+                0.6802444999993895,
+                0.6786965000064811,
+                0.733499900001334,
+                0.724823100004869
+              ],
+              "warm_seconds": [
+                0.005997100000968203,
+                0.005682900002284441,
+                0.006540499998664018,
+                0.008410100002947729,
+                0.0069407999981194735
+              ],
+              "cold_compile_seconds": [
+                0.7198748999944655,
+                0.6739987999972072,
+                0.6718372000032105,
+                0.7267902000021422,
+                0.7198375000007218
+              ],
+              "cold_initial_engine_seconds": [
+                0.7202103999952669,
+                0.6743079000007128,
+                0.6723062000019127,
+                0.727124900004128,
+                0.7201413000002503
+              ],
+              "process_peak_working_set_mib": [
+                130.59765625,
+                130.625,
+                130.51171875,
+                130.24609375,
+                131.19921875
+              ],
+              "median_cold_rows_per_second": 102.09387642240279
+            },
+            "candidate": {
+              "cold_seconds": [
+                0.6791940000039176,
+                0.6514614000043366,
+                0.7177277000009781,
+                0.6841082999962964,
+                0.6954695000022184
+              ],
+              "warm_seconds": [
+                0.005615800000668969,
+                0.00497969999560155,
+                0.009860400001343805,
+                0.008566500000597443,
+                0.005667500001436565
+              ],
+              "cold_compile_seconds": [
+                0.6748952999987523,
+                0.6476284000018495,
+                0.7114920000021812,
+                0.6776819000006071,
+                0.6903815999976359
+              ],
+              "cold_initial_engine_seconds": [
+                0.6752044000022579,
+                0.6479268000039156,
+                0.71194550000655,
+                0.6780684999976074,
+                0.6906997000041883
+              ],
+              "process_peak_working_set_mib": [
+                131.10546875,
+                131.1328125,
+                130.11328125,
+                130.82421875,
+                130.5390625
+              ],
+              "median_cold_rows_per_second": 108.17000758564195
+            }
+          }
+        },
+        "gsm8k_train": {
+          "rows": 7473,
+          "matched_outputs": {
+            "stats": {
+              "fixed_training_data_sha256": "bf87608d599ca1ace7a91f18e0cb0d9adb7049bc153d7cd4b62eb08adc3dce37",
+              "source_rows": 7473,
+              "training_rows": 7473,
+              "truncated_rows": 0,
+              "cutoff_len": 16384
+            },
+            "selected_ids": [
+              "openthoughts-2381",
+              "openthoughts-7450",
+              "openthoughts-7451",
+              "openthoughts-7452",
+              "openthoughts-7453",
+              "openthoughts-7454",
+              "openthoughts-7455",
+              "openthoughts-7456",
+              "openthoughts-7457",
+              "openthoughts-7458",
+              "openthoughts-7459",
+              "openthoughts-7460",
+              "openthoughts-7461",
+              "openthoughts-7462",
+              "openthoughts-7463",
+              "openthoughts-7464",
+              "openthoughts-7465",
+              "openthoughts-7466",
+              "openthoughts-7467",
+              "openthoughts-7468",
+              "openthoughts-7469",
+              "openthoughts-7470",
+              "openthoughts-7471",
+              "openthoughts-7472"
+            ],
+            "fingerprints": {
+              "run://ade-pool-benchmark/selection.py": "41da13023c993af20b9929aa2d1f2540a7e7d3a88038e9f579c18b703a7d1881",
+              "run://ade-pool-benchmark/source/candidate_inventory.jsonl": "29bc4ecab472ae5e83d2bd1542c7f53c3a1c1b0a1575c129ddeebb69c8bb4b6a",
+              "run://ade-pool-benchmark/source/training_dataset.jsonl": "ef034990a3b903bc0ff118b2fb6fa318805d87c1d7ef7e098c24cd76ebf46ac5",
+              "run://ade-pool-benchmark/final-realization/selection.py": "41da13023c993af20b9929aa2d1f2540a7e7d3a88038e9f579c18b703a7d1881",
+              "run://ade-pool-benchmark/final-realization/selection-result.json": "94f6e066e68aca1626311b8c738631fba33e3a08c250ee5241d953d3d07c992f",
+              "run://ade-pool-benchmark/final-realization/selected-examples.json": "8580f0f671de7bb8fab0eedd641284f637203defd8549f469e4ebbcb3eccdc9b",
+              "run://ade-pool-benchmark/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://ade-pool-benchmark/final-realization/realization-report.json": "1f28de8cefd19301f5ab43c611c7efc1cfaf509e4d6ee06ed909f75ad8e73014",
+              "run://ade-pool-benchmark/final-realization/training-binding.json": "7a56980e0427118aeffaacaf43509a0fe9a353960b39fc99e0e81b249ac7e286",
+              "input_payload": "1743a403c79b53ae2b24e099a7c32564c5e165b99f3d5a1bc462008262be7a61",
+              "final_payload": "dc583b07c2388b90dd61e1347531332e841afb940fdad1bcb21f454fa80938fa"
+            },
+            "selected_u2028_count": 0
+          },
+          "variants": {
+            "baseline": {
+              "cold_seconds": [
+                5.728653599995596,
+                5.662968700002239,
+                6.487188699997205,
+                5.130361699993955,
+                4.718646199995419
+              ],
+              "warm_seconds": [
+                0.8950037000031443,
+                1.0107628000041586,
+                1.0100941999990027,
+                0.7150073000011616,
+                0.6935339000046952
+              ],
+              "cold_compile_seconds": [
+                5.056706700001087,
+                4.955859599998803,
+                5.704053000001295,
+                4.472656599995389,
+                4.100028099994233
+              ],
+              "cold_initial_engine_seconds": [
+                5.060491799995361,
+                4.959728100002394,
+                5.708235099999001,
+                4.476702499996463,
+                4.104240499997104
+              ],
+              "process_peak_working_set_mib": [
+                150.8046875,
+                151.0078125,
+                150.5390625,
+                150.16796875,
+                150.859375
+              ],
+              "median_cold_rows_per_second": 1319.6258704373636
+            },
+            "candidate": {
+              "cold_seconds": [
+                4.370224099999177,
+                4.274696499996935,
+                4.979889700000058,
+                5.330950999996276,
+                4.073133599995344
+              ],
+              "warm_seconds": [
+                0.7662905999968643,
+                0.8241061000007903,
+                0.9769215999986045,
+                0.7910649000041303,
+                0.7099487999948906
+              ],
+              "cold_compile_seconds": [
+                3.805820399997174,
+                3.66649299999699,
+                4.26002029999654,
+                4.734816999996838,
+                3.519075399999565
+              ],
+              "cold_initial_engine_seconds": [
+                3.8097023999944213,
+                3.671133399999235,
+                4.264077100000577,
+                4.738734399994428,
+                3.5227857999998378
+              ],
+              "process_peak_working_set_mib": [
+                155.79296875,
+                155.6796875,
+                156.015625,
+                155.47265625,
+                156.234375
+              ],
+              "median_cold_rows_per_second": 1709.9809595579793
+            }
+          }
+        },
+        "edges": {
+          "rows": 130,
+          "matched_outputs": {
+            "stats": {
+              "fixed_training_data_sha256": "95a332d3324d57efe3439c50c1c32f95b48911be0c48e0b921d130e1a33bfddc",
+              "source_rows": 130,
+              "training_rows": 130,
+              "truncated_rows": 1,
+              "cutoff_len": 16384
+            },
+            "selected_ids": [
+              "openthoughts-0106",
+              "openthoughts-0107",
+              "openthoughts-0108",
+              "openthoughts-0109",
+              "openthoughts-0110",
+              "openthoughts-0111",
+              "openthoughts-0112",
+              "openthoughts-0113",
+              "openthoughts-0114",
+              "openthoughts-0115",
+              "openthoughts-0116",
+              "openthoughts-0117",
+              "openthoughts-0118",
+              "openthoughts-0119",
+              "openthoughts-0120",
+              "openthoughts-0121",
+              "openthoughts-0122",
+              "openthoughts-0123",
+              "openthoughts-0124",
+              "openthoughts-0125",
+              "openthoughts-0126",
+              "openthoughts-0127",
+              "openthoughts-0129",
+              "openthoughts-0130"
+            ],
+            "fingerprints": {
+              "run://ade-pool-benchmark/selection.py": "a20f1591e5c29861bab38a504b7cd866b58ceea87a9f1a2c6d62e3b7326c38e3",
+              "run://ade-pool-benchmark/source/candidate_inventory.jsonl": "c6f539cd0bbb294c857c99e6434d1048b29ab5a2a25b577793b5d64b2042047a",
+              "run://ade-pool-benchmark/source/training_dataset.jsonl": "2879fa560adc52ee610a925c0b019e0a283e71461481453f457ecfdb4a2116c6",
+              "run://ade-pool-benchmark/final-realization/selection.py": "a20f1591e5c29861bab38a504b7cd866b58ceea87a9f1a2c6d62e3b7326c38e3",
+              "run://ade-pool-benchmark/final-realization/selection-result.json": "f50c6e8c5d55ad96c7d907c6a07f5d0c01b707e0020d1f3d0cc75a091411c67a",
+              "run://ade-pool-benchmark/final-realization/selected-examples.json": "55ed377bc85043f434f7fe6ca163e6ffa93b0f88f045378db0f914e44d419f0e",
+              "run://ade-pool-benchmark/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://ade-pool-benchmark/final-realization/realization-report.json": "f744de3cd205a942d2c4d9f917721d33c5f4d8bcac18411790f6a24d141a41f0",
+              "run://ade-pool-benchmark/final-realization/training-binding.json": "aeae8743dac57a5a248a2e1384009a00975d9371c2594be3606aacbf009ba6d4",
+              "input_payload": "35afac35c9e69872cd210c578368842fa3290eb1746bb5f12277ac58d9be8632",
+              "final_payload": "fffa22f7dbcc17e4389556b86e40b0a711e794abdc37095bf4f622b472057809"
+            },
+            "selected_u2028_count": 0
+          },
+          "variants": {
+            "baseline": {
+              "cold_seconds": [
+                1.219544899999164
+              ],
+              "warm_seconds": [
+                0.01692170000023907
+              ],
+              "cold_compile_seconds": [
+                1.207104499997513
+              ],
+              "cold_initial_engine_seconds": [
+                1.2083322999969823
+              ],
+              "process_peak_working_set_mib": [
+                201.0859375
+              ],
+              "median_cold_rows_per_second": 106.59714127793828
+            },
+            "candidate": {
+              "cold_seconds": [
+                1.2804294000015943
+              ],
+              "warm_seconds": [
+                0.020970300000044517
+              ],
+              "cold_compile_seconds": [
+                1.2694639000037569
+              ],
+              "cold_initial_engine_seconds": [
+                1.2701040000029025
+              ],
+              "process_peak_working_set_mib": [
+                202.47265625
+              ],
+              "median_cold_rows_per_second": 101.5284403808895
+            }
+          }
+        }
+      },
+      "raw_unicode": {
+        "rows": 7473,
+        "u2028_count": 2,
+        "raw_source_sha256": "63663c4b83dc6fb467afb246bcdb1f0d99370663011c06bfdb47510e3b1d44da",
+        "escaped_source_sha256": "962889837443a5dbce275161e55e0db5efc109bb111e16a904434e3491a2867c",
+        "baseline_error": "json.decoder.JSONDecodeError: Unterminated string starting at: line 1 column 42 (char 41)",
+        "inventory_training_and_selection_bytes_match": true
+      }
+    }
+  },
+  "source_pin_regression": {
+    "variant": "patched",
+    "module_sha256": "6af662d71d792ff38562db38219c938d75b46c1ef432ffe2fdaa06dbc806fbb0",
+    "source_rollout_sha256": "b04f1903be5fa6384c9019596db90e3943774b6fa0e12eda0b379e657aeb6141",
+    "recorded_rollouts": 20,
+    "candidate_rows_with_recorded_finals": 16,
+    "source_bytes_each": 5584,
+    "version_a_source_sha256": "11951add1fcd1d65c9f1c410276d7ac21219f67753959050074f272349f59ea5",
+    "version_b_source_sha256": "f5bd558dae4df549cce3d2281a85c114fb59adab8420925f879d79edd8ef613c",
+    "version_a_inventory_sha256": "a90847ea7860c0c8d7b482aa5d756fe31407f602199fa0a7259d5b5c056bfe9b",
+    "version_a_training_sha256": "e892bd926dc60f54f20c854d00f25369c863a51982c4c388d1d0cc784757e27a",
+    "version_a_token_stats": {
+      "source_rows": 16,
+      "training_rows": 16,
+      "truncated_rows": 0,
+      "cutoff_len": 16384
+    },
+    "version_b_warm_training_sha256": "e043e838169a03c218e71330c1e2143569d4fe0f3284b971871669456f76961c",
+    "version_b_cold_training_sha256": "e043e838169a03c218e71330c1e2143569d4fe0f3284b971871669456f76961c",
+    "warm_source_matches_cold": true,
+    "replacement_between_hash_and_read_rejected": true,
+    "engine_binding": "matching pin accepted; mismatched final receipt rejected",
+    "declared_original_pin_accepted": true,
+    "declared_original_pin_rejected_after_reorder": "task.data.fixed_training_data_sha256 mismatch: expected=11951add1fcd1d65c9f1c410276d7ac21219f67753959050074f272349f59ea5, actual=f5bd558dae4df549cce3d2281a85c114fb59adab8420925f879d79edd8ef613c",
+    "actual_source_sha256": [
+      "11951add1fcd1d65c9f1c410276d7ac21219f67753959050074f272349f59ea5",
+      "f5bd558dae4df549cce3d2281a85c114fb59adab8420925f879d79edd8ef613c"
+    ]
+  }
+}
