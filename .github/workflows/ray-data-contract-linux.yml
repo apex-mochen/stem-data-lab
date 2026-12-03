@@ -37,7 +37,7 @@ jobs:
           url="https://ray-wheels.s3.us-west-2.amazonaws.com/master/$RAY_REVIEW_EXPECTED_COMMIT/$wheel"
           curl --fail --silent --show-error --retry 2 --max-time 180 "$url" --output "$RUNNER_TEMP/$wheel"
           sha256sum "$RUNNER_TEMP/$wheel" > contract-artifacts/wheel.sha256
-          grep -q '^89dda5165a9fb3b65b7572193c9fe9acf82e3a1aae8e950cf120f8fe5c6971b4 ' contract-artifacts/wheel.sha256
+          grep -q '^ce40a455325f1bcbb5fcfc508837538852d9f6dfc026e285945fa8ffdaea829d ' contract-artifacts/wheel.sha256
           python -m pip install "ray[data] @ file://$RUNNER_TEMP/$wheel" pyarrow==26.0.1 pandas==2.3.3 fsspec==2026.2.0 aiohttp==3.14.5 pytest==9.2.0
           candidate="$RUNNER_TEMP/candidate"
           git init "$candidate"
