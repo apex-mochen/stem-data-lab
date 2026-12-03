@@ -1,0 +1,166 @@
+{
+  "comparison": [
+    {
+      "correct": 1,
+      "examples": 96,
+      "limit": 384,
+      "missing_final": 84,
+      "prompt": "step_by_step",
+      "total_tokens": 23463,
+      "unfinished": 11,
+      "wrong_final": 0
+    },
+    {
+      "correct": 1,
+      "examples": 96,
+      "limit": 256,
+      "missing_final": 57,
+      "prompt": "step_by_step",
+      "total_tokens": 20829,
+      "unfinished": 38,
+      "wrong_final": 0
+    },
+    {
+      "correct": 0,
+      "examples": 96,
+      "limit": 384,
+      "missing_final": 87,
+      "prompt": "bounded_reasoning",
+      "total_tokens": 6321,
+      "unfinished": 0,
+      "wrong_final": 9
+    },
+    {
+      "correct": 0,
+      "examples": 96,
+      "limit": 256,
+      "missing_final": 83,
+      "prompt": "bounded_reasoning",
+      "total_tokens": 6185,
+      "unfinished": 4,
+      "wrong_final": 9
+    },
+    {
+      "correct": 0,
+      "examples": 96,
+      "limit": 384,
+      "missing_final": 72,
+      "prompt": "answer_only",
+      "total_tokens": 15745,
+      "unfinished": 7,
+      "wrong_final": 17
+    },
+    {
+      "correct": 0,
+      "examples": 96,
+      "limit": 128,
+      "missing_final": 72,
+      "prompt": "bounded_reasoning",
+      "total_tokens": 5057,
+      "unfinished": 16,
+      "wrong_final": 8
+    },
+    {
+      "correct": 0,
+      "examples": 96,
+      "limit": 64,
+      "missing_final": 61,
+      "prompt": "bounded_reasoning",
+      "total_tokens": 3710,
+      "unfinished": 27,
+      "wrong_final": 8
+    },
+    {
+      "correct": 0,
+      "examples": 96,
+      "limit": 256,
+      "missing_final": 39,
+      "prompt": "answer_only",
+      "total_tokens": 13374,
+      "unfinished": 40,
+      "wrong_final": 17
+    },
+    {
+      "correct": 0,
+      "examples": 96,
+      "limit": 64,
+      "missing_final": 28,
+      "prompt": "answer_only",
+      "total_tokens": 3872,
+      "unfinished": 51,
+      "wrong_final": 17
+    },
+    {
+      "correct": 0,
+      "examples": 96,
+      "limit": 128,
+      "missing_final": 28,
+      "prompt": "answer_only",
+      "total_tokens": 7136,
+      "unfinished": 51,
+      "wrong_final": 17
+    },
+    {
+      "correct": 0,
+      "examples": 96,
+      "limit": 128,
+      "missing_final": 4,
+      "prompt": "step_by_step",
+      "total_tokens": 12159,
+      "unfinished": 92,
+      "wrong_final": 0
+    },
+    {
+      "correct": 0,
+      "examples": 96,
+      "limit": 64,
+      "missing_final": 0,
+      "prompt": "step_by_step",
+      "total_tokens": 6144,
+      "unfinished": 96,
+      "wrong_final": 0
+    }
+  ],
+  "development_cohort_sha256": "563165e47609da1e0ea5b8119d0e42e5e2300a0b3e75c2c08f83bf63c8025f3d",
+  "development_results_sha256": "319a367fb8921dce449d000b17b43c57d88e37d1a4f13fa7ee2783de9dd950ae",
+  "frozen": {
+    "max_new_tokens": 384,
+    "prompt_id": "step_by_step",
+    "system": "Solve the math problem step by step. End the response with #### followed by the final number."
+  },
+  "identity": {
+    "data_release": {
+      "test": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+      "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+    },
+    "decoding": {
+      "batch": 8,
+      "dtype": "bf16",
+      "temperature_sampling": false
+    },
+    "eos_required": true,
+    "holdout_rank_range": [
+      1024,
+      1088
+    ],
+    "math_parser_sha256": "afee9ec9eef3c9908cf9b2c7c836ec5c0367e2fba8acc05152cf85eecef1caaf",
+    "model_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe",
+    "older_test_rank_ranges": [
+      [
+        0,
+        128
+      ],
+      [
+        384,
+        512
+      ],
+      [
+        640,
+        768
+      ]
+    ],
+    "scorer_sha256": "126a91366c98d78fc4b6d33fb2c09df3554df94389152a0e776cdac82760c1cd",
+    "training_pack_sha256": "913e0ea8a0653f5026006ab378c78b46a8a7ef7a2f7cd8d84888f83d7e86713c"
+  },
+  "selection_rule": "Most correct in a 96-item balanced development panel, then fewer truncations, then fewer emitted tokens."
+}

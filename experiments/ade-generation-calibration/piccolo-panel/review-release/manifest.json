@@ -1,0 +1,37 @@
+{
+  "format": "curation-jsonl-v1",
+  "shard_rows": 8,
+  "rows": 17,
+  "bytes": 6457,
+  "sha256": "340799a8fac8fa2c6cb4ed547929bc941b2bfc5299885734de0239f39523db82",
+  "provenance": {
+    "request_set_sha256": "7e571b953290beff2f72fc86c1bae48b13801472afa1b910f4f5a74ad6090541",
+    "decision_rows_sha256": "49f4cfc2714e50db04662bdefeb0b971c53cb926e2e4d933609f7d10f0b66694",
+    "decision_summary_sha256": "72b68c191aaada9287f297f8626fde894eb3293a26a5cd831ca45b119d40db36",
+    "purpose": "trajectory-evaluation-review-v1",
+    "format": "calculator-feedback-review-v1",
+    "reviewer": "independent-review-pending",
+    "rubric_notes_sha256": "159b9251ef48a7ab5818b940705618f17d200eaaa37b1045580f15b638bc109c",
+    "selection": "census-of-frozen-piccolo-audit-v1"
+  },
+  "shards": [
+    {
+      "path": "fc9be162ac4efa92090f428cdbe882235dabe5b2a6eb496c331a19e93e30ef29.jsonl",
+      "rows": 8,
+      "bytes": 2891,
+      "sha256": "fc9be162ac4efa92090f428cdbe882235dabe5b2a6eb496c331a19e93e30ef29"
+    },
+    {
+      "path": "e48e60a80ba62a488760405ed254ed440910ba1e915be7bb60646dccb4324487.jsonl",
+      "rows": 8,
+      "bytes": 2932,
+      "sha256": "e48e60a80ba62a488760405ed254ed440910ba1e915be7bb60646dccb4324487"
+    },
+    {
+      "path": "c1cc419a60610b1fe39791701286c672cb1c5952a7f1d5a992156374c087d143.jsonl",
+      "rows": 1,
+      "bytes": 634,
+      "sha256": "c1cc419a60610b1fe39791701286c672cb1c5952a7f1d5a992156374c087d143"
+    }
+  ]
+}

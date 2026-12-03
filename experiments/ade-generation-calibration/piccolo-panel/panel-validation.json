@@ -1,0 +1,18 @@
+{
+  "blind_packet_sha256": "bb6416a9958daea7a625238c6872fd73d723e7a9319e92634a6a04640e5bf98a",
+  "blind_snapshot_sha256": "0681ab5d042f00ecf06d3a889f7698e5a83d5aadc3864cc58aea1e5d5d5da2ab",
+  "developer_candidates": 12,
+  "heldout_candidates": 5,
+  "original_panel_pending": 5,
+  "pending_full_panel": 17,
+  "real_independent_verdicts": 0,
+  "validated": [
+    "exact restaging",
+    "partial import remains pending",
+    "reordered duplicate return replay",
+    "complete synthetic import and development-only threshold",
+    "edited question rejection",
+    "conflicting verdict rejection",
+    "crossed source-identity rejection"
+  ]
+}

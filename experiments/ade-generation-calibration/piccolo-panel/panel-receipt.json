@@ -1,0 +1,96 @@
+{
+  "assignments": [
+    {
+      "ordinal": 0,
+      "review_id": "r-016aed5c458b5b69c1d8",
+      "source_id": "train_closed_final:R10"
+    },
+    {
+      "ordinal": 1,
+      "review_id": "r-0de5baae46884b589d17",
+      "source_id": "train_closed_final:R05"
+    },
+    {
+      "ordinal": 2,
+      "review_id": "r-116d277773259f325417",
+      "source_id": "test_frozen_rollout:R01"
+    },
+    {
+      "ordinal": 3,
+      "review_id": "r-1e381b58ec2a2a8f0e64",
+      "source_id": "train_closed_final:R04"
+    },
+    {
+      "ordinal": 4,
+      "review_id": "r-30b129ed0cabc4a70fc3",
+      "source_id": "train_closed_final:R07"
+    },
+    {
+      "ordinal": 5,
+      "review_id": "r-33cc7d2973896308fade",
+      "source_id": "test_frozen_rollout:R02"
+    },
+    {
+      "ordinal": 6,
+      "review_id": "r-55372d55afec35128465",
+      "source_id": "train_closed_final:R09"
+    },
+    {
+      "ordinal": 7,
+      "review_id": "r-5ae6c81e11e06fb81b68",
+      "source_id": "train_closed_final:R12"
+    },
+    {
+      "ordinal": 8,
+      "review_id": "r-6be5464374b9c93275e9",
+      "source_id": "test_frozen_rollout:R03"
+    },
+    {
+      "ordinal": 9,
+      "review_id": "r-a2e922f80a0ec6f9522e",
+      "source_id": "train_closed_final:R02"
+    },
+    {
+      "ordinal": 10,
+      "review_id": "r-ad7914e1960eb36533bb",
+      "source_id": "test_frozen_rollout:R04"
+    },
+    {
+      "ordinal": 11,
+      "review_id": "r-bc9cfcdc7586f291a20e",
+      "source_id": "train_closed_final:R11"
+    },
+    {
+      "ordinal": 12,
+      "review_id": "r-bcf41f952198258f64a2",
+      "source_id": "train_closed_final:R06"
+    },
+    {
+      "ordinal": 13,
+      "review_id": "r-c138174b82ba85e51f0c",
+      "source_id": "train_closed_final:R03"
+    },
+    {
+      "ordinal": 14,
+      "review_id": "r-d7d51d11858ed06cb879",
+      "source_id": "train_closed_final:R01"
+    },
+    {
+      "ordinal": 15,
+      "review_id": "r-f0b29be622ad7932348b",
+      "source_id": "train_closed_final:R08"
+    },
+    {
+      "ordinal": 16,
+      "review_id": "r-fe98c7cc3739b377e4c6",
+      "source_id": "test_frozen_rollout:R05"
+    }
+  ],
+  "blind_packet_sha256": "bb6416a9958daea7a625238c6872fd73d723e7a9319e92634a6a04640e5bf98a",
+  "decision_rows_sha256": "49f4cfc2714e50db04662bdefeb0b971c53cb926e2e4d933609f7d10f0b66694",
+  "decision_summary_sha256": "72b68c191aaada9287f297f8626fde894eb3293a26a5cd831ca45b119d40db36",
+  "pending_verdicts": 17,
+  "request_set_sha256": "7e571b953290beff2f72fc86c1bae48b13801472afa1b910f4f5a74ad6090541",
+  "rows": 17,
+  "snapshot_sha256": "0681ab5d042f00ecf06d3a889f7698e5a83d5aadc3864cc58aea1e5d5d5da2ab"
+}
