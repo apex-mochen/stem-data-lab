@@ -6,7 +6,7 @@ fixture=$2
 checkout=$3
 revision=$4
 work=$(mktemp -d)
-mkdir -p "$artifacts" "$work/review" "$work/cache"
+mkdir -p "$artifacts" "$work/review"
 python -m pip install 'torch==2.11.0+cpu' \
   --index-url https://download.pytorch.org/whl/cpu \
   --extra-index-url https://pypi.org/simple

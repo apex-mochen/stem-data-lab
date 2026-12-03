@@ -7,6 +7,10 @@ fixture=$2
 checkout=$3
 revision=$4
 wheel=$(realpath "$5")
+
+# Run the optimizer-epoch comparison before the split-only regression replay.
+bash "$experiment/run_ddp_training.sh" "$artifacts/ddp" "$fixture" "$checkout" "$revision"
+
 work=$(mktemp -d)
 tag="ray-split-validation-$(basename "$work" | tr '[:upper:]._ ' '[:lower:]---')"
 network="$tag"
