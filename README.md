@@ -783,7 +783,7 @@ branch, its actual model feedback, and which prefix entries were replayed.
 
 The first GSM8K rollout trial can be handed to LLM Data Curation Lab as an
 evaluation-only review bundle. The export includes all 21 calculator calls,
-their stable case and turn IDs, the exact source rollout row hashes, the
+their stable case and turn IDs, the LF-normalized source rollout row hashes, the
 original novelty heuristic and the five existing Codex reviews. It checks
 the split hash, rollout order and review-key mapping. The original model
 outputs remain available to audit the reviewer decision.

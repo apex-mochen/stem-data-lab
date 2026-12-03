@@ -20,7 +20,9 @@ def export(source, output):
         "codex-review-labels.json",
         "codex-review.md",
     )
-    inputs = {name: (source / name).read_bytes() for name in names}
+    inputs = {
+        name: (source / name).read_bytes().replace(b"\r\n", b"\n") for name in names
+    }
     summary = json.loads(inputs["summary.json"])
     if summary["source_sha256"] != SPLIT_DIGESTS["test"]:
         raise ValueError("expected the frozen GSM8K test split")
