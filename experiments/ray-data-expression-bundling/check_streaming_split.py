@@ -15,7 +15,7 @@ import pyarrow.compute as pc
 import pyarrow.parquet as pq
 import ray
 from check_prefix_latency import fingerprint
-from prepare_split_probe import KEY, RULE
+from prepare_split_probe import FIRST_KEY, KEY, RULE
 from ray.cluster_utils import Cluster
 from ray.data.expressions import col
 from ray.util.scheduling_strategies import NodeAffinitySchedulingStrategy
@@ -197,9 +197,19 @@ def distributed_consumers(ranks, nodes):
     return consumers, placements
 
 
-def build_splits(inputs, *, equal, mode, ranks, hints=None, bundle_bytes=512 << 10):
+def build_splits(
+    inputs,
+    *,
+    equal,
+    mode,
+    ranks,
+    hints=None,
+    bundle_bytes=512 << 10,
+    first_bundle_bytes=None,
+):
     context = ray.data.DataContext.get_current()
     context.set_config(KEY, mode if mode in ("coalesce", "preserve") else None)
+    context.set_config(FIRST_KEY, first_bundle_bytes)
     if mode == "off":
         context.remove_config(BUNDLE_KEY)
     else:

@@ -10,6 +10,7 @@ from pathlib import Path
 RULE = Path("data/_internal/logical/rules/bundle_expression_inputs.py")
 MODULES = (Path("data/context.py"), Path("data/_internal/logical/optimizers.py"), RULE)
 KEY = "expression_bundle_streaming_split_probe"
+FIRST_KEY = "expression_initial_split_bundle_bytes"
 WRITE_BARRIER = (
     "            if len(logical_ops) == 1 and isinstance(logical_ops[0], Write):"
 )
@@ -47,6 +48,21 @@ from ray.data._internal.logical.operators import (
             yield from super().apply_transform((block,), ctx, report_custom_op_stats, clock=clock)
 
 
+class _InitialEstimateBytes(EstimateBytes):
+    """
+        + '"""Use a smaller byte target for the first completed input bundle."""'
+        + """
+
+    def __init__(self, first_bytes, steady_bytes):
+        super().__init__(first_bytes)
+        self._steady_bytes = steady_bytes
+
+    def rows_needed_from_last_pending_bundle(self, total_pending_rows, last_pending_bundle):
+        rows = super().rows_needed_from_last_pending_bundle(total_pending_rows, last_pending_bundle)
+        self._min_bytes_per_bundle = self._steady_bytes
+        return rows
+
+
 class BundleExpressionInputs(Rule):
 """
     )
@@ -58,6 +74,7 @@ class BundleExpressionInputs(Rule):
             and len(plan.dag._logical_operators) == 1
             and isinstance(plan.dag._logical_operators[0], StreamingSplit)
         )
+        initial_bytes = plan.context.get_config("expression_initial_split_bundle_bytes")
 """
     bundle = "                op._block_ref_bundler = RebundleQueue(EstimateBytes(min_bytes))\n"
     # Keep the wrapper confined to expression stages whose terminal consumer is the split.
@@ -69,6 +86,13 @@ class BundleExpressionInputs(Rule):
                         transformer.get_transform_fns(), init_fn=transformer.init
                     )
 """
+    measured_bundle = """                if preserve_split_blocks and initial_bytes is not None:
+                    if type(initial_bytes) is not int or not 0 < initial_bytes < min_bytes:
+                        raise ValueError("the initial split bundle must be smaller than the steady target")
+                    op._block_ref_bundler = RebundleQueue(_InitialEstimateBytes(initial_bytes, min_bytes))
+                else:
+                    op._block_ref_bundler = RebundleQueue(EstimateBytes(min_bytes))
+"""
     for marker in (original, suffix, bundle):
         if source.count(marker) != 1:
             raise ValueError("the split probe anchors no longer match the candidate")
@@ -77,7 +101,7 @@ class BundleExpressionInputs(Rule):
         .replace(original, transformer, 1)
         .replace(suffix, policy + suffix, 1)
         .replace(WRITE_BARRIER, boundary + WRITE_BARRIER, 1)
-        .replace(bundle, preserve + bundle, 1)
+        .replace(bundle, preserve + measured_bundle, 1)
     )
 
 

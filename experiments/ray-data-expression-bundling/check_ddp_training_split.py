@@ -176,13 +176,27 @@ def verify_ranks(ranks, reference, context, batch_rows):
     return sorted(reference.keys() - set(all_ids))
 
 
-def execute(inputs, reference, trainers, mode, bundle_bytes, context, batch_rows):
+def execute(
+    inputs,
+    reference,
+    trainers,
+    mode,
+    bundle_bytes,
+    first_bundle_bytes,
+    context,
+    batch_rows,
+):
     initial = ray.get([worker.reset.remote(context) for worker in trainers], timeout=90)
     if len(set(initial)) != 1:
         raise ValueError("initial rank weights differ")
     started = perf_counter()
     splits = build_splits(
-        inputs, equal=True, mode=mode, ranks=len(trainers), bundle_bytes=bundle_bytes
+        inputs,
+        equal=True,
+        mode=mode,
+        ranks=len(trainers),
+        bundle_bytes=bundle_bytes,
+        first_bundle_bytes=first_bundle_bytes,
     )
     coordinator = splits[0]._coord_actor
     try:
@@ -206,6 +220,7 @@ def execute(inputs, reference, trainers, mode, bundle_bytes, context, batch_rows
     ]
     return {
         "target_bundle_bytes": bundle_bytes if mode != "review" else None,
+        "first_bundle_bytes": first_bundle_bytes,
         "context": context,
         "seconds": seconds,
         "targets_per_second": sum(rank["targets"] for rank in ranks) / seconds,
@@ -307,16 +322,37 @@ def main():
         metavar="KIB",
         help="compare the staged policy with these block-preserving bundle targets",
     )
+    parser.add_argument(
+        "--first-bundle-kib",
+        type=int,
+        help="also test a smaller first block-preserving bundle",
+    )
     args = parser.parse_args()
     target_kib = args.preserve_bundle_kib
     if target_kib is None:
-        policy_settings = {mode: (mode, 512 << 10) for mode in MODES}
+        policy_settings = {mode: (mode, 512 << 10, None) for mode in MODES}
     else:
         if min(target_kib) <= 0 or len(set(target_kib)) != len(target_kib):
             parser.error("bundle targets must be positive and distinct")
-        policy_settings = {"review": ("review", 512 << 10)}
+        policy_settings = {"review": ("review", 512 << 10, None)}
         policy_settings.update(
-            {f"preserve-{kib}kib": ("preserve", kib << 10) for kib in target_kib}
+            {f"preserve-{kib}kib": ("preserve", kib << 10, None) for kib in target_kib}
+        )
+    first_kib = args.first_bundle_kib
+    if first_kib is not None:
+        if target_kib is None or not 0 < first_kib < min(target_kib):
+            parser.error(
+                "the first bundle must be positive and smaller than each steady target"
+            )
+        policy_settings.update(
+            {
+                f"preserve-{kib}kib-first-{first_kib}kib": (
+                    "preserve",
+                    kib << 10,
+                    first_kib << 10,
+                )
+                for kib in target_kib
+            }
         )
     policies = tuple(policy_settings)
     if ray.__commit__ != args.ray_commit or not dist.is_gloo_available():
@@ -388,7 +424,7 @@ def main():
                     args.contexts if round_no % 2 == 0 else reversed(args.contexts)
                 ):
                     for policy in order:
-                        mode, bundle_bytes = policy_settings[policy]
+                        mode, bundle_bytes, first_bundle_bytes = policy_settings[policy]
                         trial = {
                             "round": round_no,
                             "mode": policy,
@@ -398,6 +434,7 @@ def main():
                                 trainers,
                                 mode,
                                 bundle_bytes,
+                                first_bundle_bytes,
                                 context,
                                 args.batch_rows,
                             ),
