@@ -561,3 +561,82 @@ python compare_prefix_platforms.py path/to/ray-contract-linux ccnews-immediate-f
 ~~~
 
 [Measured times, queue counters, and input and output digests](ccnews-prefix-ubuntu-results.json)
+
+## Keep training split boundaries while reducing expression tasks
+
+Ray's [streaming split](https://docs.ray.io/en/latest/data/api/doc/ray.data.Dataset.streaming_split.html)
+can give two training consumers exactly equal row counts by dropping a
+remainder. Under the staged #59711 candidate, the split is a boundary that
+prevents bundling. Extending the rule to combine both inputs and outputs
+reduced task count, but changed the records delivered to each consumer and
+which remainder was dropped. The block-preserving probe schedules several
+Arrow inputs per task and runs the original output shaping separately for
+each input block.
+
+```mermaid
+flowchart LR
+    A[Actor map batches] --> B[Bundle Arrow inputs for one task]
+    B --> C[Filter and project each original block]
+    C --> D[OutputSplitter]
+    D --> E[Rank 0]
+    D --> F[Rank 1]
+```
+
+The replay uses the first 4,096 ordered CC-News texts from the previous
+experiment and an independent Arrow reference. A 1,000-byte filter leaves
+2,515 rows. The ordered split sends 1,257 rows to each consumer. The cluster
+runs locally on Windows with four CPU slots, a 128 MiB object store, two
+upstream actors with a one-task in-flight cap and a 32-row Arrow consumer
+batch. One condition puts an 80 ms delay after each rank-1 batch. The two
+consumers run concurrently in driver threads and retrieve data from a Ray
+split coordinator. The timer starts before building the dataset and ends
+after both consumers close. It includes coordinator startup and consumption.
+Three separate clusters rotate the three policies through all trial positions.
+
+| Rank-1 delay | Policy | Median epoch, s | Output rows/s | Rank-1 batch wait p95, s | Expression tasks / output blocks |
+| ---: | --- | ---: | ---: | ---: | ---: |
+| 0 ms | Staged candidate | 9.511 | 264.33 | 0.508 | 256 / 256 |
+| 0 ms | Coalesce outputs | 7.140 | 352.08 | 0.360 | 19 / 19 |
+| 0 ms | Preserve output blocks | 8.391 | 299.60 | 0.147 | 19 / 256 |
+| 80 ms | Staged candidate | 9.677 | 259.78 | 0.198 | 256 / 256 |
+| 80 ms | Coalesce outputs | 9.462 | 265.71 | 0.186 | 19 / 19 |
+| 80 ms | Preserve output blocks | 7.996 | 314.41 | 0.067 | 19 / 256 |
+
+The block-preserving probe completed faster in five of six paired runs.
+Median throughput rose 13.3% without delay and 21.0% with the 80 ms delay.
+The no-delay round with the probe in the first slot took 11.630 s, compared
+with 9.092 s for the staged candidate in that round. No dataset spill was
+recorded in these replays.
+
+Both the staged candidate and the block-preserving probe omitted row 4095
+in the equal split. Each rank's full ordered digest matched across all six
+paired comparisons. The coalescing probe omitted row 4015 and changed both
+rank digests. The same expressions still passed through Arrow and the row
+count stayed equal. The lossless control covers every expected row for all
+three policies. This comparison gives a concrete compatibility reason to
+keep output block boundaries when considering a future extension.
+
+Five existing expression and fan-out regression cases passed with the probe
+unset in the same isolated runtime. Measurements cover one local
+Ray runtime with preserve-order enabled. Multi-node placement, task failure
+and training step timings require separate measurements.
+
+Use the same review checkout and Windows wheel from the candidate verification.
+The preparation command copies the installed runtime into a new directory.
+Point Python's import path at that copy and retain the wheel's Python
+dependencies.
+
+~~~bash
+python prepare_split_probe.py /path/to/installed-ray /path/to/review-checkout /tmp/split-runtime
+export PYTHONPATH="/tmp/split-runtime${PYTHONPATH:+:$PYTHONPATH}"
+for round in 0 1 2; do
+  python check_streaming_split.py cc-news.parquet "split-$round" --round "$round" \
+    --ray-commit 8a4e3f26144001559cbfa19f1b570c026a0d0f6d
+done
+python check_streaming_split.py cc-news.parquet split-lossless --round 0 \
+  --ray-commit 8a4e3f26144001559cbfa19f1b570c026a0d0f6d --slow-ms 80 --lossless
+python summarize_streaming_split.py split-0/results.json split-1/results.json split-2/results.json \
+  --lossless split-lossless/results.json --output streaming-split-results.json
+~~~
+
+[Per-rank digests, task and output block counts, and trial timings](streaming-split-results.json)

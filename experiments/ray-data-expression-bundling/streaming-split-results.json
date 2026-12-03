@@ -1,0 +1,1432 @@
+{
+  "equal_split_summary": {
+    "0": {
+      "order": [
+        [
+          "review",
+          "coalesce",
+          "preserve"
+        ],
+        [
+          "coalesce",
+          "preserve",
+          "review"
+        ],
+        [
+          "preserve",
+          "review",
+          "coalesce"
+        ]
+      ],
+      "mode_metrics": {
+        "review": {
+          "median_epoch_seconds": 9.510786800005008,
+          "median_output_rows_per_second": 264.3314431145356,
+          "median_first_batch_last_rank_seconds": 5.240433299994038,
+          "median_slower_rank_batch_wait_p95_seconds": 0.5076208000027691,
+          "median_speedup_vs_review": 1.0,
+          "expression_task_counts": [
+            256
+          ],
+          "expression_block_counts": [
+            256
+          ],
+          "omitted_ids": [
+            4095
+          ],
+          "matching_review_rank_layouts": 3,
+          "wins_vs_review": 0
+        },
+        "coalesce": {
+          "median_epoch_seconds": 7.1404382000037,
+          "median_output_rows_per_second": 352.07923233600667,
+          "median_first_batch_last_rank_seconds": 5.0866924000001745,
+          "median_slower_rank_batch_wait_p95_seconds": 0.3603577000030782,
+          "median_speedup_vs_review": 1.477244220907373,
+          "expression_task_counts": [
+            19
+          ],
+          "expression_block_counts": [
+            19
+          ],
+          "omitted_ids": [
+            4015
+          ],
+          "matching_review_rank_layouts": 0,
+          "wins_vs_review": 3
+        },
+        "preserve": {
+          "median_epoch_seconds": 8.391318699999829,
+          "median_output_rows_per_second": 299.5953425055887,
+          "median_first_batch_last_rank_seconds": 4.8481911000053515,
+          "median_slower_rank_batch_wait_p95_seconds": 0.14659979999851203,
+          "median_speedup_vs_review": 1.4641788338952826,
+          "expression_task_counts": [
+            19
+          ],
+          "expression_block_counts": [
+            256
+          ],
+          "omitted_ids": [
+            4095
+          ],
+          "matching_review_rank_layouts": 3,
+          "wins_vs_review": 2
+        }
+      }
+    },
+    "80": {
+      "order": [
+        [
+          "review",
+          "coalesce",
+          "preserve"
+        ],
+        [
+          "coalesce",
+          "preserve",
+          "review"
+        ],
+        [
+          "preserve",
+          "review",
+          "coalesce"
+        ]
+      ],
+      "mode_metrics": {
+        "review": {
+          "median_epoch_seconds": 9.677255099995818,
+          "median_output_rows_per_second": 259.78440932089165,
+          "median_first_batch_last_rank_seconds": 4.512981200001377,
+          "median_slower_rank_batch_wait_p95_seconds": 0.19816740000533173,
+          "median_speedup_vs_review": 1.0,
+          "expression_task_counts": [
+            256
+          ],
+          "expression_block_counts": [
+            256
+          ],
+          "omitted_ids": [
+            4095
+          ],
+          "matching_review_rank_layouts": 3,
+          "wins_vs_review": 0
+        },
+        "coalesce": {
+          "median_epoch_seconds": 9.461528500003624,
+          "median_output_rows_per_second": 265.7075968221242,
+          "median_first_batch_last_rank_seconds": 5.5670037000018056,
+          "median_slower_rank_batch_wait_p95_seconds": 0.18567719999555266,
+          "median_speedup_vs_review": 1.0946963484803054,
+          "expression_task_counts": [
+            19
+          ],
+          "expression_block_counts": [
+            19
+          ],
+          "omitted_ids": [
+            4015
+          ],
+          "matching_review_rank_layouts": 0,
+          "wins_vs_review": 2
+        },
+        "preserve": {
+          "median_epoch_seconds": 7.99601149999944,
+          "median_output_rows_per_second": 314.40675141602486,
+          "median_first_batch_last_rank_seconds": 4.347103400003107,
+          "median_slower_rank_batch_wait_p95_seconds": 0.06739749999542255,
+          "median_speedup_vs_review": 1.2102602778893572,
+          "expression_task_counts": [
+            19
+          ],
+          "expression_block_counts": [
+            256
+          ],
+          "omitted_ids": [
+            4095
+          ],
+          "matching_review_rank_layouts": 3,
+          "wins_vs_review": 3
+        }
+      }
+    }
+  },
+  "equal_split_rounds": [
+    {
+      "system": "Windows-11-10.0.26300-SP0",
+      "ray_commit": "8a4e3f26144001559cbfa19f1b570c026a0d0f6d",
+      "candidate_rule": {
+        "base_rule_sha256": "8a6a5428fbd53609bd888d43cbeed843f8c410c16190d25c9e0759fcb07989a3",
+        "probe_rule_sha256": "4c6ab80287a907bf9e62336fae83b1559a4ff03216a8ea1c23524a3ae6ec011f"
+      },
+      "input_rows": 4096,
+      "reference_rows": 2515,
+      "reference_sha256": "0c7ab3c33c9d88b196632577ecc461df92c3682e052265a92fe9e1299f56e1d8",
+      "round": 0,
+      "batch_rows": 32,
+      "runs": [
+        {
+          "mode": "review",
+          "equal": true,
+          "slow_rank_delay_ms": 0,
+          "seconds": 15.039859199998318,
+          "rows_per_second": 167.1558201821651,
+          "retained_rows_sha256": "56ff53da0dda1906a0e3211f9f84d7a7124ab1c6bb2ec9a286922a53695e3bc9",
+          "omitted_row_ids": [
+            4095
+          ],
+          "ranks": [
+            {
+              "first_seconds": 9.773020200002065,
+              "finish_seconds": 15.039859199998318,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.39293199999519857,
+              "row_order_sha256": "c85cbcc612bc9c47adab3b7c9cc5d99f39cac6543d42981029c5e478aa05188e"
+            },
+            {
+              "first_seconds": 9.771700799996324,
+              "finish_seconds": 15.03819569999905,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.5076208000027691,
+              "row_order_sha256": "cdbacfcd107564f6fd44582a376b95b515433ec7bf04f1050e365a4efa4e5c31"
+            }
+          ],
+          "expression_tasks_with_outputs": 256,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "coalesce",
+          "equal": true,
+          "slow_rank_delay_ms": 0,
+          "seconds": 8.420534999997471,
+          "rows_per_second": 298.55585185510836,
+          "retained_rows_sha256": "068a4b7a4095f03e4b90b87654fffc1e798a71bea9affa7363471c482425f862",
+          "omitted_row_ids": [
+            4015
+          ],
+          "ranks": [
+            {
+              "first_seconds": 5.909193899999082,
+              "finish_seconds": 8.420534999997471,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.3996283000014955,
+              "row_order_sha256": "c1127d8d46b9b291b81d554885c2ba910ecfe2b75703a7c2a12b17667da465f3"
+            },
+            {
+              "first_seconds": 5.677457600002526,
+              "finish_seconds": 8.415853600003175,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.4278462000002037,
+              "row_order_sha256": "ad8dd5eddef6458d1a28ad825e7f69d769d4ed3ac72d03690cee3514bff521ce"
+            }
+          ],
+          "expression_tasks_with_outputs": 19,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 19,
+              "output_blocks": 19
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "preserve",
+          "equal": true,
+          "slow_rank_delay_ms": 0,
+          "seconds": 8.391318699999829,
+          "rows_per_second": 299.5953425055887,
+          "retained_rows_sha256": "56ff53da0dda1906a0e3211f9f84d7a7124ab1c6bb2ec9a286922a53695e3bc9",
+          "omitted_row_ids": [
+            4095
+          ],
+          "ranks": [
+            {
+              "first_seconds": 4.8481911000053515,
+              "finish_seconds": 8.391120200001751,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.2164891000065836,
+              "row_order_sha256": "c85cbcc612bc9c47adab3b7c9cc5d99f39cac6543d42981029c5e478aa05188e"
+            },
+            {
+              "first_seconds": 4.847934299999906,
+              "finish_seconds": 8.391318699999829,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.22432449999905657,
+              "row_order_sha256": "cdbacfcd107564f6fd44582a376b95b515433ec7bf04f1050e365a4efa4e5c31"
+            }
+          ],
+          "expression_tasks_with_outputs": 19,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 19,
+              "output_blocks": 256
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "review",
+          "equal": true,
+          "slow_rank_delay_ms": 80,
+          "seconds": 10.357500699996308,
+          "rows_per_second": 242.72264833164783,
+          "retained_rows_sha256": "56ff53da0dda1906a0e3211f9f84d7a7124ab1c6bb2ec9a286922a53695e3bc9",
+          "omitted_row_ids": [
+            4095
+          ],
+          "ranks": [
+            {
+              "first_seconds": 5.634105500001169,
+              "finish_seconds": 9.813903299997037,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.2804840000026161,
+              "row_order_sha256": "c85cbcc612bc9c47adab3b7c9cc5d99f39cac6543d42981029c5e478aa05188e"
+            },
+            {
+              "first_seconds": 5.63579149999714,
+              "finish_seconds": 10.357500699996308,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.19816740000533173,
+              "row_order_sha256": "cdbacfcd107564f6fd44582a376b95b515433ec7bf04f1050e365a4efa4e5c31"
+            }
+          ],
+          "expression_tasks_with_outputs": 256,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "coalesce",
+          "equal": true,
+          "slow_rank_delay_ms": 80,
+          "seconds": 9.461528500003624,
+          "rows_per_second": 265.7075968221242,
+          "retained_rows_sha256": "068a4b7a4095f03e4b90b87654fffc1e798a71bea9affa7363471c482425f862",
+          "omitted_row_ids": [
+            4015
+          ],
+          "ranks": [
+            {
+              "first_seconds": 5.5670037000018056,
+              "finish_seconds": 8.336361200003012,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.5885962999964249,
+              "row_order_sha256": "c1127d8d46b9b291b81d554885c2ba910ecfe2b75703a7c2a12b17667da465f3"
+            },
+            {
+              "first_seconds": 5.115137300002971,
+              "finish_seconds": 9.461528500003624,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.3572171999985585,
+              "row_order_sha256": "ad8dd5eddef6458d1a28ad825e7f69d769d4ed3ac72d03690cee3514bff521ce"
+            }
+          ],
+          "expression_tasks_with_outputs": 19,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 19,
+              "output_blocks": 19
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "preserve",
+          "equal": true,
+          "slow_rank_delay_ms": 80,
+          "seconds": 8.339857899998606,
+          "rows_per_second": 301.44398503485536,
+          "retained_rows_sha256": "56ff53da0dda1906a0e3211f9f84d7a7124ab1c6bb2ec9a286922a53695e3bc9",
+          "omitted_row_ids": [
+            4095
+          ],
+          "ranks": [
+            {
+              "first_seconds": 4.34690760000376,
+              "finish_seconds": 7.669322699999611,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.211855800000194,
+              "row_order_sha256": "c85cbcc612bc9c47adab3b7c9cc5d99f39cac6543d42981029c5e478aa05188e"
+            },
+            {
+              "first_seconds": 4.347103400003107,
+              "finish_seconds": 8.339857899998606,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.13192390000040177,
+              "row_order_sha256": "cdbacfcd107564f6fd44582a376b95b515433ec7bf04f1050e365a4efa4e5c31"
+            }
+          ],
+          "expression_tasks_with_outputs": 19,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 19,
+              "output_blocks": 256
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        }
+      ],
+      "input_order_sha256": "74623b2a3ddb7fff10b570184ba0371b03a9d2c2d250a3971f3cccd0fe9055b6"
+    },
+    {
+      "system": "Windows-11-10.0.26300-SP0",
+      "ray_commit": "8a4e3f26144001559cbfa19f1b570c026a0d0f6d",
+      "candidate_rule": {
+        "base_rule_sha256": "8a6a5428fbd53609bd888d43cbeed843f8c410c16190d25c9e0759fcb07989a3",
+        "probe_rule_sha256": "4c6ab80287a907bf9e62336fae83b1559a4ff03216a8ea1c23524a3ae6ec011f"
+      },
+      "input_rows": 4096,
+      "reference_rows": 2515,
+      "reference_sha256": "0c7ab3c33c9d88b196632577ecc461df92c3682e052265a92fe9e1299f56e1d8",
+      "round": 1,
+      "batch_rows": 32,
+      "runs": [
+        {
+          "mode": "coalesce",
+          "equal": true,
+          "slow_rank_delay_ms": 80,
+          "seconds": 12.489927200003876,
+          "rows_per_second": 201.28219802587958,
+          "retained_rows_sha256": "068a4b7a4095f03e4b90b87654fffc1e798a71bea9affa7363471c482425f862",
+          "omitted_row_ids": [
+            4015
+          ],
+          "ranks": [
+            {
+              "first_seconds": 9.203631399999722,
+              "finish_seconds": 11.514478400000371,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.3891695000056643,
+              "row_order_sha256": "c1127d8d46b9b291b81d554885c2ba910ecfe2b75703a7c2a12b17667da465f3"
+            },
+            {
+              "first_seconds": 9.018910700004199,
+              "finish_seconds": 12.489927200003876,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.08417310000368161,
+              "row_order_sha256": "ad8dd5eddef6458d1a28ad825e7f69d769d4ed3ac72d03690cee3514bff521ce"
+            }
+          ],
+          "expression_tasks_with_outputs": 19,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 19,
+              "output_blocks": 19
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "preserve",
+          "equal": true,
+          "slow_rank_delay_ms": 80,
+          "seconds": 7.901574999996228,
+          "rows_per_second": 318.1644165879841,
+          "retained_rows_sha256": "56ff53da0dda1906a0e3211f9f84d7a7124ab1c6bb2ec9a286922a53695e3bc9",
+          "omitted_row_ids": [
+            4095
+          ],
+          "ranks": [
+            {
+              "first_seconds": 4.6264309999969555,
+              "finish_seconds": 7.070145500001672,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.12017679999553366,
+              "row_order_sha256": "c85cbcc612bc9c47adab3b7c9cc5d99f39cac6543d42981029c5e478aa05188e"
+            },
+            {
+              "first_seconds": 4.621972699998878,
+              "finish_seconds": 7.901574999996228,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.02376840000215452,
+              "row_order_sha256": "cdbacfcd107564f6fd44582a376b95b515433ec7bf04f1050e365a4efa4e5c31"
+            }
+          ],
+          "expression_tasks_with_outputs": 19,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 19,
+              "output_blocks": 256
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "review",
+          "equal": true,
+          "slow_rank_delay_ms": 80,
+          "seconds": 8.547599099998479,
+          "rows_per_second": 294.11767802732436,
+          "retained_rows_sha256": "56ff53da0dda1906a0e3211f9f84d7a7124ab1c6bb2ec9a286922a53695e3bc9",
+          "omitted_row_ids": [
+            4095
+          ],
+          "ranks": [
+            {
+              "first_seconds": 4.039309499996307,
+              "finish_seconds": 7.862889999996696,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.3751345999990008,
+              "row_order_sha256": "c85cbcc612bc9c47adab3b7c9cc5d99f39cac6543d42981029c5e478aa05188e"
+            },
+            {
+              "first_seconds": 4.0401235000026645,
+              "finish_seconds": 8.547599099998479,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.19770489999791607,
+              "row_order_sha256": "cdbacfcd107564f6fd44582a376b95b515433ec7bf04f1050e365a4efa4e5c31"
+            }
+          ],
+          "expression_tasks_with_outputs": 256,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "coalesce",
+          "equal": true,
+          "slow_rank_delay_ms": 0,
+          "seconds": 6.438195300004736,
+          "rows_per_second": 390.4820967450538,
+          "retained_rows_sha256": "068a4b7a4095f03e4b90b87654fffc1e798a71bea9affa7363471c482425f862",
+          "omitted_row_ids": [
+            4015
+          ],
+          "ranks": [
+            {
+              "first_seconds": 4.416180600004736,
+              "finish_seconds": 6.4368390000017826,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.30783810000139056,
+              "row_order_sha256": "c1127d8d46b9b291b81d554885c2ba910ecfe2b75703a7c2a12b17667da465f3"
+            },
+            {
+              "first_seconds": 4.254705500003183,
+              "finish_seconds": 6.438195300004736,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.34852829999726964,
+              "row_order_sha256": "ad8dd5eddef6458d1a28ad825e7f69d769d4ed3ac72d03690cee3514bff521ce"
+            }
+          ],
+          "expression_tasks_with_outputs": 19,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 19,
+              "output_blocks": 19
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "preserve",
+          "equal": true,
+          "slow_rank_delay_ms": 0,
+          "seconds": 6.495645599999989,
+          "rows_per_second": 387.028504141298,
+          "retained_rows_sha256": "56ff53da0dda1906a0e3211f9f84d7a7124ab1c6bb2ec9a286922a53695e3bc9",
+          "omitted_row_ids": [
+            4095
+          ],
+          "ranks": [
+            {
+              "first_seconds": 4.020223999999871,
+              "finish_seconds": 6.4954431999940425,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.14386499999818625,
+              "row_order_sha256": "c85cbcc612bc9c47adab3b7c9cc5d99f39cac6543d42981029c5e478aa05188e"
+            },
+            {
+              "first_seconds": 4.011960899995756,
+              "finish_seconds": 6.495645599999989,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.14659979999851203,
+              "row_order_sha256": "cdbacfcd107564f6fd44582a376b95b515433ec7bf04f1050e365a4efa4e5c31"
+            }
+          ],
+          "expression_tasks_with_outputs": 19,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 19,
+              "output_blocks": 256
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "review",
+          "equal": true,
+          "slow_rank_delay_ms": 0,
+          "seconds": 9.510786800005008,
+          "rows_per_second": 264.3314431145356,
+          "retained_rows_sha256": "56ff53da0dda1906a0e3211f9f84d7a7124ab1c6bb2ec9a286922a53695e3bc9",
+          "omitted_row_ids": [
+            4095
+          ],
+          "ranks": [
+            {
+              "first_seconds": 3.9521927000023425,
+              "finish_seconds": 9.510116700002982,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.7969416999985697,
+              "row_order_sha256": "c85cbcc612bc9c47adab3b7c9cc5d99f39cac6543d42981029c5e478aa05188e"
+            },
+            {
+              "first_seconds": 3.951000200002454,
+              "finish_seconds": 9.510786800005008,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.79988950000552,
+              "row_order_sha256": "cdbacfcd107564f6fd44582a376b95b515433ec7bf04f1050e365a4efa4e5c31"
+            }
+          ],
+          "expression_tasks_with_outputs": 256,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        }
+      ],
+      "input_order_sha256": "74623b2a3ddb7fff10b570184ba0371b03a9d2c2d250a3971f3cccd0fe9055b6"
+    },
+    {
+      "system": "Windows-11-10.0.26300-SP0",
+      "ray_commit": "8a4e3f26144001559cbfa19f1b570c026a0d0f6d",
+      "candidate_rule": {
+        "base_rule_sha256": "8a6a5428fbd53609bd888d43cbeed843f8c410c16190d25c9e0759fcb07989a3",
+        "probe_rule_sha256": "4c6ab80287a907bf9e62336fae83b1559a4ff03216a8ea1c23524a3ae6ec011f"
+      },
+      "input_rows": 4096,
+      "reference_rows": 2515,
+      "reference_sha256": "0c7ab3c33c9d88b196632577ecc461df92c3682e052265a92fe9e1299f56e1d8",
+      "round": 2,
+      "batch_rows": 32,
+      "runs": [
+        {
+          "mode": "preserve",
+          "equal": true,
+          "slow_rank_delay_ms": 0,
+          "seconds": 11.630205800000113,
+          "rows_per_second": 216.16126517726588,
+          "retained_rows_sha256": "56ff53da0dda1906a0e3211f9f84d7a7124ab1c6bb2ec9a286922a53695e3bc9",
+          "omitted_row_ids": [
+            4095
+          ],
+          "ranks": [
+            {
+              "first_seconds": 8.930942699997104,
+              "finish_seconds": 11.630205800000113,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.13887699999759207,
+              "row_order_sha256": "c85cbcc612bc9c47adab3b7c9cc5d99f39cac6543d42981029c5e478aa05188e"
+            },
+            {
+              "first_seconds": 8.929932599996391,
+              "finish_seconds": 11.629977799995686,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.1462928999972064,
+              "row_order_sha256": "cdbacfcd107564f6fd44582a376b95b515433ec7bf04f1050e365a4efa4e5c31"
+            }
+          ],
+          "expression_tasks_with_outputs": 19,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 19,
+              "output_blocks": 256
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "review",
+          "equal": true,
+          "slow_rank_delay_ms": 0,
+          "seconds": 9.0923901999995,
+          "rows_per_second": 276.4949528893006,
+          "retained_rows_sha256": "56ff53da0dda1906a0e3211f9f84d7a7124ab1c6bb2ec9a286922a53695e3bc9",
+          "omitted_row_ids": [
+            4095
+          ],
+          "ranks": [
+            {
+              "first_seconds": 5.238146399999096,
+              "finish_seconds": 9.091521899994405,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.2448770000046352,
+              "row_order_sha256": "c85cbcc612bc9c47adab3b7c9cc5d99f39cac6543d42981029c5e478aa05188e"
+            },
+            {
+              "first_seconds": 5.240433299994038,
+              "finish_seconds": 9.0923901999995,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.2544679999991786,
+              "row_order_sha256": "cdbacfcd107564f6fd44582a376b95b515433ec7bf04f1050e365a4efa4e5c31"
+            }
+          ],
+          "expression_tasks_with_outputs": 256,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "coalesce",
+          "equal": true,
+          "slow_rank_delay_ms": 0,
+          "seconds": 7.1404382000037,
+          "rows_per_second": 352.07923233600667,
+          "retained_rows_sha256": "068a4b7a4095f03e4b90b87654fffc1e798a71bea9affa7363471c482425f862",
+          "omitted_row_ids": [
+            4015
+          ],
+          "ranks": [
+            {
+              "first_seconds": 5.0866924000001745,
+              "finish_seconds": 7.1404382000037,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.3405352999980096,
+              "row_order_sha256": "c1127d8d46b9b291b81d554885c2ba910ecfe2b75703a7c2a12b17667da465f3"
+            },
+            {
+              "first_seconds": 4.920090200001141,
+              "finish_seconds": 7.139020100003108,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.3603577000030782,
+              "row_order_sha256": "ad8dd5eddef6458d1a28ad825e7f69d769d4ed3ac72d03690cee3514bff521ce"
+            }
+          ],
+          "expression_tasks_with_outputs": 19,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 19,
+              "output_blocks": 19
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "preserve",
+          "equal": true,
+          "slow_rank_delay_ms": 80,
+          "seconds": 7.99601149999944,
+          "rows_per_second": 314.40675141602486,
+          "retained_rows_sha256": "56ff53da0dda1906a0e3211f9f84d7a7124ab1c6bb2ec9a286922a53695e3bc9",
+          "omitted_row_ids": [
+            4095
+          ],
+          "ranks": [
+            {
+              "first_seconds": 4.233196499997575,
+              "finish_seconds": 7.370572599997104,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.2115884000013466,
+              "row_order_sha256": "c85cbcc612bc9c47adab3b7c9cc5d99f39cac6543d42981029c5e478aa05188e"
+            },
+            {
+              "first_seconds": 4.234846799998195,
+              "finish_seconds": 7.99601149999944,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.06739749999542255,
+              "row_order_sha256": "cdbacfcd107564f6fd44582a376b95b515433ec7bf04f1050e365a4efa4e5c31"
+            }
+          ],
+          "expression_tasks_with_outputs": 19,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 19,
+              "output_blocks": 256
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "review",
+          "equal": true,
+          "slow_rank_delay_ms": 80,
+          "seconds": 9.677255099995818,
+          "rows_per_second": 259.78440932089165,
+          "retained_rows_sha256": "56ff53da0dda1906a0e3211f9f84d7a7124ab1c6bb2ec9a286922a53695e3bc9",
+          "omitted_row_ids": [
+            4095
+          ],
+          "ranks": [
+            {
+              "first_seconds": 4.5101368999967235,
+              "finish_seconds": 9.083274199998414,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.44193210000230465,
+              "row_order_sha256": "c85cbcc612bc9c47adab3b7c9cc5d99f39cac6543d42981029c5e478aa05188e"
+            },
+            {
+              "first_seconds": 4.512981200001377,
+              "finish_seconds": 9.677255099995818,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.3966065999993589,
+              "row_order_sha256": "cdbacfcd107564f6fd44582a376b95b515433ec7bf04f1050e365a4efa4e5c31"
+            }
+          ],
+          "expression_tasks_with_outputs": 256,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        },
+        {
+          "mode": "coalesce",
+          "equal": true,
+          "slow_rank_delay_ms": 80,
+          "seconds": 8.76508240000112,
+          "rows_per_second": 286.81989344443343,
+          "retained_rows_sha256": "068a4b7a4095f03e4b90b87654fffc1e798a71bea9affa7363471c482425f862",
+          "omitted_row_ids": [
+            4015
+          ],
+          "ranks": [
+            {
+              "first_seconds": 5.281071500001417,
+              "finish_seconds": 7.811995200005185,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.49626180000632303,
+              "row_order_sha256": "c1127d8d46b9b291b81d554885c2ba910ecfe2b75703a7c2a12b17667da465f3"
+            },
+            {
+              "first_seconds": 4.7559758000061265,
+              "finish_seconds": 8.76508240000112,
+              "batches": 40,
+              "rows": 1257,
+              "next_p95_seconds": 0.18567719999555266,
+              "row_order_sha256": "ad8dd5eddef6458d1a28ad825e7f69d769d4ed3ac72d03690cee3514bff521ce"
+            }
+          ],
+          "expression_tasks_with_outputs": 19,
+          "stages": [
+            {
+              "operator": "Filter(col('text_bytes') >= 1000)->Project",
+              "tasks": 19,
+              "output_blocks": 19
+            },
+            {
+              "operator": "MapBatches(AddTextLength)",
+              "tasks": 256,
+              "output_blocks": 256
+            },
+            {
+              "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+              "tasks": 1,
+              "output_blocks": 256
+            },
+            {
+              "operator": "ReadFilesParquetV2",
+              "tasks": 1,
+              "output_blocks": 1
+            },
+            {
+              "operator": "ListFiles",
+              "tasks": 1,
+              "output_blocks": 1
+            }
+          ],
+          "dataset_bytes_spilled": 0
+        }
+      ],
+      "input_order_sha256": "74623b2a3ddb7fff10b570184ba0371b03a9d2c2d250a3971f3cccd0fe9055b6"
+    }
+  ],
+  "lossless_control": {
+    "system": "Windows-11-10.0.26300-SP0",
+    "ray_commit": "8a4e3f26144001559cbfa19f1b570c026a0d0f6d",
+    "candidate_rule": {
+      "base_rule_sha256": "8a6a5428fbd53609bd888d43cbeed843f8c410c16190d25c9e0759fcb07989a3",
+      "probe_rule_sha256": "4c6ab80287a907bf9e62336fae83b1559a4ff03216a8ea1c23524a3ae6ec011f"
+    },
+    "input_rows": 4096,
+    "reference_rows": 2515,
+    "reference_sha256": "0c7ab3c33c9d88b196632577ecc461df92c3682e052265a92fe9e1299f56e1d8",
+    "round": 0,
+    "batch_rows": 32,
+    "runs": [
+      {
+        "mode": "review",
+        "equal": false,
+        "slow_rank_delay_ms": 80,
+        "seconds": 16.825313299996196,
+        "rows_per_second": 149.47715713564565,
+        "retained_rows_sha256": "0c7ab3c33c9d88b196632577ecc461df92c3682e052265a92fe9e1299f56e1d8",
+        "omitted_row_ids": [],
+        "ranks": [
+          {
+            "first_seconds": 11.704917700000806,
+            "finish_seconds": 16.26501969999663,
+            "batches": 40,
+            "rows": 1263,
+            "next_p95_seconds": 0.3934363000007579,
+            "row_order_sha256": "22cfe2e445baf7a0ef8d9795e596deb0b8c2d223bd6eec254b3a27649b7674ed"
+          },
+          {
+            "first_seconds": 11.73971889999666,
+            "finish_seconds": 16.825313299996196,
+            "batches": 40,
+            "rows": 1252,
+            "next_p95_seconds": 0.3888234000041848,
+            "row_order_sha256": "6a9b3391aa0604b0c2c9f5e533846a8b79ca6db68a6a6eb2b99e34d8486c0627"
+          }
+        ],
+        "expression_tasks_with_outputs": 256,
+        "stages": [
+          {
+            "operator": "Filter(col('text_bytes') >= 1000)->Project",
+            "tasks": 256,
+            "output_blocks": 256
+          },
+          {
+            "operator": "MapBatches(AddTextLength)",
+            "tasks": 256,
+            "output_blocks": 256
+          },
+          {
+            "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+            "tasks": 1,
+            "output_blocks": 256
+          },
+          {
+            "operator": "ReadFilesParquetV2",
+            "tasks": 1,
+            "output_blocks": 1
+          },
+          {
+            "operator": "ListFiles",
+            "tasks": 1,
+            "output_blocks": 1
+          }
+        ],
+        "dataset_bytes_spilled": 0
+      },
+      {
+        "mode": "coalesce",
+        "equal": false,
+        "slow_rank_delay_ms": 80,
+        "seconds": 9.829433300001256,
+        "rows_per_second": 255.86419107189818,
+        "retained_rows_sha256": "0c7ab3c33c9d88b196632577ecc461df92c3682e052265a92fe9e1299f56e1d8",
+        "omitted_row_ids": [],
+        "ranks": [
+          {
+            "first_seconds": 5.707229100000404,
+            "finish_seconds": 8.973587899999984,
+            "batches": 40,
+            "rows": 1263,
+            "next_p95_seconds": 0.5873070000016014,
+            "row_order_sha256": "5dd855b5d7a139b870d6afd54c89c08aee1b843a9f251fe6c7c7147ed89e2405"
+          },
+          {
+            "first_seconds": 5.151120800001081,
+            "finish_seconds": 9.829433300001256,
+            "batches": 40,
+            "rows": 1252,
+            "next_p95_seconds": 0.38648729999840725,
+            "row_order_sha256": "e406f1659b4eb00bd71726f4ac6bead2dacabd4c3d03b12deeee13e0f34f9dfc"
+          }
+        ],
+        "expression_tasks_with_outputs": 19,
+        "stages": [
+          {
+            "operator": "Filter(col('text_bytes') >= 1000)->Project",
+            "tasks": 19,
+            "output_blocks": 19
+          },
+          {
+            "operator": "MapBatches(AddTextLength)",
+            "tasks": 256,
+            "output_blocks": 256
+          },
+          {
+            "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+            "tasks": 1,
+            "output_blocks": 256
+          },
+          {
+            "operator": "ReadFilesParquetV2",
+            "tasks": 1,
+            "output_blocks": 1
+          },
+          {
+            "operator": "ListFiles",
+            "tasks": 1,
+            "output_blocks": 1
+          }
+        ],
+        "dataset_bytes_spilled": 0
+      },
+      {
+        "mode": "preserve",
+        "equal": false,
+        "slow_rank_delay_ms": 80,
+        "seconds": 8.570270600001095,
+        "rows_per_second": 293.45631163614354,
+        "retained_rows_sha256": "0c7ab3c33c9d88b196632577ecc461df92c3682e052265a92fe9e1299f56e1d8",
+        "omitted_row_ids": [],
+        "ranks": [
+          {
+            "first_seconds": 4.7413741999989725,
+            "finish_seconds": 8.033471299997473,
+            "batches": 40,
+            "rows": 1263,
+            "next_p95_seconds": 0.19100739999703364,
+            "row_order_sha256": "22cfe2e445baf7a0ef8d9795e596deb0b8c2d223bd6eec254b3a27649b7674ed"
+          },
+          {
+            "first_seconds": 4.742260899998655,
+            "finish_seconds": 8.570270600001095,
+            "batches": 40,
+            "rows": 1252,
+            "next_p95_seconds": 0.10185890000138897,
+            "row_order_sha256": "6a9b3391aa0604b0c2c9f5e533846a8b79ca6db68a6a6eb2b99e34d8486c0627"
+          }
+        ],
+        "expression_tasks_with_outputs": 19,
+        "stages": [
+          {
+            "operator": "Filter(col('text_bytes') >= 1000)->Project",
+            "tasks": 19,
+            "output_blocks": 256
+          },
+          {
+            "operator": "MapBatches(AddTextLength)",
+            "tasks": 256,
+            "output_blocks": 256
+          },
+          {
+            "operator": "StreamingRepartition[num_rows_per_block=16,strict=True]",
+            "tasks": 1,
+            "output_blocks": 256
+          },
+          {
+            "operator": "ReadFilesParquetV2",
+            "tasks": 1,
+            "output_blocks": 1
+          },
+          {
+            "operator": "ListFiles",
+            "tasks": 1,
+            "output_blocks": 1
+          }
+        ],
+        "dataset_bytes_spilled": 0
+      }
+    ],
+    "input_order_sha256": "74623b2a3ddb7fff10b570184ba0371b03a9d2c2d250a3971f3cccd0fe9055b6"
+  }
+}
