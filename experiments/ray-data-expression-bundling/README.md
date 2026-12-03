@@ -245,3 +245,31 @@ python sweep_targets.py fineweb-builder-local.parquet sweep-384-0 --round 0 --ta
 ~~~
 
 [Raw results and allocator log counts](object-store-diagnostic.json)
+
+## Actor queue cap at 192 MiB
+
+Two fresh Windows clusters ran the same FineWeb fixture and targets in
+opposite order. Both used a 192 MiB object store, one outstanding task
+per actor, and a 35-second no-progress timeout. Wall time covers the
+Parquet read through the completed write.
+
+| Expression target | Median seconds | Median input rows/s | Filter/project tasks |
+| --- | ---: | ---: | ---: |
+| 512 KiB | 5.89 | 1,047 | 34 |
+| 2 MiB | 33.45 | 184 | 9 |
+
+All four writes matched the reference for 4,307 rows. Both raylets logged
+a SIGSEGV after the last write, during shutdown. These runs establish
+output parity and show the remaining throughput penalty at 2 MiB on this
+host. The changed actor cap and diagnostic timeout leave the cause of the
+earlier failures unresolved. The experiment supports keeping 512 KiB as
+the comparison point for this fixture at 192 MiB.
+
+Run each round in a new cluster as in the earlier sweep. Use round 0 and
+round 1 with different output directories.
+
+~~~bash
+python sweep_targets.py fineweb-builder-local.parquet sweep-cap-0 --round 0 --targets-kib 512 2048 --object-store-mib 192 --actor-in-flight 1 --progress-timeout 35 --checkout /path/to/patched/ray
+~~~
+
+[Raw timings and task counts](actor-in-flight-diagnostic.json)

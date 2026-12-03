@@ -26,7 +26,14 @@ def main():
     parser.add_argument("--round", type=int, required=True)
     parser.add_argument("--targets-kib", nargs="+", type=int, default=[0, 64, 512])
     parser.add_argument("--object-store-mib", type=int, default=192)
+    parser.add_argument("--actor-in-flight", type=int)
+    parser.add_argument("--progress-timeout", type=int)
     args = parser.parse_args()
+    if any(
+        value is not None and value < 1
+        for value in (args.actor_in_flight, args.progress_timeout)
+    ):
+        parser.error("actor in-flight cap and progress timeout must be positive")
     targets = args.targets_kib
     if (
         min(targets) < 0
@@ -67,6 +74,10 @@ def main():
         context.enable_progress_bars = False
         context.execution_options.preserve_order = True
         context.enable_tensor_extension_casting = False
+        if args.actor_in_flight is not None:
+            context.max_tasks_in_flight_per_actor = args.actor_in_flight
+        if args.progress_timeout is not None:
+            context.execution_no_progress_timeout_s = args.progress_timeout
         common = {"rows": 6144, "block_rows": 16, "writer_bytes": 128 << 10}
         run(inputs, reference, root / "warmup", target_bytes=0, **common)
         runs = []
@@ -88,6 +99,8 @@ def main():
             "writer_bytes": common["writer_bytes"],
             "block_rows": common["block_rows"],
             "object_store_bytes": args.object_store_mib << 20,
+            "actor_in_flight": args.actor_in_flight,
+            "progress_timeout": args.progress_timeout,
             "runs": runs,
         }
         (root / "results.json").write_text(
