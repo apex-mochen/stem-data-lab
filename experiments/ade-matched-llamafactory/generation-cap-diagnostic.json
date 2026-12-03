@@ -1,0 +1,1730 @@
+{
+  "base": {
+    "adapter_sha256": null,
+    "arm": "base",
+    "diagnostic_correct": 0,
+    "generation_rows": 32,
+    "holdout_sha256": "243b850b3c6349e2b847a7df941ecca00da1c8e1c1311d774901c196388ae98f",
+    "max_new_tokens": 256,
+    "nll_rows": 128,
+    "rows": [
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how much money Cameron would save, we need to calculate the total cost under both scenarios (with and without the 70 pesos per hour) and then find the difference.\n\n### Scenario 1: Without the 70 pesos per hour\n\n1. **Cost for 12 hours**: \n   - Base price for 12 hours = 1000 pesos.\n   \n2. **Additional cost for each hour after 12 hours**:\n   - For the first 12 hours, there is no additional charge.\n   - For each subsequent hour beyond 12 hours, there is an additional 70 pesos.\n   - Total additional cost for 12 hours = \\(12 \\times 70\\) pesos.\n\n3. **Total cost without 70 pesos per hour**:\n   - Cost for 12 hours = 1000 pesos.\n   - Additional cost for 12 hours = \\(12 \\times 70\\) pesos.\n   - Total cost without 70 pesos per hour = \\(1000 + 12 \\times 70\\) pesos.\n\n4. **Cost for 24 hours**:\n   - Base price for 24 hours = ",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "250",
+        "source_row": 936,
+        "summed_target_nll": 10.60007095336914,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Let's solve this step-by-step:\n\n1. **First Day:**\n   - Bandages used: 38\n   - Total bandages used: \\(38\\)\n   - Remaining bandages after the first day: \\(78 + 38 = 116\\)\n\n2. **Second Day:**\n   - Bandages used: Ten fewer than the previous day.\n   - Bandages used: \\(38 - 10 = 28\\)\n   - Total bandages used: \\(28\\)\n   - Remaining bandages after the second day: \\(116 - 28 = 88\\)\n\n3. **Third Day:**\n   - Bandages ordered: Two bulk packs.\n   - Bandages per bulk pack: 50\n   - Total bandages ordered: \\(2 \\times 50 = 100\\)\n   - Bandages used: Half a pack (which is 25).\n   - Total bandages used: \\(100 + 25 = 125\\)\n   - Remaining bandages after the third day: \\(88 - 125 = -37\\)\n\nSince we can't have negative bandages",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "19",
+        "source_row": 1190,
+        "summed_target_nll": 10.619695663452148,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To find out how many hours Sadie slept in total throughout the week, we need to calculate her sleep for each day and then sum them up.\n\n1. **Monday**: She slept 8 hours.\n2. **Tuesday**: She slept 2 hours less than Monday, so \\(8 - 2 = 6\\) hours.\n3. **Wednesday**: She slept 2 hours less than Tuesday, so \\(6 - 2 = 4\\) hours.\n4. **Thursday**: She slept 1 hour more than Wednesday, so \\(4 + 1 = 5\\) hours.\n5. **Friday**: She slept 1 hour more than Thursday, so \\(5 + 1 = 6\\) hours.\n\nNow, let's add up all these hours:\n\n\\[8 \\text{ (Monday)} + 6 \\text{ (Tuesday)} + 4 \\text{ (Wednesday)} + 5 \\text{ (Thursday)} + 6 \\text{ (Friday)}\\]\n\n\\[= 8 + 6 + 4 + 5 + 6\\]\n\n\\[= 29\\]\n\nSo, Sadie slept a total of 29 hours throughout the week.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 242
+        },
+        "gold": "48",
+        "source_row": 122,
+        "summed_target_nll": 9.524174690246582,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, let's break it down step by step:\n\n1. **Initial Count**: Katelyn initially sees 50 fairies.\n2. **Fairies Seen by Friend**: One of her friends sees half as many fairies as Katelyn did. So, she sees \\( \\frac{50}{2} = 25 \\) fairies.\n3. **Fairy Count After Friend's Visit**: The friend then adds these 25 fairies to the initial count, making it \\( 50 + 25 = 75 \\).\n4. **Fairies That Fly Away**: Ten minutes later, 30 fairies fly away.\n\nNow, we need to find out how many fairies remain:\n\\[ 75 - 30 = 45 \\]\n\nSo, the number of fairies remaining is 45.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 181
+        },
+        "gold": "45",
+        "source_row": 457,
+        "summed_target_nll": 7.002779006958008,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine the total number of sunflower seeds, we need to follow these steps:\n\n1. Calculate the number of seeds in the small sunflower.\n2. Determine how many times more seeds the large sunflower has compared to the small sunflower.\n3. Calculate the number of seeds in the large sunflower.\n4. Add the number of seeds from both sunflowers together.\n\nStep 1: Calculate the number of seeds in the small sunflower.\nThe small sunflower has 3 dozen seeds. Since one dozen equals 12 seeds, we have:\n\\[ 3 \\times 12 = 36 \\text{ seeds} \\]\n\nStep 2: Determine how many times more seeds the large sunflower has compared to the small sunflower.\nThe large sunflower has 50% more seeds than the small sunflower. This means it has \\( 36 + (0.5 \\times 36) = 36 + 18 = 54 \\) seeds.\n\nStep 3: Calculate the number of seeds in the large sunflower.\nSince the large sunflower has 54 seeds, which is 54 times the number of seeds in the small sunflower, we can find the number of seeds in",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "90",
+        "source_row": 1290,
+        "summed_target_nll": 8.234673500061035,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To find out how many points Jojo scored, we need to follow these steps:\n\n1. Calculate the points scored by Yuri.\n2. Calculate the points scored by Brianna.\n3. Add up all the scores.\n\nFirst, let's calculate the points scored by Yuri:\nYuri scored 10 more than half as many points as Naomi. Since Naomi scored 68 points, half of that is \\( \\frac{68}{2} = 34 \\). Adding 10 gives us \\( 34 + 10 = 44 \\) points for Yuri.\n\nNext, let's calculate the points scored by Brianna:\nBrianna scored 17 points more than Naomi. So, Brianna scored \\( 68 + 17 = 85 \\) points.\n\nNow, let's add up all the scores:\nTotal points = Points scored by Naomi + Points scored by Yuri + Points scored by Brianna\nTotal points = 68 + 44 + 85\n\nLet's do the addition:\nTotal points = 197\n\nSo, Jojo scored 197 points.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 235
+        },
+        "gold": "54",
+        "source_row": 219,
+        "summed_target_nll": 13.25674057006836,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many gumballs Colby can buy, we need to calculate the total value of his coins in cents and then divide this total by the cost of one gumball (which is 50 cents).\n\nFirst, let's convert all the coins to their monetary values:\n- A quarter is worth 25 cents.\n- A dime is worth 10 cents.\n- A nickel is worth 5 cents.\n\nNow, let's calculate the total value of the quarters:\n\\[ 8 \\text{ quarters} \\times 25 \\text{ cents/quarter} = 200 \\text{ cents} \\]\n\nNext, let's calculate the total value of the dimes:\n\\[ 6 \\text{ dimes} \\times 10 \\text{ cents/dime} = 60 \\text{ cents} \\]\n\nThen, let's calculate the total value of the nickels:\n\\[ 14 \\text{ nickels} \\times 5 \\text{ cents/nickel} = 70 \\text{ cents} \\]\n\nFinally, let's calculate the total value of the pennies:\n\\[ 15 \\text{ pennies} \\times 1 \\text{ cent/penny}",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "69",
+        "source_row": 598,
+        "summed_target_nll": 10.193984985351562,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine the total amount of money Brittany gave the cashier. Let's break it down step by step.\n\n1. **Identify the given information:**\n   - Cost of admission for an adult: $12\n   - Cost of admission for a child: $10\n   - Number of child tickets: 1\n   - Number of adult tickets: 1\n   - Total change received: $8\n\n2. **Calculate the total cost of the tickets:**\n   - Cost of one adult ticket: $12\n   - Cost of one child ticket: $10\n   - Total cost = Cost of one adult ticket + Cost of one child ticket\n   \\[\n   \\text{Total cost} = 12 + 10 = 22 \\text{ dollars}\n   \\]\n\n3. **Determine the amount of money Brittany gave the cashier:**\n   - Brittany received $8 in change.\n   - Therefore, the total amount of money Brittany gave the cashier is:\n   \\[\n   \\text{Amount given} = \\text{Total cost} + \\text{Change received}\n   \\]\n   \\[\n   \\text{Amount given} = 22",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "30",
+        "source_row": 148,
+        "summed_target_nll": 12.580519676208496,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many packs of glue sticks Mr. Jackson needs to buy, we start by calculating the total number of glue sticks required for all the students.\n\n1. **Calculate the total number of glue sticks needed:**\n   - There are 27 students.\n   - Each student needs 2 glue sticks.\n   \\[\n   27 \\text{ students} \\times 2 \\text{ glue sticks/student} = 54 \\text{ glue sticks}\n   \\]\n\n2. **Determine the number of packs needed:**\n   - Each pack contains 8 glue sticks.\n   - To find out how many packs are needed, we divide the total number of glue sticks by the number of glue sticks per pack:\n   \\[\n   \\frac{54 \\text{ glue sticks}}{8 \\text{ glue sticks/pack}} = 6.75 \\text{ packs}\n   \\]\n   Since Mr. Jackson cannot purchase a fraction of a pack, he needs to round up to ensure there is enough glue for everyone. Therefore, he needs 7 packs.\n\n3. **Verify the calculation:**\n   - If he buys 7 packs, he will have:\n   \\[\n   7 \\text{ packs} \\",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "7",
+        "source_row": 856,
+        "summed_target_nll": 8.116077423095703,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how much Mark makes in a week, we need to follow these steps:\n\n1. **Determine the payment rates for each publisher:**\n   - Publisher A pays Mark 5 cents per sentence.\n   - Publisher B pays Mark twice as much as Publisher A, so it pays \\(2 \\times 5 = 10\\) cents per sentence.\n\n2. **Calculate the total number of sentences edited each week:**\n   - Mark edits a total of 1000 sentences each week.\n\n3. **Calculate the total payment from Publisher A:**\n   - Since Publisher A pays Mark 5 cents per sentence, the total payment from Publisher A is:\n     \\[\n     1000 \\text{ sentences} \\times 5 \\text{ cents/sentence} = 5000 \\text{ cents}\n     \\]\n\n4. **Calculate the total payment from Publisher B:**\n   - Since Publisher B pays Mark 10 cents per sentence, the total payment from Publisher B is:\n     \\[\n     1000 \\text{ sentences} \\times 10 \\text{ cents/sentence} = 10000 \\text{ cents}\n     \\]\n\n5. **Calculate the total",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "7500",
+        "source_row": 199,
+        "summed_target_nll": 10.638862609863281,
+        "target_tokens": 6
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To find out how much water was left, we need to follow these steps:\n\n1. Calculate how much water each girl received.\n2. Add the amount of water given to the boy.\n3. Subtract the total amount of water used from the initial amount.\n\nLet's start with the first part: calculating how much water each girl received.\n\nEach girl got \\( \\frac{1}{6} \\) of 24 liters:\n\\[ \\text{Water per girl} = \\frac{24}{6} = 4 \\text{ liters} \\]\n\nNext, we add the water given to the boy (6 liters):\n\\[ \\text{Total water} = 4 + 6 = 10 \\text{ liters} \\]\n\nFinally, we subtract this total from the initial amount of water:\n\\[ \\text{Water left} = 24 - 10 = 14 \\text{ liters} \\]\n\nSo, the final answer is 14 liters.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 202
+        },
+        "gold": "10",
+        "source_row": 80,
+        "summed_target_nll": 10.388315200805664,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this, let's break it down step-by-step:\n\n1. **Current Age of Brett**: 14 years old.\n2. **Future Age of Angela**: Let's denote her current age as \\( x \\) years.\n\nIn four years:\n- Brett's age: \\( 14 + 4 = 18 \\)\n- Angela's future age: \\( x + 4 \\)\n\nAccording to the problem, in four years, Angela's age will be three times Brett's current age. So we can set up the equation:\n\n\\[ x + 4 = 3 \\times (14 + 4) \\]\n\nNow, let's calculate the value of \\( x \\):\n\n\\[ x + 4 = 3 \\times 18 \\]\n\\[ x + 4 = 54 \\]\n\\[ x = 54 - 4 \\]\n\\[ x = 50 \\]\n\nSo, Angela is currently 50 years old.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 199
+        },
+        "gold": "38",
+        "source_row": 496,
+        "summed_target_nll": 11.112824440002441,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how long it will take for the fog bank to cover the entire city, we need to follow these steps:\n\n1. **Calculate the total distance the fog bank needs to travel:**\n   - The city is 42 miles across from the oceanfront to the opposite inland edge.\n   - The fog bank covers every 3 miles.\n\n   \\[\n   \\text{Total distance} = \\frac{\\text{Total length of the city}}{\\text{Distance covered per mile}}\n   \\]\n\n   \\[\n   \\text{Total distance} = \\frac{42 \\text{ miles}}{3 \\text{ miles/mile}} = 14 \\text{ miles}\n   \\]\n\n2. **Determine the time required to cover this distance:**\n   - It takes 10 minutes to cover every 3 miles.\n\n   \\[\n   \\text{Time} = \\frac{\\text{Total distance}}{\\text{Distance covered per minute}}\n   \\]\n\n   \\[\n   \\text{Time} = \\frac{14 \\text{ miles}}{10 \\text{ miles/minute}} = 1.4 \\text{ minutes}\n   \\]\n\nTherefore, it will take 1.4 minutes",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "140",
+        "source_row": 103,
+        "summed_target_nll": 11.943252563476562,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to set up an equation based on the information given.\n\nLet's denote:\n- \\( J \\) as the number of books Janey has.\n- \\( S \\) as the number of books Sally has.\n\nAccording to the problem, Janey has 3 more than twice the number of books that Sally has. This can be written as:\n\n\\[ J = 2S + 3 \\]\n\nWe are also told that Janey has 21 books, so:\n\n\\[ J = 21 \\]\n\nNow we substitute \\( J = 21 \\) into the first equation:\n\n\\[ 21 = 2S + 3 \\]\n\nNext, we solve for \\( S \\):\n\n\\[ 21 - 3 = 2S \\]\n\\[ 18 = 2S \\]\n\\[ S = \\frac{18}{2} \\]\n\\[ S = 9 \\]\n\nSo, Sally has 9 books.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 199
+        },
+        "gold": "9",
+        "source_row": 673,
+        "summed_target_nll": 9.074604034423828,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, let's break it down step-by-step:\n\n1. **Initial Pop Rate**: In the first 30 seconds, there are 20 kernels popping.\n   - Total kernels: \\(20\\)\n\n2. **Next 30 Seconds**: Three times the initial rate increases the popping rate.\n   - New rate: \\(3 \\times 20 = 60\\) kernels per second.\n\n3. **Final 30 Seconds**: The popping rate halves, so now each kernel pops at half its previous rate.\n   - Final rate: \\(\\frac{60}{2} = 30\\) kernels per second.\n\n4. **Residual Heat**: A quarter of the kernels that popped in the final 30 seconds will also pop due to residual heat.\n   - Number of kernels that popped in the final 30 seconds: \\(0.25 \\times 20 = 5\\) kernels.\n\nNow, we can calculate the total number of kernels after all these events:\n- Initial: \\(20\\)\n- Next 30 seconds: \\(60 \\times 30 = 1800\\) kernels\n- Final 30 seconds: \\(30 \\times 3",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "210",
+        "source_row": 1264,
+        "summed_target_nll": 10.99272346496582,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine the number of goals each teenager scored and then sum them up.\n\n1. **Identify the number of goals Mark scored:**\n   - Let \\( M \\) represent the number of goals Mark scored.\n   - According to the problem, Richie scored 20 more goals than Mark:\n     \\[\n     R = M + 20\n     \\]\n   - We know that Richie scored 80 goals:\n     \\[\n     80 = M + 20\n     \\]\n\n2. **Solve for \\( M \\):**\n   - Subtract 20 from both sides of the equation:\n     \\[\n     M = 80 - 20\n     \\]\n     \\[\n     M = 60\n     \\]\n\n3. **Determine the number of goals Anna scored:**\n   - Let \\( A \\) represent the number of goals Anna scored.\n   - According to the problem, Richie scored 45 more goals than Anna:\n     \\[\n     R = A + 45\n     \\]\n   - We know that Richie scored 80 goals:\n     \\[\n     80 = A + 45\n     \\]\n\n4.",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "175",
+        "source_row": 568,
+        "summed_target_nll": 11.900633811950684,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine the salaries of both Adrien and Lylah four years after their initial salaries.\n\n1. **Initial Salary:**\n   - Adrien's initial salary is given as $40,000.\n   \n2. **Salary Increase:**\n   - The problem states that Adrien's salary increased by 30%, which means:\n     \\[\n     \\text{Increase} = 40,000 \\times 0.30 = 12,000\n     \\]\n   - Therefore, Adrien's new salary is:\n     \\[\n     \\text{New Salary} = 40,000 + 12,000 = 52,000\n     \\]\n\n3. **Salary Increase in Four Years:**\n   - After four years, Adrien's salary increased by another 40%. So, the increase over these four years is:\n     \\[\n     \\text{Increase in Four Years} = 52,000 \\times 0.40 = 20,800\n     \\]\n   - Therefore, Adrien's new salary after four years is:\n     \\[\n",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "95200",
+        "source_row": 119,
+        "summed_target_nll": 17.855419158935547,
+        "target_tokens": 7
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how much time John spends learning each week, we need to follow these steps:\n\n1. Calculate the total number of minutes John spends in class each day.\n2. Determine the total number of minutes John spends in class over the course of a week.\n3. Calculate the total number of minutes John spends on extra learning time each week.\n4. Add the minutes spent in class and the minutes spent on extra learning time to get the total weekly learning time.\n\n**Step 1: Calculate the total number of minutes John spends in class each day.**\n\nJohn has 6 periods in the day, and each period is 40 minutes long:\n\\[ 6 \\text{ periods/day} \\times 40 \\text{ minutes/period} = 240 \\text{ minutes/day} \\]\n\n**Step 2: Determine the total number of minutes John spends in class over the course of a week.**\n\nJohn goes to class for 5 days a week:\n\\[ 240 \\text{ minutes/day} \\times 5 \\text{ days/week} = 1200 \\text{ minutes/week} \\]\n\n**Step 3: Calculate the total number of minutes John spends on extra learning time each week.",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "30",
+        "source_row": 1088,
+        "summed_target_nll": 7.835338592529297,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many wheels are left after assembling the toys, we first calculate the total number of wheels needed for the cars and motorcycles.\n\n1. **Calculate the total number of wheels needed for the cars:**\n   - Each car requires 4 wheels.\n   - There are 57 cars.\n   \\[\n   57 \\text{ cars} \\times 4 \\text{ wheels per car} = 228 \\text{ wheels}\n   \\]\n\n2. **Calculate the total number of wheels needed for the motorcycles:**\n   - Each motorcycle requires 2 wheels.\n   - There are 73 motorcycles.\n   \\[\n   73 \\text{ motorcycles} \\times 2 \\text{ wheels per motorcycle} = 146 \\text{ wheels}\n   \\]\n\n3. **Calculate the total number of wheels needed for all the toys:**\n   \\[\n   228 \\text{ wheels (for cars)} + 146 \\text{ wheels (for motorcycles)} = 374 \\text{ wheels}\n   \\]\n\n4. **Determine the number of wheels left after assembling the toys:**\n   - Henry starts with a box containing 650 wheels.\n   - Subtract",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "276",
+        "source_row": 775,
+        "summed_target_nll": 15.515253067016602,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many pizza pies Kate needs to buy, we first calculate the total number of slices consumed by her friends.\n\nEach friend eats:\n- 6 cheese pizza slices\n- 4 pepperoni pizza slices\n\nSo, the total number of slices eaten by all her friends is:\n\\[ 6 \\text{ (cheese)} + 4 \\text{ (pepperoni)} = 10 \\text{ slices} \\]\n\nNext, we find out how many slices are left for Kate after her friends have eaten their portions:\n\\[ 12 \\text{ (total slices)} - 10 \\text{ (slices eaten)} = 2 \\text{ slices remaining} \\]\n\nNow, we need to determine how many pizza pies are required to serve these remaining slices. Each pizza has 12 slices:\n\n\\[ \\frac{2 \\text{ slices}}{12 \\text{ slices per pie}} = \\frac{1}{6} \\text{ pie} \\]\n\nSince we can't purchase a fraction of a pie, we round up to the nearest whole number because even if there's a remainder, we still need an additional pie to accommodate it. Therefore, Kate needs to buy:\n\\[ \\lceil \\frac{1",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "6",
+        "source_row": 1185,
+        "summed_target_nll": 5.4904913902282715,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine the total number of cards in the set, we need to follow these steps:\n\n1. Calculate the number of green cards.\n2. Determine the number of yellow cards.\n3. Sum up all the cards.\n\n**Step 1: Calculate the number of green cards.**\n\nThe problem states that there are 60% more green cards than red cards. Since there are 15 red cards, the number of green cards is:\n\\[ 15 + 0.60 \\times 15 = 15 + 9 = 24 \\]\n\n**Step 2: Determine the number of yellow cards.**\n\nYellow cards are as many as the sum of the red and green cards. So, the number of yellow cards is:\n\\[ 15 + 24 = 39 \\]\n\n**Step 3: Sum up all the cards.**\n\nNow, we add the number of red, green, and yellow cards together to get the total number of cards:\n\\[ 15 + 24 + 39 = 78 \\]\n\nTherefore, the total number of cards is \\(\\boxed{78}\\).",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 238
+        },
+        "gold": "78",
+        "source_row": 456,
+        "summed_target_nll": 11.591835975646973,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this, we first calculate how many of John's opponents beat him:\n\nNumber of opponents who beat him = Total opponents * Beat percentage\n\nNumber of opponents who beat him = 20 * 80% = 16\n\nNow, since John won all his matches against these opponents, the number of losses is simply the total number of opponents minus those that beat him:\n\nLosses = Opponents - Opponents who beat him\n\nLosses = 20 - 16 = 4\n\nSo, John lost to 4 people.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 113
+        },
+        "gold": "4",
+        "source_row": 305,
+        "summed_target_nll": 7.8279523849487305,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Let's solve this step-by-step:\n\n1. **Determine how many seashells Carlos collected:**\n   - Jim collected 27 seashells.\n   - Jim collected 5 more seashells than Carlos.\n   - Let \\( C \\) represent the number of seashells Carlos collected.\n\n   So, we have:\n   \\[\n   J = C + 5\n   \\]\n   Given that \\( J = 27 \\):\n   \\[\n   27 = C + 5\n   \\]\n\n2. **Find out how many seashells Carlos collected:**\n   \\[\n   C = 27 - 5 = 22\n   \\]\n\n3. **Determine how many seashells Carrey collected:**\n   - Carlos collected twice as many seashells as Carrey.\n   - Let \\( K \\) represent the number of seashells Carrey collected.\n\n   So, we have:\n   \\[\n   C = 2K\n   \\]\n   Given that \\( C = 22 \\):\n   \\[\n   22 = 2K\n   \\]\n\n4. **Calculate the total number of seashells collected:**\n   \\[\n   J +",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "20",
+        "source_row": 1153,
+        "summed_target_nll": 10.515113830566406,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine Brandon's iPhone age, we need to follow these steps:\n\n1. Identify Suzy's iPhone age.\n2. Use the relationship between Suzy's and Brandon's iPhones' ages to find Brandon's age.\n\nFirst, we know that Suzy's iPhone is 1 year old. According to the problem, Ben's iPhone is two times older than Suzy's iPhone. Therefore, we calculate Ben's iPhone age as follows:\n\\[ \\text{Ben's iPhone age} = 2 \\times \\text{Suzy's iPhone age} = 2 \\times 1 = 2 \\]\n\nNext, we are told that Brandon's iPhone is four times as old as Ben's iPhone. Therefore, we calculate Brandon's iPhone age as follows:\n\\[ \\text{Brandon's iPhone age} = 4 \\times \\text{Ben's iPhone age} = 4 \\times 2 = 8 \\]\n\nThus, Brandon's iPhone is \\(\\boxed{8}\\) years old.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 203
+        },
+        "gold": "8",
+        "source_row": 40,
+        "summed_target_nll": 8.748943328857422,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many classes Manny can miss without being signed up again, we need to follow these steps:\n\n1. **Identify the total cost of all classes:**\n   - Total cost = $60\n\n2. **Determine the maximum cost per class:**\n   - Maximum cost per class = $10\n\n3. **Calculate the maximum number of classes Manny can afford:**\n   - Number of classes = Total cost / Maximum cost per class\n   - Number of classes = $60 / $10 = 6\n\n4. **Consider the condition given in the problem:**\n   - If the classes cost more than $10 per class, they will not be signed up again.\n\n5. **Check if the conditions are met:**\n   - The total cost is $60.\n   - The maximum cost per class is $10.\n   - Since $60 > $10, the conditions are satisfied.\n\nTherefore, Manny can miss \\boxed{6} classes without being signed up again.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 211
+        },
+        "gold": "4",
+        "source_row": 635,
+        "summed_target_nll": 8.506149291992188,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many pineapples John can harvest in a year, we need to follow these steps:\n\n1. Calculate the total number of pineapples John can harvest in one year.\n2. Determine how many pineapples he can harvest each month.\n\nFirst, let's find out how many pineapples John can harvest in one year. Since there are 12 months in a year and he can harvest every 3 months, we divide the total number of months in a year by the frequency of harvesting:\n\n\\[\n\\text{Number of pineapples per year} = \\frac{12 \\text{ months}}{3 \\text{ months/harvesting}} = 4 \\text{ pineapples/year}\n\\]\n\nNext, we know that John has 10 hectares of pineapple field, and each hectare contains 100 pineapples. Therefore, the total number of pineapples on the entire field is:\n\n\\[\n\\text{Total number of pineapples} = 10 \\text{ hectares} \\times 100 \\text{ pineapples/hectare} = 1000 \\text{ pineapples}\n\\]\n\nNow, we subtract the number of pine",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "4000",
+        "source_row": 145,
+        "summed_target_nll": 11.006715774536133,
+        "target_tokens": 6
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many tubes of paint Jasper has, we need to follow these steps:\n\n1. Calculate the number of tubes of blue paint that Jasper has.\n2. Calculate the number of tubes of yellow paint that Jasper has.\n\nFirst, let's find out how many tubes of blue paint Jasper has. According to the problem, Jasper has half as many tubes of blue paint as Ben. Since Ben has 4 tubes of blue paint, we can calculate the number of tubes of blue paint Jasper has as follows:\n\\[\n\\text{Number of tubes of blue paint Jasper has} = \\frac{1}{2} \\times 4 = 2\n\\]\n\nNext, let's find out how many tubes of yellow paint Jasper has. The problem states that Jasper has three times as many tubes of yellow paint as Ben. Since Ben has 3 tubes of yellow paint, we can calculate the number of tubes of yellow paint Jasper has as follows:\n\\[\n\\text{Number of tubes of yellow paint Jasper has} = 3 \\times 3 = 9\n\\]\n\nNow, we add the number of tubes of blue paint and the number of tubes of yellow paint to find out how many total tubes of paint Jasper has:\n\\[\n\\text{Total number",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "11",
+        "source_row": 480,
+        "summed_target_nll": 9.67265796661377,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine the total number of leftover burritos, we need to follow these steps:\n\n1. Calculate the total number of burritos given out.\n2. Subtract the number of burritos eaten by Mr. George.\n\nFirst, let's find out how many burritos were given out in total:\n\\[ \\text{Total burritos} = 600 \\]\n\nNext, we know that each student received 10 burritos, and there are 50 students:\n\\[ \\text{Burritos per student} = 10 \\]\n\\[ \\text{Number of students} = 50 \\]\n\\[ \\text{Total burritos given out} = 600 \\times 10 = 6000 \\]\n\nNow, we subtract the number of burritos eaten by Mr. George (20):\n\\[ \\text{Burritos eaten by Mr. George} = 20 \\]\n\\[ \\text{Leftover burritos} = 6000 - 20 = 5980 \\]\n\nSo, the total number of leftover burritos is:\n\\[ \\boxed{5980} \\]",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 238
+        },
+        "gold": "80",
+        "source_row": 864,
+        "summed_target_nll": 6.510323524475098,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many skeins of wool Martha needs to buy, we'll calculate the total number of items required and then multiply that by the number of skeins needed per item.\n\nFirst, let's find out how many items are needed in total:\n- **Hat**: 1 hat * 2 skeins = 2 skeins\n- **Scarf**: 1 scarf * 4 skeins = 4 skeins\n- **Sweater**: 1 sweater * 12 skeins = 12 skeins\n- **Mittens**: 3 mittens * 2 skeins/mitten = 6 skeins\n- **Socks**: 2 socks * 2 skeins = 4 skeins\n\nNow, add up all these items:\n\\[ 2 + 4 + 12 + 6 + 4 = 28 \\text{ skeins} \\]\n\nSince each item requires one skein of wool, Martha will need to buy 28 skeins of wool. Therefore, the answer is:\n\n\\[\n\\boxed{28}\n\\]",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 226
+        },
+        "gold": "63",
+        "source_row": 520,
+        "summed_target_nll": 11.501937866210938,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to set up an equation based on the information given.\n\nLet's denote:\n- \\( C \\) as the number of chickens.\n- \\( K \\) as the number of cows.\n\nFrom the problem statement, we know two things:\n\n1. The total number of animals is 20.\n\\[ C + K = 20 \\]\n\n2. The total number of legs is 70.\nEach chicken has 2 legs and each cow has 4 legs.\nSo, the equation for the total number of legs is:\n\\[ 2C + 4K = 70 \\]\n\nNow we have a system of linear equations:\n1. \\( C + K = 20 \\)\n2. \\( 2C + 4K = 70 \\)\n\nWe can simplify the second equation by dividing everything by 2:\n\\[ C + 2K = 35 \\]\n\nNow we have:\n1. \\( C + K = 20 \\)\n2. \\( C + 2K = 35 \\)\n\nSubtract the first equation from the second:\n\\[ (C + 2K) - (C + K) = 35 - 20 \\]\n\\[ K =",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "5",
+        "source_row": 1317,
+        "summed_target_nll": 8.545889854431152,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Let's denote the number of Pokemon caught by each person as follows:\n- \\( A \\) for Alex,\n- \\( S \\) for Stan,\n- \\( D \\) for Adelwolfe.\n\nWe know from the problem statement that:\n1. The total number of Pokemon caught by all three is 339.\n2. Alex has caught 5 more than Stan.\n3. Stan has caught 13 less than 4 times as many as Adelwolfe.\n\nFirst, we can express these relationships in mathematical terms:\n\n1. \\( A = S + 5 \\)\n2. \\( S = 4D - 13 \\)\n\nThe total number of Pokemon caught by all three is given by:\n\\[ A + S + D = 339 \\]\n\nSubstituting the expressions for \\( A \\) and \\( S \\) into the equation, we get:\n\\[ (S + 5) + (4D - 13) + D = 339 \\]\n\\[ S + 4D - 8 + D = 339 \\]\n\\[ S + 5D - 8 = 339 \\]\n\\[ S + 5D = 347 \\]\n\n",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "147",
+        "source_row": 963,
+        "summed_target_nll": 13.230718612670898,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how much more revenue the mechanic earned on Friday compared to Thursday, we need to calculate the total revenue for both days.\n\n**Step-by-Step Calculation:**\n\n1. **Calculate the revenue from truck tires on Thursday:**\n   - Number of truck tires repaired: 6\n   - Price per truck tire: $60\n   \\[\n   \\text{Revenue from truck tires} = 6 \\times 60 = \\$360\n   \\]\n\n2. **Calculate the revenue from car tires on Thursday:**\n   - Number of car tires repaired: 4\n   - Price per car tire: $40\n   \\[\n   \\text{Revenue from car tires} = 4 \\times 40 = \\$160\n   \\]\n\n3. **Calculate the total revenue on Thursday:**\n   \\[\n   \\text{Total revenue on Thursday} = 360 + 160 = \\$520\n   \\]\n\n4. **Calculate the revenue from car tires on Friday:**\n   - Number of car tires repaired: 12\n   - No truck tires repaired\n   \\[\n   \\text{Revenue from car tires} = 0\n   \\]\n\n5",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "40",
+        "source_row": 53,
+        "summed_target_nll": 9.041919708251953,
+        "target_tokens": 4
+      }
+    ],
+    "seconds": 28.142099500008044,
+    "seed": null,
+    "strict_correct": 0,
+    "target_nll_per_token": 2.332826941722148,
+    "unfinished": 20
+  },
+  "outcome": {
+    "adapter_sha256": "9e232f34664f75a2d7c9338033ac015a16fc0b12dc25c6b4aa2460e2b9b22e78",
+    "arm": "outcome",
+    "diagnostic_correct": 1,
+    "generation_rows": 32,
+    "holdout_sha256": "243b850b3c6349e2b847a7df941ecca00da1c8e1c1311d774901c196388ae98f",
+    "max_new_tokens": 256,
+    "nll_rows": 128,
+    "rows": [
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to calculate the cost for both scenarios (with and without the 70 pesos per hour) and then find the difference.\n\n### Scenario 1: Without the 70 pesos per hour\n\n#### Cost Calculation:\n- **12-hour stay**: $1000\n- **24-hour stay**: $1600\n\nTotal cost without any discounts = $1000 + $1600 = $2600\n\n#### With the 70 pesos per hour:\n\n- **12-hour stay**: $1000 + ($70 * 12) = $1000 + $840 = $1840\n- **24-hour stay**: $1600 + ($70 * 24) = $1600 + $1680 = $3280\n\nTotal cost with discount = $1840 + $3280 = $5120\n\n### Scenario 2: With the 70 pesos per hour\n\n#### Cost Calculation:\n- **12-hour stay**: $1000 + ($70 * 12) = $100",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "250",
+        "source_row": 936,
+        "summed_target_nll": 8.74185562133789,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Let's solve this step-by-step:\n\n1. **First Day:**\n   - Bandages used: 38\n   - Total bandages before ordering: \\(38 + 50 = 88\\)\n\n2. **Second Day:**\n   - Bandages used: Ten fewer than the first day.\n   - Bandages used: \\(38 - 10 = 28\\)\n   - Total bandages after ordering: \\(88 + 50 = 138\\)\n\n3. **Third Day:**\n   - Bandages ordered: Two bulk packs (each containing 50 bandages).\n   - Bandages used: Half a pack.\n   - Bandages used: \\(\\frac{50}{2} = 25\\)\n   - Total bandages before using: \\(138 + 50 = 188\\)\n   - Bandages remaining: \\(188 - 25 = 163\\)\n\n4. **Total bandages used:**\n   - First day: 38\n   - Second day: 28\n   - Third day: 25\n   - Total bandages used: \\(38 + 2",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "19",
+        "source_row": 1190,
+        "summed_target_nll": 8.18198013305664,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, let's break it down step-by-step:\n\n1. **Monday**: Sadie slept 8 hours.\n2. **Tuesday and Wednesday**: She slept 2 hours less than Monday, so:\n   - Tuesday: \\(8 - 2 = 6\\) hours\n   - Wednesday: \\(8 - 2 = 6\\) hours\n\n3. **Thursday**: She slept 1 hour more than Tuesday and Wednesday combined, which is:\n   - Thursday: \\(6 + 6 + 1 = 13\\) hours\n\n4. **Friday**: She slept 1 hour less than Thursday, which is:\n   - Friday: \\(13 - 1 = 12\\) hours\n\nNow, we add up all her sleep times for the week:\n\n- Monday: 8 hours\n- Tuesday: 6 hours\n- Wednesday: 6 hours\n- Thursday: 13 hours\n- Friday: 12 hours\n\nTotal hours slept: \\(8 + 6 + 6 + 13 + 12\\)\n\nLet's calculate that:\n\n\\(8 + 6 = 14\\)\n\\(14 + 6 = 20\\)\n\\(20 + 13 = ",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "48",
+        "source_row": 122,
+        "summed_target_nll": 7.754849433898926,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "####\n\n1. **Initial Fairies**: Katelyn initially sees 50 fairies.\n\n2. **Fairies Flying East**: One of her friends sees half as many fairies as Katelyn did fly to the east. Therefore, she sees \\( \\frac{50}{2} = 25 \\) fairies.\n\n3. **Fairy Counting**: The total number of fairies after this is:\n   \\[\n   50 + 25 = 75\n   \\]\n\n4. **Fairies Leaving**: Ten minutes later, 30 fairies leave the area. So, the new count of fairies is:\n   \\[\n   75 - 30 = 45\n   \\]\n\n### Conclusion:\n\nThe number of fairies remaining is **45**.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 171
+        },
+        "gold": "45",
+        "source_row": 457,
+        "summed_target_nll": 5.75653076171875,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this, we first need to find out how many seeds are in the small sunflower.\n\n1. A small sunflower has 3 dozen seeds.\n2. Since one dozen equals 12, 3 dozen seeds is equal to \\(3 \\times 12 = 36\\) seeds.\n\nNext, we calculate how many seeds are in the large sunflower, which is 50% more than the small sunflower.\n\n1. To find 50%, we multiply 36 by 0.5:\n   \\[\n   36 \\times 0.5 = 18\n   \\]\n\nSo, the large sunflower has 18 seeds.\n\nFinally, to find the total number of seeds in both sunflowers:\n\n1. Add the seeds from the small sunflower and the large sunflower:\n   \\[\n   36 + 18 = 54\n   \\]\n\nTherefore, the total number of sunflower seeds is **54**.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 206
+        },
+        "gold": "90",
+        "source_row": 1290,
+        "summed_target_nll": 6.131407737731934,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To find out how many points Jojo scored, we need to first calculate the scores for each student based on the information given.\n\n1. **Naomi's Score**: The total points are 251.\n   - Naomi scored 68 points.\n\n2. **Yuri's Score**: Yuri scored 10 more than half as many points as Naomi.\n   - Half of Naomi's score is \\( \\frac{68}{2} = 34 \\).\n   - Therefore, Yuri's score is \\( 34 + 10 = 44 \\).\n\n3. **Brianna's Score**: Brianna scored 17 points more than Naomi.\n   - Brianna's score is \\( 68 + 17 = 85 \\).\n\nNow, let's add up all the scores:\n- Naomi: 68 points\n- Yuri: 44 points\n- Brianna: 85 points\n\nTotal points scored by Naomi, Yuri, and Brianna:\n\n\\[ 68 + 44 + 85 = 207 \\]\n\nSince the total points scored by all four students is 251, we can find out how many points Jojo scored by subtracting the sum",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "54",
+        "source_row": 219,
+        "summed_target_nll": 10.290412902832031,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to calculate the total value of Colby's coins in cents and then determine how many gumballs he can purchase.\n\nFirst, let's convert all the coins into their monetary values:\n\n- Quarters: \\(8 \\times 0.25 = 2\\) dollars (since 1 quarter is $0.25)\n- Dimes: \\(6 \\times 0.10 = 0.60\\) dollars (since 1 dime is $0.10)\n- Nickels: \\(14 \\times 0.05 = 0.70\\) dollars (since 1 nickel is $0.05)\n- Pennies: \\(15 \\times 0.01 = 0.15\\) dollars (since 1 penny is $0.01)\n\nNow add these amounts together:\n\\[2 + 0.60 + 0.70 + 0.15 = 3.45\\]\n\nSo, Colby has 3.45 dollars worth of coins. Since each gumball costs 1 cent, we divide the total amount by 1 to find out how many gumballs he can buy:\n\\[3",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "69",
+        "source_row": 598,
+        "summed_target_nll": 8.596904754638672,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine the total amount of money Brittany gave the cashier.\n\nFirst, let's calculate the cost of one adult ticket:\n- Cost of an adult ticket: $12\n\nNext, let's calculate the cost of one child ticket:\n- Cost of a child ticket: $10\n\nBrittany's mom gave the cashier 1 child ticket and 1 adult ticket. Therefore, the total cost for these tickets is:\n\\[ \\text{Total cost} = (\\text{Cost of one child ticket}) + (\\text{Cost of one adult ticket}) \\]\n\\[ \\text{Total cost} = \\$10 + \\$12 \\]\n\\[ \\text{Total cost} = \\$22 \\]\n\nBrittany's mom received $8 in change. To find out how much money she gave the cashier, we subtract the change from the total cost:\n\\[ \\text{Money given} = \\text{Total cost} - \\text{Change}\n\\]\n\\[ \\text{Money given} = \\$22 - \\$8 \\]\n\\[ \\text{Money given} = \\$14 \\]\n\nTherefore, Brittany gave the cashier $\\boxed{14}$ dollars.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 248
+        },
+        "gold": "30",
+        "source_row": 148,
+        "summed_target_nll": 10.165277481079102,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many packs of glue sticks Mr. Jackson needs to buy, we first calculate the total number of glue sticks required for all the students.\n\n1. **Total Students**: There are 27 students.\n2. **Glue Sticks per Student**: Each student gets 2 glue sticks.\n3. **Total Glue Sticks Needed**: \n   \\[\n   27 \\text{ students} \\times 2 \\text{ glue sticks/student} = 54 \\text{ glue sticks}\n   \\]\n\nNext, we need to figure out how many packs of glue sticks Mr. Jackson should buy. Each pack contains 8 glue sticks.\n\n4. **Number of Packs Required**:\n   \\[\n   \\frac{54 \\text{ glue sticks}}{8 \\text{ glue sticks/pack}} = 6.75 \\text{ packs}\n   \\]\nSince Mr. Jackson cannot buy a fraction of a pack, he needs to round up to ensure he has enough glue sticks. Therefore, he needs to buy 7 packs.\n\nThus, Mr. Jackson will need to buy 7 packs of glue sticks.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 234
+        },
+        "gold": "7",
+        "source_row": 856,
+        "summed_target_nll": 6.529074192047119,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine how many sentences Mark edits each week and then calculate his earnings based on the given rates.\n\nFirst, let's find out how many sentences Mark edits each week:\n- Publisher A pays Mark 5 cents per sentence.\n- Publisher B pays Mark twice as much as Publisher A, so it pays \\(2 \\times 5 = 10\\) cents per sentence.\n- Publisher A and Publisher B together pay Mark \\(5 + 10 = 15\\) cents per sentence.\n\nSince Mark edits a total of 1000 sentences each week, and he gets paid 15 cents per sentence, his weekly earnings can be calculated as follows:\n\n\\[\n\\text{Weekly Earnings} = 1000 \\text{ sentences} \\times 15 \\text{ cents/sentence}\n\\]\n\nNow, let's perform the multiplication:\n\n\\[\n1000 \\times 15 = 15000\n\\]\n\nSo, Mark makes **15000** cents in a week.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 220
+        },
+        "gold": "7500",
+        "source_row": 199,
+        "summed_target_nll": 8.870931625366211,
+        "target_tokens": 6
+      },
+      {
+        "generation": {
+          "answer": "10",
+          "completion": "To solve this, we first calculate how much water each girl received:\n\nEach girl got \\( \\frac{1}{6} \\times 24 = 4 \\) liters.\n\nSo, two girls together got \\( 2 \\times 4 = 8 \\) liters.\n\nThe boy also got 6 liters of water.\n\nTherefore, the total amount of water given out is \\( 8 + 6 = 14 \\) liters.\n\nSince there were originally 24 liters of water, the remaining amount is \\( 24 - 14 = 10 \\) liters.\n\n#### 10",
+          "diagnostic_answer": "10",
+          "finished": true,
+          "tokens": 126
+        },
+        "gold": "10",
+        "source_row": 80,
+        "summed_target_nll": 8.01146125793457,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this, we need to set up an equation based on the information given.\n\nLet's denote Angela's current age as \\( A \\).\n\nAccording to the problem:\n- Brett is currently 14 years old.\n- In four years, Brett's age will be \\( 14 + 4 = 18 \\) years old.\n- In four years, Angela's age will be \\( A + 4 \\) years old.\n\nThe problem states that in four years, Angela's age will be three times Brett's current age. So we can write the equation:\n\n\\[ A + 4 = 3 \\times (18) \\]\n\nNow let's solve for \\( A \\):\n\n\\[ A + 4 = 54 \\]\n\\[ A = 54 - 4 \\]\n\\[ A = 50 \\]\n\nSo, Angela is currently 50 years old.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 183
+        },
+        "gold": "38",
+        "source_row": 496,
+        "summed_target_nll": 9.092065811157227,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine how long it takes for the fog bank to cover the entire 42-mile city.\n\nGiven:\n- The fog bank covers 3 miles per minute.\n- The city is 42 miles wide.\n\nFirst, calculate the total distance the fog bank needs to travel:\n\n\\[ \\text{Total Distance} = \\text{City Width} \\times \\text{Fog Bank Speed} \\]\n\\[ \\text{Total Distance} = 42 \\, \\text{miles} \\times 3 \\, \\text{miles/minute} \\]\n\\[ \\text{Total Distance} = 126 \\, \\text{miles} \\]\n\nNow, convert the total distance into minutes since the speed is given in minutes per mile:\n\n\\[ \\text{Time (in Minutes)} = \\frac{\\text{Total Distance}}{\\text{Speed}} \\]\n\\[ \\text{Time (in Minutes)} = \\frac{126 \\, \\text{miles}}{3 \\, \\text{miles/minute}} \\]\n\\[ \\text{Time (in Minutes)} = 42 \\, \\text{minutes} \\]\n\nSo, it will take **4",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "140",
+        "source_row": 103,
+        "summed_target_nll": 9.267426490783691,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to set up an equation based on the information given.\n\nLet's denote:\n- \\( J \\) as the number of books Janey has.\n- \\( S \\) as the number of books Sally has.\n\nAccording to the problem:\n\n1. Janey has 3 more than twice the number of books that Sally has: \n   \\[\n   J = 2S + 3\n   \\]\n\n2. We know that Janey has 21 books:\n   \\[\n   J = 21\n   \\]\n\nNow, let's substitute \\( J \\) into the first equation and solve for \\( S \\):\n\n\\[\n21 = 2S + 3\n\\]\n\nSubtract 3 from both sides:\n\n\\[\n18 = 2S\n\\]\n\nDivide both sides by 2:\n\n\\[\n9 = S\n\\]\n\nSo, Sally has 9 books.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 192
+        },
+        "gold": "9",
+        "source_row": 673,
+        "summed_target_nll": 7.091527938842773,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to calculate the total number of kernels that popped over time and then determine how many popped after the pan was taken off the heat.\n\n1. **Initial Pop Rate:**\n   - In the first 30 seconds, 20 kernels pop.\n   \n2. **Rate Increase Over Time:**\n   - In the next 30 seconds, the rate increases to three times the initial rate.\n     - Initial rate = 20 kernels/30 seconds.\n     - New rate = \\(3 \\times 20\\) kernels/30 seconds = 60 kernels/30 seconds.\n   \n3. **Rate Decrease After Final 30 Seconds:**\n   - In the final 30 seconds, the rate decreases to half the new rate.\n     - New rate = \\(60 / 2\\) kernels/30 seconds = 30 kernels/30 seconds.\n   \n4. **Residual Heat Popping:**\n   - A quarter of the kernels that popped in the final 30 seconds will also pop due to residual heat.\n     - Number of kernels that popped in the final 30 seconds = 30 kernels/30 seconds * 1/4 = 7",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "210",
+        "source_row": 1264,
+        "summed_target_nll": 10.126834869384766,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine the number of goals each teenager scored based on the information given.\n\n1. **Identify the total goals scored by Richie:**\n   - Richie scored 20 more goals than Mark.\n   - Let \\( M \\) represent the number of goals Mark scored.\n   - Therefore, \\( R = M + 20 \\).\n\n2. **Determine the number of goals Anna scored:**\n   - We know that Richie scored 80 goals.\n   - Since Richie scored 20 more goals than Mark:\n     \\[\n     R = M + 20 = 80\n     \\]\n   - Solving for \\( M \\):\n     \\[\n     M = 80 - 20 = 60\n     \\]\n\n3. **Calculate the number of goals Mark scored:**\n   - Using the value of \\( M \\) from above:\n     \\[\n     R = M + 20 = 60 + 20 = 80\n     \\]\n\n4. **Sum up the goals of all three teenagers:**\n   - Mark scored 60 goals.\n   - Richie scored 80 goals.\n   - Anna scored 45 goals.\n  ",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "175",
+        "source_row": 568,
+        "summed_target_nll": 8.981637954711914,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Let's break down the problem step-by-step:\n\n1. **Calculate Lylah's Salary Four Years Ago:**\n   - Adrien's current salary is 30% higher than Lylah's.\n   - Let \\( Y \\) be Lylah's salary four years ago.\n   - Therefore, Adrien's current salary = \\( Y + 0.3Y = 1.3Y \\).\n\n2. **Calculate Lylah's Salary Four Years Later:**\n   - According to the problem, Adrien's salary has increased by 40% since Lylah's salary four years ago.\n   - So, Lylah's salary four years later = \\( Y + 0.4Y = 1.4Y \\).\n\n3. **Determine the Total Salary Four Years Later:**\n   - The total salary of both Adrien and Lylah four years later will be their combined salaries.\n   - Combined salary = Adrien's salary four years later + Lylah's salary four years later.\n   - Combined salary = \\( 1.4Y + 1.4Y = 2.8Y \\).\n\n4. **Substitute Lylah's Salary Four Years Ago into the Equation:",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "95200",
+        "source_row": 119,
+        "summed_target_nll": 16.196353912353516,
+        "target_tokens": 7
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To calculate how much time John spends learning each week, we need to follow these steps:\n\n1. **Calculate total minutes per day:**\n   - There are 6 periods in a day.\n   - Each period is 40 minutes long.\n   - Total minutes per day = \\( 6 \\times 40 \\) minutes.\n\n2. **Calculate total minutes per week:**\n   - John goes to class for 5 days a week.\n   - Each class is 40 minutes long.\n   - Total minutes per week = (Total minutes per day) × (Number of days).\n\n3. **Calculate minutes spent on extra learning time:**\n   - John spends \\( \\frac{1}{16} \\) of his weekly minutes on Saturday and Sunday.\n   - Total minutes spent on extra learning time = (Total minutes per week) × \\( \\frac{1}{16} \\).\n\n4. **Calculate total minutes spent learning:**\n   - Total minutes spent learning = (Minutes per day) + (Minutes per week) + (Minutes spent on extra learning time).\n\nLet's do the calculations:\n\n1. **Total minutes per day:**\n   \\[\n   6 \\times 40 = 240 \\text",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "30",
+        "source_row": 1088,
+        "summed_target_nll": 5.980714797973633,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we first calculate the total number of wheels needed for the cars and motorcycles separately.\n\nFor the cars:\n- Each car requires 4 wheels.\n- There are 57 cars.\n- Total wheels required = \\( 57 \\times 4 \\).\n\nFor the motorcycles:\n- Each motorcycle requires 2 wheels.\n- There are 73 motorcycles.\n- Total wheels required = \\( 73 \\times 2 \\).\n\nNext, we add these two totals together to get the total number of wheels needed:\n\n\\[ \\text{Total wheels} = (57 \\times 4) + (73 \\times 2) \\]\n\nThen, we subtract this total from the available 650 wheels in the box to find out how many wheels will be left over:\n\n\\[ \\text{Wheels left} = 650 - (\\text{Total wheels}) \\]\n\nLet's do the calculations:\n\n1. Calculate the total wheels needed for cars:\n   \\[ 57 \\times 4 = 228 \\]\n   \n2. Calculate the total wheels needed for motorcycles:\n   \\[ 73 \\times 2 = 146 \\]\n   \n3. Add these two totals:\n   \\",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "276",
+        "source_row": 775,
+        "summed_target_nll": 13.297080039978027,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many pizza pies Kate needs to buy, we first calculate the total number of slices consumed by her friends.\n\nFor the cheese pizza:\n- Each friend eats 6 slices.\n- There are 6 friends.\n- Total slices = \\(6 \\times 6 = 36\\) slices.\n\nFor the pepperoni pizza:\n- Each friend eats 4 slices.\n- There are 6 friends.\n- Total slices = \\(6 \\times 4 = 24\\) slices.\n\nNext, we add the slices from both pizzas together:\n\\[36 + 24 = 60\\] slices in total.\n\nSince each pizza is cut into 12 slices, we divide the total number of slices by the number of slices per pizza to find out how many whole pizzas are needed:\n\\[60 \\div 12 = 5\\]\n\nTherefore, Kate needs to buy **5** pizza pies.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 187
+        },
+        "gold": "6",
+        "source_row": 1185,
+        "summed_target_nll": 4.477479934692383,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we'll follow these steps:\n\n1. Calculate the number of green cards.\n2. Add the number of red and green cards to find the total for red and green cards.\n3. Find the number of yellow cards, which is equal to the sum of the red and green cards.\n4. Sum up all the cards: red, green, and yellow.\n\nLet's start with the calculations:\n\n1. **Calculate the number of green cards**:\n   - The problem states that there are 60% more green cards than red cards.\n   - Red cards = 15.\n   - Green cards = 15 + (15 * 0.6) = 15 + 9 = 24.\n\n2. **Total cards for red and green cards**:\n   - Total red and green cards = 15 (red) + 24 (green) = 39.\n\n3. **Yellow cards**:\n   - Yellow cards = Red + Green = 15 + 24 = 39.\n\n4. **Summing up all cards**:\n   - Total cards = Red + Green + Yellow = 15 + 24 + 39 = 78.\n\n",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "78",
+        "source_row": 456,
+        "summed_target_nll": 8.588193893432617,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this, we first calculate how many people John beat:\n\n1. **Total People**: 20\n2. **Beat Percentage**: 80%\n\nFirst, let's find out how many people John beat:\n\\[ \\text{Number of Beat} = \\frac{\\text{Total People}}{\\text{Percentage Beat}} \\]\n\\[ \\text{Number of Beat} = \\frac{20}{0.80} \\]\n\nNow, let's perform the calculation:\n\\[ \\text{Number of Beat} = \\frac{20}{0.80} = 25 \\]\n\nSo, John beat 25 people.\n\nNext, we need to determine how many people he lost to:\n\\[ \\text{Number of Losses} = \\text{Total People} - \\text{Number of Beat} \\]\n\\[ \\text{Number of Losses} = 20 - 25 \\]\n\nFinally, let's perform the subtraction:\n\\[ \\text{Number of Losses} = 20 - 25 = -5 \\]\n\nTherefore, John lost 5 people to the other 5 people who didn't beat him.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 242
+        },
+        "gold": "4",
+        "source_row": 305,
+        "summed_target_nll": 6.48541259765625,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Let's solve this step-by-step:\n\n1. **Determine how many seashells Carlos collected:**\n   - Jim collected 27 seashells.\n   - Jim collected 5 more seashells than Carlos.\n   - Therefore, Carlos collected \\( 27 - 5 = 22 \\) seashells.\n\n2. **Determine how many seashells Carrey collected:**\n   - Carlos collected twice as many seashells as Carrey.\n   - Let \\( C \\) represent the number of seashells Carrey collected.\n   - Then, \\( 2C = 22 \\).\n   - Solving for \\( C \\), we find \\( C = \\frac{22}{2} = 11 \\).\n\n3. **Calculate the total number of seashells collected:**\n   - Total seashells = Seashells collected by Jim + Seashells collected by Carlos + Seashells collected by Carrey.\n   - Total seashells = \\( 27 + 22 + 11 = 60 \\).\n\n4. **Divide the total seashells equally among the three people:**\n   - Each person gets \\( \\frac{Total\\ seash",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "20",
+        "source_row": 1153,
+        "summed_target_nll": 8.150167465209961,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine the age of Brandon's iPhone based on the information given about Suzy's iPhone.\n\n1. **Suzy's iPhone**: We are told that Suzy's iPhone is 1 year old.\n2. **Ben's iPhone**: The problem states that Ben's iPhone is two times older than Suzy's iPhone. Therefore, we calculate:\n   \\[\n   \\text{Ben's iPhone} = 2 \\times \\text{Suzy's iPhone}\n   \\]\n   Substituting the value of Suzy's iPhone:\n   \\[\n   \\text{Ben's iPhone} = 2 \\times 1 = 2 \\text{ years}\n   \\]\n\n3. **Brandon's iPhone**: The problem also states that Brandon's iPhone is four times as old as Ben's iPhone. Therefore, we calculate:\n   \\[\n   \\text{Brandon's iPhone} = 4 \\times \\text{Ben's iPhone}\n   \\]\n   Substituting the value of Ben's iPhone:\n   \\[\n   \\text{Brandon's iPhone} = 4 \\times 2 = 8 \\text{ years}\n   \\]\n\nThus, Brandon's iPhone is 8 years old.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 252
+        },
+        "gold": "8",
+        "source_row": 40,
+        "summed_target_nll": 5.772208213806152,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine how many of Manny's classes he can miss without exceeding the cost threshold of $10 per class.\n\nGiven:\n- Total number of classes: 10\n- Cost per class: $60\n\nWe want to find out how many classes he can miss without exceeding the cost limit.\n\nLet's calculate:\n\n1. **Total cost**: $60 × 10 = $600\n\n2. **Cost per class**: $60\n\n3. **Number of classes he can miss**: \n   - He needs to avoid all but one class.\n   - Therefore, he can miss \\( 10 - 1 \\) classes.\n\n4. **Calculation**:\n   - Number of missed classes = 9 (since he can miss one class and still have 9 classes left)\n\nSo, Manny can miss **9 classes** before their decision is made not to sign him up again.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 194
+        },
+        "gold": "4",
+        "source_row": 635,
+        "summed_target_nll": 6.184431552886963,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this, we first calculate how many pineapples John can harvest in one year:\n\n- He has 10 hectares.\n- Each hectare yields 100 pineapples.\n\nSo, for 10 hectares:\n\\[ 10 \\text{ hectares} \\times 100 \\text{ pineapples/hectare} = 1000 \\text{ pineapples} \\]\n\nSince he can harvest every 3 months, we need to find out how many times he can do this in a year:\n\n- A year has 12 months.\n- In 12 months, there are \\(12 / 3 = 4\\) harvests.\n\nTherefore, John can harvest **4** pineapples within a year.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 159
+        },
+        "gold": "4000",
+        "source_row": 145,
+        "summed_target_nll": 9.821871757507324,
+        "target_tokens": 6
+      },
+      {
+        "generation": {
+          "answer": "12",
+          "completion": "#### 12",
+          "diagnostic_answer": "12",
+          "finished": true,
+          "tokens": 4
+        },
+        "gold": "11",
+        "source_row": 480,
+        "summed_target_nll": 7.015758991241455,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "####\n\n1. **Total Burritos Ordered:** 600\n2. **Number of Students:** 50\n3. **Burritos per Student:** 10\n4. **Burritos eaten by Mr. George:** 20\n\nFirst, we need to find out how many burritos are actually distributed among the students:\n\n\\[ \\text{Burritos distributed} = (\\text{Number of Students}) \\times (\\text{Burritos per Student}) \\]\n\n\\[ \\text{Burritos distributed} = (50) \\times (10) = 500 \\]\n\nNext, we subtract the number of burritos eaten by Mr. George from the total number of burritos ordered:\n\n\\[ \\text{Leftover Burritos} = (\\text{Total Burritos Ordered}) - (\\text{Burritos Distributed}) \\]\n\n\\[ \\text{Leftover Burritos} = (600) - (500) = 100 \\]\n\nSo, the total number of leftover burritos is **100**.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 220
+        },
+        "gold": "80",
+        "source_row": 864,
+        "summed_target_nll": 5.7720232009887695,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many skeins of wool Martha needs to buy, we'll calculate the total number of items required and then divide that by the number of items per item (which is 2).\n\nFirst, let's find out the total number of items:\n- Hats: 3\n- Scarves: 3\n- Sweaters: 3\n- Mittens: 3\n- Socks: 3\n\nTotal items = 3 + 3 + 3 + 3 + 3 = 14\n\nNow, we'll divide the total number of items by the number of items per item:\n\n14 ÷ 2 = 7\n\nSo, Martha will need to buy 7 skeins of wool.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 149
+        },
+        "gold": "63",
+        "source_row": 520,
+        "summed_target_nll": 9.455326080322266,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to set up an equation based on the information given.\n\nLet's denote:\n- \\( C \\) as the number of chickens.\n- \\( K \\) as the number of cows.\n\nFrom the problem statement, we know two things:\n\n1. The total number of animals is 20.\n\\[ C + K = 20 \\]\n\n2. The total number of legs is 70.\nEach chicken has 2 legs and each cow has 4 legs.\n\\[ 2C + 4K = 70 \\]\n\nWe can simplify the second equation by dividing everything by 2:\n\\[ C + 2K = 35 \\]\n\nNow we have a system of linear equations:\n1. \\( C + K = 20 \\)\n2. \\( C + 2K = 35 \\)\n\nSubtract the first equation from the second:\n\\[ (C + 2K) - (C + K) = 35 - 20 \\]\n\\[ K = 15 \\]\n\nSo, there are 15 cows on Farmer Brown's farm.\n\nNext, substitute \\( K = 15 \\) back into the first equation:\n\\[ C + 15 = ",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "5",
+        "source_row": 1317,
+        "summed_target_nll": 6.4220991134643555,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Let's denote the number of Pokemon caught by each person as follows:\n- \\( A \\) for Alex,\n- \\( S \\) for Stan,\n- \\( D \\) for Adelwolfe.\n\nWe know from the problem statement that:\n1. The total number of Pokemon caught by all three is 339.\n2. Alex has caught 5 more than Stan.\n3. Stan has caught 13 less than 4 times as many as Adelwolfe.\n\nFirst, we can express these relationships in mathematical terms:\n\n1. \\( A = S + 5 \\)\n2. \\( S = 4D - 13 \\)\n\nThe total number of Pokemon caught by all three is given by:\n\\[ A + S + D = 339 \\]\n\nSubstituting the expressions for \\( A \\) and \\( S \\) into this equation gives us:\n\\[ (S + 5) + (4D - 13) + D = 339 \\]\n\\[ S + 4D - 8 + D = 339 \\]\n\\[ S + 5D - 8 = 339 \\]\n\\[ S + 5D = 347 \\]\n\nNow",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "147",
+        "source_row": 963,
+        "summed_target_nll": 11.002622604370117,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to calculate the total revenue generated from both days separately and then compare them.\n\n### Step-by-Step Calculation:\n\n#### Thursday:\n- Number of truck tires repaired: 6\n- Price per truck tire: $60\n\nTotal revenue = (Number of truck tires repaired) * (Price per truck tire)\n= 6 * $60\n= $360\n\n#### Friday:\n- Number of car tires repaired: 12\n- No car tires repaired\n- Price per car tire: $40\n\nTotal revenue = (Number of car tires repaired) * (Price per car tire)\n= 12 * $40\n= $480\n\nNow, let's find out how much more revenue was earned on Friday compared to Thursday:\n\nDifference in revenue = Total revenue on Friday - Total revenue on Thursday\n= $480 - $360\n= $120\n\nTherefore, the mechanic earned **$120** more revenue on Friday than on Thursday.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 213
+        },
+        "gold": "40",
+        "source_row": 53,
+        "summed_target_nll": 6.684855937957764,
+        "target_tokens": 4
+      }
+    ],
+    "seconds": 35.66965009999694,
+    "seed": 13,
+    "strict_correct": 1,
+    "target_nll_per_token": 1.9011159355575975,
+    "unfinished": 15
+  },
+  "random": {
+    "adapter_sha256": "efd05997abe9ac2b9d7ed6632f8ec8b9f15c1b899c7322db0213110562e684ba",
+    "arm": "random",
+    "diagnostic_correct": 0,
+    "generation_rows": 32,
+    "holdout_sha256": "243b850b3c6349e2b847a7df941ecca00da1c8e1c1311d774901c196388ae98f",
+    "max_new_tokens": 256,
+    "nll_rows": 128,
+    "rows": [
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to calculate the cost for both scenarios (with and without the 70 pesos per hour) and then find the difference.\n\n### Scenario 1: Without the 70 pesos per hour\n\n#### Cost Calculation:\n- **12-hour stay**: $1000\n- **24-hour stay**: $1600\n\nTotal cost without any discounts = $1000 + $1600 = $2600\n\n#### With the 70 pesos per hour:\n\n- **12-hour stay**: $1000 + ($70 * 12) = $1000 + $840 = $1840\n- **24-hour stay**: $1600 + ($70 * 24) = $1600 + $1680 = $3280\n\nTotal cost with discount = $1840 + $3280 = $5120\n\n### Scenario 2: With the 70 pesos per hour\n\n#### Cost Calculation:\n- **12-hour stay**: $1000 + ($70 * 12) = $100",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "250",
+        "source_row": 936,
+        "summed_target_nll": 8.596603393554688,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Let's solve this step-by-step:\n\n1. **First Day:**\n   - Bandages used: 38\n   - Total bandages before ordering: \\(38 + 50 = 88\\)\n\n2. **Second Day:**\n   - Bandages used: Ten fewer than the first day.\n   - Total bandages before ordering: \\(88 + 50 = 138\\)\n   - Bandages used: Half a pack (which is 25).\n   - Total bandages before ordering: \\(138 + 25 = 163\\)\n\n3. **Third Day:**\n   - Bandages used: Half a pack (which is 25).\n   - Total bandages before ordering: \\(163 + 25 = 188\\)\n\n4. **Total bandages used over three days:**\n   - Total bandages used: \\(38 + 10 + 25 = 73\\)\n\n5. **Bandages left at the end of the third day:**\n   - Total bandages used: 73\n   - Total bandages before ordering: 188\n   - Bandages left: \\(1",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "19",
+        "source_row": 1190,
+        "summed_target_nll": 7.7469868659973145,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": "30",
+          "completion": "#### 30\n\nTo solve this problem, let's break it down step-by-step:\n\n1. **Monday**: Sadie slept 8 hours.\n2. **Tuesday and Wednesday**: She slept 2 hours less than Monday, so:\n   - Tuesday: \\(8 - 2 = 6\\) hours\n   - Wednesday: \\(6 - 2 = 4\\) hours\n3. **Thursday**: She slept 1 hour more than Tuesday and Wednesday combined, which is:\n   - Thursday: \\(6 + 4 = 10\\) hours\n4. **Friday**: She slept 1 hour less than Thursday, which is:\n   - Friday: \\(10 - 1 = 9\\) hours\n\nNow, we add up all her sleeping hours for the week:\n- Monday: 8 hours\n- Tuesday: 6 hours\n- Wednesday: 4 hours\n- Thursday: 10 hours\n- Friday: 9 hours\n\nTotal: \\(8 + 6 + 4 + 10 + 9 = 37\\) hours.\n\nTherefore, the answer is 37 hours.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 231
+        },
+        "gold": "48",
+        "source_row": 122,
+        "summed_target_nll": 7.579510688781738,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": "25",
+          "completion": "#### 25",
+          "diagnostic_answer": "25",
+          "finished": true,
+          "tokens": 4
+        },
+        "gold": "45",
+        "source_row": 457,
+        "summed_target_nll": 5.306931972503662,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this, we first need to find out how many seeds are in the small sunflower:\n\n1. A small sunflower has 3 dozen seeds.\n2. Since one dozen equals 12, 3 dozen seeds is equal to \\(3 \\times 12 = 36\\) seeds.\n\nNext, we calculate how many seeds are in the large sunflower, which is 50% more than the small sunflower:\n\n1. The large sunflower has 50% more seeds than the small sunflower.\n2. To find 50% of 36, we multiply 36 by 0.5:\n   \\[\n   36 \\times 0.5 = 18\n   \\]\n3. Adding this to the original 36 gives us the total number of seeds in the large sunflower:\n   \\[\n   36 + 18 = 54\n   \\]\n\nFinally, we add the seeds from both sunflowers together to get the total number of seeds:\n\n\\[\n36 + 54 = 90\n\\]\n\nSo, there are **90** sunflower seeds altogether.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 243
+        },
+        "gold": "90",
+        "source_row": 1290,
+        "summed_target_nll": 5.9492034912109375,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To find out how many points Jojo scored, we need to first calculate the scores for each student based on the information given.\n\n1. **Naomi's Score**: The total points are 251.\n   - Naomi scored 68 points.\n\n2. **Yuri's Score**: Yuri scored 10 more than half as many points as Naomi.\n   - Half of Naomi's score is \\( \\frac{68}{2} = 34 \\).\n   - Therefore, Yuri's score is \\( 34 + 10 = 44 \\).\n\n3. **Brianna's Score**: Brianna scored 17 points more than Naomi.\n   - Brianna's score is \\( 68 + 17 = 85 \\).\n\nNow, let's add up all the scores:\n- Naomi: 68 points\n- Yuri: 44 points\n- Brianna: 85 points\n\nTotal points scored by Naomi, Yuri, and Brianna:\n\n\\[ 68 + 44 + 85 = 207 \\]\n\nSince the total points scored by all four students is 251, the remaining points must be Jojo's score:\n\n\\[ 251",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "54",
+        "source_row": 219,
+        "summed_target_nll": 9.895136833190918,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to calculate the total value of Colby's coins in cents and then determine how many gumballs he can purchase.\n\nFirst, let's convert all the coins into their monetary values:\n\n- Quarters: \\(8 \\times 0.25 = 2\\) dollars (since 1 quarter is $0.25)\n- Dimes: \\(6 \\times 0.10 = 0.60\\) dollars (since 1 dime is $0.10)\n- Nickels: \\(14 \\times 0.05 = 0.70\\) dollars (since 1 nickel is $0.05)\n- Pennies: \\(15 \\times 0.01 = 0.15\\) dollars (since 1 penny is $0.01)\n\nNow add up these amounts to get the total value in dollars:\n\\[2 + 0.60 + 0.70 + 0.15 = 3.45\\]\n\nSince each gumball costs $0.10, we divide the total value by the cost per gumball to find out how many gumballs Colby can buy:\n\\[3.",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "69",
+        "source_row": 598,
+        "summed_target_nll": 8.458370208740234,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine the total amount of money Brittany gave the cashier.\n\nFirst, let's calculate the cost of one adult ticket:\n- Cost of an adult ticket: $12\n\nNext, let's calculate the cost of one child ticket:\n- Cost of a child ticket: $10\n\nBrittany's mom gave the cashier 1 child ticket and 1 adult ticket. Therefore, the total cost for these tickets is:\n\\[ \\text{Total cost} = (\\text{Cost of one child ticket}) + (\\text{Cost of one adult ticket}) \\]\n\\[ \\text{Total cost} = \\$10 + \\$12 \\]\n\nNow, let's add the costs together:\n\\[ \\text{Total cost} = \\$22 \\]\n\nBrittany's mom received $8 in change. To find out how much money she gave the cashier, we subtract the change from the total cost:\n\\[ \\text{Money given} = \\text{Total cost} - \\text{Change}\n\\]\n\\[ \\text{Money given} = \\$22 - \\$8 \\]\n\nFinally, let's perform the subtraction:\n\\[ \\text{Money given} = \\$14 \\]\n\nSo, Brittany gave the",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "30",
+        "source_row": 148,
+        "summed_target_nll": 10.123916625976562,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we first calculate how many glue sticks are needed for all the students:\n\n- Total students: 27\n- Glue sticks per student: 2\n\nTotal glue sticks required = 27 * 2 = 54\n\nNext, we determine how many packs of glue sticks Mr. Jackson needs to buy:\n\n- Each pack contains 8 glue sticks.\n\nNumber of packs needed = Total glue sticks required / Number of glue sticks per pack\n\nNumber of packs needed = 54 / 8 ≈ 6.75\n\nSince Mr. Jackson cannot buy a fraction of a pack, he will need to round up to the next whole number. Therefore, he will need to buy 7 packs of glue sticks.\n\nFinal answer: Mr. Jackson will need to buy 7 packs of glue sticks.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 170
+        },
+        "gold": "7",
+        "source_row": 856,
+        "summed_target_nll": 6.244868278503418,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine how many sentences Mark edits each week and then calculate his earnings based on the given rates.\n\nFirst, let's find out how many sentences Mark edits each week:\n- Publisher A pays Mark 5 cents per sentence.\n- Publisher B pays Mark twice as much as Publisher A, so it pays \\(2 \\times 5 = 10\\) cents per sentence.\n- Publisher A and Publisher B together pay Mark \\(5 + 10 = 15\\) cents per sentence.\n- Mark edits a total of 1000 sentences each week.\n\nNow, we can calculate his weekly earnings:\n\\[ \\text{Weekly Earnings} = \\text{Number of Sentences} \\times \\text{Rate per Sentence} \\]\n\\[ \\text{Weekly Earnings} = 1000 \\times 15 \\]\n\nLet's perform the multiplication:\n\n\\[ 1000 \\times 15 = 15000 \\]\n\nSo, Mark makes **15000** cents in a week.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 221
+        },
+        "gold": "7500",
+        "source_row": 199,
+        "summed_target_nll": 8.361198425292969,
+        "target_tokens": 6
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Sure, let's solve this step-by-step:\n\n1. **Calculate how much water each girl received:**\n   - Each girl got \\( \\frac{1}{6} \\) of 24 liters.\n   - So, each girl received \\( \\frac{24}{6} = 4 \\) liters.\n\n2. **Calculate the total amount of water given to all three girls:**\n   - There are two girls and one boy.\n   - Total water given to all three is \\( 2 \\times 4 + 6 = 8 + 6 = 14 \\) liters.\n\n3. **Determine how much water was left after giving out the water:**\n   - Initially, there were 24 liters of water.\n   - After giving out 14 liters, the remaining water is \\( 24 - 14 = 10 \\) liters.\n\nSo, the final answer is 10 liters.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 196
+        },
+        "gold": "10",
+        "source_row": 80,
+        "summed_target_nll": 8.243317604064941,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this, we need to set up an equation based on the information given.\n\nLet's denote Angela's current age as \\( A \\).\n\nAccording to the problem:\n- Brett is currently 14 years old.\n- In four years, Brett's age will be \\( 14 + 4 = 18 \\) years old.\n- In four years, Angela's age will be \\( A + 4 \\) years old.\n\nThe problem states that in four years, Angela's age will be three times Brett's current age. So we can write the equation:\n\n\\[ A + 4 = 3 \\times (18) \\]\n\nNow let's solve for \\( A \\):\n\n\\[ A + 4 = 54 \\]\n\\[ A = 54 - 4 \\]\n\\[ A = 50 \\]\n\nSo, Angela is currently 50 years old.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 183
+        },
+        "gold": "38",
+        "source_row": 496,
+        "summed_target_nll": 9.033767700195312,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine how long it takes for the fog bank to cover the entire 42-mile city.\n\nGiven:\n- The fog bank covers 3 miles per minute.\n- The city is 42 miles wide.\n\nFirst, calculate the total distance the fog bank needs to travel:\n\n\\[ \\text{Total Distance} = \\text{City Width} \\times \\text{Fog Bank Speed} \\]\n\\[ \\text{Total Distance} = 42 \\, \\text{miles} \\times 3 \\, \\text{miles/minute} \\]\n\\[ \\text{Total Distance} = 126 \\, \\text{miles} \\]\n\nNow, convert the total distance into minutes since the speed is given in minutes per mile:\n\n\\[ \\text{Time (in Minutes)} = \\frac{\\text{Total Distance}}{\\text{Speed}} \\]\n\\[ \\text{Time (in Minutes)} = \\frac{126 \\, \\text{miles}}{3 \\, \\text{miles/minute}} \\]\n\\[ \\text{Time (in Minutes)} = 42 \\, \\text{minutes} \\]\n\nSo, it will take **4",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "140",
+        "source_row": 103,
+        "summed_target_nll": 9.118158340454102,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to set up an equation based on the information given.\n\nLet's denote:\n- \\( J \\) as the number of books Janey has.\n- \\( S \\) as the number of books Sally has.\n\nAccording to the problem:\n\n1. Janey has 3 more than twice the number of books that Sally has: \n   \\[ J = 2S + 3 \\]\n\n2. We know that Janey has 21 books:\n   \\[ J = 21 \\]\n\nNow, let's substitute the value of \\( J \\) into the first equation and solve for \\( S \\):\n\n\\[ 21 = 2S + 3 \\]\n\nSubtract 3 from both sides:\n\n\\[ 18 = 2S \\]\n\nDivide both sides by 2:\n\n\\[ S = 9 \\]\n\nSo, Sally has 9 books.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 186
+        },
+        "gold": "9",
+        "source_row": 673,
+        "summed_target_nll": 6.864225387573242,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to calculate the total number of kernels that popped over time and then determine how many popped after the pan was taken off the heat.\n\n1. **Initial Pop Rate:**\n   - In the first 30 seconds, 20 kernels pop.\n   \n2. **Rate Increase:**\n   - In the next 30 seconds, the rate increases to three times the initial rate.\n     - Initial rate = 20 kernels/30 seconds.\n     - New rate = \\(3 \\times 20\\) kernels/30 seconds = 60 kernels/30 seconds.\n   \n3. **Rate Slowing Down:**\n   - In the final 30 seconds, the rate slows down to half its previous rate.\n     - New rate = \\(\\frac{60}{2}\\) kernels/30 seconds = 30 kernels/30 seconds.\n   \n4. **Residual Heat Popping:**\n   - A quarter of the kernels that popped in the final 30 seconds will also pop due to residual heat.\n     - Number of kernels that popped in the final 30 seconds = 30 kernels/30 seconds * 1/4 = 7.5 kernels",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "210",
+        "source_row": 1264,
+        "summed_target_nll": 9.844693183898926,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine the number of goals each teenager scored based on the information given.\n\n1. **Identify the total goals scored by Richie:**\n   - Richie scored 20 more goals than Mark.\n   - Richie also scored 45 more goals than Anna.\n   - We know that Richie scored 80 goals.\n\n2. **Set up equations for the number of goals each teenager scored:**\n\n   Let:\n   - \\( R \\) be the number of goals Mark scored.\n   - \\( A \\) be the number of goals Anna scored.\n   - \\( C \\) be the number of goals Richie scored.\n\n3. **Translate the given conditions into equations:**\n   \n   From the problem statement:\n   - \\( C = R + 20 \\)\n   - \\( C = A + 45 \\)\n\n4. **Substitute the known value of \\( C \\):**\n   Since \\( C = 80 \\):\n   - \\( 80 = R + 20 \\)\n   - Solving for \\( R \\):\n     \\[\n     R = 80 - 20 = 60\n     \\]\n\n5. **Find \\( A \\) using the equation \\( C",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "175",
+        "source_row": 568,
+        "summed_target_nll": 8.758096694946289,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine the salaries of both Adrien and Lylah after four years, given that their salaries are in a ratio where one is 100% (the base) and the other increases by 40%. We'll start by calculating their current salaries.\n\n### Step-by-Step Solution:\n\n#### Current Salaries:\n1. **Lyla's Salary**: Given that Adrien's salary is 30% higher than Lyla's, if Adrien's salary is $40,000, then Lyla's salary can be calculated as follows:\n   \\[\n   \\text{Lyla's Salary} = \\frac{\\text{Adrian's Salary}}{1 + 0.30} = \\frac{40,000}{1.30}\n   \\]\n   \n2. **Adria's Salary**: Since Adria's salary is 40% more than Lyla's, we use the same formula but with an increase factor of 1.40.\n   \\[\n   \\text{Adria's Salary} = \\frac{\\text{Lyla's Salary}}{1 + 0.40} = \\frac{\\frac{40",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "95200",
+        "source_row": 119,
+        "summed_target_nll": 16.083389282226562,
+        "target_tokens": 7
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this, we first calculate the total minutes per day for John:\n\n- Normal school day: 6 * 40 = 240 minutes\n- Extra classes: 2 * 40 = 80 minutes\n\nTotal minutes per day: 240 + 80 = 320 minutes\n\nHe goes to class for 5 days a week, so:\n\n- Total minutes per week: 320 * 5 = 1600 minutes\n\nOn Saturdays and Sundays, he spends 1/16 of his weekly minutes on extra learning time:\n\n- Extra learning time per week: 1/16 * 1600 = 100 minutes\n\nNow, let's add up all the extra learning time:\n\n- Total extra learning time per week: 100 (Saturday) + 100 (Sunday) = 200 minutes\n\nFinally, we convert the total extra learning time into hours:\n\n- Hours per week: 200 / 60 = 3.33 hours\n\nSo, John spends 3.33 hours a week learning.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 238
+        },
+        "gold": "30",
+        "source_row": 1088,
+        "summed_target_nll": 5.683810234069824,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we first calculate the total number of wheels needed for the cars and motorcycles separately.\n\nFor the cars:\n- Each car requires 4 wheels.\n- There are 57 cars.\n- Total wheels required = \\( 57 \\times 4 \\).\n\nFor the motorcycles:\n- Each motorcycle requires 2 wheels.\n- There are 73 motorcycles.\n- Total wheels required = \\( 73 \\times 2 \\).\n\nNext, we add these two totals together to get the total number of wheels needed:\n\n\\[ \\text{Total wheels} = (57 \\times 4) + (73 \\times 2) \\]\n\nThen, we subtract this total from the available 650 wheels in the box to find out how many wheels will be left over:\n\n\\[ \\text{Wheels left} = 650 - (\\text{Total wheels}) \\]\n\nLet's do the calculations:\n\n1. Calculate the total wheels needed for cars:\n   \\[ 57 \\times 4 = 228 \\]\n   \n2. Calculate the total wheels needed for motorcycles:\n   \\[ 73 \\times 2 = 146 \\]\n   \n3. Add these two totals:\n   \\",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "276",
+        "source_row": 775,
+        "summed_target_nll": 13.263435363769531,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many pizza pies Kate needs to buy, we first calculate the total number of slices consumed.\n\nFor the cheese pizza:\n- Each friend eats 6 slices.\n- There are 6 friends: \\(6 \\times 6 = 36\\) slices.\n\nFor the pepperoni pizza:\n- Each friend eats 4 slices.\n- There are 6 friends: \\(6 \\times 4 = 24\\) slices.\n\nNow, add the slices from both pizzas:\n\\[36 + 24 = 60\\]\n\nKate's 6 friends have eaten a total of 60 slices. Since each pie contains 12 slices, we divide the total slices by the number of slices per pie:\n\\[60 \\div 12 = 5\\]\n\nTherefore, Kate needs to buy **5** pizza pies.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 172
+        },
+        "gold": "6",
+        "source_row": 1185,
+        "summed_target_nll": 4.376728057861328,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to calculate the total number of each color card:\n\n- Red cards: \\(15\\)\n- Green cards: \\(15 \\times (1 + 0.6) = 15 \\times 1.6 = 24\\)\n- Yellow cards: \\(15 + 24 = 39\\)\n\nNow, let's add up all the cards:\n\\[15 (\\text{red}) + 24 (\\text{green}) + 39 (\\text{yellow}) = 78\\]\n\nSo, there are **78** cards in total.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 130
+        },
+        "gold": "78",
+        "source_row": 456,
+        "summed_target_nll": 8.420771598815918,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this, we first calculate how many people John beat:\n\n20 * 80% = 16\n\nSo, John beat 16 people.\n\nNow, we subtract that from the total number of people he started with to find out how many lost to him:\n\n20 - 16 = 4\n\nTherefore, John lost 4 people to the other wrestlers.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 79
+        },
+        "gold": "4",
+        "source_row": 305,
+        "summed_target_nll": 6.237046241760254,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Let's solve this step-by-step:\n\n1. **Determine how many seashells Carlos collected:**\n   - Jim collected 27 seashells.\n   - Jim collected 5 more seashells than Carlos.\n   - Therefore, Carlos collected \\( 27 - 5 = 22 \\) seashells.\n\n2. **Determine how many seashells Carrey collected:**\n   - Carlos collected twice as many seashells as Carrey.\n   - Let \\( C \\) represent the number of seashells Carrey collected.\n   - Then, \\( 2C = 22 \\).\n   - Solving for \\( C \\), we find \\( C = \\frac{22}{2} = 11 \\).\n\n3. **Calculate the total number of seashells collected:**\n   - Total seashells = Seashells collected by Jim + Seashells collected by Carlos + Seashells collected by Carrey.\n   - Total seashells = \\( 27 + 22 + 11 = 60 \\).\n\n4. **Divide the total seashells equally among the three people:**\n   - Each person gets \\( \\frac{Total\\ seash",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "20",
+        "source_row": 1153,
+        "summed_target_nll": 7.893911361694336,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine the age of Brandon's iPhone based on the information provided.\n\n1. **Suzy's iPhone**: Given that Suzy's iPhone is 1 year old.\n2. **Ben's iPhone**: According to the problem, Ben's iPhone is two times older than Suzy's iPhone. Therefore, we calculate:\n   \\[\n   \\text{Ben's iPhone} = 2 \\times \\text{Suzy's iPhone}\n   \\]\n3. **Brandon's iPhone**: The problem states that Brandon's iPhone is four times as old as Ben's iPhone. Thus, we calculate:\n   \\[\n   \\text{Brandon's iPhone} = 4 \\times \\text{Ben's iPhone}\n   \\]\n\nNow let's perform these calculations:\n\n- **Suzy's iPhone**:\n  \\[\n  \\text{Suzy's iPhone} = 1 \\text{ year}\n  \\]\n\n- **Ben's iPhone**:\n  \\[\n  \\text{Ben's iPhone} = 2 \\times 1 = 2 \\text{ years}\n  \\]\n\n- **Brandon's iPhone**:\n  \\[\n  \\text{Brandon's iPhone} = 4 \\times 2 = 8 \\",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "8",
+        "source_row": 40,
+        "summed_target_nll": 5.704427719116211,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine how many of Manny's classes he can miss without exceeding the cost limit of $10 per class.\n\nGiven:\n- Total number of classes: 10\n- Cost per class: $10\n\nWe want to find out how many classes he can miss without exceeding the cost limit.\n\nLet's calculate:\n\n1. **Total cost**: \n   \\[\n   \\text{Total cost} = 10 \\times \\$10 = \\$100\n   \\]\n\n2. **Cost per class**:\n   \\[\n   \\text{Cost per class} = \\$10\n   \\]\n\n3. **Number of missed classes**:\n   To find out how many classes he can miss without exceeding the cost limit, divide the total cost by the cost per class:\n   \\[\n   \\text{Number of missed classes} = \\frac{\\text{Total cost}}{\\text{Cost per class}}\n   \\]\n   \n   Substituting the values:\n   \\[\n   \\text{Number of missed classes} = \\frac{\\$100}{\\$10}\n   \\]\n\n4. **Calculation**:\n   \\[\n   \\text{Number of missed classes} =",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "4",
+        "source_row": 635,
+        "summed_target_nll": 5.899349689483643,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": "500",
+          "completion": "To solve this, we first calculate how many pineapples John can harvest in one year:\n\n- He has 10 hectares.\n- Each hectare yields 100 pineapples.\n\nSo, for 10 hectares:\n\\[ 10 \\text{ hectares} \\times 100 \\text{ pineapples/hectare} = 1000 \\text{ pineapples/year} \\]\n\nSince he can harvest every 3 months, we need to find out how many times he can do this in a year:\n\n- There are 6 months in a year.\n- Every 3 months, he can harvest \\( \\frac{6}{3} = 2 \\) times.\n\nTherefore, in a year, he can harvest:\n\\[ 1000 \\text{ pineapples/year} \\div 2 \\text{ times/year} = 500 \\text{ pineapples/year} \\]\n\n#### 500",
+          "diagnostic_answer": "500",
+          "finished": true,
+          "tokens": 202
+        },
+        "gold": "4000",
+        "source_row": 145,
+        "summed_target_nll": 9.371366500854492,
+        "target_tokens": 6
+      },
+      {
+        "generation": {
+          "answer": "12",
+          "completion": "#### 12",
+          "diagnostic_answer": "12",
+          "finished": true,
+          "tokens": 4
+        },
+        "gold": "11",
+        "source_row": 480,
+        "summed_target_nll": 7.088670253753662,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "####\n\n1. **Total Burritos Ordered:** 600\n2. **Number of Students:** 50\n3. **Burritos per Student:** 10\n4. **Burritos eaten by Mr. George:** 20\n\nFirst, we need to find out how many burritos are actually distributed among the students:\n\n\\[ \\text{Burritos distributed} = \\text{Number of Students} \\times \\text{Burritos per Student} \\]\n\n\\[ \\text{Burritos distributed} = 50 \\times 10 = 500 \\]\n\nNext, we subtract the number of burritos eaten by Mr. George from the total number of burritos ordered:\n\n\\[ \\text{Leftover Burritos} = \\text{Total Burritos Ordered} - \\text{Burritos Distributed} \\]\n\n\\[ \\text{Leftover Burritos} = 600 - 500 = 100 \\]\n\nSo, the total number of leftover burritos is **100**.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 216
+        },
+        "gold": "80",
+        "source_row": 864,
+        "summed_target_nll": 5.453795909881592,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many skeins of wool Martha needs to buy, we'll calculate the total number of items required and then divide that by the number of items per item (which is 2).\n\nFirst, let's find out how many items are needed in total:\n- Hats: 3 * 2 = 6\n- Scarves: 3 * 4 = 12\n- Sweaters: 3 * 12 = 36\n- Mittens: 3 * 1 = 3\n- Socks: 3 * 2 = 6\n\nNow add these up to get the total number of items:\n6 + 12 + 36 + 3 + 6 = 67\n\nSince it takes 2 skeins of wool to make one item, we can now calculate the total number of skeins needed:\n67 / 2 = 33.5\n\nSince you can't buy half a skein, Martha will need to round up to the next whole number. Therefore, she will need to buy 34 skeins of wool.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 227
+        },
+        "gold": "63",
+        "source_row": 520,
+        "summed_target_nll": 9.303902626037598,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to set up an equation based on the information given.\n\nLet's denote:\n- \\( C \\) as the number of chickens.\n- \\( K \\) as the number of cows.\n\nFrom the problem statement, we know two things:\n\n1. The total number of animals is 20.\n   \\[ C + K = 20 \\]\n\n2. The total number of legs is 70.\n   - Chickens have 2 legs each.\n   - Cows have 4 legs each.\n   \\[ 2C + 4K = 70 \\]\n\nWe can simplify the second equation by dividing everything by 2:\n\\[ C + 2K = 35 \\]\n\nNow we have a system of linear equations:\n1. \\( C + K = 20 \\)\n2. \\( C + 2K = 35 \\)\n\nSubtract the first equation from the second:\n\\[ (C + 2K) - (C + K) = 35 - 20 \\]\n\\[ K = 15 \\]\n\nSo, there are 15 cows on Farmer Brown's farm.\n\nNext, substitute \\( K = 15 \\) back into the first",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "5",
+        "source_row": 1317,
+        "summed_target_nll": 6.347800254821777,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Let's denote the number of Pokemon caught by each person as follows:\n- \\( A \\) for Alex,\n- \\( S \\) for Stan,\n- \\( D \\) for Adelwolfe.\n\nWe know from the problem statement that:\n1. The total number of Pokemon caught by all three is 339.\n2. Alex has caught 5 more than Stan.\n3. Stan has caught 13 less than 4 times as many as Adelwolfe.\n\nFirst, we can express these relationships in mathematical terms:\n\n1. \\( A = S + 5 \\)\n2. \\( S = 4D - 13 \\)\n\nThe total number of Pokemon caught is given by:\n\\[ A + S + D = 339 \\]\n\nSubstituting the expressions for \\( A \\) and \\( S \\) into the equation above gives us:\n\\[ (S + 5) + (4D - 13) + D = 339 \\]\n\\[ S + 4D - 8 + D = 339 \\]\n\\[ S + 5D - 8 = 339 \\]\n\\[ S + 5D = 347 \\]\n\nNow we substitute",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "147",
+        "source_row": 963,
+        "summed_target_nll": 10.959379196166992,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to calculate the total revenue generated from both days separately and then compare them.\n\n### Step-by-Step Solution:\n\n#### Thursday:\n- Number of truck tires repaired: 6\n- Price per truck tire: $60\n\nTotal revenue = (Number of truck tires repaired) * (Price per truck tire)\n= 6 * $60\n= $360\n\n#### Friday:\n- Number of car tires repaired: 12\n- No car tires repaired\n- Price per car tire: $40\n\nTotal revenue = (Number of car tires repaired) * (Price per car tire)\n= 12 * $40\n= $480\n\nNow, let's find out how much more revenue was earned on Friday compared to Thursday:\n\nDifference in revenue = Total revenue on Friday - Total revenue on Thursday\n= $480 - $360\n= $120\n\nTherefore, the mechanic earned $120 more on Friday than on Thursday.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 210
+        },
+        "gold": "40",
+        "source_row": 53,
+        "summed_target_nll": 6.390687942504883,
+        "target_tokens": 4
+      }
+    ],
+    "seconds": 35.39499369999976,
+    "seed": 13,
+    "strict_correct": 0,
+    "target_nll_per_token": 1.8438191804799948,
+    "unfinished": 15
+  },
+  "trace_quality": {
+    "adapter_sha256": "f8dd05a0bdffa1abde98582cba6e9f73edfa5f68d1be85b5b86586b48581e1c5",
+    "arm": "trace_quality",
+    "diagnostic_correct": 2,
+    "generation_rows": 32,
+    "holdout_sha256": "243b850b3c6349e2b847a7df941ecca00da1c8e1c1311d774901c196388ae98f",
+    "max_new_tokens": 256,
+    "nll_rows": 128,
+    "rows": [
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to calculate the cost for both scenarios (with and without the 70 pesos per hour) and then find the difference.\n\n### Scenario 1: Without the 70 pesos per hour\n\n#### Cost Calculation:\n- **12-hour stay**: $1000\n- **24-hour stay**: $1600\n\nTotal cost without any discounts = $1000 + $1600 = $2600\n\n#### With the 70 pesos per hour:\n\n- **12-hour stay**: $1000 + ($70 * 12) = $1000 + $840 = $1840\n- **24-hour stay**: $1600 + ($70 * 24) = $1600 + $1680 = $3280\n\nTotal cost with discount = $1840 + $3280 = $5120\n\n### Scenario 2: With the 70 pesos per hour\n\n#### Cost Calculation:\n- **12-hour stay**: $1000 + ($70 * 12) = $100",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "250",
+        "source_row": 936,
+        "summed_target_nll": 8.998437881469727,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Let's solve this step-by-step:\n\n1. **First Day:**\n   - Bandages used: 38\n   - Total bandages before ordering: \\(38 + 50 = 88\\)\n\n2. **Second Day:**\n   - Bandages used: Ten fewer than the first day.\n   - Bandages used: \\(38 - 10 = 28\\)\n   - Total bandages after ordering: \\(88 + 50 = 138\\)\n\n3. **Third Day:**\n   - Bandages ordered: Two bulk packs (each containing 50 bandages).\n   - Bandages used: Half a pack.\n   - Bandages used: \\(\\frac{50}{2} = 25\\)\n   - Total bandages before using: \\(138 + 50 = 188\\)\n   - Bandages remaining: \\(188 - 25 = 163\\)\n\n4. **Total bandages used:**\n   - First day: 38\n   - Second day: 28\n   - Third day: 25\n   - Total bandages used: \\(38 + 2",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "19",
+        "source_row": 1190,
+        "summed_target_nll": 8.39841365814209,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, let's break it down into steps:\n\n1. **Monday**: Sadie slept 8 hours.\n2. **Tuesday and Wednesday**: She slept 2 hours less than Monday, so:\n   - Tuesday: \\(8 - 2 = 6\\) hours\n   - Wednesday: \\(8 - 2 = 6\\) hours\n\n3. **Thursday**: She slept 1 hour more than Tuesday and Wednesday combined, which is:\n   - Thursday: \\(6 + 6 = 12\\) hours\n\n4. **Friday**: She slept 1 hour less than Thursday, which is:\n   - Friday: \\(12 - 1 = 11\\) hours\n\nNow, we add up all her sleeping hours for the week:\n\n- Monday: 8 hours\n- Tuesday: 6 hours\n- Wednesday: 6 hours\n- Thursday: 12 hours\n- Friday: 11 hours\n\nTotal hours slept: \\(8 + 6 + 6 + 12 + 11\\)\n\nLet's calculate that:\n\n\\(8 + 6 = 14\\)\n\\(14 + 6 = 20\\)\n\\(20 + 12 = 32\\)\n",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "48",
+        "source_row": 122,
+        "summed_target_nll": 7.739085674285889,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "####\n\n1. **Initial Fairies**: Katelyn initially sees 50 fairies.\n\n2. **Fairies Flying East**: One of her friends sees half as many fairies as Katelyn did fly to the east. Therefore, she sees \\( \\frac{50}{2} = 25 \\) fairies.\n\n3. **Fairy Counting**: The total number of fairies after this is seen by both Katelyn and her friend:\n   - Initial: 50\n   - Added: 25 (from the friend)\n   - Total: \\( 50 + 25 = 75 \\)\n\n4. **Fairies Leaving**: Ten minutes later, 30 fairies leave the area.\n\n5. **Final Count**: Subtract the 30 fairies that left ten minutes ago from the current count:\n   - Current: 75\n   - Removed: 30\n   - Remaining: \\( 75 - 30 = 45 \\)\n\n### Conclusion:\n\nThe number of fairies remaining is **45**.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 227
+        },
+        "gold": "45",
+        "source_row": 457,
+        "summed_target_nll": 5.81143856048584,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this, we first need to find out how many seeds are in the small sunflower.\n\n1. A small sunflower has 3 dozen seeds.\n2. Since one dozen equals 12, 3 dozen seeds is equal to \\(3 \\times 12 = 36\\) seeds.\n\nNow, let's calculate how many seeds are in the large sunflower:\n- The large sunflower has 50% more seeds than the small sunflower.\n- To find 50% of 36, we multiply 36 by 0.5 (which is equivalent to dividing by 2).\n\nSo,\n\\[ 36 \\times 0.5 = 18 \\]\n\nAdding this to the original 36 seeds gives us the total number of seeds in the large sunflower:\n\n\\[ 36 + 18 = 54 \\]\n\nTherefore, there are **54** sunflower seeds altogether.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 195
+        },
+        "gold": "90",
+        "source_row": 1290,
+        "summed_target_nll": 6.372828483581543,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To find out how many points Jojo scored, we need to first determine the scores of the other three students.\n\n1. **Naomi's Score**: Given that Naomi scored 68 points.\n   \\[\n   \\text{Naomi's score} = 68\n   \\]\n\n2. **Yuri's Score**: According to the problem, Yuri scored 10 more than half as many points as Naomi.\n   \\[\n   \\text{Half of Naomi's score} = \\frac{68}{2} = 34\n   \\]\n   \\[\n   \\text{Yuri's score} = 34 + 10 = 44\n   \\]\n\n3. **Brianna's Score**: Brianna scored 17 points more than Naomi.\n   \\[\n   \\text{Brianna's score} = 68 + 17 = 85\n   \\]\n\nNow, let's sum up the scores of all four students:\n\\[\n\\text{Total score} = \\text{Naomi's score} + \\text{Yuri's score} + \\text{Brianna's score} + \\text{Jojo's score}\n\\]\n\\[\n",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "54",
+        "source_row": 219,
+        "summed_target_nll": 10.197860717773438,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to calculate the total value of Colby's coins in cents and then determine how many gumballs he can purchase.\n\nFirst, let's convert all the coins into their monetary values:\n\n- Quarters: \\(8 \\times 0.25 = 2\\) dollars (since 1 quarter is $0.25)\n- Dimes: \\(6 \\times 0.10 = 0.60\\) dollars (since 1 dime is $0.10)\n- Nickels: \\(14 \\times 0.05 = 0.70\\) dollars (since 1 nickel is $0.05)\n- Pennies: \\(15 \\times 0.01 = 0.15\\) dollars (since 1 penny is $0.01)\n\nNow add these amounts together:\n\\[2 + 0.60 + 0.70 + 0.15 = 3.45\\]\n\nSo, Colby has 3.45 dollars worth of coins. Since each gumball costs 1 cent, we divide the total amount by 1 to find out how many gumballs he can buy:\n\\[3",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "69",
+        "source_row": 598,
+        "summed_target_nll": 8.778143882751465,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine the total amount of money Brittany gave the cashier.\n\nFirst, let's calculate the cost of one adult ticket:\n- Cost of an adult ticket: $12\n\nNext, let's calculate the cost of one child ticket:\n- Cost of a child ticket: $10\n\nBrittany's mom gave the cashier 1 child ticket and 1 adult ticket. Therefore, the total cost for these tickets is:\n\\[ \\text{Total cost} = (\\text{Cost of one child ticket}) + (\\text{Cost of one adult ticket}) \\]\n\\[ \\text{Total cost} = \\$10 + \\$12 \\]\n\\[ \\text{Total cost} = \\$22 \\]\n\nBrittany's mom received $8 in change. To find out how much money she gave the cashier, we subtract the change from the total cost:\n\\[ \\text{Money given} = \\text{Total cost} - \\text{Change}\n\\]\n\\[ \\text{Money given} = \\$22 - \\$8 \\]\n\\[ \\text{Money given} = \\$14 \\]\n\nTherefore, Brittany gave the cashier $\\boxed{14}$ dollars.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 248
+        },
+        "gold": "30",
+        "source_row": 148,
+        "summed_target_nll": 10.172646522521973,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many packs of glue sticks Mr. Jackson needs to buy, we first calculate the total number of glue sticks required for all the students.\n\n1. **Total Students**: There are 27 students.\n2. **Glue Sticks per Student**: Each student gets 2 glue sticks.\n3. **Total Glue Sticks Needed**: \n   \\[\n   27 \\text{ students} \\times 2 \\text{ glue sticks/student} = 54 \\text{ glue sticks}\n   \\]\n\nNext, we need to figure out how many packs of glue sticks Mr. Jackson should buy. Each pack contains 8 glue sticks.\n\n4. **Number of Packs Required**:\n   \\[\n   \\frac{54 \\text{ glue sticks}}{8 \\text{ glue sticks/pack}} = 6.75 \\text{ packs}\n   \\]\nSince Mr. Jackson cannot buy a fraction of a pack, he needs to round up to ensure he has enough glue sticks. Therefore, he needs to buy 7 packs.\n\nThus, Mr. Jackson will need to buy 7 packs of glue sticks.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 234
+        },
+        "gold": "7",
+        "source_row": 856,
+        "summed_target_nll": 6.427379131317139,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine how many sentences Mark edits each week and then calculate his earnings based on the given rates.\n\nFirst, let's find out how many sentences Mark edits each week:\n- Publisher A pays Mark 5 cents per sentence.\n- Publisher B pays Mark twice as much as Publisher A, so it pays \\(2 \\times 5 = 10\\) cents per sentence.\n- Publisher A and Publisher B together pay Mark \\(5 + 10 = 15\\) cents per sentence.\n\nSince Mark edits a total of 1000 sentences each week, we can set up the following equation to find the number of sentences he edits each week:\n\n\\[\n\\text{Number of sentences} = \\frac{\\text{Total sentences}}{\\text{Rate paid per sentence}}\n\\]\n\nSubstituting the known values:\n\n\\[\n1000 = \\frac{1000}{15}\n\\]\n\nThis calculation shows that there are no sentences left over after dividing them equally between Publisher A and Publisher B. Therefore, Mark must have edited all 1000 sentences himself.\n\nNext, we calculate his earnings:\n- Publisher A pays Mark 5 cents per sentence.\n- Publisher B pays Mark 10",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "7500",
+        "source_row": 199,
+        "summed_target_nll": 9.101594924926758,
+        "target_tokens": 6
+      },
+      {
+        "generation": {
+          "answer": "10",
+          "completion": "To solve this, we first calculate how much water each girl received:\n\nEach girl got \\( \\frac{1}{6} \\times 24 = 4 \\) liters.\n\nSo, two girls together got \\( 2 \\times 4 = 8 \\) liters.\n\nThe boy also got 6 liters of water.\n\nTherefore, the total amount of water given out is \\( 8 + 6 = 14 \\) liters.\n\nSince there were originally 24 liters of water, the remaining amount is \\( 24 - 14 = 10 \\) liters.\n\n#### 10",
+          "diagnostic_answer": "10",
+          "finished": true,
+          "tokens": 126
+        },
+        "gold": "10",
+        "source_row": 80,
+        "summed_target_nll": 8.142925262451172,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this, we need to set up an equation based on the information given.\n\nLet's denote Angela's current age as \\( A \\).\n\nAccording to the problem:\n- Brett is currently 14 years old.\n- In four years, Angela will be \\( A + 4 \\) years old.\n- At that time, Angela will be three times as old as Brett is now (which is 14 years old).\n\nSo, in four years, Angela's age will be \\( 3 \\times 14 = 42 \\) years.\n\nWe can write the equation for Angela's future age as:\n\n\\[ A + 4 = 42 \\]\n\nNow, let's solve for \\( A \\):\n\n\\[ A = 42 - 4 \\]\n\\[ A = 38 \\]\n\nTherefore, Angela is currently 38 years old.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 177
+        },
+        "gold": "38",
+        "source_row": 496,
+        "summed_target_nll": 9.37074089050293,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine how long it takes for the fog bank to cover the entire 42-mile city.\n\nGiven:\n- The fog bank covers 3 miles per minute.\n- The city is 42 miles wide.\n\nFirst, let's calculate the total distance the fog bank needs to travel:\n\n\\[ \\text{Total Distance} = \\text{City Width} \\times \\text{Fog Bank Speed} \\]\n\\[ \\text{Total Distance} = 42 \\, \\text{miles} \\times 3 \\, \\text{miles/minute} \\]\n\\[ \\text{Total Distance} = 126 \\, \\text{miles} \\]\n\nNow, since the fog bank travels at a constant speed and covers 3 miles per minute, we can find out how long it takes to cover 126 miles:\n\n\\[ \\text{Time} = \\frac{\\text{Total Distance}}{\\text{Speed}} \\]\n\\[ \\text{Time} = \\frac{126 \\, \\text{miles}}{3 \\, \\text{miles/minute}} \\]\n\\[ \\text{Time} = 42 \\, \\text{minutes",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "140",
+        "source_row": 103,
+        "summed_target_nll": 9.080522537231445,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to set up an equation based on the information given.\n\nLet's denote:\n- \\( J \\) as the number of books Janey has.\n- \\( S \\) as the number of books Sally has.\n\nAccording to the problem:\n\n1. Janey has 3 more than twice the number of books that Sally has: \n   \\[ J = 2S + 3 \\]\n\n2. We know that Janey has 21 books:\n   \\[ J = 21 \\]\n\nNow, let's substitute the value of \\( J \\) into the first equation and solve for \\( S \\):\n\n\\[ 21 = 2S + 3 \\]\n\nSubtract 3 from both sides:\n\n\\[ 18 = 2S \\]\n\nDivide both sides by 2:\n\n\\[ S = 9 \\]\n\nSo, Sally has 9 books.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 186
+        },
+        "gold": "9",
+        "source_row": 673,
+        "summed_target_nll": 7.178038120269775,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to calculate the total number of kernels that popped over time and then determine how many popped after the pan was taken off the heat.\n\n1. **Initial Pop Rate:**\n   - In the first 30 seconds, 20 kernels pop.\n   \n2. **Rate Increase Over Time:**\n   - For the next 30 seconds, the rate doubles (from 20 to 40).\n   - For the next 30 seconds, the rate triples (from 40 to 120).\n   - For the last 30 seconds, the rate halves (from 120 to 60).\n\n3. **Total Number of Kernels Popped:**\n   - Initial 30-second period:\n     \\[\n     20 \\text{ kernels}\n     \\]\n   - Next 30-second period:\n     \\[\n     40 \\times 3 = 120 \\text{ kernels}\n     \\]\n   - Last 30-second period:\n     \\[\n     120 \\times \\frac{1}{2} = 60 \\text{ kernels}\n     \\]\n\n4. **Kernels Remaining After Final Period:**\n",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "210",
+        "source_row": 1264,
+        "summed_target_nll": 9.98554801940918,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine the number of goals each teenager scored based on the information given.\n\n1. **Identify the total goals scored by Richie:**\n   - Richie scored 20 more goals than Mark.\n   - Richie also scored 45 more goals than Anna.\n   - We know that Richie scored 80 goals.\n\n2. Let's denote:\n   - \\( R \\) as the number of goals Mark scored.\n   - \\( A \\) as the number of goals Anna scored.\n\n3. According to the problem, we have:\n   \\[\n   R = A + 20\n   \\]\n   \\[\n   R = A + 45\n   \\]\n\n4. Since both expressions equal \\( R \\), we can set them equal to each other:\n   \\[\n   A + 20 = A + 45\n   \\]\n\n5. Subtract \\( A \\) from both sides:\n   \\[\n   20 = 45\n   \\]\n\n6. This indicates there is an inconsistency in our setup. Let's re-evaluate the problem statement or constraints. Given the context, it seems there might be a mistake in the provided data or interpretation. \n\n7. Revis",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "175",
+        "source_row": 568,
+        "summed_target_nll": 9.394309997558594,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Let's break down the problem step-by-step:\n\n1. **Calculate Lylah's Salary Four Years Ago:**\n   - Adrien's current salary is 30% higher than Lylah's.\n   - Let \\( Y \\) be Lylah's salary four years ago.\n   - Therefore, Adrien's current salary = \\( Y + 0.3Y = 1.3Y \\).\n\n2. **Calculate Lylah's Salary Four Years Later:**\n   - According to the problem, Adrien's salary has increased by 40% since his salary was $40000 four years ago.\n   - So, Lylah's salary four years later = \\( 40000 \\times (1 + 0.40) = 40000 \\times 1.40 \\).\n\nNow let's perform these calculations:\n\n- Lylah's salary four years ago:\n  \\[\n  Y = \\frac{40000}{1.3}\n  \\]\n\n- Lylah's salary four years later:\n  \\[\n  Y_{\\text{later}} = 40000 \\times 1.40\n  \\",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "95200",
+        "source_row": 119,
+        "summed_target_nll": 16.18680763244629,
+        "target_tokens": 7
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this, we need to calculate the total minutes spent studying per week and then convert that into hours.\n\nFirst, let's find out how much time John spends studying each day:\n- Normal study period: 6 periods * 40 minutes = 240 minutes\n- Extra classes: 2 classes * 40 minutes = 80 minutes\n\nTotal study time per day = 240 + 80 = 320 minutes\n\nNow, let's calculate the total study time over 5 days:\n- Total study time per week = 320 minutes/day * 5 days = 1600 minutes\n\nNext, let's figure out how much time John spends on extra learning time each week:\n- Extra learning time: 1/16 of 7 days (since there are 7 days in a week)\n- Extra learning time per week = 1/16 * 7 days = 7/16 days\n\nConvert this to minutes:\n- Extra learning time per week = 7/16 * 60 minutes = 210 minutes\n\nFinally, add up all the study times to get the total study time per week:\n- Total study time per week = ",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "30",
+        "source_row": 1088,
+        "summed_target_nll": 6.067494869232178,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we first calculate the total number of wheels needed for the cars and motorcycles separately.\n\nFor the cars:\n- Each car requires 4 wheels.\n- There are 57 cars.\n- Total wheels required = \\( 57 \\times 4 \\).\n\nFor the motorcycles:\n- Each motorcycle requires 2 wheels.\n- There are 73 motorcycles.\n- Total wheels required = \\( 73 \\times 2 \\).\n\nNext, we add these two totals together to find the total number of wheels needed:\n\n\\[ \\text{Total wheels} = (57 \\times 4) + (73 \\times 2) \\]\n\nThen, we subtract this total from the available 650 wheels in the box to find out how many wheels will be left over:\n\n\\[ \\text{Wheels left} = 650 - (\\text{Total wheels}) \\]\n\nLet's perform the calculations:\n\n1. Calculate the total wheels needed for cars:\n   \\[ 57 \\times 4 = 228 \\]\n   \n2. Calculate the total wheels needed for motorcycles:\n   \\[ 73 \\times 2 = 146 \\]\n   \n3. Add these two totals:\n   \\",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "276",
+        "source_row": 775,
+        "summed_target_nll": 13.536812782287598,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many pizza pies Kate needs to buy, we first calculate the total number of slices consumed by her friends.\n\nFor the cheese pizza:\n- Each friend eats 6 slices.\n- There are 6 friends.\n- Total slices = \\(6 \\times 6 = 36\\) slices.\n\nFor the pepperoni pizza:\n- Each friend eats 4 slices.\n- There are 6 friends.\n- Total slices = \\(6 \\times 4 = 24\\) slices.\n\nNext, we add the slices from both pizzas together:\n\\[36 + 24 = 60\\] slices in total.\n\nSince each pizza is cut into 12 slices, we divide the total number of slices by the number of slices per pizza to find out how many whole pizzas are needed:\n\\[60 \\div 12 = 5\\]\n\nTherefore, Kate needs to buy **5** pizza pies.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 187
+        },
+        "gold": "6",
+        "source_row": 1185,
+        "summed_target_nll": 4.6364006996154785,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to calculate the total number of each color card:\n\n1. **Red Cards**: Given that there are 15 red cards.\n2. **Green Cards**: There are 60% more green cards than red cards. To find out how many green cards there are:\n   \\[\n   \\text{Number of Green Cards} = 15 + (0.60 \\times 15) = 15 + 9 = 24\n   \\]\n3. **Yellow Cards**: The yellow cards are equal to the sum of the red and green cards. So,\n   \\[\n   \\text{Number of Yellow Cards} = 15 + 24 = 39\n   \\]\n\nNow, let's add up all the cards to get the total count.\n\n\\[\n\\text{Total Number of Cards} = \\text{Red Cards} + \\text{Green Cards} + \\text{Yellow Cards}\n\\]\n\nSubstituting the values we found:\n\n\\[\n\\text{Total Number of Cards} = 15 + 24 + 39 = 78\n\\]\n\nSo, there are 78 cards in total.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 252
+        },
+        "gold": "78",
+        "source_row": 456,
+        "summed_target_nll": 8.677687644958496,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": "4",
+          "completion": "To solve this, we first calculate how many people John beat:\n\n1. Total number of people: 20\n2. Percentage beaten: 80%\n\nSo, the number of people beaten is:\n\\[ \\text{Number beaten} = 20 \\times 0.80 = 16 \\]\n\nNow, subtract the beaten from the total to find out how many lost:\n\n\\[ \\text{Number lost} = 20 - 16 = 4 \\]\n\n#### 4",
+          "diagnostic_answer": "4",
+          "finished": true,
+          "tokens": 104
+        },
+        "gold": "4",
+        "source_row": 305,
+        "summed_target_nll": 6.481203079223633,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Let's solve this step-by-step:\n\n1. **Determine how many seashells Carlos collected:**\n   - Jim collected 27 seashells.\n   - Jim collected 5 more seashells than Carlos.\n   - Therefore, Carlos collected \\( 27 - 5 = 22 \\) seashells.\n\n2. **Determine how many seashells Carrey collected:**\n   - Carlos collected twice as many seashells as Carrey.\n   - Let \\( C \\) represent the number of seashells Carrey collected.\n   - Then, \\( 2C = 22 \\).\n   - Solving for \\( C \\), we find \\( C = \\frac{22}{2} = 11 \\).\n\n3. **Calculate the total number of seashells collected:**\n   - Total seashells = Seashells collected by Jim + Seashells collected by Carlos + Seashells collected by Carrey.\n   - Total seashells = \\( 27 + 22 + 11 = 60 \\).\n\n4. **Divide the total seashells equally among the three people:**\n   - Each person gets \\( \\frac{Total\\ seash",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "20",
+        "source_row": 1153,
+        "summed_target_nll": 8.088878631591797,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine the age of Brandon's iPhone based on the information given about Suzy's iPhone.\n\n1. **Suzy's iPhone**: We are told that Suzy's iPhone is 1 year old.\n2. **Ben's iPhone**: The problem states that Ben's iPhone is two times older than Suzy's iPhone. Therefore, we calculate:\n   \\[\n   \\text{Ben's iPhone} = 2 \\times \\text{Suzy's iPhone}\n   \\]\n   Substituting the value of Suzy's iPhone:\n   \\[\n   \\text{Ben's iPhone} = 2 \\times 1 = 2 \\text{ years}\n   \\]\n\n3. **Brandon's iPhone**: The problem also states that Brandon's iPhone is four times as old as Ben's iPhone. Therefore, we calculate:\n   \\[\n   \\text{Brandon's iPhone} = 4 \\times \\text{Ben's iPhone}\n   \\]\n   Substituting the value of Ben's iPhone:\n   \\[\n   \\text{Brandon's iPhone} = 4 \\times 2 = 8 \\text{ years}\n   \\]\n\nThus, Brandon's iPhone is 8 years old.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 252
+        },
+        "gold": "8",
+        "source_row": 40,
+        "summed_target_nll": 6.423497200012207,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to determine how many of Manny's classes he can miss without exceeding the cost threshold of $10 per class.\n\nGiven:\n- Total number of classes: \\( n = 10 \\)\n- Cost per class: \\( c = \\$60 \\)\n\nThe condition is that if the total cost exceeds $10 per class, he will not be able to sign up again.\n\nLet's calculate the maximum number of classes he can miss:\n\n\\[\n\\text{Maximum number of missed classes} = \\left\\lfloor \\frac{n}{c} \\right\\rfloor\n\\]\n\nWhere:\n- \\(\\left\\lfloor x \\right\\rfloor\\) denotes the floor function, which rounds down to the nearest integer.\n- \\(\\left\\lfloor \\frac{n}{c} \\right\\rfloor\\) gives us the maximum number of classes he can miss while still being eligible to sign up.\n\nPlugging in the values:\n\n\\[\n\\left\\lfloor \\frac{10}{60} \\right\\rfloor = \\left\\lfloor \\frac{1}{6} \\right\\rfloor = 0\n\\]\n\nSince \\(0 < 60 < 10\\",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "4",
+        "source_row": 635,
+        "summed_target_nll": 6.174327850341797,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": "500",
+          "completion": "To solve this, we first calculate how many pineapples John can harvest in one year:\n\n- He has 10 hectares.\n- Each hectare yields 100 pineapples.\n\nSo, for 10 hectares:\n\\[ 10 \\text{ hectares} \\times 100 \\text{ pineapples/hectare} = 1000 \\text{ pineapples/year} \\]\n\nSince he can harvest every 3 months, we need to find out how many times he can do this in a year:\n\n- There are 6 months in a year.\n- Every 3 months, he can harvest \\( \\frac{6}{3} = 2 \\) times.\n\nTherefore, in a year, he can harvest:\n\\[ 1000 \\text{ pineapples/year} \\div 2 \\text{ times/year} = 500 \\text{ pineapples/year} \\]\n\n#### 500",
+          "diagnostic_answer": "500",
+          "finished": true,
+          "tokens": 202
+        },
+        "gold": "4000",
+        "source_row": 145,
+        "summed_target_nll": 9.64734935760498,
+        "target_tokens": 6
+      },
+      {
+        "generation": {
+          "answer": "12",
+          "completion": "#### 12",
+          "diagnostic_answer": "12",
+          "finished": true,
+          "tokens": 4
+        },
+        "gold": "11",
+        "source_row": 480,
+        "summed_target_nll": 7.256248950958252,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to follow these steps:\n\n1. Calculate the total number of burritos given out.\n2. Subtract the number of burritos eaten by Mr. George.\n\nStep 1: Calculate the total number of burritos given out.\n- There are 50 students in the class.\n- Each student is given 10 burritos.\n- Total burritos = 50 students * 10 burritos/student = 500 burritos\n\nStep 2: Subtract the number of burritos eaten by Mr. George.\n- Mr. George ate 20 burritos.\n- Burritos left over = Total burritos - Burritos eaten by Mr. George\n- Burritos left over = 500 - 20 = 480 burritos\n\nFinal answer:\nThe total number of leftover burritos is **480**.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 182
+        },
+        "gold": "80",
+        "source_row": 864,
+        "summed_target_nll": 5.6826019287109375,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To determine how many skeins of wool Martha needs to buy, we'll calculate the total number of items required and then divide that by the number of items per item (which is 2).\n\nFirst, let's find out how many items are needed in total:\n- Hats: 3 * 2 = 6\n- Scarves: 3 * 4 = 12\n- Sweaters: 3 * 12 = 36\n- Mittens: 3 * 1 = 3\n- Socks: 3 * 2 = 6\n\nNow add these up to get the total number of items:\n6 + 12 + 36 + 3 + 6 = 67\n\nSince it takes 2 skeins of wool to make one item, we divide the total number of items by 2 to find out how many skeins are needed:\n67 / 2 = 33.5\n\nSince you can't buy half a skein of wool, Martha will need to round up to the next whole number. Therefore, she will need to buy 34 skeins of wool.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 237
+        },
+        "gold": "63",
+        "source_row": 520,
+        "summed_target_nll": 9.421380996704102,
+        "target_tokens": 4
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to set up an equation based on the information given.\n\nLet's denote:\n- \\( C \\) as the number of chickens.\n- \\( K \\) as the number of cows.\n\nFrom the problem statement, we know two things:\n\n1. The total number of animals is 20.\n   \\[\n   C + K = 20\n   \\]\n\n2. The total number of legs is 70.\n   - Chickens have 2 legs each.\n   - Cows have 4 legs each.\n   \\[\n   2C + 4K = 70\n   \\]\n\nWe now have a system of linear equations:\n\\[\n\\begin{cases}\nC + K = 20 \\\\\n2C + 4K = 70\n\\end{cases}\n\\]\n\nFirst, let's simplify the second equation by dividing everything by 2:\n\\[\nC + 2K = 35\n\\]\n\nNow we have:\n\\[\n\\begin{cases}\nC + K = 20 \\\\\nC + 2K = 35\n\\end{cases}\n\\]\n\nSubtract the first equation from the second:\n\\[\n(C + 2K)",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "5",
+        "source_row": 1317,
+        "summed_target_nll": 6.886076927185059,
+        "target_tokens": 3
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "Let's denote the number of Pokemon caught by each person as follows:\n- \\( A \\) for Alex,\n- \\( S \\) for Stan,\n- \\( D \\) for Adelwolfe.\n\nWe know from the problem statement that:\n1. The total number of Pokemon caught by all three is 339.\n2. Alex has caught 5 more than Stan.\n3. Stan has caught 13 less than 4 times as many as Adelwolfe.\n\nFirst, we can express these relationships in mathematical terms:\n\n1. \\( A = S + 5 \\)\n2. \\( S = 4D - 13 \\)\n\nThe total number of Pokemon caught is given by:\n\\[ A + S + D = 339 \\]\n\nSubstituting the expressions for \\( A \\) and \\( S \\) into the equation above gives us:\n\\[ (S + 5) + (4D - 13) + D = 339 \\]\n\\[ S + 4D - 8 + D = 339 \\]\n\\[ S + 5D - 8 = 339 \\]\n\\[ S + 5D = 347 \\]\n\nNow we substitute",
+          "diagnostic_answer": null,
+          "finished": false,
+          "tokens": 256
+        },
+        "gold": "147",
+        "source_row": 963,
+        "summed_target_nll": 11.447330474853516,
+        "target_tokens": 5
+      },
+      {
+        "generation": {
+          "answer": null,
+          "completion": "To solve this problem, we need to calculate the total revenue earned from both days separately and then compare them.\n\n### Step-by-Step Solution:\n\n#### Thursday:\n- Number of truck tires repaired: 6\n- Price per truck tire: $60\n\nTotal revenue = (Number of truck tires repaired) * (Price per truck tire)\n= 6 * $60\n= $360\n\n#### Friday:\n- Number of car tires repaired: 12\n- No car tires repaired\n- Price per car tire: $40\n\nTotal revenue = (Number of car tires repaired) * (Price per car tire)\n= 12 * $40\n= $480\n\nNow, let's find out how much more revenue was earned on Friday compared to Thursday:\n\nDifference in revenue = Total revenue on Friday - Total revenue on Thursday\n= $480 - $360\n= $120\n\nTherefore, the mechanic earned $120 more on Friday than on Thursday.",
+          "diagnostic_answer": null,
+          "finished": true,
+          "tokens": 210
+        },
+        "gold": "40",
+        "source_row": 53,
+        "summed_target_nll": 6.9482831954956055,
+        "target_tokens": 4
+      }
+    ],
+    "seconds": 35.509789699994144,
+    "seed": 13,
+    "strict_correct": 2,
+    "target_nll_per_token": 1.9190353582571218,
+    "unfinished": 16
+  }
+}
