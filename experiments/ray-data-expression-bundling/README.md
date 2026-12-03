@@ -189,3 +189,33 @@ The changes in the Ray patch are provided under Ray's [Apache-2.0 license](https
 
 
 
+
+## Expression bundle target sweep on FineWeb
+
+Three counterbalanced rounds ran in separate 4-CPU local Ray clusters using
+the same 6,144 input rows, 16-row blocks, 192 MiB object store and 128 KiB
+Parquet writer target. The Windows nightly runtime was 8a4e3f2, with the
+three patched planner files verified against review commit 42143b1.
+
+| Expression target | Median input rows/s | Filter/project tasks |
+| --- | ---: | ---: |
+| Off | 754.08 | 384 |
+| 64 KiB | 848.80 | 197 |
+| 512 KiB | 1,289.28 | 34 |
+
+All nine completed runs matched the Arrow reference and the same canonical
+digest for 4,307 output rows. At 2 MiB, two sweep attempts hit a Windows
+CreateFileMapping failure (1450). A fresh cluster ran the baseline warm-up,
+then stalled on the standalone 2 MiB run after access violations and
+object-store filesystem fallback. It was stopped with zero output files.
+This failure is specific to the tested Windows setup and its cause is
+unresolved. The 2 MiB runs do not contribute to the throughput table.
+
+Run each round in a fresh process with the candidate installed. Repeat with
+round numbers 0, 1 and 2 and a new output directory per round.
+
+~~~bash
+python sweep_targets.py fineweb-builder-local.parquet sweep-0 --round 0 --checkout /path/to/patched/ray
+~~~
+
+See [raw timings and failure outcomes](target-sweep-results.json).
