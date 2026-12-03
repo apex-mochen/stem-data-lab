@@ -717,3 +717,79 @@ done
 ~~~
 
 Include the two JSON receipts with `--windows-scale` in the comparison command.
+
+### Four consumers pinned to two Ray nodes
+
+This replay places ranks 0 and 2 on the head and ranks 1 and 3 on the
+worker. Each node advertises two CPU slots and a 128 MiB object store.
+The input is the same 4,096 CC-News texts. In every round rank 3 waits
+80 ms after each batch. The three policies rotate through every trial
+position. Timing includes dataset and split-coordinator startup and ends
+when all four rank actors finish reading. Rank actor creation and the
+subsequent content audit are outside the timer.
+
+Each consumer keeps its Arrow batches for a local audit. The driver checks
+its ordered digest and schema against independently constructed reference
+rows, then verifies the global count, unique IDs and omissions. This
+avoids transferring the audit's text payload back to the driver.
+
+| Replay | Staged → preserve, median output rows/s | Faster pairs | Matching rank layouts |
+| --- | ---: | ---: | ---: |
+| Windows, ordered | 154.71 → 243.62 (+57.5%) | 3/3 | 3/3 |
+| Windows, ordered with hints supplied | 147.46 → 252.36 (+71.1%) | 3/3 | 3/3 |
+| Windows, unordered | 143.01 → 197.74 (+38.3%) | 2/3 | 0/3 |
+| Windows, unordered with hints | 122.47 → 187.54 (+53.1%) | 2/3 | 0/3 |
+| Ubuntu, ordered | 122.62 → 179.29 (+46.2%) | 3/3 | 3/3 |
+| Ubuntu, unordered with hints | 158.18 → 182.76 (+15.5%) | 3/3 | 0/3 |
+
+With ordered execution the [pinned splitter implementation](https://github.com/ray-project/ray/blob/da26a34de6f0136d1f12351bb611392545ae67cd/python/ray/data/_internal/execution/operators/output_splitter.py#L147-L159)
+ignores locality hints. The ordered Windows run with hints supplied
+checks that behavior. These trials are within-scenario comparisons.
+Changes between ordered and unordered execution include differences in
+completion order and dispatch.
+
+Every policy returned 2,512 distinct valid rows in the equal split, with
+628 rows on each rank. Preserving the output blocks reduced expression
+tasks from 256 to 19 while retaining 256 blocks in every scenario.
+
+All nine ordered pairs matched the baseline's retained rows, omitted
+IDs and per-rank content order. Matching that layout depends on preserving
+the output block boundaries. Unordered scheduling permits differences
+within the baseline as well as between policies. The lossless unordered
+control, with locality hints active, matched the full 2,515-row reference
+for all three policies on both hosts. This guarantees coverage for the
+measured controls while leaving rank membership and order variable.
+
+On Windows without ordering, the staged candidate produced 2 distinct retained sets in three rounds without hints, and 3 with hints. Exact retained sets are therefore a separate contract from equal counts or total lossless coverage.
+
+The Windows nodes share a host. Ubuntu uses two independently addressed
+containers on a private bridge on one runner and mounts the same Parquet
+fixture into both. Interface counters include Ray control traffic and the
+three read policies in each round. Physical cross-host bandwidth, remote
+object storage and model step latency are outside the measurement.
+
+The [raw run report](streaming-split-distributed-results.json) includes
+per-rank fingerprints, elapsed times, discarded IDs and measured task
+counts. Use the same fixture and prepared runtime from the previous
+experiment. For a local two-node replay:
+
+~~~bash
+for round in 0 1 2; do
+  python check_streaming_split.py cc-news.parquet "ordered-$round" --round "$round" \
+    --ray-commit "$RAY_COMMIT" --ranks 4 --nodes 2 --slow-ms 80
+  python check_streaming_split.py cc-news.parquet "unordered-$round" --round "$round" \
+    --ray-commit "$RAY_COMMIT" --ranks 4 --nodes 2 --slow-ms 80 \
+    --unordered --locality-hints
+done
+python check_streaming_split.py cc-news.parquet unordered-lossless --round 0 \
+  --ray-commit "$RAY_COMMIT" --ranks 4 --nodes 2 --slow-ms 80 \
+  --unordered --locality-hints --lossless
+python summarize_distributed_split.py --case ordered ordered-{0,1,2}/results.json \
+  --case unordered unordered-{0,1,2}/results.json \
+  --lossless unordered unordered-lossless/results.json --output distributed-results.json
+~~~
+
+The [Ubuntu workflow](https://github.com/apex-mochen/stem-data-lab/actions/runs/47050421623)
+uses the same runner with an external Ray address. Download its artifact
+and pass the distributed-split directory to the summary's network option
+to include the two container interfaces.
