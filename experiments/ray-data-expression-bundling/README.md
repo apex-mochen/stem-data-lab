@@ -417,3 +417,59 @@ the throughput measurement on the older nightly.
 
 [Raw block-handling results](error-granularity-linux-results.json) ·
 [Workflow and exact commands](../../.github/workflows/ray-data-contract-linux.yml)
+
+
+## First batch and complete consumption on CC-News
+
+The same ordered 4,096 texts from the pinned CC-News fixture were read as
+Parquet in four separate Windows clusters. Each cluster used four Ray CPU
+slots, a 192 MiB object store, 16-row actor batches and one in-flight task
+per actor. The candidate was 42143b1 over the official Windows nightly at
+8a4e3f2. Each cluster ran an untimed startup pass. Every pair changed only
+the expression input target from off to 512 KiB, with the order reversed in
+alternating clusters. The 1,000-byte filter retained 2,515 articles and the
+12,000-byte filter retained 31 articles.
+
+The iterator uses eight-row Arrow batches with prefetch disabled. The
+first-batch consumer closes the iterator after one batch, while the full
+consumer drains it. The timings below start at dataset construction and
+exclude cluster startup, the untimed pass, and output validation. All
+returned values, schemas, and row order matched the separate Arrow reference.
+For each condition the serialized row digest was identical across trials.
+
+| Consumer | Minimum text bytes | Pairs | Median first output, seconds | Median total, seconds | Median expression tasks submitted |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| First Arrow batch | 1,000 | 4 | 4.029 → 4.637 | 4.039 → 4.652 | 2 → 2 |
+| First Arrow batch | 12,000 | 4 | 5.531 → 4.831 | 5.546 → 4.842 | 55 → 5 |
+| take(8) | 1,000 | 2 | 3.406 → 2.742 | 3.406 → 2.742 | 2.5 → 2 |
+| take(8) | 12,000 | 2 | 4.829 → 4.423 | 4.829 → 4.423 | 55 → 55 |
+| Full Arrow iterator | 1,000 | 4 | 2.562 → 2.221 | 6.804 → 4.753 | 256 → 19 |
+| Full Arrow iterator | 12,000 | 4 | 3.733 → 3.448 | 6.296 → 6.434 | 256 → 19 |
+
+For the 1,000-byte filter, the median number of rows submitted to the
+expression stage by the time the first batch arrived changed from 24
+to 160. Bundling reduced first-batch latency in
+0 of 4 pairs at 1,000 bytes and
+3 of 4 pairs at 12,000 bytes.
+It reduced full-iterator time in 4 of 4
+pairs at 1,000 bytes and 2 of 4 pairs
+at 12,000 bytes.
+
+The tested take(8) path inserts a Limit operator before projection and
+keeps the original expression input strategy. The observed expression task
+counts ranged from two to three at 1,000 bytes and were 55 at 12,000 bytes
+across both settings. Timing differences on this path are not attributed
+to bundling.
+
+The Windows raylet logged a shutdown signal in all four rounds after the
+results had been written and validated.
+
+Run rounds 0 and 1 with all three consumers and fresh output directories.
+Run rounds 2 and 3 with the additional option --consumers peek drain. The
+input fixture is identical to the one prepared for the Linux CC-News replay.
+
+~~~bash
+python check_prefix_latency.py cc-news.parquet prefix-round-0 --rows 4096 --round 0 --checkout /path/to/patched/ray --ray-commit 8a4e3f26144001559cbfa19f1b570c026a0d0f6d
+~~~
+
+[Per-run timing, task counters and output hashes](ccnews-prefix-results.json)
