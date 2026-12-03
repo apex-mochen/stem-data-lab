@@ -77,6 +77,14 @@ def padded_length(tokens):
     return (tokens + 7) // 8 * 8
 
 
+def trace_signals(case):
+    tally = Counter(row["verdict"] for row in case["steps"])
+    valid = tally["protocol_error"] + tally["unsupported_action"] == 0
+    tool = tally["new_action"] > 0
+    no_repeat = tally["repeated_action"] == 0
+    return 8 * (not valid) + 4 * (not tool) + 2 * (not no_repeat)
+
+
 def choose_matched(counts, budget, order, priorities):
     import numpy as np
     from scipy.optimize import Bounds, LinearConstraint, milp
@@ -188,13 +196,6 @@ def run(args):
     def risk_penalty(case):
         score = risk.get(case["id"])
         return 0 if score is None else (1 if score >= 0.5 else 0)
-
-    def trace_signals(case):
-        tally = Counter(row["verdict"] for row in case["steps"])
-        valid = tally["protocol_error"] + tally["unsupported_action"] == 0
-        tool = tally["new_action"] > 0
-        no_repeat = tally["repeated_action"] == 0
-        return 8 * (not valid) + 4 * (not tool) + 2 * (not no_repeat)
 
     outcomes = [int(not case["correct"]) for case in pool]
     quality = [

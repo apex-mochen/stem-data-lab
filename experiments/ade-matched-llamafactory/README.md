@@ -74,6 +74,37 @@ truncation leave the generation comparison inconclusive.
 [Actual Arrow label audit](materialized-labels.json) ·
 [Frozen data and selection receipt](data-receipt.json)
 
+## Does the Piccolo penalty change the training pack?
+
+We reconstructed the 74 candidates and their LLaMA Factory tokenization,
+then solved the published objective with and without the one-point
+Piccolo penalty. Both optimizations proved optimal at the same 24 rows,
+2,716 input tokens, 605 supervised tokens and 2,776 padded tokens.
+Both selected the **same 24 rows in the same order**, and the ADE Engine
+delivered byte-identical training data. The original binding also matched
+the published receipt. The previous training contrast therefore measures
+the broader trace policy and final-outcome priorities. The Piccolo penalty
+made no independent change to the data in that contrast.
+
+Seventeen candidates contained a calculator action. Twelve had a Piccolo
+score and one reached the 0.5 threshold. The selected pack contained nine
+calculator trajectories, seven scored, with none flagged. We bounded all
+possible binary scores for the five unscored eligible cases. Flagging
+both unscored cases inside the pack and leaving the three outside neutral
+maximizes the relative penalty against every competing pack. Even under
+that assignment the original pack remained optimal. The bound keeps the
+already-scored cases fixed.
+
+Of the 24 selected trajectories, seven could change the optimal pack if
+they individually received a one-point penalty. Six had **no calculator
+action**, so the current step rubric cannot score them. The remaining
+case is already in the independent review panel. The sensitivity result
+concerns optimal selections. It gives no human verdict, score accuracy
+estimate, or new training outcome.
+
+[Exact selector replay and candidate-level results](piccolo-selection-audit.json) ·
+[Independent review protocol](../ade-generation-calibration/REVIEW.md)
+
 
 ## Reproduce
 
@@ -101,6 +132,10 @@ python "$EXP/prepare.py" --ade "$ADE" --model "$MODEL" \
   --model-identity "$EXP/model-identity.json" --gsm8k "$GSM8K" \
   --rollouts "$ROLLOUTS/train-rollouts.jsonl" --collection "$ROLLOUTS/collection.json" \
   --decisions "$ROLLOUTS/piccolo-audit/trajectory-decisions.json" --output ./matched-packs
+
+python "$EXP/piccolo_selection_audit.py" --model "$MODEL" \
+  --receipt "$EXP/data-receipt.json" --rollouts "$ROLLOUTS/train-rollouts.jsonl" \
+  --decisions "$ROLLOUTS/piccolo-audit/trajectory-decisions.json" --output ./selection-audit
 
 for arm in random outcome trace_quality; do
   python "$EXP/train.py" --ade "$ADE" --model "$MODEL" --packs ./matched-packs \
