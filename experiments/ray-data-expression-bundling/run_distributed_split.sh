@@ -8,6 +8,13 @@ checkout=$3
 revision=$4
 wheel=$(realpath "$5")
 
+# This CI branch isolates the bundle-size sweep from the older container replay.
+if [[ "${RAY_SPLIT_PROFILE:-ddp-sweep}" == ddp-sweep ]]; then
+    bash "$experiment/run_ddp_training.sh" "$artifacts/ddp-sweep" "$fixture" "$checkout" "$revision" \
+        --rounds 4 --preserve-bundle-kib 128 512 2048
+    exit 0
+fi
+
 # Run the optimizer-epoch comparison before the split-only regression replay.
 ddp_artifacts="$artifacts/ddp"
 mkdir -p "$ddp_artifacts"
