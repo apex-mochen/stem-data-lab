@@ -25,6 +25,7 @@ def main():
     )
     parser.add_argument("--round", type=int, required=True)
     parser.add_argument("--targets-kib", nargs="+", type=int, default=[0, 64, 512])
+    parser.add_argument("--object-store-mib", type=int, default=192)
     args = parser.parse_args()
     targets = args.targets_kib
     if (
@@ -56,7 +57,7 @@ def main():
     ray.init(
         num_cpus=4,
         include_dashboard=False,
-        object_store_memory=192 << 20,
+        object_store_memory=args.object_store_mib << 20,
         log_to_driver=False,
         _temp_dir=str(scratch),
     )
@@ -86,6 +87,7 @@ def main():
             "input_sha256": input_sha256,
             "writer_bytes": common["writer_bytes"],
             "block_rows": common["block_rows"],
+            "object_store_bytes": args.object_store_mib << 20,
             "runs": runs,
         }
         (root / "results.json").write_text(

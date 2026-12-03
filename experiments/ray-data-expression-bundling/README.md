@@ -219,3 +219,29 @@ python sweep_targets.py fineweb-builder-local.parquet sweep-0 --round 0 --checko
 ~~~
 
 See [raw timings and failure outcomes](target-sweep-results.json).
+
+## Follow-up on the 2 MiB run
+
+On the same Windows host and the same 6,144 FineWeb inputs, raising the
+object store from 192 to 384 MiB let the 2 MiB target complete in an isolated
+run and in both counterbalanced paired runs. All six clean runs (including
+the 512 KiB controls) matched the canonical Arrow output for 4,307 rows.
+
+At 384 MiB the paired median rate was 1,499 rows/s for 512 KiB and 1,521
+rows/s for 2 MiB. The expression stage ran 34 and 9 tasks respectively.
+There were no shared-memory filesystem fallback messages in the 384 MiB
+cluster logs. The earlier failed 192 MiB isolated run recorded 14 fallbacks
+and wrote no output. The runs changed the object-store budget specifically
+as a diagnosis. They support a memory-pressure association on this host.
+The two pairs do not establish a throughput advantage for 2 MiB or isolation
+of the Windows runtime failure to one subsystem.
+
+To repeat the paired 384 MiB check, run the following for round 0 and again
+for round 1, with a fresh output directory. Use the same verified Ray
+runtime and candidate sources as the target sweep.
+
+~~~bash
+python sweep_targets.py fineweb-builder-local.parquet sweep-384-0 --round 0 --targets-kib 512 2048 --object-store-mib 384 --checkout /path/to/patched/ray
+~~~
+
+[Raw results and allocator log counts](object-store-diagnostic.json)
