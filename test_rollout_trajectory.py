@@ -1,6 +1,7 @@
 import unittest
+from unittest.mock import patch
 
-from rollout_trajectory import review_agreement, review_packet
+from rollout_trajectory import review_agreement, review_packet, run_case
 
 
 class RolloutReviewTests(unittest.TestCase):
@@ -51,3 +52,19 @@ class RolloutReviewTests(unittest.TestCase):
         )
         with self.assertRaises(ValueError):
             review_agreement(predictions, {"R03": "helpful"})
+
+    def test_withheld_tool_result_is_logged_but_excluded_from_model_context(self):
+        row = {"question": "How many?", "answer": "Gold.\n#### 109"}
+        for reveal in (True, False):
+            feedback = []
+
+            def complete(endpoint, model, messages, seed, feedback=feedback):
+                feedback.append(messages[-1]["content"])
+                turn = "CALC 99+10" if len(feedback) == 1 else "FINAL 109"
+                return turn, "stop", {}
+
+            with patch("rollout_trajectory.complete", side_effect=complete):
+                case = run_case(row, 1, "endpoint", "model", 0, reveal_result=reveal)
+            self.assertEqual(case["steps"][0]["observed"], "109")
+            self.assertEqual(case["steps"][0]["feedback"], feedback[1])
+            self.assertEqual("109" in feedback[1], reveal)

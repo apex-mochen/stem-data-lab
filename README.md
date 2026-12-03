@@ -727,3 +727,27 @@ using the contextual rubric. The reviewer had access to the heuristic prediction
 Among the four steps marked helpful by the novelty baseline, two simply
 advanced an incorrect derivation or undid earlier work. This review is an AI
 case analysis. Independent human agreement remains unmeasured.
+
+### Paired calculator feedback experiment
+
+On 40 previously unused GSM8K test questions, the same local Qwen model ran
+twice with the same prompt, decoding configuration and turn cap. The two arms
+showed the exact calculator result or acknowledged the call with the result
+withheld. The order alternated by question. Results remain in the offline
+trace so an auditor can verify the action even when the model cannot see it.
+
+~~~bash
+python calculator_feedback_ablation.py runs/gsm8k/test.jsonl results/gsm8k-tool-rollouts/summary.json runs/feedback-ablation
+~~~
+
+| Cases | Exact answer, visible | Exact answer, withheld | Repeated calls, visible | Repeated calls, withheld |
+| --- | ---: | ---: | ---: | ---: |
+| All 40 pairs | 7 | 5 | 10 | 22 |
+| 7 pairs with identical history through the first calculator call | 2 | 0 | 3 | 12 |
+
+For two cases the final answer was correct only when the exact result was visible.
+The repeated-call count is descriptive. The eligible cohort contains seven pairs,
+so it does not establish the effect on other models or reasoning domains. All
+cases are held-out test data. The [summary](results/gsm8k-calculator-feedback/summary.json)
+and [paired transcripts](results/gsm8k-calculator-feedback/pairs.jsonl) preserve
+both conditions and the text supplied to the model.

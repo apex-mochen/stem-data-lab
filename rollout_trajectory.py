@@ -46,7 +46,7 @@ def complete(endpoint, model, messages, seed):
     )
 
 
-def run_case(row, ordinal, endpoint, model, seed):
+def run_case(row, ordinal, endpoint, model, seed, *, reveal_result=True):
     messages = [
         {"role": "system", "content": SYSTEM},
         {"role": "user", "content": row["question"]},
@@ -88,12 +88,13 @@ def run_case(row, ordinal, endpoint, model, seed):
                 )
                 verified.add(expression_key)
                 step.update(observed=str(value), verdict=verdict)
-                messages.append(
-                    {
-                        "role": "user",
-                        "content": f"Calculator result: {value}. Continue.",
-                    }
+                feedback = (
+                    f"Calculator result: {value}. Continue."
+                    if reveal_result
+                    else "Calculator result withheld. Continue."
                 )
+                step["feedback"] = feedback
+                messages.append({"role": "user", "content": feedback})
                 continue
         step["verdict"] = "unsupported_action"
         messages.append(
