@@ -385,3 +385,35 @@ python compare_ccnews_platforms.py path/to/ray-ccnews-linux ccnews-16384-results
 ~~~
 
 [Cross-platform results and raw Linux timing](ccnews-linux-results.json)
+
+## Expression contracts on the current Linux nightly
+
+The [Ubuntu 24.04 validation](https://github.com/apex-mochen/stem-data-lab/actions/runs/47037132716)
+ran the candidate from Ray fork commit
+[42143b1](https://github.com/apex-mochen/ray/commit/42143b134948695dac7e14e984ff7a16ec0ae931)
+applied to the matching official wheel and upstream checkout at
+[da26a34](https://github.com/ray-project/ray/commit/da26a34de6f0136d1f12351bb611392545ae67cd).
+The workflow verifies the wheel SHA-256, candidate revision, and installed
+sources. It runs selected Ray test bodies against PyArrow 26.0.1 on
+Python 3.12.16. All five test cases passed, covering native-expression
+eligibility, task reduction, the error-budget guard, downstream user
+batch boundaries, and fan-out from a shared upstream stage.
+
+The separate materialization probe used 57 rows in 19 blocks with a
+two-CPU local Ray cluster. Each row includes the upstream actor batch
+start so the comparison checks batch boundaries alongside retained IDs
+and order. For failure cases, row 25 contains a zero divisor.
+
+| Case | Disabled | 256-byte target |
+| --- | --- | --- |
+| Healthy, strict mode | 57 rows, 19 expression tasks | Same 57 rows, 5 expression tasks |
+| One allowed bad block | 54 rows, skipped IDs 24–26 | Same 54 rows and skipped IDs |
+| Unlimited bad blocks | 54 rows, skipped IDs 24–26 | Same 54 rows and skipped IDs |
+| Strict with a bad block | Divide-by-zero error | Divide-by-zero error |
+
+The probe checks both retained rows and their output hashes. Its eight
+runs cover execution semantics. The preceding CC-News replay supplies
+the throughput measurement on the older nightly.
+
+[Raw block-handling results](error-granularity-linux-results.json) ·
+[Workflow and exact commands](../../.github/workflows/ray-data-contract-linux.yml)
