@@ -105,6 +105,63 @@ estimate, or new training outcome.
 [Exact selector replay and candidate-level results](piccolo-selection-audit.json) ·
 [Independent review protocol](../ade-generation-calibration/REVIEW.md)
 
+## Matched teacher-context trial
+
+This follow-up reads the six [verified reference repairs](../ade-trajectory-selection#recovering-evidence-from-terminal-only-trajectories)
+from the Curation Lab snapshot. It preserves the 24 source IDs and order
+of the original trace-quality pack. Eighteen original trajectories serve
+as identical anchors. For each edited row, both variants use the verified
+final answer as the supervised target and add the same intermediate teacher
+arithmetic to the question context. Both omit the last calculation.
+The only assigned intervention is replacing the first observed intermediate
+number by a neighboring incorrect number in the control.
+
+ADE compiled, selected, and bound both versions. Two independent builds
+produced identical receipts. Per row, the variants have identical input
+lengths and identical supervised token IDs. Each run receives 3,040 input,
+601 supervised and 3,112 padded input tokens. Evaluation uses 32 questions
+chosen from the preset hash-rank window independently of training results
+and filters overlap with official training and recorded earlier evaluations.
+The published preparation receipt fixes the question identities, exact
+training contents and original 384-token evaluation protocol before training.
+The evaluated prompt supplies the question without calculator context.
+
+[Frozen ADE delivery and evaluation receipt](teacher-context/data-receipt.json) ·
+[Locked 32-question cohort](teacher-context/holdout.json)
+
+| First training observation | Seed 13 | Seed 27 | Seed 41 | Correct / responses |
+| --- | ---: | ---: | ---: | ---: |
+| Verified | 5 | 6 | 6 | 17 / 96 (17.71%) |
+| Perturbed | 5 | 4 | 5 | 14 / 96 (14.58%) |
+
+The contrast was +3.13 percentage points, with a 95% paired question
+bootstrap interval of −1.04 to +7.29 points conditional on the three
+training seeds. Mean reference-number NLL differed by −0.0030 nats/token,
+with an interval of −0.0189 to +0.0118. Strict answer extraction yielded
+two correct outputs in verified and one in perturbed. The experiment
+has six edited training cases and a 32-question evaluation cohort.
+It leaves downstream gains from the correct observation uncertain.
+
+The actual LLaMA Factory Arrow labels reproduced the frozen row hashes.
+All six adapters used the vendored BF16 CUDA SFT workflow and completed
+12 updates at the same padded budget. On seed 13, a clean checkout rebuilt
+the pack and retrained both variants with identical adapter SHA-256.
+
+[Paired comparison and question-level outcomes](teacher-context/comparison.json) ·
+[Raw evaluation outputs and trainer receipts](teacher-context/runs.zip) ·
+[Materialized label check](teacher-context/materialized-labels.json) ·
+[Clean training rerun](teacher-context/training-repeat.json)
+
+The archive expands to the same layout as the `execute` output and can be
+used as `./teacher-runs` for offline result verification.
+
+```bash
+python "$EXP/teacher_context_trial.py" --ade "$ADE" --model "$MODEL" prepare \
+  --curation "$CURATION_LAB" --data "$GSM8K" --output ./teacher-pack
+python "$EXP/teacher_context_trial.py" --ade "$ADE" --model "$MODEL" execute \
+  --packs ./teacher-pack --runs ./teacher-runs
+python "$EXP/teacher_context_report.py" ./teacher-pack ./teacher-runs ./teacher-comparison.json
+```
 
 ## Reproduce
 
