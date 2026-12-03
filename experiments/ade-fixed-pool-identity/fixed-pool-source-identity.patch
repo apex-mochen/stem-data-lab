@@ -1,0 +1,273 @@
+diff --git a/ade/agent_runtime/context.py b/ade/agent_runtime/context.py
+index 0749ca0e47ae94948801a7c93dbb481df2e29f28..362322ff25ba5a76fadfe948ae6d2c8ba22920c2 100644
+--- a/ade/agent_runtime/context.py
++++ b/ade/agent_runtime/context.py
+@@ -26,6 +26,7 @@ from ade.tasks.reward_design.compliance import (
+     load_published_baseline_records,
+ )
+ from ade.tasks.curriculum_learning.fixed_pool import build_fixed_pool_from_task
++from ade.tasks.data_selection.fixed_pool import verify_source_sha256
+ 
+ 
+ class ContextRepository(Protocol):
+@@ -1180,10 +1181,15 @@ def _data_selection_training_context(state: RunState) -> tuple[AgentContextFile,
+     source = Path(source_path).resolve()
+     if not source.is_file():
+         raise ValueError(f"Data Selection fixed training data is unavailable: {source}")
++    content = source.read_bytes()
++    if "fixed_training_data_sha256" in data:
++        verify_source_sha256(
++            hashlib.sha256(content).hexdigest(), data["fixed_training_data_sha256"]
++        )
+     return (
+         AgentContextFile(
+             "task/training-data.jsonl",
+-            source.read_bytes(),
++            content,
+             f"file://{source}",
+         ),
+     )
+diff --git a/ade/harness/experiment_config.py b/ade/harness/experiment_config.py
+index 82b03f75d2943b5e953ce62da85d7bee569f3ca0..4b7629474ce4177cf795b7b248b22bce896ca77d 100644
+--- a/ade/harness/experiment_config.py
++++ b/ade/harness/experiment_config.py
+@@ -14,6 +14,7 @@ from typing import Any
+ 
+ from ade.core.run import PortfolioState
+ from ade.engine.execution.coordinator_resources import resolved_resource_policy
++from ade.tasks.data_selection.fixed_pool import normalize_source_sha256
+ from ade.tasks.data_selection.llamafactory_prompt_protocol import (
+     native_tokenizer_prompt_metadata,
+     resolve_sft_prompt_contract,
+@@ -881,22 +882,14 @@ class ExperimentConfigCompiler:
+         )
+         resolved["prompt_protocol"] = prompt_protocol
+         data = self._mapping(resolved.get("data"), "task data")
+-        allowed_data_fields = (
+-            {
+-                "fixed_training_data",
+-                "pool_size",
+-                "dataset_name",
+-                "validation",
+-                "test",
+-            }
+-            if task_type == "data_selection"
+-            else {"name", "train", "validation", "test"}
+-        )
+         required_data_fields = (
+-            allowed_data_fields
++            {"fixed_training_data", "pool_size", "dataset_name", "validation", "test"}
+             if task_type == "data_selection"
+             else {"name", "train", "validation", "test"}
+         )
++        allowed_data_fields = required_data_fields
++        if task_type == "data_selection":
++            allowed_data_fields = required_data_fields | {"fixed_training_data_sha256"}
+         self._strict_fields(data, allowed_data_fields, required_data_fields, "task.data")
+         fields = (
+             ("fixed_training_data",)
+@@ -909,6 +902,10 @@ class ExperimentConfigCompiler:
+                 f"task.data.{field}",
+             )
+         if task_type == "data_selection":
++            if "fixed_training_data_sha256" in data:
++                data["fixed_training_data_sha256"] = normalize_source_sha256(
++                    data["fixed_training_data_sha256"]
++                )
+             pool_size = self._positive_int(data, "pool_size", "task.data")
+             if pool_size < 1:
+                 raise ValueError("task.data.pool_size must be positive")
+diff --git a/ade/tasks/data_selection/engine_binding.py b/ade/tasks/data_selection/engine_binding.py
+index 501abcda263a37f0c36521101a4f1c9274593665..862730f4186488fa3bcc488b06f4a251c36fac12 100644
+--- a/ade/tasks/data_selection/engine_binding.py
++++ b/ade/tasks/data_selection/engine_binding.py
+@@ -5,7 +5,10 @@ from __future__ import annotations
+ import copy
+ import json
+ 
+-from ade.tasks.data_selection.fixed_pool import build_fixed_pool_from_task
++from ade.tasks.data_selection.fixed_pool import (
++    build_fixed_pool_from_task,
++    verify_source_sha256,
++)
+ from ade.tasks.contracts import (
+     EngineArtifactBinding,
+     EngineArtifactBindingRequest,
+@@ -38,6 +41,7 @@ def bind_engine_artifact(
+             sft=sft,
+             dataset_name=dataset_name,
+             select_size=select_size,
++            task_data=task_data,
+         )
+ 
+     inventory, training, pool_stats = build_fixed_pool_from_task(request.task_config)
+@@ -71,6 +75,7 @@ def _bind_final_realization(
+     sft: dict[str, object],
+     dataset_name: str,
+     select_size: int,
++    task_data: dict[str, object],
+ ) -> EngineArtifactBinding:
+     realization = request.final_realization
+     if realization.get("schema_version") != "ade.data_selection_realization.v1":
+@@ -87,6 +92,14 @@ def _bind_final_realization(
+         or not isinstance(candidate_pool, dict)
+     ):
+         raise ValueError("Data Selection final realization payload is incomplete")
++    if "fixed_training_data_sha256" in task_data:
++        pool_stats = candidate_pool.get("stats")
++        source_sha256 = (
++            pool_stats.get("fixed_training_data_sha256")
++            if isinstance(pool_stats, dict)
++            else None
++        )
++        verify_source_sha256(source_sha256, task_data["fixed_training_data_sha256"])
+ 
+     root = f"{request.binding_uri.rstrip('/')}/final-realization"
+     script_ref = f"{root}/selection.py"
+diff --git a/ade/tasks/data_selection/fixed_pool.py b/ade/tasks/data_selection/fixed_pool.py
+index b36b0708199c98dd4a3800911edc4739887ce08a..fb3cf4aa4fbb250c94cda59f3ee62bd3daf98233 100644
+--- a/ade/tasks/data_selection/fixed_pool.py
++++ b/ade/tasks/data_selection/fixed_pool.py
+@@ -3,6 +3,7 @@
+ from __future__ import annotations
+ 
+ from functools import lru_cache
++import hashlib
+ import json
+ from pathlib import Path
+ from typing import Any, Mapping
+@@ -10,11 +11,31 @@ from typing import Any, Mapping
+ 
+ CANONICAL_SFT_CUTOFF_LEN = 16_384
+ THINKING_TOKENS = ("<think>", "</think>")
++_SOURCE_DIGEST_FIELD = "fixed_training_data_sha256"
++
++
++def normalize_source_sha256(value: object) -> str:
++    if isinstance(value, str):
++        digest = value.lower()
++        if len(digest) == 64 and all(char in "0123456789abcdef" for char in digest):
++            return digest
++    raise ValueError(
++        f"task.data.{_SOURCE_DIGEST_FIELD} must be a 64-digit SHA-256 hex digest"
++    )
++
++
++def verify_source_sha256(actual_sha256: object, expected_sha256: object) -> None:
++    expected = normalize_source_sha256(expected_sha256)
++    if actual_sha256 != expected:
++        raise ValueError(
++            f"task.data.{_SOURCE_DIGEST_FIELD} mismatch: "
++            f"expected={expected}, actual={actual_sha256}"
++        )
+ 
+ 
+ def build_fixed_pool_from_task(
+     task_config: Mapping[str, object],
+-) -> tuple[bytes, bytes, dict[str, int]]:
++) -> tuple[bytes, bytes, dict[str, int | str]]:
+     data = task_config.get("data")
+     if not isinstance(data, Mapping):
+         raise ValueError("Data Selection task config requires data")
+@@ -33,7 +54,14 @@ def build_fixed_pool_from_task(
+     system_prompt = prompt_protocol["system_prompt"].get("content")
+     if not isinstance(system_prompt, str) or not system_prompt:
+         raise ValueError("Data Selection fixed pool system prompt is missing")
+-    inventory, training, stats = build_fixed_pool(source_path, model_path, system_prompt)
++    expected_sha256 = (
++        normalize_source_sha256(data[_SOURCE_DIGEST_FIELD])
++        if _SOURCE_DIGEST_FIELD in data
++        else None
++    )
++    inventory, training, stats = build_fixed_pool(
++        source_path, model_path, system_prompt, expected_sha256=expected_sha256
++    )
+     if type(pool_size) is not int or pool_size <= 0:
+         raise ValueError("Data Selection task.data.pool_size must be positive")
+     if stats.get("source_rows") != pool_size:
+@@ -44,19 +72,41 @@ def build_fixed_pool_from_task(
+     return inventory, training, stats
+ 
+ 
+-@lru_cache(maxsize=8)
+ def build_fixed_pool(
+     source_path: str,
+     model_path: str,
+     system_prompt: str,
+     cutoff_len: int = CANONICAL_SFT_CUTOFF_LEN,
+-) -> tuple[bytes, bytes, dict[str, int]]:
++    *,
++    expected_sha256: str | None = None,
++) -> tuple[bytes, bytes, dict[str, int | str]]:
+     """Return all source rows; LlamaFactory owns cutoff-time truncation."""
+ 
+     if cutoff_len != CANONICAL_SFT_CUTOFF_LEN:
+         raise ValueError(
+             f"canonical SFT cutoff_len must be {CANONICAL_SFT_CUTOFF_LEN}"
+         )
++    with Path(source_path).open("rb") as source:
++        source_sha256 = hashlib.file_digest(source, "sha256").hexdigest()
++    if expected_sha256 is not None:
++        verify_source_sha256(source_sha256, expected_sha256)
++    inventory, training, stats = _build_fixed_pool_cached(
++        source_path, model_path, system_prompt, cutoff_len, source_sha256
++    )
++    return inventory, training, stats.copy()
++
++
++@lru_cache(maxsize=8)
++def _build_fixed_pool_cached(
++    source_path: str,
++    model_path: str,
++    system_prompt: str,
++    cutoff_len: int,
++    source_sha256: str,
++) -> tuple[bytes, bytes, dict[str, int | str]]:
++    source_bytes = Path(source_path).read_bytes()
++    if hashlib.sha256(source_bytes).hexdigest() != source_sha256:
++        raise ValueError("Data Selection fixed pool changed while it was being read")
+     from transformers import AutoTokenizer
+ 
+     tokenizer = AutoTokenizer.from_pretrained(
+@@ -68,12 +118,11 @@ def build_fixed_pool(
+     tokenizer.add_special_tokens(
+         {"additional_special_tokens": list(THINKING_TOKENS)}
+     )
+-    source = Path(source_path)
+     inventory: list[dict[str, Any]] = []
+     training: list[dict[str, Any]] = []
+     total_rows = 0
+     truncated_rows = 0
+-    for row_index, line in enumerate(source.read_text(encoding="utf-8").splitlines()):
++    for row_index, line in enumerate(source_bytes.decode("utf-8").splitlines()):
+         if not line.strip():
+             continue
+         total_rows += 1
+@@ -130,6 +179,7 @@ def build_fixed_pool(
+         _jsonl_bytes(inventory),
+         _jsonl_bytes(training),
+         {
++            _SOURCE_DIGEST_FIELD: source_sha256,
+             "source_rows": total_rows,
+             "training_rows": len(inventory),
+             "truncated_rows": truncated_rows,
+diff --git a/docs/en/components/data-selection.md b/docs/en/components/data-selection.md
+index 7ad2737d5eb65afd03b1027f95f99f30b720b36b..0300cc68a04ea4fcec6f7d4bc8a054ab4609514b 100644
+--- a/docs/en/components/data-selection.md
++++ b/docs/en/components/data-selection.md
+@@ -6,6 +6,15 @@
+ 
+ The task fixes the training source, tokenizer/model, prompt protocol, pool size and requested selection size. `fixed_pool.py` builds the candidate inventory and training records from the configured OpenThoughts JSONL; it verifies the declared source-row count and applies the native prompt/token-length contract. The Builder changes `selection.py` and explains it in `design.md`; changing the model, evaluation split or training recipe is outside this proposal surface.
+ 
++Set optional `task.data.fixed_training_data_sha256` to the SHA-256 of the source
++JSONL bytes (for example, from `sha256sum /path/to/pool.jsonl`) to use the same
++pool across runs. The Builder input package, pool materializer, and final
++training binding check the expected source version when a pin is set. The measured digest is recorded in
++`candidate_pool.stats` in the realization report and is carried into the Engine
++training binding. Existing configs can omit the pin. A changed source at the same
++path then rebuilds the cache on the next materialization; pin the digest for
++comparisons that require a stable pool across materializations.
++
+ The required entry point is:
+ 
+ ```text

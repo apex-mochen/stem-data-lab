@@ -1,0 +1,29 @@
+{
+  "variant": "patched",
+  "module_sha256": "fb26fdd9b2f3037bbef720b7166d459b8ec3a08cdd151eab2f43f908a7e877d1",
+  "source_rollout_sha256": "b04f1903be5fa6384c9019596db90e3943774b6fa0e12eda0b379e657aeb6141",
+  "recorded_rollouts": 20,
+  "candidate_rows_with_recorded_finals": 16,
+  "source_bytes_each": 5584,
+  "version_a_source_sha256": "11951add1fcd1d65c9f1c410276d7ac21219f67753959050074f272349f59ea5",
+  "version_b_source_sha256": "f5bd558dae4df549cce3d2281a85c114fb59adab8420925f879d79edd8ef613c",
+  "version_a_inventory_sha256": "a90847ea7860c0c8d7b482aa5d756fe31407f602199fa0a7259d5b5c056bfe9b",
+  "version_a_training_sha256": "e892bd926dc60f54f20c854d00f25369c863a51982c4c388d1d0cc784757e27a",
+  "version_a_token_stats": {
+    "source_rows": 16,
+    "training_rows": 16,
+    "truncated_rows": 0,
+    "cutoff_len": 16384
+  },
+  "version_b_warm_training_sha256": "e043e838169a03c218e71330c1e2143569d4fe0f3284b971871669456f76961c",
+  "version_b_cold_training_sha256": "e043e838169a03c218e71330c1e2143569d4fe0f3284b971871669456f76961c",
+  "warm_source_matches_cold": true,
+  "replacement_between_hash_and_read_rejected": true,
+  "engine_binding": "matching pin accepted; mismatched final receipt rejected",
+  "declared_original_pin_accepted": true,
+  "declared_original_pin_rejected_after_reorder": "task.data.fixed_training_data_sha256 mismatch: expected=11951add1fcd1d65c9f1c410276d7ac21219f67753959050074f272349f59ea5, actual=f5bd558dae4df549cce3d2281a85c114fb59adab8420925f879d79edd8ef613c",
+  "actual_source_sha256": [
+    "11951add1fcd1d65c9f1c410276d7ac21219f67753959050074f272349f59ea5",
+    "f5bd558dae4df549cce3d2281a85c114fb59adab8420925f879d79edd8ef613c"
+  ]
+}
