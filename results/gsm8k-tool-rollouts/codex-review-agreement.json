@@ -1,0 +1,11 @@
+{
+  "review_queue": 5,
+  "reviewer_labels": 5,
+  "compared": 5,
+  "agreement": 0.6,
+  "matrix": {
+    "helpful/helpful": 2,
+    "helpful/unhelpful": 2,
+    "unhelpful/unhelpful": 1
+  }
+}

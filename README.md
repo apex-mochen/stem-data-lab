@@ -720,3 +720,10 @@ The [Inspect extension](inspect_extension/README.md) resolves tool-call IDs and
 uses recorded results to score coverage, error rate and repetition. The offline
 replay imports all 20 trajectories, writes an Inspect evaluation log, and verifies
 that overwriting scores yields the same scores and evidence with zero model tokens.
+
+[Codex reviewed the five frozen cases](results/gsm8k-tool-rollouts/codex-review.md)
+using the contextual rubric. The reviewer had access to the heuristic predictions.
+[Agreement was 3/5](results/gsm8k-tool-rollouts/codex-review-agreement.json).
+Among the four steps marked helpful by the novelty baseline, two simply
+advanced an incorrect derivation or undid earlier work. This review is an AI
+case analysis. Independent human agreement remains unmeasured.

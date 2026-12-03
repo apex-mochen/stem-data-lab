@@ -1,4 +1,4 @@
-"""Compare a blind human review to the frozen rollout heuristic."""
+"""Compare step review labels to the frozen rollout heuristic."""
 
 import argparse
 import json

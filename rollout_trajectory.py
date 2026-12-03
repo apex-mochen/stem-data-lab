@@ -181,7 +181,7 @@ def review_agreement(predictions, labels):
     )
     return {
         "review_queue": len(predictions),
-        "human_labels": len(labels),
+        "reviewer_labels": len(labels),
         "compared": compared,
         "agreement": exact / compared if compared else None,
         "matrix": {
