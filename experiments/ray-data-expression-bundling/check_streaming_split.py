@@ -74,7 +74,7 @@ def summarize(stats):
     return stages
 
 
-def run(inputs, reference, *, equal, mode, batch_rows, slow_ms):
+def run(inputs, reference, *, equal, mode, batch_rows, slow_ms, ranks):
     context = ray.data.DataContext.get_current()
     context.set_config(KEY, mode if mode in ("coalesce", "preserve") else None)
     if mode == "off":
@@ -95,12 +95,18 @@ def run(inputs, reference, *, equal, mode, batch_rows, slow_ms):
         .filter(expr=col("text_bytes") >= 1000)
         .select_columns(["row_id", "text", "text_bytes"])
     )
-    splits = ds.streaming_split(2, equal=equal)
+    splits = ds.streaming_split(ranks, equal=equal)
     coordinator = splits[0]._coord_actor
-    pool = ThreadPoolExecutor(max_workers=2)
+    pool = ThreadPoolExecutor(max_workers=ranks)
     try:
         futures = [
-            pool.submit(consume, split, start, batch_rows, (slow_ms / 1000 if i else 0))
+            pool.submit(
+                consume,
+                split,
+                start,
+                batch_rows,
+                (slow_ms / 1000 if i == ranks - 1 else 0),
+            )
             for i, split in enumerate(splits)
         ]
         partitions = [future.result(timeout=150) for future in futures]
@@ -122,9 +128,10 @@ def run(inputs, reference, *, equal, mode, batch_rows, slow_ms):
     )
     if len(unique) != len(combined) or not combined.sort_by("row_id").equals(valid):
         raise RuntimeError("streaming split returned duplicate or modified rows")
-    expected_count = len(reference) - (len(reference) % 2 if equal else 0)
+    expected_count = len(reference) - (len(reference) % ranks if equal else 0)
     if len(ids) != expected_count or (
-        equal and partitions[0][1]["rows"] != partitions[1][1]["rows"]
+        equal
+        and any(metrics["rows"] != expected_count // ranks for _, metrics in partitions)
     ):
         raise RuntimeError("streaming split row count contract failed")
     for batches, metrics in partitions:
@@ -158,6 +165,7 @@ def main():
     parser.add_argument("--rows", type=int, default=4096)
     parser.add_argument("--round", type=int, required=True)
     parser.add_argument("--batch-rows", type=int, default=32)
+    parser.add_argument("--ranks", type=int, default=2)
     parser.add_argument("--slow-ms", nargs="+", type=int, default=[0, 80])
     parser.add_argument(
         "--modes",
@@ -169,7 +177,10 @@ def main():
     args = parser.parse_args()
     if ray.__commit__ != args.ray_commit:
         parser.error(f"unexpected Ray commit {ray.__commit__}")
-    if min(args.rows, args.batch_rows) <= 0 or min(args.round, *args.slow_ms) < 0:
+    if (
+        min(args.rows, args.batch_rows, args.ranks) <= 0
+        or min(args.round, *args.slow_ms) < 0
+    ):
         parser.error(
             "row counts must be positive and delays and round numbers nonnegative"
         )
@@ -183,6 +194,8 @@ def main():
     root = args.output.resolve()
     root.mkdir()
     inputs, reference = prepare_inputs(args.input, root / "shards", args.rows)
+    if len(reference) < args.ranks:
+        parser.error("the input must retain at least one row per rank")
     source = pq.read_table(inputs).combine_chunks()
     source = source.append_column("text_bytes", pc.binary_length(source["text"]))
     ray.init(
@@ -213,6 +226,7 @@ def main():
                     mode=mode,
                     batch_rows=args.batch_rows,
                     slow_ms=slow_ms,
+                    ranks=args.ranks,
                 )
                 runs.append(result)
                 print(json.dumps(result), flush=True)
@@ -226,6 +240,7 @@ def main():
             "reference_sha256": fingerprint(reference),
             "round": args.round,
             "batch_rows": args.batch_rows,
+            "world_size": args.ranks,
             "runs": runs,
         }
         (root / "results.json").write_text(

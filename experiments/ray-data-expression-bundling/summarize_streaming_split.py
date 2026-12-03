@@ -64,7 +64,7 @@ def summarize(rounds, lossless):
                         for arm in arms
                     ),
                     "median_slower_rank_batch_wait_p95_seconds": median(
-                        arm[mode]["ranks"][1]["next_p95_seconds"] for arm in arms
+                        arm[mode]["ranks"][-1]["next_p95_seconds"] for arm in arms
                     ),
                     "median_speedup_vs_review": median(
                         arm["review"]["seconds"] / arm[mode]["seconds"] for arm in arms
