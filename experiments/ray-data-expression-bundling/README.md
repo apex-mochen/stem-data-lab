@@ -993,3 +993,39 @@ bash run_ddp_training.sh ARTIFACTS holdout.parquet RAY_CANDIDATE_CHECKOUT RAY_RE
 [Individual epoch results](streaming-split-ddp-four-rank-results.json)
 are published alongside the
 [Ubuntu workflow artifacts](https://github.com/apex-mochen/stem-data-lab/actions/runs/47065385476).
+
+### Start with a smaller expression bundle
+
+This experiment keeps the held-out fixture and four-rank CPU training
+configuration above. The third arm uses a 256 KiB threshold for the first
+ready expression bundle and 2 MiB thereafter, preserving original output
+block boundaries. It is compared with the staged path and the fixed
+2 MiB block-preserving policy over three paired rounds per context.
+
+| Context bytes | Policy | Expr tasks | First batch (s) | Median epoch (s) | Worst epoch (s) | Targets/s | Wins vs staged |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | Staged | 256 | 7.581 | 10.297 | 12.844 | 20,908.60 | 0/3 |
+| 64 | 2 MiB fixed | 6 | 7.648 | 9.460 | 10.238 | 22,758.27 | 3/3 |
+| 64 | 256 KiB first, then 2 MiB | 6 | 6.372 | 8.533 | 9.034 | 25,232.16 | 3/3 |
+| 256 | Staged | 256 | 5.849 | 10.032 | 11.543 | 85,845.91 | 0/3 |
+| 256 | 2 MiB fixed | 6 | 6.428 | 10.408 | 11.622 | 82,739.99 | 0/3 |
+| 256 | 256 KiB first, then 2 MiB | 6 | 7.198 | 10.757 | 11.575 | 80,058.18 | 1/3 |
+
+At 64 bytes the smaller initial bundle changed median throughput by +10.9% against the fixed bundle, with 2/3 paired wins. The median first-batch wait moved from 7.648 s to 6.372 s.
+
+At 256 bytes the smaller initial bundle changed median throughput by -3.2% against the fixed bundle, with 2/3 paired wins. The median first-batch wait moved from 6.428 s to 7.198 s.
+
+Both block-preserving policies produced six expression tasks and 256
+output blocks. All 12 paired runs reproduced ordered rank inputs,
+loss traces and final weights exactly. The smaller startup threshold
+improved short-context training in this experiment. Long-context timings
+support keeping it opt-in on this single-host workload.
+
+~~~bash
+bash run_ddp_training.sh ARTIFACTS holdout.parquet RAY_CANDIDATE_CHECKOUT RAY_REVISION \
+  --ranks 4 --batch-rows 16 --rounds 3 --preserve-bundle-kib 2048 --first-bundle-kib 256
+~~~
+
+[Raw per-epoch results](streaming-split-ddp-first-bundle-results.json)
+and the [Ubuntu workflow](https://github.com/apex-mochen/stem-data-lab/actions/runs/47067684022)
+contain the timings and probe configuration.
