@@ -1,0 +1,9 @@
+{
+  "source_bytes": 226425,
+  "original_sha256": "2463d756ef313f76a91f8f84ed409690c373918f51a8ecd659cb2d21432c67d6",
+  "replacement_sha256": "f3e65d1a38a43966fd2925e52c30895e121d07a2078bfac8edf0ff243d2e221e",
+  "verified_rows": 385,
+  "rejected_during_tokenization": true,
+  "rejected_stale_pin": true,
+  "valid_warm_replay": true
+}

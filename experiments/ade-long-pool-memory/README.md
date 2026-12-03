@@ -64,3 +64,42 @@ python "$EXP/prepare.py" "$OPEN_THOUGHTS_SHARD" "$BASELINE" ./long-fixture
 python "$EXP/compare.py" "$BASELINE" "$CANDIDATE" ./long-fixture "$QWEN_TOKENIZER" ./long-replay --rounds 3 --threads 4
 python experiments/ade-fixed-pool-batching/check_records.py "$CANDIDATE"
 ```
+
+## Stream the verified source into compilation
+
+The follow-up compares `b231ade` against `72ca47f` on the same two fixtures.
+The first SHA-256 pass still checks the optional pin and identifies the cache
+entry. On a miss, the JSONL decoder now consumes a buffered file stream and
+hashes the bytes it actually reads. A digest mismatch fails before the
+inventory and training records can enter the cache. This removes the full
+raw-source allocation during tokenization. Cold builds still read the source
+twice, and the Engine handoff still materializes the output artifacts.
+
+| Input | Cold seconds | Warm seconds | Peak working set, MiB |
+| --- | ---: | ---: | ---: |
+| OpenThoughts, 3,840 rows | 26.881 → 26.425 | 1.380 → 1.455 | 492.84 → 447.68 |
+| GSM8K, 7,473 rows | 2.259 → 2.203 | 0.719 → 0.691 | 135.15 → 130.78 |
+
+These are medians of three counterbalanced Windows CPU pairs per fixture
+with four tokenizer threads. All 24 cold and warm deliveries matched their
+fixture's reference selection, inventory, statistics and Engine-object
+fingerprints. All 558 long-context truncation decisions were preserved. The
+long fixture's median peak fell by 9.2% across the full path. Its warm median
+increased by 75 ms. This comparison covers the fixed-pool compile through
+final Engine binding on Windows, before training.
+
+The mutation replay rewrites the last complete JSON record after the first
+tokenizer batch. The candidate rejects the changed bytes before it can cache
+them. The stale configured digest then fails, and the new digest produces an
+identical cold and warm pool. The 385 accepted records preserve Unicode
+separators, mixed physical newlines and the leading blank record's ordinal.
+
+[OpenThoughts runs](streaming-openthoughts-results.json) · [GSM8K runs](streaming-gsm8k-results.json) · [Mutation receipt](streaming-mutation-receipt.json)
+
+Re-run `compare.py` with the two new revision pins and the same input and
+tokenizer. To check the mutation and record boundaries, run:
+
+```bash
+python "$EXP/check_streaming_source.py" "$CANDIDATE" "$QWEN_TOKENIZER"
+python experiments/ade-fixed-pool-batching/check_records.py "$CANDIDATE"
+```
