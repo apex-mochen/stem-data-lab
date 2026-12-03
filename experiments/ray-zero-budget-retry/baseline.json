@@ -1,0 +1,135 @@
+{
+  "variant": "baseline",
+  "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+  "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+  "python": "3.12.14",
+  "pyarrow": "26.0.1",
+  "hold_seconds": 1.25,
+  "platform": "nt",
+  "cases": [
+    {
+      "case": "clean",
+      "metadata": "inline",
+      "attempts": 1,
+      "distinct_worker_count": 1,
+      "exhausted_before_zero_budget_poll": true,
+      "terminal_error": null,
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": null,
+      "cpu_before": 1.0,
+      "cpu_at_zero": 1.0,
+      "cpu_after_reopening": 0.0,
+      "seconds_to_callback_at_zero": null,
+      "queued_and_accounted_bytes": [
+        644,
+        644
+      ],
+      "verified_output_rows": 64,
+      "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+    },
+    {
+      "case": "clean",
+      "metadata": "threaded",
+      "attempts": 1,
+      "distinct_worker_count": 1,
+      "exhausted_before_zero_budget_poll": true,
+      "terminal_error": null,
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": null,
+      "cpu_before": 1.0,
+      "cpu_at_zero": 1.0,
+      "cpu_after_reopening": 0.0,
+      "seconds_to_callback_at_zero": null,
+      "queued_and_accounted_bytes": [
+        644,
+        644
+      ],
+      "verified_output_rows": 64,
+      "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+    },
+    {
+      "case": "retry",
+      "metadata": "inline",
+      "attempts": 2,
+      "distinct_worker_count": 1,
+      "exhausted_before_zero_budget_poll": true,
+      "terminal_error": null,
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": null,
+      "cpu_before": 1.0,
+      "cpu_at_zero": 1.0,
+      "cpu_after_reopening": 0.0,
+      "seconds_to_callback_at_zero": null,
+      "queued_and_accounted_bytes": [
+        644,
+        644
+      ],
+      "verified_output_rows": 64,
+      "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+    },
+    {
+      "case": "retry",
+      "metadata": "threaded",
+      "attempts": 2,
+      "distinct_worker_count": 1,
+      "exhausted_before_zero_budget_poll": true,
+      "terminal_error": null,
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": null,
+      "cpu_before": 1.0,
+      "cpu_at_zero": 1.0,
+      "cpu_after_reopening": 0.0,
+      "seconds_to_callback_at_zero": null,
+      "queued_and_accounted_bytes": [
+        644,
+        644
+      ],
+      "verified_output_rows": 64,
+      "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+    },
+    {
+      "case": "no_retry",
+      "metadata": "inline",
+      "attempts": 1,
+      "distinct_worker_count": 1,
+      "exhausted_before_zero_budget_poll": true,
+      "terminal_error": "RayTaskError(RuntimeError)",
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": "RayTaskError(RuntimeError)",
+      "cpu_before": 1.0,
+      "cpu_at_zero": 1.0,
+      "cpu_after_reopening": 0.0,
+      "seconds_to_callback_at_zero": null,
+      "queued_and_accounted_bytes": [
+        644,
+        644
+      ],
+      "verified_output_rows": 64,
+      "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+    },
+    {
+      "case": "no_retry",
+      "metadata": "threaded",
+      "attempts": 1,
+      "distinct_worker_count": 1,
+      "exhausted_before_zero_budget_poll": true,
+      "terminal_error": "RayTaskError(RuntimeError)",
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": "RayTaskError(RuntimeError)",
+      "cpu_before": 1.0,
+      "cpu_at_zero": 1.0,
+      "cpu_after_reopening": 0.0,
+      "seconds_to_callback_at_zero": null,
+      "queued_and_accounted_bytes": [
+        644,
+        644
+      ],
+      "verified_output_rows": 64,
+      "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+    }
+  ],
+  "public_parquet": {
+    "attempts": 2,
+    "verified_output_rows": 64
+  }
+}

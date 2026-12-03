@@ -1,0 +1,30 @@
+{
+  "baseline": {
+    "initial_seconds_to_callback_at_zero": [
+      null,
+      null,
+      null,
+      null,
+      null,
+      null
+    ],
+    "logical_accounting_match": true,
+    "matching_scheduler_cases": 6,
+    "ordered_output_match": true,
+    "public_parquet_match": true
+  },
+  "candidate": {
+    "initial_seconds_to_callback_at_zero": [
+      0.0002890999967348762,
+      0.000276400001894217,
+      0.00019159999646944925,
+      0.00017169999773614109,
+      null,
+      null
+    ],
+    "logical_accounting_match": true,
+    "matching_scheduler_cases": 6,
+    "ordered_output_match": true,
+    "public_parquet_match": true
+  }
+}
