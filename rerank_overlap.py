@@ -111,14 +111,14 @@ def pair_features(
     )
 
 
-def evaluation_queries(reference, variants):
+def evaluation_queries(reference, variants, *, calibration=False):
     source_ids = {tokenize(question): ref_id for ref_id, question in enumerate(reference)}
     for row in variants:
         kind = row["perturbation_type"]
         positive = str(row["answer"]).strip() == str(row["seed_answer"]).strip()
         if (positive and kind in POSITIVE_TYPES) or (not positive and kind in NEGATIVE_TYPES):
             source = source_ids[tokenize(row["seed_question"])]
-            if not calibration_group(reference[source]):
+            if calibration_group(reference[source]) == calibration:
                 yield source, positive, kind, row["question"]
 
 
