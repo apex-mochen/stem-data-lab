@@ -911,3 +911,42 @@ bash run_ddp_training.sh ARTIFACTS CC_NEWS_PARQUET RAY_CANDIDATE_CHECKOUT RAY_RE
 Use the matching patched Ray environment described above.
 [Full paired records](streaming-split-ddp-bundle-sweep.json) and the
 [Ubuntu workflow artifact](https://github.com/apex-mochen/stem-data-lab/actions/runs/47058965654) include all timings.
+
+### Replay the bundle targets on disjoint CC-News texts
+
+The previous sweep nominated 512 KiB and 2 MiB before the replay. Starting
+at row 8,192 in the same pinned public Parquet fixture, the selector
+collected 4,096 texts, skipping exact duplicates of tuning inputs and
+earlier holdout items. It skipped 251 rows. The emitted slice had zero
+byte-identical texts in common with the first 4,096 tuning rows.
+The replay retained 3,364 texts, split evenly across two ranks. Each rank
+ran 53 optimizer steps. Runtime, model and timing boundaries are the
+same as in the tuning sweep. Three paired rounds rotated the policies.
+
+| Context bytes | Bundle | Tasks | First batch (s) | Median epoch (s) | Max epoch (s) | Targets/s | Paired wins |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | Staged | 256 | 10.136 | 13.659 | 17.424 | 15,761.99 | 0/3 |
+| 64 | 512 KiB | 20 | 8.307 | 12.576 | 14.777 | 17,119.53 | 1/3 |
+| 64 | 2 MiB | 6 | 8.366 | 11.297 | 13.009 | 19,057.06 | 2/3 |
+| 256 | Staged | 256 | 8.535 | 19.279 | 21.205 | 44,670.60 | 0/3 |
+| 256 | 512 KiB | 20 | 8.708 | 19.771 | 20.547 | 43,558.89 | 2/3 |
+| 256 | 2 MiB | 6 | 7.727 | 18.199 | 22.446 | 47,319.25 | 2/3 |
+
+The 2 MiB arm improved median throughput by +20.9% at 64 bytes and
++5.9% at 256 bytes, winning two of three pairs for each context.
+The 512 KiB arm changed median throughput by -2.5% at 256 bytes.
+All 12 optimized-versus-staged pairs retained identical per-rank input
+order, bytes, loss digests and final state. The two contexts give
+consistent direction for 2 MiB on this holdout. The single-host CPU setup
+and exact-text split limit the scope of this result.
+
+~~~bash
+python select_ccnews_holdout.py cc-news.parquet holdout.parquet selection.json
+bash run_ddp_training.sh ARTIFACTS holdout.parquet RAY_CANDIDATE_CHECKOUT RAY_REVISION \
+  --rounds 3 --preserve-bundle-kib 512 2048
+~~~
+
+[Selection provenance](streaming-split-ddp-holdout-selection.json),
+[paired results](streaming-split-ddp-holdout-results.json) and the
+[Ubuntu workflow](https://github.com/apex-mochen/stem-data-lab/actions/runs/47061191599)
+carry the evidence.

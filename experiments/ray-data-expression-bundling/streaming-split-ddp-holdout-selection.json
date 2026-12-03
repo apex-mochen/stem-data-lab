@@ -1,0 +1,11 @@
+{
+  "full_ordered_text_sha256": "9bae7d78d4c0f4e79054420fb1f8464075627475dce9c540195f4a28b3dae3c0",
+  "tuning_ordered_text_sha256": "0c30d3643360d6e1fc338dfb3a1d6152ef75913e2300a4beb3f646d9103c02de",
+  "holdout_ordered_text_sha256": "8b3fe7c1d753f94adbf37e538fc96eb7654f4e45066dc20a4eaf341f9c25bdbc",
+  "tuning_rows": 4096,
+  "holdout_rows": 4096,
+  "first_examined_row": 8192,
+  "last_examined_row": 12538,
+  "exact_duplicates_skipped": 251,
+  "exact_tuning_overlap_rows": 0
+}
