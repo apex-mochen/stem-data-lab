@@ -864,3 +864,50 @@ experiment, with PyTorch 2.11 and support for Gloo. The
 records the exact fixture and optimizer-epoch metrics.
 
 [Ubuntu workflow and raw artifact](https://github.com/apex-mochen/stem-data-lab/actions/runs/47056309692)
+
+### Sweep bundle targets against training throughput
+
+This follow-up used the same pinned CC-News fixture, rank placement, byte
+decoder and optimizer configuration. The staged policy and three policies
+that preserve output block boundaries ran four paired rounds at each context
+length. Every policy appeared in each run position once per context. The
+first-batch measurement starts inside each training actor before requesting
+input and uses the slower of the two actors. The epoch measurement includes
+building the streaming split and applying all 40 optimizer updates.
+
+| Context bytes | Bundle target | Tasks | Slower rank first batch (s) | Median epoch (s) | Max epoch (s) | Targets/s | Wins vs staged | Exact pairs |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | Staged | 256 | 6.804 | 10.210 | 11.279 | 15,914.37 | 0/4 | 4/4 |
+| 64 | 128 KiB | 66 | 5.855 | 11.519 | 12.443 | 14,012.01 | 0/4 | 4/4 |
+| 64 | 512 KiB | 19 | 6.545 | 9.022 | 11.284 | 18,119.09 | 2/4 | 4/4 |
+| 64 | 2048 KiB | 5 | 6.912 | 8.848 | 10.945 | 18,277.23 | 3/4 | 4/4 |
+| 256 | Staged | 256 | 5.841 | 10.587 | 12.655 | 60,793.47 | 0/4 | 4/4 |
+| 256 | 128 KiB | 66 | 7.015 | 14.546 | 18.975 | 44,484.13 | 0/4 | 4/4 |
+| 256 | 512 KiB | 19 | 5.359 | 9.047 | 11.541 | 71,183.03 | 4/4 | 4/4 |
+| 256 | 2048 KiB | 5 | 5.177 | 8.600 | 11.098 | 74,850.44 | 3/4 | 4/4 |
+
+At 64 bytes, the highest median among semantically matching configurations came from 2048 KiB (18,277.23 targets/s, +14.8% versus staged). The 512 KiB arm was +13.9% versus staged.
+
+At 256 bytes, the highest median among semantically matching configurations came from 2048 KiB (74,850.44 targets/s, +23.1% versus staged). The 512 KiB arm was +17.1% versus staged.
+
+The 128 KiB arm shortened first-batch wait at 64 bytes but lost all eight
+epoch comparisons across the two contexts. The 512 KiB result at 256
+bytes moved from -3.0% in the previous run to +17.1% here. A fixed
+bundle size therefore needs repeated measurements on the target workload
+before it is adopted.
+
+An exact pair matches the original output block count, omitted row IDs,
+ordered per-rank examples and byte prefixes, per-step losses, and the final
+model state. The timing here covers one physical Ubuntu CPU runner and two
+logical Ray nodes. A bundle target also trades off first-batch delay and
+epoch-tail time, so both are reported alongside the median. The sample is
+too small to set a default for other training workloads.
+
+~~~bash
+bash run_ddp_training.sh ARTIFACTS CC_NEWS_PARQUET RAY_CANDIDATE_CHECKOUT RAY_REVISION \
+  --rounds 4 --preserve-bundle-kib 128 512 2048
+~~~
+
+Use the matching patched Ray environment described above.
+[Full paired records](streaming-split-ddp-bundle-sweep.json) and the
+[Ubuntu workflow artifact](https://github.com/apex-mochen/stem-data-lab/actions/runs/47058965654) include all timings.
