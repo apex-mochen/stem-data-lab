@@ -1,0 +1,67 @@
+{
+  "rollouts_sha256": "b04f1903be5fa6384c9019596db90e3943774b6fa0e12eda0b379e657aeb6141",
+  "control": {
+    "cases": 20,
+    "executions": 21,
+    "message_proposals": 21,
+    "recorded_correct_answers": 2,
+    "repeat": 7,
+    "results_in_final_messages": 0,
+    "samples_with_events": 5,
+    "success": 21,
+    "retry_count": 0,
+    "retries": [],
+    "save_reload_rescore_agreed": true,
+    "model_tokens": 0
+  },
+  "injected_retry": {
+    "cases": 20,
+    "executions": 26,
+    "error": 5,
+    "message_proposals": 26,
+    "recorded_correct_answers": 2,
+    "repeat": 7,
+    "results_in_final_messages": 0,
+    "samples_with_events": 5,
+    "success": 21,
+    "retry_count": 5,
+    "retries": [
+      {
+        "case": "gsm8k-test:1081",
+        "attempt": "gsm8k-test:1081:0:1",
+        "retry_of": "gsm8k-test:1081:0:0"
+      },
+      {
+        "case": "gsm8k-test:1230",
+        "attempt": "gsm8k-test:1230:0:1",
+        "retry_of": "gsm8k-test:1230:0:0"
+      },
+      {
+        "case": "gsm8k-test:1265",
+        "attempt": "gsm8k-test:1265:0:1",
+        "retry_of": "gsm8k-test:1265:0:0"
+      },
+      {
+        "case": "gsm8k-test:295",
+        "attempt": "gsm8k-test:295:0:1",
+        "retry_of": "gsm8k-test:295:0:0"
+      },
+      {
+        "case": "gsm8k-test:866",
+        "attempt": "gsm8k-test:866:0:1",
+        "retry_of": "gsm8k-test:866:0:0"
+      }
+    ],
+    "save_reload_rescore_agreed": true,
+    "model_tokens": 0
+  },
+  "tested_inspect_versions": [
+    "0.3.292",
+    "0.3.295.dev1+g12d8b0398"
+  ],
+  "installed_wheel_cli": {
+    "version": "0.2.0",
+    "inspect_ai": "0.3.292",
+    "scores_and_metadata_equal": 20
+  }
+}

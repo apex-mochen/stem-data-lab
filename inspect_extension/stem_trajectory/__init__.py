@@ -3,12 +3,22 @@
 import json
 from collections import Counter, defaultdict
 from collections.abc import Sequence
-from typing import Literal, TypedDict
+from typing import Literal
 
 from inspect_ai.model import ChatMessage, ChatMessageAssistant, ChatMessageTool
 from inspect_ai.scorer import Score, Scorer, Target, mean, scorer
 from inspect_ai.solver import TaskState
 from inspect_ai.tool import ToolCall
+from typing_extensions import TypedDict
+
+from .executions import analyze_executions, tool_execution_trajectory
+
+__all__ = [
+    "analyze_calls",
+    "analyze_executions",
+    "tool_execution_trajectory",
+    "tool_trajectory",
+]
 
 Status = Literal["success", "error", "missing", "ambiguous"]
 

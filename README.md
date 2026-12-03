@@ -721,6 +721,11 @@ uses recorded results to score coverage, error rate and repetition. The offline
 replay imports all 20 trajectories, writes an Inspect evaluation log, and verifies
 that overwriting scores yields the same scores and evidence with zero model tokens.
 
+The [native execution scorer](inspect_extension/README.md#audit-native-tool-execution-events)
+replays the same calculator actions as Inspect tool events. It recovered all
+21 outcomes after removing tool results from the final messages and linked
+five controlled failures to their retries by event UUID.
+
 [Codex reviewed the five frozen cases](results/gsm8k-tool-rollouts/codex-review.md)
 using the contextual rubric. The reviewer had access to the heuristic predictions.
 [Agreement was 3/5](results/gsm8k-tool-rollouts/codex-review-agreement.json).
