@@ -1,0 +1,66 @@
+# Working set of ADE long-trajectory selection
+
+The path from an OpenThoughts JSONL to ADE's Engine training binding previously
+held decoded JSONL lines, materialized row objects, and whole-corpus JSON strings
+at different points in the same process. The candidate keeps the verified raw
+source bytes, decodes UTF-8 by physical record, and writes finished inventory and
+training records into byte buffers. It builds the isolated selector view from
+parsed records. Compiler and runtime validation continue to use their original
+records after the script runs.
+
+The long fixture takes the first 3,840 usable conversations in the first shard
+of [OpenThoughts-114k at a pinned revision](https://huggingface.co/datasets/open-thoughts/OpenThoughts-114k/tree/bd093c3994fd54d2390985b66988ddf282a55eb6).
+The preparation script verifies the original Parquet file checksum, calls ADE's
+own ShareGPT normalization, preserves shard order, and records every source
+ordinal. The fixture uses the shard's system prompt and matches the row count
+of ADE's documented formal pool. The formal pool samples multiple domains
+across the full dataset, while this fixture uses a single shard.
+
+The replay uses the same locally verified [Qwen2.5 tokenizer revision](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306)
+and exactly the same JSONL and selection source in both revisions. It starts a
+new Python process for each arm and alternates order between repetitions. Each
+process compiles the selector, creates the initial Engine binding, realizes
+the selection, and publishes the final Engine binding. It immediately repeats
+those steps against the warm in-process pool cache. The reported working set
+comes from the operating system's process peak. Model training is outside the
+measured path.
+
+## Results
+
+Windows CPU with four tokenizer threads. Each value is the median of three
+counterbalanced runs at the first two ADE revisions below.
+
+| Input | Cold seconds, before → after | Warm seconds, before → after | Peak working set, MiB before → after |
+| --- | ---: | ---: | ---: |
+| 3,840 OpenThoughts conversations, 125,355,676-byte JSONL | 25.759 → 24.995 | 2.608 → 1.441 | 972.94 → 488.56 |
+| 7,473 GSM8K rows, 4,662,626-byte JSONL | 1.992 → 2.013 | 0.576 → 0.615 | 159.15 → 134.53 |
+
+All 558 OpenThoughts truncation decisions and every inventory, selection and
+Engine binding fingerprint matched. A separate preparation recreated the
+source order, JSONL and input receipt byte for byte. The tests for universal
+newlines, Unicode separators, source-digest rejection and isolation of the
+selector inputs cover the constructor and compilation changes.
+
+The larger input reached the same Engine handoff with about half the peak
+working set and took 45% less time through the warm path. The short control
+reduced peak working set by 15% and had a 39 ms higher warm median. Separate
+phases include tokenizer, compiler and selector work, so the timings apply to
+the full handoff on this machine.
+
+[OpenThoughts per-run evidence](openthoughts-results.json) ·
+[GSM8K per-run evidence](gsm8k-results.json) · [Source-pin regression](pin-regression.json)
+
+## Reproduce
+
+Use the pinned Parquet file `data/train-00000-of-00006.parquet`, the tokenizer
+files from the revision above, and the replay dependencies from the
+[fixed-pool benchmark](../ade-fixed-pool-batching#reproduce). Preparation also
+requires PyArrow. Use ADE `77070e8f6f825391dae04853ef6fdb0d27bc2815` as the
+baseline and `b231ade51bf43c66367db7210ab6ea182b24c342` as the candidate.
+
+```bash
+EXP=experiments/ade-long-pool-memory
+python "$EXP/prepare.py" "$OPEN_THOUGHTS_SHARD" "$BASELINE" ./long-fixture
+python "$EXP/compare.py" "$BASELINE" "$CANDIDATE" ./long-fixture "$QWEN_TOKENIZER" ./long-replay --rounds 3 --threads 4
+python experiments/ade-fixed-pool-batching/check_records.py "$CANDIDATE"
+```

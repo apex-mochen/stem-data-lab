@@ -11,6 +11,7 @@ from types import SimpleNamespace
 def check(checkout):
     sys.path.insert(0, str(checkout.resolve()))
     from ade.tasks.data_selection.baseline import _groups
+    from ade.tasks.data_selection.compiler import _probe_selection
     from ade.tasks.data_selection.fixed_pool import _tokenizer_batches
     from ade.tasks.data_selection.plugin import _prior_judge_evidence
     from ade.tasks.data_selection.selection_runtime import _jsonl, execute_selection
@@ -57,6 +58,14 @@ def check(checkout):
                                           encode({**row, "trajectory_id": "one"}, b"\n"), select_size=1)
     assert selection["selected_ids"] == ["one"]
     assert picked == [row]
+
+    probe = """async def select_trajectories(candidate_inventory, select_size, judge):
+    selected = [candidate_inventory[0]['trajectory_ids'][0]]
+    candidate_inventory[0]['trajectory_ids'] = []
+    return selected
+"""
+    _probe_selection(probe, encode(inventory, b"\n"), encode({**row, "trajectory_id": "one"}, b"\n"),
+                     expected_size=1, judge_enabled=False)
 
 
 if __name__ == "__main__":

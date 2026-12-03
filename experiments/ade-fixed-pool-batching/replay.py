@@ -95,7 +95,7 @@ def peak_working_set_mib():
     return counters.peak_working_set / 1024 ** 2
 
 
-def worker(checkout, source, tokenizer, rows):
+def worker(checkout, source, tokenizer, rows, system_prompt="Solve the problem."):
     sys.path.insert(0, str(checkout.resolve()))
     from ade.tasks.contracts import ArtifactCompilationRequest, ArtifactDelivery, EngineArtifactBindingRequest
     from ade.tasks.data_selection.compiler import compile_artifact
@@ -116,7 +116,7 @@ def worker(checkout, source, tokenizer, rows):
         "data": {"fixed_training_data": str(source.resolve()), "fixed_training_data_sha256": source_sha,
                  "pool_size": rows, "dataset_name": "stem_math"},
         "base_model": str(tokenizer.resolve()),
-        "prompt_protocol": {"mode": "chat_template", "system_prompt": {"content": "Solve the problem."}},
+        "prompt_protocol": {"mode": "chat_template", "system_prompt": {"content": system_prompt}},
         "judge_enrichment": {"enabled": False},
         "select_size": count,
     }
@@ -158,11 +158,14 @@ def worker(checkout, source, tokenizer, rows):
             "stats": dataset["pool_stats"], "selected_u2028_count": retained_separator_count,
         }
 
-    cold, warm = deliver(), deliver()
+    cold = deliver()
+    peak_cold = peak_working_set_mib()
+    warm = deliver()
     for key in ("fingerprints", "selected_ids", "stats"):
         assert cold[key] == warm[key], key
     assert cold["stats"]["fixed_training_data_sha256"] == source_sha
-    print(json.dumps({"cold": cold, "warm": warm, "peak_working_set_mib": peak_working_set_mib(),
+    print(json.dumps({"cold": cold, "warm": warm, "peak_cold_working_set_mib": peak_cold,
+                      "peak_working_set_mib": peak_working_set_mib(),
                       "transformers": transformers.__version__, "tokenizers": tokenizers.__version__}))
 
 
@@ -234,7 +237,10 @@ def replay(args):
 
 if __name__ == "__main__":
     if sys.argv[1:2] == ["--worker"]:
-        worker(*map(Path, sys.argv[2:5]), int(sys.argv[5]))
+        kwargs = {}
+        if len(sys.argv) == 7:
+            kwargs["system_prompt"] = json.loads(Path(sys.argv[6]).read_bytes())["system_prompt"]
+        worker(*map(Path, sys.argv[2:5]), int(sys.argv[5]), **kwargs)
     else:
         parser = argparse.ArgumentParser(description=__doc__)
         for arg in ("baseline", "candidate", "rollouts", "gsm8k_train", "tokenizer", "output"):
