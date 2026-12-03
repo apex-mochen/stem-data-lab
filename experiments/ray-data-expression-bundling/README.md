@@ -950,3 +950,46 @@ bash run_ddp_training.sh ARTIFACTS holdout.parquet RAY_CANDIDATE_CHECKOUT RAY_RE
 [paired results](streaming-split-ddp-holdout-results.json) and the
 [Ubuntu workflow](https://github.com/apex-mochen/stem-data-lab/actions/runs/47061191599)
 carry the evidence.
+
+### Train on the held-out fixture with four ranks
+
+For this replay we placed four DDP actors on the two logical Ray nodes
+on one four-vCPU Ubuntu runner. Per-rank batch size is 16, keeping the
+full global batch at 64. Four logical CPU slots remain available to the
+data pipeline, as in the preceding two-rank run. The input fixture,
+model setup, rotation and epoch timing boundaries are otherwise the same.
+Each rank consumes 841 examples and performs 53 synchronized optimizer
+updates. Compare policies within a context and rank count.
+
+| Context bytes | Bundle target | Tasks | First batch (s) | Median epoch (s) | Max epoch (s) | Targets/s | Paired wins | Exact pairs |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 64 | Staged | 256 | 6.343 | 8.744 | 12.615 | 24,622.41 | 0/3 | 3/3 |
+| 64 | 512 KiB | 20 | 6.997 | 9.482 | 10.243 | 22,704.74 | 1/3 | 3/3 |
+| 64 | 2 MiB | 6 | 6.561 | 8.415 | 8.471 | 25,585.91 | 3/3 | 3/3 |
+| 256 | Staged | 256 | 5.718 | 10.085 | 10.381 | 85,395.36 | 0/3 | 3/3 |
+| 256 | 512 KiB | 20 | 6.705 | 11.467 | 13.016 | 75,097.84 | 0/3 | 3/3 |
+| 256 | 2 MiB | 6 | 6.424 | 10.145 | 10.860 | 84,889.60 | 2/3 | 3/3 |
+
+At 64 bytes, the 2 MiB policy changed median throughput by +3.9% and the 512 KiB policy by -7.8%. The slowest 2 MiB epoch took 8.471 s, compared with 12.615 s staged.
+
+At 256 bytes, the 2 MiB policy changed median throughput by -0.6% and the 512 KiB policy by -12.1%. The slowest 2 MiB epoch took 10.860 s, compared with 10.381 s staged.
+
+At four ranks the 2 MiB policy delayed the first batch at both context
+lengths. It reduced the worst observed 64-byte epoch, while the worst
+256-byte epoch grew. The held-out two-rank measurements alone do not
+establish a four-rank throughput benefit for the longer context.
+
+All 12 optimized-versus-staged pairs retained the same output block
+count, ordered per-rank inputs, token and loss digests, and final model
+state. The actors in each run also finished with identical parameter
+states. This is a single-host CPU test of execution and training input
+behavior.
+
+~~~bash
+bash run_ddp_training.sh ARTIFACTS holdout.parquet RAY_CANDIDATE_CHECKOUT RAY_REVISION \
+  --ranks 4 --batch-rows 16 --rounds 3 --preserve-bundle-kib 512 2048
+~~~
+
+[Individual epoch results](streaming-split-ddp-four-rank-results.json)
+are published alongside the
+[Ubuntu workflow artifacts](https://github.com/apex-mochen/stem-data-lab/actions/runs/47065385476).
