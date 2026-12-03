@@ -7,6 +7,7 @@ on:
       - .github/workflows/ray-data-contract-linux.yml
       - experiments/ray-data-expression-bundling/verify_current_contract.py
       - experiments/ray-data-expression-bundling/check_error_granularity.py
+      - experiments/ray-data-expression-bundling/check_prefix_latency.py
 
 permissions:
   contents: read
@@ -82,6 +83,20 @@ jobs:
         run: |
           set -euo pipefail
           python experiments/ray-data-expression-bundling/check_error_granularity.py contract-artifacts/error-granularity.json --ray-commit "$RAY_REVIEW_EXPECTED_COMMIT" --ray-temp "$RUNNER_TEMP/ray-errors" 2>&1 | tee contract-artifacts/error-granularity.log
+      - name: Compare fixed and immediate first bundles on CC-News
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p contract-artifacts/prefix
+          revision=81eb2ce0d2a9dad6ad16b68ef750ec290880fa36
+          url="https://huggingface.co/datasets/vblagoje/cc_news/resolve/$revision/plain_text/train-00000-of-00005.parquet"
+          curl --location --fail --silent --show-error --retry 2 --max-time 240 "$url" --output "$RUNNER_TEMP/cc-news-raw.parquet"
+          experiment=experiments/ray-data-expression-bundling
+          python "$experiment/prepare_ccnews.py" "$RUNNER_TEMP/cc-news-raw.parquet" "$RUNNER_TEMP/cc-news.parquet" | tee contract-artifacts/prefix/fixture.txt
+          for round in 0 1 2; do
+            python -u "$experiment/check_prefix_latency.py" "$RUNNER_TEMP/cc-news.parquet" "$RUNNER_TEMP/prefix-$round" --checkout "$RUNNER_TEMP/ray-review" --ray-commit "$RAY_REVIEW_EXPECTED_COMMIT" --round "$round" --rows 4096 --consumers peek drain --min-text-bytes 1000 12000 --compare-immediate-first 2>&1 | tee "contract-artifacts/prefix/round-$round.log"
+            cp "$RUNNER_TEMP/prefix-$round/results.json" "contract-artifacts/prefix/round-$round.json"
+          done
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
