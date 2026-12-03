@@ -2,7 +2,7 @@ name: Ray Data Linux expression contracts
 
 on:
   push:
-    branches: [feat/ray-linux-contract-dec03, feat/ray-streaming-split-probe-dec03]
+    branches: [feat/ray-linux-contract-dec03, feat/ray-streaming-split-probe-dec03, feat/ray-distributed-split-probe-dec03]
     paths:
       - .github/workflows/ray-data-contract-linux.yml
       - experiments/ray-data-expression-bundling/verify_current_contract.py
@@ -10,6 +10,7 @@ on:
       - experiments/ray-data-expression-bundling/check_prefix_latency.py
       - experiments/ray-data-expression-bundling/check_streaming_split.py
       - experiments/ray-data-expression-bundling/prepare_split_probe.py
+      - experiments/ray-data-expression-bundling/run_distributed_split.sh
 
 permissions:
   contents: read
@@ -133,6 +134,11 @@ jobs:
             --ray-commit "$RAY_REVIEW_EXPECTED_COMMIT" --round 0 --ranks 4 --slow-ms 80 --lossless \
             2>&1 | tee contract-artifacts/streaming-split/lossless-rank-4.log
           cp "$RUNNER_TEMP/split-lossless/results.json" contract-artifacts/streaming-split/lossless-rank-4.json
+      - name: Compare rank layouts across two networked Ray containers
+        if: github.ref_name == 'feat/ray-distributed-split-probe-dec03'
+        shell: bash
+        run: |
+          bash experiments/ray-data-expression-bundling/run_distributed_split.sh contract-artifacts/distributed-split "$RUNNER_TEMP/cc-news.parquet" "$RUNNER_TEMP/ray-review" "$RAY_REVIEW_EXPECTED_COMMIT" "$RUNNER_TEMP/ray-3.0.0.dev0-cp312-cp312-manylinux2014_x86_64.whl"
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
