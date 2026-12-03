@@ -120,7 +120,7 @@ def rank_policies(pool):
     }
 
 
-def select_with_ade(ade, path, pool, output):
+def select_with_ade(ade, path, pool, output, ranks):
     sys.path.insert(0, str(ade.resolve()))
     sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "ade-fixed-pool-identity"))
     from replay import build_tokenizer, encode_rows
@@ -156,7 +156,6 @@ def select_with_ade(ade, path, pool, output):
     ids = [json.loads(line)["trajectory_id"] for line in training.splitlines()]
     realized_docs = {}
     selections = {}
-    ranks = rank_policies(pool)
     for policy, indices in ranks.items():
         order = [ids[index] for index in indices]
         script = (
@@ -287,7 +286,7 @@ def run(args):
     args.output.mkdir(parents=True)
     scratch = args.output / "materialization"
     scratch.mkdir()
-    docs, selections = select_with_ade(args.ade, scratch, pool, args.output)
+    docs, selections = select_with_ade(args.ade, scratch, pool, args.output, rank_policies(pool))
     heldout = sorted(test, key=lambda row: sha(row["question"].encode()))[:EVAL_COUNT]
     heldout_questions = [row["question"] for row in heldout]
     assert not set(heldout_questions) & {case["question"] for case in pool}

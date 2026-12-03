@@ -1,0 +1,784 @@
+{
+  "effect": {
+    "reviewed_minus_heuristic": {
+      "final_number": {
+        "mean": 0.13196183545024764,
+        "paired": [
+          0.09645466859403395,
+          0.15842348494027814,
+          0.14100735281643084
+        ]
+      },
+      "solution": {
+        "mean": 0.023072589281543248,
+        "paired": [
+          0.0029870327203394,
+          0.017063141030161155,
+          0.049167594094129186
+        ]
+      }
+    },
+    "reviewed_minus_matched_swap": {
+      "final_number": {
+        "mean": 0.023963300413207083,
+        "paired": [
+          -0.04578091713942989,
+          0.055730262477147186,
+          0.06194055590190395
+        ]
+      },
+      "solution": {
+        "mean": -0.023921100105758875,
+        "paired": [
+          -0.05492249423828621,
+          -0.039969760671577426,
+          0.023128954592587014
+        ]
+      }
+    }
+  },
+  "heldout_count": 128,
+  "heldout_questions_sha256": "20dd51a33457465fe4021f495b615b8ae9ecdc4ba926ebe92b65c9222898d08d",
+  "repaired_review_sha256": "5daea88b95006d8541689e723fb60df310f4897ce6b2c077ed6369a6d2637300",
+  "repeat_verification": {
+    "first_training_seconds_by_policy": {
+      "heuristic": [
+        3.0122546999991755,
+        3.54863689999911,
+        3.740828699999838
+      ],
+      "matched_swap": [
+        3.827551800000947,
+        3.803308399998059,
+        4.202858499993454
+      ],
+      "reviewed": [
+        3.585718199996336,
+        3.311247400000866,
+        4.253698600005009
+      ]
+    },
+    "runs_per_replay": 9,
+    "scientific_results_match": true,
+    "selector_files_match": true
+  },
+  "review_baseline_sha256": "0b278aad894f911f961875b5a599c3c30676e46a72d3deb49e534b150e1127e5",
+  "review_packet_sha256": "226f092e64c6ac955484dceefe1181bb54abf73ac320df9c030ff04e51ced410",
+  "reviewer": {
+    "assignment_material_only": true,
+    "kind": "ai",
+    "name": "Codex"
+  },
+  "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+  "runs": {
+    "heuristic": [
+      {
+        "heldout": {
+          "final_number": {
+            "bytes": 304,
+            "nll": 3.4764569833090433,
+            "perplexity": 32.344920231282906
+          },
+          "solution": {
+            "bytes": 33130,
+            "nll": 4.464120097961665,
+            "perplexity": 86.84458118714917
+          }
+        },
+        "initial_weights_sha256": "31ee03327219b6e5981383413fbb220c226d0a6791dc7ef1b459122adaba755c",
+        "question_only": {
+          "exact_correct": 0,
+          "examples": 32,
+          "generated_number": 0,
+          "initial_prompts_truncated": 0,
+          "max_new_bytes": 128
+        },
+        "seed": 13,
+        "supervised_final_answer_bytes": 1835,
+        "supervised_targets": 49152,
+        "supervised_targets_per_row": [
+          2336,
+          2244,
+          2409,
+          2079,
+          2409,
+          1881,
+          2442,
+          2211,
+          858,
+          864,
+          891,
+          858,
+          825,
+          858,
+          924,
+          858,
+          2400,
+          2442,
+          5280,
+          1952,
+          2178,
+          4125,
+          2343,
+          3485
+        ],
+        "trainable_parameters": 63042,
+        "training_seconds": 3.3217485999994096,
+        "updates": 64
+      },
+      {
+        "heldout": {
+          "final_number": {
+            "bytes": 304,
+            "nll": 3.4826549028879716,
+            "perplexity": 32.54601398337723
+          },
+          "solution": {
+            "bytes": 33130,
+            "nll": 4.383115637716195,
+            "perplexity": 80.08716769771449
+          }
+        },
+        "initial_weights_sha256": "d558475c259851d289b306cf7b82a7f26292b1ffa60b8e3d40ae455515b0798c",
+        "question_only": {
+          "exact_correct": 0,
+          "examples": 32,
+          "generated_number": 0,
+          "initial_prompts_truncated": 0,
+          "max_new_bytes": 128
+        },
+        "seed": 27,
+        "supervised_final_answer_bytes": 1836,
+        "supervised_targets": 49152,
+        "supervised_targets_per_row": [
+          2409,
+          2244,
+          2409,
+          2079,
+          2336,
+          1881,
+          2442,
+          2211,
+          858,
+          864,
+          891,
+          858,
+          825,
+          858,
+          924,
+          858,
+          2475,
+          2401,
+          5280,
+          2013,
+          2112,
+          4125,
+          2343,
+          3456
+        ],
+        "trainable_parameters": 63042,
+        "training_seconds": 3.235998699994525,
+        "updates": 64
+      },
+      {
+        "heldout": {
+          "final_number": {
+            "bytes": 304,
+            "nll": 3.5259656486542603,
+            "perplexity": 33.98657686770592
+          },
+          "solution": {
+            "bytes": 33130,
+            "nll": 4.559453136912653,
+            "perplexity": 95.5312230431433
+          }
+        },
+        "initial_weights_sha256": "e3e211c3cbfb5c363e4b1ae718ea93daf58453447912ad548831845180c4cada",
+        "question_only": {
+          "exact_correct": 0,
+          "examples": 32,
+          "generated_number": 0,
+          "initial_prompts_truncated": 0,
+          "max_new_bytes": 128
+        },
+        "seed": 41,
+        "supervised_final_answer_bytes": 1839,
+        "supervised_targets": 49152,
+        "supervised_targets_per_row": [
+          2336,
+          2244,
+          2409,
+          2016,
+          2409,
+          1855,
+          2442,
+          2211,
+          832,
+          891,
+          891,
+          858,
+          825,
+          858,
+          924,
+          858,
+          2475,
+          2442,
+          5280,
+          1952,
+          2112,
+          4125,
+          2343,
+          3564
+        ],
+        "trainable_parameters": 63042,
+        "training_seconds": 3.3367406999968807,
+        "updates": 64
+      }
+    ],
+    "matched_swap": [
+      {
+        "heldout": {
+          "final_number": {
+            "bytes": 304,
+            "nll": 3.618692569042507,
+            "perplexity": 37.28878342806832
+          },
+          "solution": {
+            "bytes": 33130,
+            "nll": 4.5220296249202905,
+            "perplexity": 92.02217907715729
+          }
+        },
+        "initial_weights_sha256": "31ee03327219b6e5981383413fbb220c226d0a6791dc7ef1b459122adaba755c",
+        "question_only": {
+          "exact_correct": 0,
+          "examples": 32,
+          "generated_number": 0,
+          "initial_prompts_truncated": 0,
+          "max_new_bytes": 128
+        },
+        "seed": 13,
+        "supervised_final_answer_bytes": 1961,
+        "supervised_targets": 49152,
+        "supervised_targets_per_row": [
+          2701,
+          2516,
+          2701,
+          2331,
+          2701,
+          2109,
+          2738,
+          2479,
+          962,
+          999,
+          999,
+          962,
+          925,
+          962,
+          1036,
+          978,
+          2775,
+          5920,
+          2257,
+          4625,
+          2627,
+          925,
+          962,
+          962
+        ],
+        "trainable_parameters": 63042,
+        "training_seconds": 4.375786299999163,
+        "updates": 64
+      },
+      {
+        "heldout": {
+          "final_number": {
+            "bytes": 304,
+            "nll": 3.5853481253511026,
+            "perplexity": 36.065910991603005
+          },
+          "solution": {
+            "bytes": 33130,
+            "nll": 4.440148539417933,
+            "perplexity": 84.78753502960126
+          }
+        },
+        "initial_weights_sha256": "d558475c259851d289b306cf7b82a7f26292b1ffa60b8e3d40ae455515b0798c",
+        "question_only": {
+          "exact_correct": 0,
+          "examples": 32,
+          "generated_number": 0,
+          "initial_prompts_truncated": 0,
+          "max_new_bytes": 128
+        },
+        "seed": 27,
+        "supervised_final_answer_bytes": 1961,
+        "supervised_targets": 49152,
+        "supervised_targets_per_row": [
+          2701,
+          2516,
+          2701,
+          2331,
+          2701,
+          2109,
+          2738,
+          2479,
+          962,
+          999,
+          999,
+          978,
+          925,
+          962,
+          1036,
+          962,
+          2775,
+          5920,
+          2257,
+          4625,
+          2627,
+          925,
+          962,
+          962
+        ],
+        "trainable_parameters": 63042,
+        "training_seconds": 4.186631500000658,
+        "updates": 64
+      },
+      {
+        "heldout": {
+          "final_number": {
+            "bytes": 304,
+            "nll": 3.605032445568787,
+            "perplexity": 36.7828772792584
+          },
+          "solution": {
+            "bytes": 33130,
+            "nll": 4.585491776414195,
+            "perplexity": 98.0513946507475
+          }
+        },
+        "initial_weights_sha256": "e3e211c3cbfb5c363e4b1ae718ea93daf58453447912ad548831845180c4cada",
+        "question_only": {
+          "exact_correct": 0,
+          "examples": 32,
+          "generated_number": 0,
+          "initial_prompts_truncated": 0,
+          "max_new_bytes": 128
+        },
+        "seed": 41,
+        "supervised_final_answer_bytes": 1961,
+        "supervised_targets": 49152,
+        "supervised_targets_per_row": [
+          2701,
+          2516,
+          2701,
+          2331,
+          2701,
+          2109,
+          2738,
+          2479,
+          962,
+          999,
+          999,
+          978,
+          925,
+          962,
+          1036,
+          962,
+          2775,
+          5920,
+          2257,
+          4625,
+          2627,
+          925,
+          962,
+          962
+        ],
+        "trainable_parameters": 63042,
+        "training_seconds": 3.8073234999974375,
+        "updates": 64
+      }
+    ],
+    "reviewed": [
+      {
+        "heldout": {
+          "final_number": {
+            "bytes": 304,
+            "nll": 3.5729116519030772,
+            "perplexity": 35.620155803701174
+          },
+          "solution": {
+            "bytes": 33130,
+            "nll": 4.467107130682004,
+            "perplexity": 87.10437660828536
+          }
+        },
+        "initial_weights_sha256": "31ee03327219b6e5981383413fbb220c226d0a6791dc7ef1b459122adaba755c",
+        "question_only": {
+          "exact_correct": 0,
+          "examples": 32,
+          "generated_number": 0,
+          "initial_prompts_truncated": 0,
+          "max_new_bytes": 128
+        },
+        "seed": 13,
+        "supervised_final_answer_bytes": 2102,
+        "supervised_targets": 49152,
+        "supervised_targets_per_row": [
+          2774,
+          2584,
+          2774,
+          2457,
+          2847,
+          2166,
+          2812,
+          2546,
+          1014,
+          1026,
+          1026,
+          988,
+          950,
+          1014,
+          1064,
+          1014,
+          2850,
+          2812,
+          2508,
+          4750,
+          4199,
+          975,
+          1014,
+          988
+        ],
+        "trainable_parameters": 63042,
+        "training_seconds": 3.7081599999946775,
+        "updates": 64
+      },
+      {
+        "heldout": {
+          "final_number": {
+            "bytes": 304,
+            "nll": 3.6410783878282498,
+            "perplexity": 38.13293665532846
+          },
+          "solution": {
+            "bytes": 33130,
+            "nll": 4.400178778746356,
+            "perplexity": 81.46543165089503
+          }
+        },
+        "initial_weights_sha256": "d558475c259851d289b306cf7b82a7f26292b1ffa60b8e3d40ae455515b0798c",
+        "question_only": {
+          "exact_correct": 0,
+          "examples": 32,
+          "generated_number": 0,
+          "initial_prompts_truncated": 0,
+          "max_new_bytes": 128
+        },
+        "seed": 27,
+        "supervised_final_answer_bytes": 2101,
+        "supervised_targets": 49152,
+        "supervised_targets_per_row": [
+          2774,
+          2584,
+          2774,
+          2457,
+          2847,
+          2223,
+          2812,
+          2546,
+          1014,
+          1026,
+          1026,
+          988,
+          950,
+          988,
+          1064,
+          1003,
+          2925,
+          2812,
+          2508,
+          4750,
+          4104,
+          975,
+          988,
+          1014
+        ],
+        "trainable_parameters": 63042,
+        "training_seconds": 4.168444300004921,
+        "updates": 64
+      },
+      {
+        "heldout": {
+          "final_number": {
+            "bytes": 304,
+            "nll": 3.666973001470691,
+            "perplexity": 39.13327004479787
+          },
+          "solution": {
+            "bytes": 33130,
+            "nll": 4.608620731006782,
+            "perplexity": 100.34565050022462
+          }
+        },
+        "initial_weights_sha256": "e3e211c3cbfb5c363e4b1ae718ea93daf58453447912ad548831845180c4cada",
+        "question_only": {
+          "exact_correct": 0,
+          "examples": 32,
+          "generated_number": 0,
+          "initial_prompts_truncated": 0,
+          "max_new_bytes": 128
+        },
+        "seed": 41,
+        "supervised_final_answer_bytes": 2100,
+        "supervised_targets": 49152,
+        "supervised_targets_per_row": [
+          2847,
+          2584,
+          2847,
+          2394,
+          2774,
+          2166,
+          2812,
+          2609,
+          988,
+          1026,
+          1026,
+          988,
+          950,
+          988,
+          1064,
+          988,
+          2850,
+          2812,
+          2508,
+          4875,
+          4104,
+          950,
+          1014,
+          988
+        ],
+        "trainable_parameters": 63042,
+        "training_seconds": 4.202569299995957,
+        "updates": 64
+      }
+    ]
+  },
+  "selections": {
+    "heuristic": {
+      "correct_finals": 17,
+      "rows_with_verified_action": 16,
+      "selected_ade_ids": [
+        "openthoughts-0035",
+        "openthoughts-0034",
+        "openthoughts-0058",
+        "openthoughts-0027",
+        "openthoughts-0005",
+        "openthoughts-0045",
+        "openthoughts-0036",
+        "openthoughts-0061",
+        "openthoughts-0001",
+        "openthoughts-0028",
+        "openthoughts-0047",
+        "openthoughts-0072",
+        "openthoughts-0043",
+        "openthoughts-0053",
+        "openthoughts-0009",
+        "openthoughts-0046",
+        "openthoughts-0007",
+        "openthoughts-0050",
+        "openthoughts-0015",
+        "openthoughts-0023",
+        "openthoughts-0049",
+        "openthoughts-0038",
+        "openthoughts-0063",
+        "openthoughts-0006"
+      ],
+      "selected_artifact_sha256": "6f43fbf0d2fe5672a489ef5979c68ed6c64ccd97999bc4a9ad9f6974aec9c983",
+      "selected_rows": 24,
+      "source_ids": [
+        "gsm8k-train:6892",
+        "gsm8k-train:2310",
+        "gsm8k-train:6528",
+        "gsm8k-train:5365",
+        "gsm8k-train:3161",
+        "gsm8k-train:1014",
+        "gsm8k-train:1770",
+        "gsm8k-train:2471",
+        "gsm8k-train:2723",
+        "gsm8k-train:5665",
+        "gsm8k-train:1177",
+        "gsm8k-train:1106",
+        "gsm8k-train:5491",
+        "gsm8k-train:1847",
+        "gsm8k-train:2324",
+        "gsm8k-train:809",
+        "gsm8k-train:7346",
+        "gsm8k-train:1458",
+        "gsm8k-train:4724",
+        "gsm8k-train:1228",
+        "gsm8k-train:7382",
+        "gsm8k-train:5952",
+        "gsm8k-train:875",
+        "gsm8k-train:4736"
+      ],
+      "source_pool_sha256": "8f96a70f9b60d31206be2b89f3ef22f8d3882826b3bae8752f9d347f36a512e2",
+      "step_counts": {
+        "final": 24,
+        "new_action": 17,
+        "unsupported_action": 1
+      },
+      "unique_assistant_bytes_with_eos": 1499
+    },
+    "matched_swap": {
+      "correct_finals": 17,
+      "rows_with_verified_action": 13,
+      "selected_ade_ids": [
+        "openthoughts-0035",
+        "openthoughts-0034",
+        "openthoughts-0058",
+        "openthoughts-0027",
+        "openthoughts-0005",
+        "openthoughts-0045",
+        "openthoughts-0036",
+        "openthoughts-0061",
+        "openthoughts-0001",
+        "openthoughts-0028",
+        "openthoughts-0047",
+        "openthoughts-0072",
+        "openthoughts-0043",
+        "openthoughts-0053",
+        "openthoughts-0009",
+        "openthoughts-0046",
+        "openthoughts-0007",
+        "openthoughts-0015",
+        "openthoughts-0023",
+        "openthoughts-0038",
+        "openthoughts-0063",
+        "openthoughts-0069",
+        "openthoughts-0039",
+        "openthoughts-0051"
+      ],
+      "selected_artifact_sha256": "78b580ca58a8e30d4856bea80e6a54bb37a99df7043be61a200482f379ded45b",
+      "selected_rows": 24,
+      "source_ids": [
+        "gsm8k-train:6892",
+        "gsm8k-train:2310",
+        "gsm8k-train:6528",
+        "gsm8k-train:5365",
+        "gsm8k-train:3161",
+        "gsm8k-train:1014",
+        "gsm8k-train:1770",
+        "gsm8k-train:2471",
+        "gsm8k-train:2723",
+        "gsm8k-train:5665",
+        "gsm8k-train:1177",
+        "gsm8k-train:1106",
+        "gsm8k-train:5491",
+        "gsm8k-train:1847",
+        "gsm8k-train:2324",
+        "gsm8k-train:809",
+        "gsm8k-train:7346",
+        "gsm8k-train:4724",
+        "gsm8k-train:1228",
+        "gsm8k-train:5952",
+        "gsm8k-train:875",
+        "gsm8k-train:3236",
+        "gsm8k-train:2952",
+        "gsm8k-train:439"
+      ],
+      "source_pool_sha256": "8f96a70f9b60d31206be2b89f3ef22f8d3882826b3bae8752f9d347f36a512e2",
+      "step_counts": {
+        "final": 24,
+        "new_action": 14,
+        "unsupported_action": 1
+      },
+      "unique_assistant_bytes_with_eos": 1328
+    },
+    "reviewed": {
+      "correct_finals": 17,
+      "rows_with_verified_action": 13,
+      "selected_ade_ids": [
+        "openthoughts-0035",
+        "openthoughts-0034",
+        "openthoughts-0058",
+        "openthoughts-0027",
+        "openthoughts-0005",
+        "openthoughts-0045",
+        "openthoughts-0036",
+        "openthoughts-0061",
+        "openthoughts-0001",
+        "openthoughts-0028",
+        "openthoughts-0047",
+        "openthoughts-0072",
+        "openthoughts-0043",
+        "openthoughts-0053",
+        "openthoughts-0009",
+        "openthoughts-0046",
+        "openthoughts-0007",
+        "openthoughts-0050",
+        "openthoughts-0049",
+        "openthoughts-0038",
+        "openthoughts-0006",
+        "openthoughts-0069",
+        "openthoughts-0039",
+        "openthoughts-0051"
+      ],
+      "selected_artifact_sha256": "5a62ad52d2fa07c7f7c7e5bb5668dd5ef0c3f5cf8e66a8a10c9203830300a24b",
+      "selected_rows": 24,
+      "source_ids": [
+        "gsm8k-train:6892",
+        "gsm8k-train:2310",
+        "gsm8k-train:6528",
+        "gsm8k-train:5365",
+        "gsm8k-train:3161",
+        "gsm8k-train:1014",
+        "gsm8k-train:1770",
+        "gsm8k-train:2471",
+        "gsm8k-train:2723",
+        "gsm8k-train:5665",
+        "gsm8k-train:1177",
+        "gsm8k-train:1106",
+        "gsm8k-train:5491",
+        "gsm8k-train:1847",
+        "gsm8k-train:2324",
+        "gsm8k-train:809",
+        "gsm8k-train:7346",
+        "gsm8k-train:1458",
+        "gsm8k-train:7382",
+        "gsm8k-train:5952",
+        "gsm8k-train:4736",
+        "gsm8k-train:3236",
+        "gsm8k-train:2952",
+        "gsm8k-train:439"
+      ],
+      "source_pool_sha256": "8f96a70f9b60d31206be2b89f3ef22f8d3882826b3bae8752f9d347f36a512e2",
+      "step_counts": {
+        "final": 24,
+        "new_action": 14,
+        "unsupported_action": 1
+      },
+      "unique_assistant_bytes_with_eos": 1284
+    }
+  },
+  "swap": {
+    "common_replacements": [
+      "gsm8k-train:3236",
+      "gsm8k-train:2952",
+      "gsm8k-train:439"
+    ],
+    "eligible_matched_swaps": 1,
+    "matched_removed": [
+      "gsm8k-train:1458",
+      "gsm8k-train:7382",
+      "gsm8k-train:4736"
+    ],
+    "matched_removed_response_bytes": 245,
+    "reviewed_removed": [
+      "gsm8k-train:4724",
+      "gsm8k-train:1228",
+      "gsm8k-train:875"
+    ],
+    "reviewed_removed_response_bytes": 289
+  }
+}
