@@ -9,7 +9,10 @@ revision=$4
 wheel=$(realpath "$5")
 
 # Run the optimizer-epoch comparison before the split-only regression replay.
-bash "$experiment/run_ddp_training.sh" "$artifacts/ddp" "$fixture" "$checkout" "$revision"
+ddp_artifacts="$artifacts/ddp"
+mkdir -p "$ddp_artifacts"
+printf 'Running full PyTorch DDP epochs before the split regression\n'
+bash "$experiment/run_ddp_training.sh" "$ddp_artifacts" "$fixture" "$checkout" "$revision"
 
 work=$(mktemp -d)
 tag="ray-split-validation-$(basename "$work" | tr '[:upper:]._ ' '[:lower:]---')"
