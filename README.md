@@ -778,3 +778,45 @@ one model and prompt; it does not establish a general accuracy improvement.
 Inspect the [summary](results/gsm8k-shared-prefix-feedback/summary.json)
 or [paired trace](results/gsm8k-shared-prefix-feedback/pairs.jsonl) to see each
 branch, its actual model feedback, and which prefix entries were replayed.
+
+
+### Can a valid tool response carry the wrong number?
+
+This experiment uses all 34 cases with a valid calculator action from the
+80-question shared-prefix replay. It uses the same pinned test split,
+frozen prefixes, Qwen2.5-1.5B-Instruct Q4_K_M weights, llama.cpp b12931,
+and five-turn cap. The action and all preceding messages stay fixed.
+Only the first valid calculator observation changes across three arms:
+show the computed number, add 1 to that number, or withhold it. All
+later valid tool calls receive their exact results. Arm order rotates
+across the six permutations.
+
+| First observation | Correct answers | Final answers emitted | Repeated calculator calls | Incorrect final equal to the injected value |
+| --- | ---: | ---: | ---: | ---: |
+| Exact | 10/34 | 27 | 3 | 0 |
+| Wrong by +1 | 0/34 | 27 | 9 | 23 |
+| Withheld | 4/34 | 27 | 17 | 0 |
+
+Ten pairs are correct only with exact feedback and zero are correct only
+with wrong feedback. The wrong-result arm repeated fewer actions than
+the withheld arm while answering fewer questions correctly. This probes
+whether apparent progress reflects correct tool data. Adopting the injected
+number is an observed output pattern. The benchmark is limited to the
+selected cases, this prompt, the one quantized model and the +1 intervention.
+
+A second full replay on the same fixture reproduced all 102 correctness
+decisions and 101 final answers. One incorrect final was replaced by no
+final answer, and the wrong-result arm recorded 10 repeated calls. Both
+traces and the [replay comparison](results/gsm8k-calculator-feedback-integrity/repeat-verification.json)
+are retained. Each records the exact result separately from the text shown
+to the model. The experiment uses the held-out test split for evaluation.
+
+~~~bash
+python calculator_feedback_integrity.py runs/gsm8k/test.jsonl \
+  results/gsm8k-shared-prefix-feedback/pairs.jsonl path/to/qwen.gguf runs/calculator-integrity
+~~~
+
+The [frozen intervention traces](results/gsm8k-calculator-feedback-integrity/trials.jsonl)
+can be delivered as digest-bound, blinded step assignments to LLM Data
+Curation Lab. The assignments carry the problem and true tool result,
+omit each arm's feedback and outcome, and remain pending until reviewed.

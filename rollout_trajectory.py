@@ -56,6 +56,7 @@ def run_case(
     reveal_result=True,
     system_prompt=SYSTEM,
     prefix=(),
+    first_feedback=None,
 ):
     messages = [
         {"role": "system", "content": system_prompt},
@@ -99,6 +100,7 @@ def run_case(
             except (ValueError, SyntaxError, ZeroDivisionError):
                 pass
             else:
+                is_first = not verified
                 verdict = (
                     "repeated_action" if expression_key in verified else "new_action"
                 )
@@ -109,6 +111,8 @@ def run_case(
                     if reveal_result
                     else "Calculator result withheld. Continue."
                 )
+                if is_first and first_feedback is not None:
+                    feedback = first_feedback(value)
                 step["feedback"] = feedback
                 messages.append({"role": "user", "content": feedback})
                 continue

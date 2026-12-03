@@ -1,6 +1,7 @@
 import unittest
 from unittest.mock import patch
 
+from calculator_feedback_integrity import extract_prefix, replay
 from rollout_trajectory import review_agreement, review_packet, run_case
 from shared_prefix_feedback import fork_case
 
@@ -95,3 +96,38 @@ class RolloutReviewTests(unittest.TestCase):
         self.assertTrue(pair["withheld"]["steps"][0]["replayed"])
         self.assertTrue(pair["exact"]["correct"])
         self.assertFalse(pair["withheld"]["correct"])
+
+    def test_only_the_first_observation_is_intervened_on(self):
+        row = {"question": "What is 2+2?", "answer": "Gold.\n#### 4"}
+        stored = [{"turn": 0, "raw": "CALC 2+2", "finish_reason": "stop"}]
+        sent = []
+
+        def complete(endpoint, model, messages, seed):
+            sent.append(messages[-1]["content"])
+            raw = "FINAL 4" if len(sent) % 2 == 0 else "CALC 3+1"
+            return raw, "stop", {}
+
+        with patch("rollout_trajectory.complete", side_effect=complete):
+            branches = {
+                key: run_case(
+                    row, 0, "endpoint", "model", 0, reveal_result=show, prefix=stored
+                )
+                for key, show in (("exact", True), ("withheld", False))
+            }
+        frozen = extract_prefix(branches, [row])
+        sent.clear()
+        with patch("rollout_trajectory.complete", side_effect=complete):
+            replay(
+                [row], frozen, "endpoint", "model", 0, ("withheld", "wrong", "exact")
+            )
+        self.assertEqual(
+            sent,
+            [
+                "Calculator result withheld. Continue.",
+                "Calculator result: 4. Continue.",
+                "Calculator result: 5. Continue.",
+                "Calculator result: 4. Continue.",
+                "Calculator result: 4. Continue.",
+                "Calculator result: 4. Continue.",
+            ],
+        )

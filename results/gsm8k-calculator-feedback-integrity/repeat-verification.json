@@ -1,0 +1,104 @@
+{
+  "first_replay_sha256": "54185b69007c9c023b5d06915c4180daec064c1f99ea52987d137271747eebfd",
+  "second_replay_sha256": "47d27c73af44ca1349879cbaf077c44eda6c7eed4893afc408b033c35770f13b",
+  "same_correctness": 102,
+  "same_final_answers": 101,
+  "same_raw_action_and_finish_reason_by_arm": {
+    "exact": 33,
+    "wrong": 32,
+    "withheld": 33
+  },
+  "changed_final_answers": [
+    {
+      "source_row": 1248,
+      "arm": "exact",
+      "before": "15/2",
+      "repeat": null,
+      "same_correctness": true
+    }
+  ],
+  "repeat_summary": {
+    "source_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "frozen_pairs_sha256": "1ae2c394b99536d035cbb61076506123a4bf7a8de05274c50696d7327329af59",
+    "model": "qwen2.5-1.5b-q4km",
+    "weights_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+    "seed": 419,
+    "source_pairs": 80,
+    "ordinals": [
+      277,
+      1119,
+      152,
+      994,
+      1305,
+      901,
+      1069,
+      685,
+      257,
+      913,
+      31,
+      1105,
+      1248,
+      571,
+      61,
+      218,
+      529,
+      233,
+      920,
+      258,
+      116,
+      997,
+      38,
+      732,
+      1028,
+      137,
+      1198,
+      603,
+      12,
+      54,
+      1279,
+      1057,
+      758,
+      178
+    ],
+    "intervention": "first_valid_calculator_observation_only",
+    "wrong_result_offset": "1",
+    "trials": 34,
+    "arms": {
+      "exact": {
+        "correct": 10,
+        "with_final": 26,
+        "repeated_calls": 3,
+        "incorrect_finals_equal_to_injected_value": 0
+      },
+      "wrong": {
+        "correct": 0,
+        "with_final": 27,
+        "repeated_calls": 10,
+        "incorrect_finals_equal_to_injected_value": 23
+      },
+      "withheld": {
+        "correct": 4,
+        "with_final": 27,
+        "repeated_calls": 17,
+        "incorrect_finals_equal_to_injected_value": 0
+      }
+    },
+    "paired_accuracy": {
+      "exact_vs_wrong": {
+        "exact_only_correct": 10,
+        "wrong_only_correct": 0,
+        "exact_two_sided_p": 0.001953125
+      },
+      "exact_vs_withheld": {
+        "exact_only_correct": 7,
+        "withheld_only_correct": 1,
+        "exact_two_sided_p": 0.0703125
+      },
+      "wrong_vs_withheld": {
+        "wrong_only_correct": 0,
+        "withheld_only_correct": 4,
+        "exact_two_sided_p": 0.125
+      }
+    }
+  }
+}
