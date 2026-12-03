@@ -361,7 +361,27 @@ UTF-8 text with an eight-byte length prefix to keep input identity stable
 across Parquet writers. The replay compares every output row against the
 independent Arrow reference and includes logs and results in a CI artifact.
 
-To enable this recipe in your fork, install it as
-`.github/workflows/ray-data-linux.yml` and push the named workflow branch
-with a credential authorized to edit workflows. Linux timing remains
-unverified pending that run.
+The [Ubuntu 24.04 workflow](https://github.com/apex-mochen/stem-data-lab/actions/runs/47035594065)
+completed two rounds with opposite target order. It used four Ray CPU
+slots and a 192 MiB object store. Timings cover Parquet read through write
+and exclude cluster startup. Both platforms processed the same ordered
+texts and produced the same canonical output for all 12,367 retained rows.
+
+| Platform | Disabled median rows/s | 512 KiB median rows/s | Within-pair speedups |
+| --- | ---: | ---: | --- |
+| Ubuntu 24.04 runner | 805 | 1,266 | 1.569×, 1.575× |
+| Windows workstation | 679 | 1,076 | 1.606×, 1.561× |
+
+Expression tasks fell from 1,024 to 81 in each comparison. Each platform
+has its own hardware and native wheel. The speedups compare each bundled
+run against the disabled control in the same cluster.
+
+Download the workflow artifact and validate it alongside the Windows
+receipt. The comparator checks matched replay settings, the input
+fingerprint, the output count and hash, and the paired run order.
+
+~~~bash
+python compare_ccnews_platforms.py path/to/ray-ccnews-linux ccnews-16384-results.json
+~~~
+
+[Cross-platform results and raw Linux timing](ccnews-linux-results.json)

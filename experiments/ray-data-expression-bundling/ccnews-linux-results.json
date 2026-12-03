@@ -1,0 +1,287 @@
+{
+  "source_rows": 16384,
+  "ordered_input_text_sha256": "9bae7d78d4c0f4e79054420fb1f8464075627475dce9c540195f4a28b3dae3c0",
+  "output_rows": 12367,
+  "canonical_output_sha256": "a741b53cca9ea4afbf5040624de0b639275a7fd6dabc72c4e44a983b0dbf9f9d",
+  "wheel_sha256": "c9a5adbdbfbb359ba4641787c78297b6850ea84e5e6fdfb8433be4a5cd250570",
+  "linux": {
+    "disabled_median_rows_per_second": 805.1191510394924,
+    "bundled_median_rows_per_second": 1265.7952987696935,
+    "paired_speedup": [
+      1.5691810854477262,
+      1.5751502952854932
+    ],
+    "disabled_expression_tasks": [
+      1024,
+      1024
+    ],
+    "bundled_expression_tasks": [
+      81,
+      81
+    ]
+  },
+  "windows": {
+    "disabled_median_rows_per_second": 679.362832181539,
+    "bundled_median_rows_per_second": 1075.6385702266534,
+    "paired_speedup": [
+      1.6057729772343219,
+      1.5609797556037326
+    ],
+    "disabled_expression_tasks": [
+      1024,
+      1024
+    ],
+    "bundled_expression_tasks": [
+      81,
+      81
+    ]
+  },
+  "linux_rounds": [
+    {
+      "ray_commit": "8a4e3f26144001559cbfa19f1b570c026a0d0f6d",
+      "input_sha256": "94f02ed96752065baeb4127b48bd377313fcc48cdf86ef5a0890d6a1b3b45f7f",
+      "input_rows": 16384,
+      "writer_bytes": 131072,
+      "block_rows": 16,
+      "object_store_bytes": 201326592,
+      "actor_in_flight": 1,
+      "progress_timeout": 60,
+      "runs": [
+        {
+          "round": 0,
+          "expression_target_bytes": 0,
+          "seconds": 20.47411938500001,
+          "input_rows_per_second": 800.2297775016121,
+          "output_rows": 12367,
+          "output_files": 264,
+          "output_bytes": 32439639,
+          "canonical_sha256": "a741b53cca9ea4afbf5040624de0b639275a7fd6dabc72c4e44a983b0dbf9f9d",
+          "stages": {
+            "ListFiles": {
+              "logical_ops": [
+                "ListFiles"
+              ],
+              "tasks": 1,
+              "queue_strategy": "EstimateSize"
+            },
+            "ReadFilesParquetV2": {
+              "logical_ops": [
+                "ReadFiles"
+              ],
+              "tasks": 1,
+              "queue_strategy": "EstimateSize"
+            },
+            "StreamingRepartition[num_rows_per_block=16,strict=True]": {
+              "logical_ops": [
+                "StreamingRepartition"
+              ],
+              "tasks": 1,
+              "queue_strategy": "ExactMultipleSize"
+            },
+            "MapBatches(AddTextLength)": {
+              "logical_ops": [
+                "MapBatches"
+              ],
+              "tasks": 1024,
+              "queue_strategy": "EstimateSize"
+            },
+            "Filter(col('text_bytes') >= 1000)->Project": {
+              "logical_ops": [
+                "Filter",
+                "Project"
+              ],
+              "tasks": 1024,
+              "queue_strategy": "EstimateSize"
+            },
+            "Write": {
+              "logical_ops": [
+                "Write"
+              ],
+              "tasks": 264,
+              "queue_strategy": "EstimateBytes"
+            }
+          }
+        },
+        {
+          "round": 0,
+          "expression_target_bytes": 524288,
+          "seconds": 13.047646045999997,
+          "input_rows_per_second": 1255.7054308675722,
+          "output_rows": 12367,
+          "output_files": 81,
+          "output_bytes": 32355587,
+          "canonical_sha256": "a741b53cca9ea4afbf5040624de0b639275a7fd6dabc72c4e44a983b0dbf9f9d",
+          "stages": {
+            "ListFiles": {
+              "logical_ops": [
+                "ListFiles"
+              ],
+              "tasks": 1,
+              "queue_strategy": "EstimateSize"
+            },
+            "ReadFilesParquetV2": {
+              "logical_ops": [
+                "ReadFiles"
+              ],
+              "tasks": 1,
+              "queue_strategy": "EstimateSize"
+            },
+            "StreamingRepartition[num_rows_per_block=16,strict=True]": {
+              "logical_ops": [
+                "StreamingRepartition"
+              ],
+              "tasks": 1,
+              "queue_strategy": "ExactMultipleSize"
+            },
+            "MapBatches(AddTextLength)": {
+              "logical_ops": [
+                "MapBatches"
+              ],
+              "tasks": 1024,
+              "queue_strategy": "EstimateSize"
+            },
+            "Filter(col('text_bytes') >= 1000)->Project": {
+              "logical_ops": [
+                "Filter",
+                "Project"
+              ],
+              "tasks": 81,
+              "queue_strategy": "EstimateBytes"
+            },
+            "Write": {
+              "logical_ops": [
+                "Write"
+              ],
+              "tasks": 81,
+              "queue_strategy": "EstimateBytes"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "ray_commit": "8a4e3f26144001559cbfa19f1b570c026a0d0f6d",
+      "input_sha256": "94f02ed96752065baeb4127b48bd377313fcc48cdf86ef5a0890d6a1b3b45f7f",
+      "input_rows": 16384,
+      "writer_bytes": 131072,
+      "block_rows": 16,
+      "object_store_bytes": 201326592,
+      "actor_in_flight": 1,
+      "progress_timeout": 60,
+      "runs": [
+        {
+          "round": 1,
+          "expression_target_bytes": 524288,
+          "seconds": 12.841281039999984,
+          "input_rows_per_second": 1275.885166671815,
+          "output_rows": 12367,
+          "output_files": 81,
+          "output_bytes": 32355587,
+          "canonical_sha256": "a741b53cca9ea4afbf5040624de0b639275a7fd6dabc72c4e44a983b0dbf9f9d",
+          "stages": {
+            "ListFiles": {
+              "logical_ops": [
+                "ListFiles"
+              ],
+              "tasks": 1,
+              "queue_strategy": "EstimateSize"
+            },
+            "ReadFilesParquetV2": {
+              "logical_ops": [
+                "ReadFiles"
+              ],
+              "tasks": 1,
+              "queue_strategy": "EstimateSize"
+            },
+            "StreamingRepartition[num_rows_per_block=16,strict=True]": {
+              "logical_ops": [
+                "StreamingRepartition"
+              ],
+              "tasks": 1,
+              "queue_strategy": "ExactMultipleSize"
+            },
+            "MapBatches(AddTextLength)": {
+              "logical_ops": [
+                "MapBatches"
+              ],
+              "tasks": 1024,
+              "queue_strategy": "EstimateSize"
+            },
+            "Filter(col('text_bytes') >= 1000)->Project": {
+              "logical_ops": [
+                "Filter",
+                "Project"
+              ],
+              "tasks": 81,
+              "queue_strategy": "EstimateBytes"
+            },
+            "Write": {
+              "logical_ops": [
+                "Write"
+              ],
+              "tasks": 81,
+              "queue_strategy": "EstimateBytes"
+            }
+          }
+        },
+        {
+          "round": 1,
+          "expression_target_bytes": 0,
+          "seconds": 20.226947621999983,
+          "input_rows_per_second": 810.0085245773726,
+          "output_rows": 12367,
+          "output_files": 264,
+          "output_bytes": 32439639,
+          "canonical_sha256": "a741b53cca9ea4afbf5040624de0b639275a7fd6dabc72c4e44a983b0dbf9f9d",
+          "stages": {
+            "ListFiles": {
+              "logical_ops": [
+                "ListFiles"
+              ],
+              "tasks": 1,
+              "queue_strategy": "EstimateSize"
+            },
+            "ReadFilesParquetV2": {
+              "logical_ops": [
+                "ReadFiles"
+              ],
+              "tasks": 1,
+              "queue_strategy": "EstimateSize"
+            },
+            "StreamingRepartition[num_rows_per_block=16,strict=True]": {
+              "logical_ops": [
+                "StreamingRepartition"
+              ],
+              "tasks": 1,
+              "queue_strategy": "ExactMultipleSize"
+            },
+            "MapBatches(AddTextLength)": {
+              "logical_ops": [
+                "MapBatches"
+              ],
+              "tasks": 1024,
+              "queue_strategy": "EstimateSize"
+            },
+            "Filter(col('text_bytes') >= 1000)->Project": {
+              "logical_ops": [
+                "Filter",
+                "Project"
+              ],
+              "tasks": 1024,
+              "queue_strategy": "EstimateSize"
+            },
+            "Write": {
+              "logical_ops": [
+                "Write"
+              ],
+              "tasks": 264,
+              "queue_strategy": "EstimateBytes"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "workflow_run": "https://github.com/apex-mochen/stem-data-lab/actions/runs/47035594065",
+  "workflow_commit": "cb5e10f57d2d773f3483991eba2ed96e305b56be"
+}
