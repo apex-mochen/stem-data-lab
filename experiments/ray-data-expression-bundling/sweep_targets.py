@@ -1,4 +1,4 @@
-"""Sweep expression bundle targets for the FineWeb read/write replay."""
+"""Sweep expression bundle targets for the Parquet read/write replay."""
 
 import argparse
 import hashlib
@@ -25,6 +25,7 @@ def main():
     )
     parser.add_argument("--round", type=int, required=True)
     parser.add_argument("--targets-kib", nargs="+", type=int, default=[0, 64, 512])
+    parser.add_argument("--rows", type=int, default=6144)
     parser.add_argument("--object-store-mib", type=int, default=192)
     parser.add_argument("--actor-in-flight", type=int)
     parser.add_argument("--progress-timeout", type=int)
@@ -34,6 +35,8 @@ def main():
         for value in (args.actor_in_flight, args.progress_timeout)
     ):
         parser.error("actor in-flight cap and progress timeout must be positive")
+    if args.rows < 1:
+        parser.error("rows must be positive")
     targets = args.targets_kib
     if (
         min(targets) < 0
@@ -55,7 +58,7 @@ def main():
             )
 
     root.mkdir()
-    inputs, reference = prepare_inputs(args.source, root / "shards", 6144)
+    inputs, reference = prepare_inputs(args.source, root / "shards", args.rows)
     scratch = root / "tmp"
     scratch.mkdir()
     os.environ.update(
@@ -78,7 +81,7 @@ def main():
             context.max_tasks_in_flight_per_actor = args.actor_in_flight
         if args.progress_timeout is not None:
             context.execution_no_progress_timeout_s = args.progress_timeout
-        common = {"rows": 6144, "block_rows": 16, "writer_bytes": 128 << 10}
+        common = {"rows": args.rows, "block_rows": 16, "writer_bytes": 128 << 10}
         run(inputs, reference, root / "warmup", target_bytes=0, **common)
         runs = []
         # Create one cluster per round so resources from earlier rounds
@@ -96,6 +99,7 @@ def main():
         report = {
             "ray_commit": ray.__commit__,
             "input_sha256": input_sha256,
+            "input_rows": args.rows,
             "writer_bytes": common["writer_bytes"],
             "block_rows": common["block_rows"],
             "object_store_bytes": args.object_store_mib << 20,

@@ -322,3 +322,29 @@ python sweep_targets.py fineweb-builder-local.parquet sweep-rotated-0 --round 0 
 
 Repeat with round 1 and 2 and new output directories.
 [Raw results and within-round ratios](actor-cap-three-way.json)
+
+## CC-News at 16,384 articles
+
+Two fresh four-CPU Windows clusters ran the first 16,384 rows of the
+[pinned CC-News fixture](https://github.com/apex-mochen/data-juicer/blob/1d6f0902078413363f583363d8ac78cb48d3d974/benchmarks/document_minhash/quality-representative/ccnews/prepare.py)
+in opposite target order. The fixture has 32,768 natural articles with at
+least 64 Unicode word tokens. The pipeline read 16 input shards.
+
+| Target | Median seconds | Median input rows/s | Filter/project tasks |
+| --- | ---: | ---: | ---: |
+| Off | 24.12 | 679 | 1,024 |
+| 512 KiB | 15.23 | 1,076 | 81 |
+
+The within-cluster speedups were 1.61× and 1.56×. All four writes matched
+the 12,367-row ordered Arrow reference. Both clusters logged a Raylet
+shutdown signal, and one Python teardown also logged a Windows permission
+error while deleting a spill file. The writes and correctness checks
+finished before teardown. The measurements cover Parquet read through
+write and exclude cluster startup and shutdown.
+
+~~~bash
+python sweep_targets.py cc-news.parquet sweep-ccnews-0 --round 0 --targets-kib 0 512 --rows 16384 --object-store-mib 192 --actor-in-flight 1 --progress-timeout 60 --checkout /path/to/patched/ray
+~~~
+
+Repeat with round 1 and a fresh output directory.
+[Raw counters, fixture fingerprint, and teardown status](ccnews-16384-results.json)
