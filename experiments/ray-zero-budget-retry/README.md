@@ -132,3 +132,51 @@ python experiments/ray-zero-budget-retry/successor_dispatch.py candidate runs/ra
 
 [Baseline dispatch](successor-baseline.json) ·
 [Candidate dispatch](successor-candidate.json) · [Reversed repeat](successor-repeat.json)
+
+## Public Parquet pipeline under a paused consumer
+
+The public fixture runs `read_parquet().repartition(3).map_batches().iter_batches()`
+over three 32-row files. Each row carries an ID, its source partition and
+a numeric payload. Each map worker yields four eight-row batches. The
+192-byte target block size lets these batches leave the worker before its
+terminal gate. Both variants use the same shaping and two-CPU limit.
+
+After taking the first batch, the consumer pauses. The fixture waits
+until both incumbent map workers have emitted all eight blocks and the
+iterator is no longer waiting for another output. It then sets a zero
+read limit on the map operation, completes one worker, and observes
+whether a successor actually enters its UDF while the other worker is
+still blocked. The three production backpressure policies and output
+liveness guard remain installed. The test asserts that the consumer
+does not become starved during the closed window, and the successor
+waits before emitting any output.
+
+Across both metadata modes, with and without order preservation, the
+baseline admitted the third worker in **0/8** cases during the 750 ms
+closed observation window. The candidate admitted it in **8/8** cases
+while reads remained closed. The counts include a second run in reversed
+variant and metadata-mode order. All runs returned the same three fields
+for all 96 rows. Order-preserving runs matched the Parquet input order.
+
+Both variants held 1,248 bytes in the operator queues and 1,664 bytes
+in reference accounting throughout the closed observation. The fixture
+waits for an executor step to confirm the new read limit before releasing
+the incumbent. Otherwise a step already using the open limit can finish
+the incumbent and admit work before the intended observation begins.
+These runs test worker admission at a controlled pause on a local Ray
+cluster. The experiment does not estimate production throughput.
+
+```powershell
+$env:RAY_USAGE_STATS_ENABLED = '0'
+$env:RAY_DATA_METADATA_PREFETCH_ON_THREAD = '1'
+$env:PYTHONPATH = 'E:/ray-558-baseline'
+python experiments/ray-zero-budget-retry/public_successor_dispatch.py baseline runs/ray-parquet-baseline-threaded
+$env:PYTHONPATH = 'E:/ray-558-candidate'
+python experiments/ray-zero-budget-retry/public_successor_dispatch.py candidate runs/ray-parquet-candidate-threaded
+# Repeat with RAY_DATA_METADATA_PREFETCH_ON_THREAD = '0' for inline metadata.
+
+python experiments/ray-zero-budget-retry/public_dispatch_report.py `
+  experiments/ray-zero-budget-retry/public-parquet-evidence.zip runs/ray-parquet-summary.json
+```
+
+[Comparison](public-parquet-summary.json) · [Eight raw receipts](public-parquet-evidence.zip)

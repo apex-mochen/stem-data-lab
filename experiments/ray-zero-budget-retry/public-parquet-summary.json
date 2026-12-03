@@ -1,0 +1,131 @@
+{
+  "logical_cpu_limit": 2,
+  "object_store_bytes": 100663296,
+  "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+  "runs": {
+    "forward/baseline/0": {
+      "metadata_fetcher": "InlineMetadataFetcher",
+      "operator_buffer_bytes": [
+        1248
+      ],
+      "order_modes": 2,
+      "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+      "raw_sha256": "f4111972c41a4bc968bd7dd78b69a28fdfd015fe5633d86823009d747403c0ba",
+      "third_worker_started_in_closed_window": false,
+      "tracked_output_bytes": [
+        1664
+      ],
+      "variant": "baseline"
+    },
+    "forward/baseline/1": {
+      "metadata_fetcher": "ThreadedMetadataFetcher",
+      "operator_buffer_bytes": [
+        1248
+      ],
+      "order_modes": 2,
+      "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+      "raw_sha256": "a54e9c6d00c436e18258b15513976ab760ac553bee18e4d5560672fe73ac9c83",
+      "third_worker_started_in_closed_window": false,
+      "tracked_output_bytes": [
+        1664
+      ],
+      "variant": "baseline"
+    },
+    "forward/candidate/0": {
+      "metadata_fetcher": "InlineMetadataFetcher",
+      "operator_buffer_bytes": [
+        1248
+      ],
+      "order_modes": 2,
+      "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+      "raw_sha256": "c193974b86c4cbee0fe31881193be9f9b86803d61e571aea63d80458e03776d9",
+      "third_worker_started_in_closed_window": true,
+      "tracked_output_bytes": [
+        1664
+      ],
+      "variant": "candidate"
+    },
+    "forward/candidate/1": {
+      "metadata_fetcher": "ThreadedMetadataFetcher",
+      "operator_buffer_bytes": [
+        1248
+      ],
+      "order_modes": 2,
+      "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+      "raw_sha256": "07849a9e9fcd17f06bffe8c6964011d9beec10e35dc54aa8aea9ca134c63cb80",
+      "third_worker_started_in_closed_window": true,
+      "tracked_output_bytes": [
+        1664
+      ],
+      "variant": "candidate"
+    },
+    "reverse/baseline/0": {
+      "metadata_fetcher": "InlineMetadataFetcher",
+      "operator_buffer_bytes": [
+        1248
+      ],
+      "order_modes": 2,
+      "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+      "raw_sha256": "6128f1bdfab001242b68115eca7c2547eefebe3187a797d6983d36e0cc2c66ab",
+      "third_worker_started_in_closed_window": false,
+      "tracked_output_bytes": [
+        1664
+      ],
+      "variant": "baseline"
+    },
+    "reverse/baseline/1": {
+      "metadata_fetcher": "ThreadedMetadataFetcher",
+      "operator_buffer_bytes": [
+        1248
+      ],
+      "order_modes": 2,
+      "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+      "raw_sha256": "329a775a492ca1ab9474f4cbe8b5627ca579d89520515b622b85f1a3e2cfc6e2",
+      "third_worker_started_in_closed_window": false,
+      "tracked_output_bytes": [
+        1664
+      ],
+      "variant": "baseline"
+    },
+    "reverse/candidate/0": {
+      "metadata_fetcher": "InlineMetadataFetcher",
+      "operator_buffer_bytes": [
+        1248
+      ],
+      "order_modes": 2,
+      "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+      "raw_sha256": "c193974b86c4cbee0fe31881193be9f9b86803d61e571aea63d80458e03776d9",
+      "third_worker_started_in_closed_window": true,
+      "tracked_output_bytes": [
+        1664
+      ],
+      "variant": "candidate"
+    },
+    "reverse/candidate/1": {
+      "metadata_fetcher": "ThreadedMetadataFetcher",
+      "operator_buffer_bytes": [
+        1248
+      ],
+      "order_modes": 2,
+      "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+      "raw_sha256": "7262b9526c1be6132d70f9d726128f396f349b3d9beb0f84b05b6b9a0b651d82",
+      "third_worker_started_in_closed_window": true,
+      "tracked_output_bytes": [
+        1664
+      ],
+      "variant": "candidate"
+    }
+  },
+  "target_block_bytes": 192,
+  "verdicts": {
+    "baseline": {
+      "cases": 8,
+      "starts": 0
+    },
+    "candidate": {
+      "cases": 8,
+      "starts": 8
+    }
+  },
+  "verified_rows_per_case": 96
+}
