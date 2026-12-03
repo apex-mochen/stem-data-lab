@@ -473,3 +473,41 @@ python check_prefix_latency.py cc-news.parquet prefix-round-0 --rows 4096 --roun
 ~~~
 
 [Per-run timing, task counters and output hashes](ccnews-prefix-results.json)
+
+
+## Immediate first bundle prototype
+
+The prototype submits the first nonempty input to the expression stage
+without a byte threshold, then applies the same 512 KiB threshold as the
+fixed-policy candidate. It temporarily swaps the strategy in the experiment
+process. The review branch still determines which operators can bundle.
+
+The comparison used the same 4,096 CC-News texts, 1,000-byte filter and
+eight-row consumer as the preceding experiment. Three separate Windows
+clusters rotated the policy order so every policy ran once in each slot.
+Each cluster used the same four CPU slots, actor cap, object-store budget
+and startup pass as above.
+
+| Expression input strategy | Median first-batch preview, seconds | Median expression input rows submitted at preview | Median full-iterator time, seconds | Median full-iterator expression tasks submitted |
+| --- | ---: | ---: | ---: | ---: |
+| Off | 4.143 | 32 | 7.192 | 256 |
+| Fixed 512 KiB | 4.423 | 336 | 5.875 | 19 |
+| First small block, then 512 KiB | 4.166 | 16 | 5.680 | 20 |
+
+All 18 timed runs matched the Arrow reference. The prototype preview was
+quicker than the fixed byte target in one of three pairs and quicker than
+the disabled control in two of three pairs. Complete iteration was
+quicker than the disabled control in all three pairs. The first actor
+block already contained all eight requested rows. The inconsistent preview
+timings leave the immediate-first strategy as a benchmark-only prototype.
+
+The Windows raylet logged a shutdown signal in all three rounds after
+the results had been written and validated.
+
+Use fresh output directories and repeat for rounds 0, 1 and 2.
+
+~~~bash
+python check_prefix_latency.py cc-news.parquet immediate-0 --rows 4096 --round 0 --min-text-bytes 1000 --consumers peek drain --compare-immediate-first --checkout /path/to/patched/ray --ray-commit 8a4e3f26144001559cbfa19f1b570c026a0d0f6d
+~~~
+
+[Per-run measurements and queue counters](ccnews-immediate-first-results.json)

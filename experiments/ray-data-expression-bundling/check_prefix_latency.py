@@ -7,11 +7,14 @@ import platform
 from contextlib import closing
 from pathlib import Path
 from time import perf_counter
+from unittest.mock import patch
 
 import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 import ray
+from ray.data._internal.execution.bundle_queue import EstimateBytes
+from ray.data._internal.logical.rules import bundle_expression_inputs
 from ray.data.expressions import col
 
 from replay import (
@@ -23,6 +26,24 @@ from replay import (
     prepare_inputs,
 )
 from sweep_targets import MODULES
+
+
+class ImmediateFirstEstimateBytes(EstimateBytes):
+    """Prototype one immediate bundle before accumulating the byte target."""
+
+    def __init__(self, min_bytes_per_bundle):
+        super().__init__(min_bytes_per_bundle)
+        self._initial_bundle = True
+
+    def can_build_ready_bundle(self, state):
+        if self._initial_bundle:
+            return state.num_rows > 0
+        return super().can_build_ready_bundle(state)
+
+    def rows_needed_from_last_pending_bundle(self, total_pending_rows, last_pending_bundle):
+        rows = super().rows_needed_from_last_pending_bundle(total_pending_rows, last_pending_bundle)
+        self._initial_bundle = False
+        return rows
 
 
 def counters():
@@ -47,7 +68,7 @@ def fingerprint(table):
     return digest.hexdigest()
 
 
-def benchmark(inputs, reference, *, consume, rows, min_text_bytes, bundle_bytes):
+def benchmark(inputs, reference, *, consume, rows, min_text_bytes, bundle_bytes, immediate_first=False):
     context = ray.data.DataContext.get_current()
     if bundle_bytes:
         context.set_config(BUNDLE_KEY, bundle_bytes)
@@ -88,14 +109,17 @@ def benchmark(inputs, reference, *, consume, rows, min_text_bytes, bundle_bytes)
     expected = reference if consume == "drain" else reference.slice(0, rows)
     if not actual.equals(expected):
         raise AssertionError((consume, bundle_bytes, min_text_bytes, actual["row_id"].to_pylist()[:10]))
-    enabled = any(
-        set(stage["logical"]) <= {"Filter", "Project"} and stage["queue_strategy"] == "EstimateBytes"
-        for stage in first_counters.values()
+    strategy = next(
+        stage["queue_strategy"] for stage in first_counters.values() if "Filter" in stage["logical"]
     )
-    if enabled != bool(bundle_bytes and consume != "take"):
+    expected_strategy = "EstimateSize"
+    if bundle_bytes and consume != "take":
+        expected_strategy = "ImmediateFirstEstimateBytes" if immediate_first else "EstimateBytes"
+    if strategy != expected_strategy:
         raise AssertionError((consume, bundle_bytes, first_counters))
     return {
         "consume": consume,
+        "immediate_first": immediate_first,
         "min_text_bytes": min_text_bytes,
         "bundle_bytes": bundle_bytes,
         "output_rows": len(actual),
@@ -120,6 +144,7 @@ def main():
     parser.add_argument(
         "--consumers", nargs="+", choices=("peek", "take", "drain"), default=["peek", "take", "drain"]
     )
+    parser.add_argument("--compare-immediate-first", action="store_true")
     args = parser.parse_args()
     if min(args.rows, args.batch_rows, *args.min_text_bytes) < 1:
         parser.error("row counts and text thresholds must be positive")
@@ -173,17 +198,25 @@ def main():
         ]
         if args.round % 2:
             conditions.reverse()
-        order = (512 << 10, 0) if args.round % 2 else (0, 512 << 10)
+        targets = [(0, False), (512 << 10, False)]
+        if args.compare_immediate_first:
+            targets.append((512 << 10, True))
+        offset = args.round % len(targets)
+        order = targets[offset:] + targets[:offset]
         for method, threshold in conditions:
-            for target in order:
-                sample = benchmark(
-                    inputs,
-                    references[threshold],
-                    consume=method,
-                    rows=args.batch_rows,
-                    min_text_bytes=threshold,
-                    bundle_bytes=target,
-                )
+            for target, immediate_first in order:
+                strategy = ImmediateFirstEstimateBytes if immediate_first else EstimateBytes
+                # The review patch still chooses which physical operators can bundle.
+                with patch.object(bundle_expression_inputs, "EstimateBytes", strategy):
+                    sample = benchmark(
+                        inputs,
+                        references[threshold],
+                        consume=method,
+                        rows=args.batch_rows,
+                        min_text_bytes=threshold,
+                        bundle_bytes=target,
+                        immediate_first=immediate_first,
+                    )
                 runs.append(sample)
                 print(
                     json.dumps(
