@@ -2,12 +2,14 @@ name: Ray Data Linux expression contracts
 
 on:
   push:
-    branches: [feat/ray-linux-contract-dec03]
+    branches: [feat/ray-linux-contract-dec03, feat/ray-streaming-split-probe-dec03]
     paths:
       - .github/workflows/ray-data-contract-linux.yml
       - experiments/ray-data-expression-bundling/verify_current_contract.py
       - experiments/ray-data-expression-bundling/check_error_granularity.py
       - experiments/ray-data-expression-bundling/check_prefix_latency.py
+      - experiments/ray-data-expression-bundling/check_streaming_split.py
+      - experiments/ray-data-expression-bundling/prepare_split_probe.py
 
 permissions:
   contents: read
@@ -79,11 +81,12 @@ jobs:
           export RAY_REVIEW_CHECKOUT="$RUNNER_TEMP/ray-review"
           python -m pytest --noconftest -q experiments/ray-data-expression-bundling/verify_current_contract.py --junitxml=contract-artifacts/contract.xml 2>&1 | tee contract-artifacts/contract.log
       - name: Verify healthy, tolerant, and strict block handling
+        if: github.ref_name == 'feat/ray-linux-contract-dec03'
         shell: bash
         run: |
           set -euo pipefail
           python experiments/ray-data-expression-bundling/check_error_granularity.py contract-artifacts/error-granularity.json --ray-commit "$RAY_REVIEW_EXPECTED_COMMIT" --ray-temp "$RUNNER_TEMP/ray-errors" 2>&1 | tee contract-artifacts/error-granularity.log
-      - name: Compare fixed and immediate first bundles on CC-News
+      - name: Prepare pinned CC-News text fixture
         shell: bash
         run: |
           set -euo pipefail
@@ -93,10 +96,43 @@ jobs:
           curl --location --fail --silent --show-error --retry 2 --max-time 240 "$url" --output "$RUNNER_TEMP/cc-news-raw.parquet"
           experiment=experiments/ray-data-expression-bundling
           python "$experiment/prepare_ccnews.py" "$RUNNER_TEMP/cc-news-raw.parquet" "$RUNNER_TEMP/cc-news.parquet" | tee contract-artifacts/prefix/fixture.txt
+      - name: Compare fixed and immediate first bundles on CC-News
+        if: github.ref_name == 'feat/ray-linux-contract-dec03'
+        shell: bash
+        run: |
+          set -euo pipefail
+          experiment=experiments/ray-data-expression-bundling
           for round in 0 1 2; do
             python -u "$experiment/check_prefix_latency.py" "$RUNNER_TEMP/cc-news.parquet" "$RUNNER_TEMP/prefix-$round" --checkout "$RUNNER_TEMP/ray-review" --ray-commit "$RAY_REVIEW_EXPECTED_COMMIT" --round "$round" --rows 4096 --consumers peek drain --min-text-bytes 1000 12000 --compare-immediate-first 2>&1 | tee "contract-artifacts/prefix/round-$round.log"
             cp "$RUNNER_TEMP/prefix-$round/results.json" "contract-artifacts/prefix/round-$round.json"
           done
+      - name: Compare two and four streaming split ranks on CC-News
+        if: github.ref_name == 'feat/ray-streaming-split-probe-dec03'
+        shell: bash
+        run: |
+          set -euo pipefail
+          experiment=experiments/ray-data-expression-bundling
+          mkdir -p contract-artifacts/streaming-split "$RUNNER_TEMP/review-runtime"
+          ray_path=$(python -c 'from pathlib import Path; import ray; print(Path(ray.__file__).resolve().parent)')
+          cp -a "$ray_path" "$RUNNER_TEMP/review-runtime/"
+          python "$experiment/prepare_split_probe.py" "$RUNNER_TEMP/review-runtime" "$RUNNER_TEMP/ray-review" "$RUNNER_TEMP/split-runtime"
+          cp "$RUNNER_TEMP/split-runtime/"*.patch "$RUNNER_TEMP/split-runtime/probe.json" contract-artifacts/streaming-split/
+          export PYTHONPATH="$RUNNER_TEMP/split-runtime${PYTHONPATH:+:$PYTHONPATH}"
+          for ranks in 2 4; do
+            delays=(0 80)
+            if [ "$ranks" = 4 ]; then delays=(80); fi
+            for round in 0 1 2; do
+              run="rank-$ranks-round-$round"
+              python -u "$experiment/check_streaming_split.py" "$RUNNER_TEMP/cc-news.parquet" "$RUNNER_TEMP/$run" \
+                --ray-commit "$RAY_REVIEW_EXPECTED_COMMIT" --round "$round" --ranks "$ranks" --slow-ms "${delays[@]}" \
+                2>&1 | tee "contract-artifacts/streaming-split/$run.log"
+              cp "$RUNNER_TEMP/$run/results.json" "contract-artifacts/streaming-split/$run.json"
+            done
+          done
+          python -u "$experiment/check_streaming_split.py" "$RUNNER_TEMP/cc-news.parquet" "$RUNNER_TEMP/split-lossless" \
+            --ray-commit "$RAY_REVIEW_EXPECTED_COMMIT" --round 0 --ranks 4 --slow-ms 80 --lossless \
+            2>&1 | tee contract-artifacts/streaming-split/lossless-rank-4.log
+          cp "$RUNNER_TEMP/split-lossless/results.json" contract-artifacts/streaming-split/lossless-rank-4.json
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         if: always()
         with:
