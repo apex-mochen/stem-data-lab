@@ -57,3 +57,40 @@ python experiments/ray-zero-budget-retry/retry_backpressure.py runs/ray-candidat
 
 [Baseline receipt](baseline.json) · [Candidate receipt](candidate.json) ·
 [Repeat comparison](repeat-verification.json)
+
+## Overlapping completions at zero read budget
+
+Two real worker tasks each emitted a 32-row block and then waited at
+separate barriers. Once both blocks had been buffered, the driver held
+the read budget at zero, released the second task first and waited for
+its terminal reference. It then released the first task. This separates
+the release of each task's logical CPU from downstream consumption.
+
+| Variant | Logical CPUs before either completion | After second task completes | After first task completes |
+| --- | ---: | ---: | ---: |
+| Baseline | 2 | 2 | 2 |
+| Candidate | 2 | 1 | 0 |
+
+These sequences held with inline and threaded metadata, both with and
+without order preservation. The two queues held 776 bytes in total,
+and the block tracker continued to account for 776 bytes. In ordered
+mode, the second bundle was buffered behind the first task. The
+candidate made it visible only when the first task completed. The
+ordered variants emitted IDs 0–63 in order. Unordered variants
+returned every ID exactly once.
+
+The Windows Raylet could not map its default-sized object store on this
+host. Both variants used a 96 MiB store for the final comparison, and the
+reversed run order reproduced the same invariants. This run validates
+resource accounting and output integrity in the local scheduler.
+
+```powershell
+$env:RAY_USAGE_STATS_ENABLED = '0'
+$env:PYTHONPATH = 'E:/ray-558-baseline'
+python experiments/ray-zero-budget-retry/overlapping_completion.py baseline runs/ray-overlap-baseline
+$env:PYTHONPATH = 'E:/ray-558-candidate'
+python experiments/ray-zero-budget-retry/overlapping_completion.py candidate runs/ray-overlap-candidate
+```
+
+[Baseline receipt](overlap-baseline.json) · [Candidate receipt](overlap-candidate.json) ·
+[Repeat comparison](overlap-repeat.json)
