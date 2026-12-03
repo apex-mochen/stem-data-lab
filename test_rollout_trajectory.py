@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 from rollout_trajectory import review_agreement, review_packet, run_case
+from shared_prefix_feedback import fork_case
 
 
 class RolloutReviewTests(unittest.TestCase):
@@ -68,3 +69,29 @@ class RolloutReviewTests(unittest.TestCase):
             self.assertEqual(case["steps"][0]["observed"], "109")
             self.assertEqual(case["steps"][0]["feedback"], feedback[1])
             self.assertEqual("109" in feedback[1], reveal)
+
+    def test_shared_prefix_is_generated_once_and_diverges_at_feedback(self):
+        captured = []
+        row = {"question": "What is 2+2?", "answer": "Gold.\n#### 4"}
+
+        def complete(endpoint, model, messages, seed):
+            captured.append(messages[-1]["content"])
+            replies = ("CALC 2+2", "FINAL 4", "FINAL 5")
+            return replies[len(captured) - 1], "stop", {}
+
+        with patch("rollout_trajectory.complete", side_effect=complete):
+            pair = fork_case(row, 0, "endpoint", "model", 0, True)
+        self.assertEqual(
+            captured,
+            [
+                "What is 2+2?",
+                "Calculator result: 4. Continue.",
+                "Calculator result withheld. Continue.",
+            ],
+        )
+        self.assertEqual(
+            pair["exact"]["steps"][0]["raw"], pair["withheld"]["steps"][0]["raw"]
+        )
+        self.assertTrue(pair["withheld"]["steps"][0]["replayed"])
+        self.assertTrue(pair["exact"]["correct"])
+        self.assertFalse(pair["withheld"]["correct"])

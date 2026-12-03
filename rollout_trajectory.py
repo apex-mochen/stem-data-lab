@@ -46,21 +46,37 @@ def complete(endpoint, model, messages, seed):
     )
 
 
-def run_case(row, ordinal, endpoint, model, seed, *, reveal_result=True):
+def run_case(
+    row,
+    ordinal,
+    endpoint,
+    model,
+    seed,
+    *,
+    reveal_result=True,
+    system_prompt=SYSTEM,
+    prefix=(),
+):
     messages = [
-        {"role": "system", "content": SYSTEM},
+        {"role": "system", "content": system_prompt},
         {"role": "user", "content": row["question"]},
     ]
     steps = []
     verified = set()
     final = None
     for turn in range(MAX_TURNS):
-        raw, finish, usage = complete(
-            endpoint, model, messages, seed + ordinal * MAX_TURNS + turn
-        )
+        if turn < len(prefix):
+            recorded = prefix[turn]
+            raw, finish, usage = recorded["raw"], recorded["finish_reason"], {}
+        else:
+            raw, finish, usage = complete(
+                endpoint, model, messages, seed + ordinal * MAX_TURNS + turn
+            )
         messages.append({"role": "assistant", "content": raw})
         match = ACTION.search(raw)
         step = {"turn": turn, "raw": raw, "finish_reason": finish, "usage": usage}
+        if turn < len(prefix):
+            step["replayed"] = True
         steps.append(step)
         if match is None or finish == "length":
             step["verdict"] = "protocol_error"

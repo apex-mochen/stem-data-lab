@@ -751,3 +751,30 @@ so it does not establish the effect on other models or reasoning domains. All
 cases are held-out test data. The [summary](results/gsm8k-calculator-feedback/summary.json)
 and [paired transcripts](results/gsm8k-calculator-feedback/pairs.jsonl) preserve
 both conditions and the text supplied to the model.
+
+### Shared-prefix calculator feedback
+
+On 80 additional GSM8K test questions, the runner generated one initial
+trajectory and replayed the recorded prefix in the other arm through the first
+valid calculator call. The two continuations saw either the exact result or a
+message withholding it. The prompt requested a relevant calculator call in the
+first response. Arm order alternated by sample. Questions from both earlier
+experiments were excluded.
+
+~~~bash
+python shared_prefix_feedback.py runs/gsm8k/test.jsonl runs/shared-prefix --exclude results/gsm8k-tool-rollouts/summary.json results/gsm8k-calculator-feedback/summary.json
+~~~
+
+| Cohort | Correct, visible | Correct, withheld | Repeated calls, visible | Repeated calls, withheld |
+| --- | ---: | ---: | ---: | ---: |
+| 34 shared prefixes with a valid tool result | 10 | 4 | 3 | 23 |
+| All 80 inputs | 14 | 8 | 3 | 23 |
+
+Eight switched to correct when the result was shown and two switched to correct
+when it was withheld. The other 46 did not reach a valid calculator result and
+were replayed without applying the intervention. Across the ten discordant pairs,
+an exact two-sided McNemar test gives p=0.1094. This small experiment measures
+one model and prompt; it does not establish a general accuracy improvement.
+Inspect the [summary](results/gsm8k-shared-prefix-feedback/summary.json)
+or [paired trace](results/gsm8k-shared-prefix-feedback/pairs.jsonl) to see each
+branch, its actual model feedback, and which prefix entries were replayed.
