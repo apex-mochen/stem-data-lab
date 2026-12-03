@@ -1,0 +1,99 @@
+name: Ray Data Linux CC-News replay
+
+on:
+  push:
+    branches: [feat/ray-ccnews-linux-dec03]
+    paths:
+      - ".github/workflows/ray-data-linux.yml"
+      - "experiments/ray-data-expression-bundling/**"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    env:
+      RAY_USAGE_STATS_ENABLED: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUTF8: "1"
+      RAY_BUILD: "8a4e3f26144001559cbfa19f1b570c026a0d0f6d"
+      RAY_PATCH: "42143b134948695dac7e14e984ff7a16ec0ae931"
+      CC_NEWS_REVISION: "81eb2ce0d2a9dad6ad16b68ef750ec290880fa36"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Install the matched runtime and overlay candidate modules
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p results
+          wheel=ray-3.0.0.dev0-cp312-cp312-manylinux2014_x86_64.whl
+          curl --fail --silent --show-error --retry 2 --max-time 180 \
+            "https://ray-wheels.s3.us-west-2.amazonaws.com/master/$RAY_BUILD/$wheel" \
+            --output "$RUNNER_TEMP/$wheel"
+          sha256sum "$RUNNER_TEMP/$wheel" > results/ray-wheel.sha256
+          grep -q "^c9a5adbdbfbb359ba4641787c78297b6850ea84e5e6fdfb8433be4a5cd250570 " results/ray-wheel.sha256
+          python -m pip install "ray[data] @ file://$RUNNER_TEMP/$wheel" pyarrow==26.0.1 pandas==2.3.3
+          git init "$RUNNER_TEMP/ray-candidate"
+          git -C "$RUNNER_TEMP/ray-candidate" sparse-checkout set --no-cone \
+            /python/ray/data/context.py \
+            /python/ray/data/_internal/logical/optimizers.py \
+            /python/ray/data/_internal/logical/rules/bundle_expression_inputs.py
+          git -C "$RUNNER_TEMP/ray-candidate" fetch --depth 1 --no-tags https://github.com/apex-mochen/ray.git "$RAY_PATCH"
+          git -C "$RUNNER_TEMP/ray-candidate" checkout --detach FETCH_HEAD
+          test "$(git -C "$RUNNER_TEMP/ray-candidate" rev-parse HEAD)" = "$RAY_PATCH"
+          python - <<'PY'
+          import os
+          import platform
+          import shutil
+          from pathlib import Path
+          import ray
+
+          assert ray.__commit__ == os.environ["RAY_BUILD"], ray.__commit__
+          print(platform.platform(), platform.python_version(), "Ray", ray.__commit__)
+          checkout = Path(os.environ["RUNNER_TEMP"]) / "ray-candidate" / "python/ray"
+          installed = Path(ray.__file__).resolve().parent
+          for name in (
+              "data/context.py",
+              "data/_internal/logical/optimizers.py",
+              "data/_internal/logical/rules/bundle_expression_inputs.py",
+          ):
+              shutil.copyfile(checkout / name, installed / name)
+          PY
+          df -h /dev/shm
+          nproc
+      - name: Recreate ordered CC-News input
+        shell: bash
+        run: |
+          set -euo pipefail
+          url="https://huggingface.co/datasets/vblagoje/cc_news/resolve/$CC_NEWS_REVISION/plain_text/train-00000-of-00005.parquet"
+          curl --location --fail --silent --show-error --retry 2 --max-time 240 "$url" \
+            --output "$RUNNER_TEMP/cc-news-raw.parquet"
+          python experiments/ray-data-expression-bundling/prepare_ccnews.py \
+            "$RUNNER_TEMP/cc-news-raw.parquet" "$RUNNER_TEMP/cc-news.parquet" | tee results/fixture.txt
+      - name: Run counterbalanced comparisons
+        shell: bash
+        run: |
+          set -euo pipefail
+          for round in 0 1; do
+            python experiments/ray-data-expression-bundling/sweep_targets.py \
+              "$RUNNER_TEMP/cc-news.parquet" "$RUNNER_TEMP/round-$round" \
+              --checkout "$RUNNER_TEMP/ray-candidate" --round "$round" \
+              --targets-kib 0 512 --rows 16384 --object-store-mib 192 \
+              --actor-in-flight 1 --progress-timeout 60 \
+              2>&1 | tee "results/round-$round.log"
+            cp "$RUNNER_TEMP/round-$round/results.json" "results/round-$round.json"
+          done
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ray-ccnews-linux
+          path: results/
+          retention-days: 14

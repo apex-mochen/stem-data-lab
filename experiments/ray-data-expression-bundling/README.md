@@ -348,3 +348,20 @@ python sweep_targets.py cc-news.parquet sweep-ccnews-0 --round 0 --targets-kib 0
 
 Repeat with round 1 and a fresh output directory.
 [Raw counters, fixture fingerprint, and teardown status](ccnews-16384-results.json)
+
+### Linux replay of the CC-News fixture
+
+[The Ubuntu workflow recipe](linux-ci.yml) uses the official Linux wheel
+from the same Ray build as the Windows measurement. It checks the wheel
+checksum and candidate source revision, then reconstructs the input from
+the pinned public CC-News shard.
+
+The ordered 16,384-text fingerprint was verified locally. It hashes each
+UTF-8 text with an eight-byte length prefix to keep input identity stable
+across Parquet writers. The replay compares every output row against the
+independent Arrow reference and includes logs and results in a CI artifact.
+
+To enable this recipe in your fork, install it as
+`.github/workflows/ray-data-linux.yml` and push the named workflow branch
+with a credential authorized to edit workflows. Linux timing remains
+unverified pending that run.
