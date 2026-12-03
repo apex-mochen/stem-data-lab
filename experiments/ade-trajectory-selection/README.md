@@ -132,3 +132,40 @@ python "$EXP/reviewed_selection.py" "$GSM8K" "$EXP/train-rollouts.jsonl" "$ADE" 
 
 [Follow-up metrics and swap IDs](reviewed-selection.json) ·
 [Public ADE source-identity draft](https://github.com/datajuicer/agentic-data-engineering/pull/1)
+
+## Does keeping the row and masking the step help?
+
+The next experiment keeps the same 24 ADE-bound documents, the same input
+bytes and the same final-answer targets in all three policies. Only the
+positions receiving direct training loss differ. The reviewed mask covers
+all bytes in three rejected calculator steps. A matched mask covers the
+same 144 action bytes and 67 observation bytes from other wrong-answer
+trajectories without a rejected review. The mixed mask covers the same
+number of bytes from the union. Common targets are sampled in the same order
+within each seed.
+
+Each of 64 updates supervises 768 targets, including all 56 final-answer
+bytes. This yields exactly 49,152 targets and 3,584 final-answer bytes per
+run. The decoder still reads the full trajectory as input, including masked
+steps. The intervention only changes which positions contribute direct loss.
+
+| Training loss mask | Worked solution NLL | Final-answer NLL |
+| --- | ---: | ---: |
+| Matched positions | 4.5278 | 3.2977 |
+| Mixed positions | 4.5390 | 3.2961 |
+| Reviewed positions | 4.5208 | 3.3461 |
+
+Evaluation uses the third consecutive block of 128 official test questions
+in question-hash order. These questions are disjoint from both earlier ADE
+experiments. The reviewed mask lowered worked-solution NLL in two of three
+paired seeds relative to the matched mask. It raised final-answer NLL in two
+of three seeds relative to the matched mask and in all three relative to the
+mixed mask. Question-only generation again produced zero exact answers for
+every arm. Both executions matched on the selected rows, masks, initial
+weights, supervision counts and scores.
+
+```bash
+python "$EXP/step_mask.py" "$GSM8K" "$EXP/train-rollouts.jsonl" "$ADE" "$CURATION_LAB" ./review-run "$EXP/comparison.json" "$EXP/reviewed-selection.json" ./step-mask-run
+```
+
+[Step mask provenance and results](step-mask.json)

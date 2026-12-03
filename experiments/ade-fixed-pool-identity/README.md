@@ -48,3 +48,19 @@ python "$EXPERIMENT/replay.py" "$MODULE" "$ROLLOUTS" ./ade-patched --variant pat
 ```
 
 [Baseline receipt](baseline.json) · [Patched receipt](patched.json) · [ADE patch](fixed-pool-source-identity.patch)
+
+## Compiler and Builder checks
+
+The focused compiler probe runs the real task config resolver and verifies
+that it accepts a valid uppercase SHA-256 pin, normalizes it, preserves
+legacy configs, and rejects a malformed pin. It passed in the external
+Windows consumer environment.
+
+```bash
+python experiments/ade-fixed-pool-identity/linux-builder-probe.py "$ADE" --config-only
+```
+
+Run without `--config-only` from a Linux consumer environment to import the
+actual Builder context module and check raw source packaging. That check
+requires Linux because the module imports `fcntl` through ADE's repository.
+The Linux module-import check and formal ADE workflow are pending.
