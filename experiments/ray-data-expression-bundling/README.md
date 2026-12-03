@@ -793,3 +793,74 @@ The [Ubuntu workflow](https://github.com/apex-mochen/stem-data-lab/actions/runs/
 uses the same runner with an external Ray address. Download its artifact
 and pass the distributed-split directory to the summary's network option
 to include the two container interfaces.
+
+### Train a two-rank model directly from a streaming split
+
+The preceding split replays consumed Arrow batches and compared their
+ordered contents. This replay uses the same 4,096 CC-News texts with the
+1,000-byte filter and runs a complete optimizer epoch in each condition.
+Two Ray actors on separate logical nodes run an identical byte-level
+causal Transformer using PyTorch DistributedDataParallel and Gloo. Each
+node has three logical CPU slots and a 128 MiB object store. The two
+Ray nodes share one four-vCPU Ubuntu runner. The measure
+includes building and consuming the stream, encoding fixed-length byte
+prefixes, and all forward, backward and AdamW steps. Process-group setup,
+initializing a fresh model and optimizer, and post-epoch hash auditing
+are outside the timer.
+
+The 2,515 filtered records provide 1,257 examples to each rank under
+equal splitting. Batch size 32 gives 40 synchronized optimizer steps,
+including the final partial batch. The 64-position run trains on 160,896
+next-byte targets and the 256-position run on 643,584. The same
+initial weights and optimizer configuration are used in all three
+policies for a given context. Policy order rotates and context order
+alternates across three rounds. Both ranks consume without an injected delay.
+
+| Context bytes | Policy | Median epoch seconds | Targets/s | Paired wins vs staged | Same per-rank inputs | Same final state |
+| ---: | --- | ---: | ---: | ---: | ---: | ---: |
+| 64 | Staged | 14.453 | 11132.59 | 0/3 | 3/3 | 3/3 |
+| 64 | Coalesce | 12.099 | 13298.41 | 3/3 | 0/3 | 0/3 |
+| 64 | Preserve | 12.336 | 13042.84 | 2/3 | 3/3 | 3/3 |
+| 256 | Staged | 17.218 | 37378.35 | 0/3 | 3/3 | 3/3 |
+| 256 | Coalesce | 17.035 | 37780.96 | 2/3 | 0/3 | 0/3 |
+| 256 | Preserve | 17.752 | 36254.90 | 2/3 | 3/3 | 3/3 |
+
+The script reconstructs each rank's trained byte prefixes from the source
+records and verifies the count and uniqueness across the two ranks. It
+also stores ordered row hashes, token hashes, per-rank loss digests and
+the final model state hash. Gloo synchronizes gradients at each step, and
+the final states are checked for equality across ranks.
+
+At 64 bytes, preserving output blocks changed median optimizer-epoch throughput by +17.2%, with 2/3 paired wins. The per-rank loss sequence matched in 3/3 pairs.
+
+At 256 bytes, preserving output blocks changed median optimizer-epoch throughput by -3.0%, with 2/3 paired wins. The per-rank loss sequence matched in 3/3 pairs.
+
+The block-preserving probe reproduced the staged model's final state in all six pairs. The coalescing control matched the final state in 0/6 pairs. It can change which examples reach each rank even when the example count and optimizer-step budget match.
+
+Both probe policies reduced expression-stage tasks from 256 to 19.
+Preserve retained 256 output blocks in every trial, and coalesce wrote
+19. No trial reported spilling. At 64 bytes, the median of the slower
+rank's reader wait fell from 13.007 s to 10.619 s with preserve. At 256
+bytes it rose from 8.422 s to 9.256 s, and the median training-side
+times were 8.752 s and 8.420 s. The slowest preserve epoch at each
+context took 12.764 s and 17.940 s. The two workloads show different
+returns from reducing expression tasks.
+
+The reported data wait includes the reader's Arrow retrieval and formatting.
+Training-side time includes token assembly and synchronization. The stages
+overlap, and their times should not be added to estimate epoch duration.
+This experiment uses CPU workers on one physical host and a small
+byte-level model. It measures the input-to-optimizer path under these
+conditions.
+
+~~~bash
+GLOO_SOCKET_IFNAME=lo python check_ddp_training_split.py cc-news.parquet ddp-split \
+  --ray-commit da26a34de6f0136d1f12351bb611392545ae67cd --contexts 64 256 --rounds 3
+~~~
+
+Run this on the isolated probe runtime prepared in the earlier split
+experiment, with PyTorch 2.11 and support for Gloo. The
+[report with rank digests and individual trial timings](streaming-split-ddp-results.json)
+records the exact fixture and optimizer-epoch metrics.
+
+[Ubuntu workflow and raw artifact](https://github.com/apex-mochen/stem-data-lab/actions/runs/47056309692)
