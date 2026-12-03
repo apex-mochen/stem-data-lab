@@ -1,0 +1,131 @@
+{
+  "ade_revision": "b231ade51bf43c66367db7210ab6ea182b24c342",
+  "arms": {
+    "no_evidence": {
+      "case_ids": [
+        "gsm8k-train:2723",
+        "gsm8k-train:1892",
+        "gsm8k-train:3161",
+        "gsm8k-train:2324",
+        "gsm8k-train:2269",
+        "gsm8k-train:1271",
+        "gsm8k-train:2614",
+        "gsm8k-train:5365",
+        "gsm8k-train:5665",
+        "gsm8k-train:488",
+        "gsm8k-train:3545",
+        "gsm8k-train:2310",
+        "gsm8k-train:6892",
+        "gsm8k-train:1770",
+        "gsm8k-train:5491",
+        "gsm8k-train:1014",
+        "gsm8k-train:809",
+        "gsm8k-train:1177",
+        "gsm8k-train:1458",
+        "gsm8k-train:439",
+        "gsm8k-train:1847",
+        "gsm8k-train:6528",
+        "gsm8k-train:2471",
+        "gsm8k-train:1106"
+      ],
+      "engine_objects": {
+        "dataset_info.json": "baa76b34bb71b80b1159f7787e5a3f6bd301b4b610359f0173c00160261cc5c5",
+        "realization-report.json": "6bbf6d38fa5e31d62dd41a9408d436ea909a9630a1c89e50b6335a41eb64a003",
+        "selected-examples.json": "11b66698ad7ca51139d22916c33e930643b389ae49ecf602ea62fe3ac1356da9",
+        "selection-result.json": "fdb27b6b0e53d55860018a940c963cf1d85ef103df3d34680eabca66dba13ff4",
+        "selection.py": "2bb9a21926d72b8365700e2a4db5acf8c1d30f9850efc1b0ecad510a3720cf36",
+        "training-binding.json": "df939d8e060e7221a3bc2c4e62da29157f41d45611cd60411366d846ee47f147"
+      },
+      "tokenized_row_sha256": [
+        "8a47895bca16ad85175bfa2098953ab77220880029a22777303e61bf79409b8f",
+        "265b0e3b620330d2837539c0fa75adde3e998717cc2b3dfd9bacca11f8842f03",
+        "8634f7b6ff006e509f1c96cca2a3ad1f2163d5c6c68aadf6901d3bd0f4d106c5",
+        "9ef511e4abc53db5c50d2fe0970a923490080f9db3d3d9a06aecf9dbff712f64",
+        "1ac895354b40cd72c7dc7408e9bf8842aa3d7cb838461fd10a5f12d4b17376cb",
+        "2554c3f332fe19b06cec5881edd1db2b3f7a17406d07e099784a61f1c4d7a085",
+        "0a81baca306c56eb9834acba2ea84f7d9cc6f411c4efa12ab08bf368bdc3cd07",
+        "65cd7999a0de86af3feeabff28eb513b1edb832ba4591bd6b881f3ddf53bfcfe",
+        "8888287b4f43b725783c3233dd3e4e6289ed7a99fe983c0ca918b3c529c35c1c",
+        "70e638534b9945c7c9ca6bb8ed10a99e6d83106f915667660e1409070193033d",
+        "5537636b4cddcb81a94550a4a65a5247e925beac686eb201796cd4936fa0c2a5",
+        "ce4b9c8d5385f7d36b41ac88748ba9eaf1ad87f67f2a816b074981dfb6d9693f",
+        "e9aac20b601060101daa00c1d8a9f07c20f88d65fe13b7e6603e2b7a910cb4f7",
+        "6e7e8b6612aaab5815fd0e330e0c241fad601203f43338608b7aaa53e0fb3fdb",
+        "30e3846b578bd10b12efd9baa13105206cbba0e3a919134d885dd9f68653fd1c",
+        "1b640c6b3463ef78a7ef58279a7484b13c6d840879d4d448e2a0b6bf62fdf7a9",
+        "d09e3e9c2afa9d93eeee8b17769c510b309c24e491a78088c278df03af1a41a5",
+        "8130c3c6567ed4fdea4b6c42d8fc7fbf52afb5968b1317ed082b4bfaaed148df",
+        "63d4c08d7226a5ea2e54de4e6424650d3be797b924662ee227908e5b1bac0905",
+        "f9ce545445ab766a93abb4334a7a34ce5f3a8a07dbb3aa010894f85f11672cc6",
+        "1d95c90c96d5ba68fc0f5f1a513bd240f5218e379501f7d1eb2e97579fc494a3",
+        "db11dc92990aa36d103441703f4c534af96ef4a4c0df23e0c6bcff9567516cc2",
+        "7ede4022ad0453273adaecb9a4651a07ca9bd87fe7009a72db3247bfc6f9f311",
+        "cee483ddf8e16a5dc1b13763d85b9de33e9d446b78e86e12e2d6fb820e4c1f6c"
+      ]
+    }
+  },
+  "case_ids": [
+    "gsm8k-train:2723",
+    "gsm8k-train:1892",
+    "gsm8k-train:3161",
+    "gsm8k-train:2324",
+    "gsm8k-train:2269",
+    "gsm8k-train:1271",
+    "gsm8k-train:2614",
+    "gsm8k-train:5365",
+    "gsm8k-train:5665",
+    "gsm8k-train:488",
+    "gsm8k-train:3545",
+    "gsm8k-train:2310",
+    "gsm8k-train:6892",
+    "gsm8k-train:1770",
+    "gsm8k-train:5491",
+    "gsm8k-train:1014",
+    "gsm8k-train:809",
+    "gsm8k-train:1177",
+    "gsm8k-train:1458",
+    "gsm8k-train:439",
+    "gsm8k-train:1847",
+    "gsm8k-train:6528",
+    "gsm8k-train:2471",
+    "gsm8k-train:1106"
+  ],
+  "edits": [
+    "gsm8k-train:1271",
+    "gsm8k-train:1892",
+    "gsm8k-train:2614",
+    "gsm8k-train:3545",
+    "gsm8k-train:439",
+    "gsm8k-train:488"
+  ],
+  "epochs": 1,
+  "frozen_generation": {
+    "max_new_tokens": 384,
+    "prompt_id": "answer_only",
+    "system": "Solve the math problem. Respond with the final number only, on a single line."
+  },
+  "generation_protocol_sha256": "db1f7f1efc29e6076392f513bd8386d25a53bce014f1c0854d3fad1c708f1f24",
+  "holdout_candidate_window": [
+    896,
+    960
+  ],
+  "holdout_sha256": "715f0811f1b7df72544ca26fcdd89770c5e10d6d95518da34c98369dfa863ddf",
+  "input_tokens_per_epoch": 2712,
+  "label_digest_scope": "ordered supervised token IDs with ignore positions removed",
+  "model": {
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "weight_bytes": 988097824,
+    "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+  },
+  "padded_input_tokens_per_epoch": 2776,
+  "prior_pack_sha256": "f8d204613d8246105c4592eda42bac5774f31d9fdb68024b4336bfc608741a62",
+  "repair_snapshot_sha256": "1466ca3e2cab98cf76f819ac5483ffb7c8fc2906e31fdd14d5bf1f0ad4a9f52c",
+  "seeds": [
+    13,
+    27,
+    41
+  ],
+  "supervised_label_ids_sha256": "caf6099502b8de017bc171bafcac7dc546612d6127becea1c2c10f29fd402027",
+  "supervised_tokens_per_epoch": 601,
+  "system": "Solve the math problem step by step. End the response with #### followed by the final number."
+}

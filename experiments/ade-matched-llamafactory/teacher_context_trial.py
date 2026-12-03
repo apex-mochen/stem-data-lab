@@ -56,21 +56,26 @@ def paired_examples(cases, teacher_rows, arm):
             repair = edited[case["id"]]
             if repair["source_case_sha256"] != digest(as_json(case)) or repair["final"] != case["target"]:
                 raise ValueError("Teacher snapshot does not bind the original training trajectory")
-            notes = []
-            # Both arms omit the final calculation, leaving the answer for the assistant target.
-            for index, step in enumerate(repair["steps"][:-1]):
-                result = step["observed"]
-                if result == repair["final"]:
-                    raise ValueError("The note contains a direct copy of the final answer")
-                if index == 0 and arm == "perturbed":
-                    candidates = (str(Fraction(result) + 1), str(Fraction(result) - 1))
-                    result = next(value for value in candidates if len(value) == len(result) and value != repair["final"])
-                notes.append(f"CALC {step['argument']}\nCalculator result: {result}.")
-            if not notes:
-                raise ValueError("Teacher variant needs intermediate calculator evidence")
-            text += "\n\nCalculator notes:\n" + "\n".join(notes)
+            if arm != "no_evidence":
+                text += calculator_notes(repair, perturb=arm == "perturbed")
             target = f"<think>\n</think>\n#### {repair['final']}"
         yield {"conversations": [{"from": "user", "value": text}, {"from": "assistant", "value": target}]}
+
+
+def calculator_notes(repair, *, perturb):
+    # Omit the final calculation, leaving the answer for the assistant target.
+    notes = []
+    for index, step in enumerate(repair["steps"][:-1]):
+        result = step["observed"]
+        if result == repair["final"]:
+            raise ValueError("The note contains a direct copy of the final answer")
+        if index == 0 and perturb:
+            candidates = (str(Fraction(result) + 1), str(Fraction(result) - 1))
+            result = next(value for value in candidates if len(value) == len(result) and value != repair["final"])
+        notes.append(f"CALC {step['argument']}\nCalculator result: {result}.")
+    if not notes:
+        raise ValueError("Teacher variant needs intermediate calculator evidence")
+    return "\n\nCalculator notes:\n" + "\n".join(notes)
 
 
 def prepare(args):
@@ -148,8 +153,7 @@ def prepare(args):
 
 
 def execute(args):
-    from study import Decoder, file_digest, release_decoder
-    from train import run
+    from study import file_digest
 
     receipt = read(args.packs / "data-receipt.json")
     cohort_path = args.packs / "holdout.json"
@@ -160,18 +164,24 @@ def execute(args):
     for offset, seed in enumerate(SEEDS):
         order = ARMS if offset % 2 == 0 else ARMS[::-1]
         for arm in order:
-            run(SimpleNamespace(
-                model=args.model, ade=args.ade, packs=args.packs, output=args.runs / f"seed-{seed}" / arm,
-                arm=arm, seed=seed, epochs=1, device="cuda", threads=6, revision=ADE_REVISION,
-            ))
-            decoder = Decoder(SimpleNamespace(model=args.model, packs=args.packs, runs=args.runs, device="cuda"), seed, arm)
-            settings = receipt["frozen_generation"]
-            result = decoder.run(cohort, settings["system"], (settings["max_new_tokens"],))
-            result["answer_nll"] = score_reference_numbers(decoder, cohort, settings["system"])
-            release_decoder(decoder)
-            path = args.runs / f"seed-{seed}" / arm / "evaluation.json"
-            path.write_bytes(as_json(result))
-            print(seed, arm, result["stats"], flush=True)
+            train_and_evaluate(args, cohort, receipt["frozen_generation"], seed, arm)
+
+
+def train_and_evaluate(args, cohort, settings, seed, arm):
+    from study import Decoder, release_decoder
+    from train import run
+
+    directory = args.runs / f"seed-{seed}" / arm
+    run(SimpleNamespace(
+        model=args.model, ade=args.ade, packs=args.packs, output=directory,
+        arm=arm, seed=seed, epochs=1, device="cuda", threads=6, revision=ADE_REVISION,
+    ))
+    decoder = Decoder(SimpleNamespace(model=args.model, packs=args.packs, runs=args.runs, device="cuda"), seed, arm)
+    result = decoder.run(cohort, settings["system"], (settings["max_new_tokens"],))
+    result["answer_nll"] = score_reference_numbers(decoder, cohort, settings["system"])
+    release_decoder(decoder)
+    (directory / "evaluation.json").write_bytes(as_json(result))
+    print(seed, arm, result["stats"], flush=True)
 
 
 def score_reference_numbers(decoder, cohort, system):

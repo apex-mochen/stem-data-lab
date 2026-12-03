@@ -1,0 +1,8 @@
+{
+  "adapter_sha256": "341741be6c5ebdebfd394b117d07588c749a4a14971600179f481834853a6065",
+  "data_receipt_sha256": "69772d047a9baab6c3d92bc5a572ee768b6a5ec0e8f16a9d2e050a8fec6d4a23",
+  "selected_sha256": "11b66698ad7ca51139d22916c33e930643b389ae49ecf602ea62fe3ac1356da9",
+  "steps": 12,
+  "trainer_padded_input_tokens": 2776,
+  "verified_preprocessed_supervised_tokens": 601
+}

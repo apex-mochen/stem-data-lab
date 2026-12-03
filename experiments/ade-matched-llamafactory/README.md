@@ -163,6 +163,56 @@ python "$EXP/teacher_context_trial.py" --ade "$ADE" --model "$MODEL" execute \
 python "$EXP/teacher_context_report.py" ./teacher-pack ./teacher-runs ./teacher-comparison.json
 ```
 
+## No-calculator-evidence control
+
+The control deletes the calculator note on the same six edited rows.
+The 18 anchors, all 24 source IDs and their order, the assistant targets,
+and the 601 supervised token IDs stay fixed. ADE compiles and binds this
+version using the same source repair snapshot. The control has 2,712 input
+tokens and 2,776 padded tokens per epoch. Deleting evidence also shortens
+the prompt, so the input-token lengths differ from the two earlier arms.
+
+This follow-up reuses the same 32 already evaluated questions, generation
+protocol, model and three training seeds. The comparison asks whether
+verified context improved results relative to removing the note and whether
+corrupting one observation lowered results relative to the same control.
+It is a paired follow-up on the original cohort.
+
+| Calculator evidence | Seed 13 | Seed 27 | Seed 41 | Correct / responses |
+| --- | ---: | ---: | ---: | ---: |
+| Verified | 5 | 6 | 6 | 17 / 96 |
+| Perturbed | 5 | 4 | 5 | 14 / 96 |
+| None | 4 | 5 | 3 | 12 / 96 |
+
+Verified context exceeded the no-evidence control by **5.21 percentage
+points**, with a 95% paired question-bootstrap interval of +1.04 to
++10.42 points conditional on the three seeds. Four questions accounted
+for the five extra correct responses. Perturbed context exceeded the
+control by 2.08 points, with an interval of −2.08 to +7.29. Both
+reference-number NLL intervals included zero. The earlier verified versus
+perturbed interval also included zero, leaving the gain attributable to
+observation correctness uncertain. The same cohort had already been
+evaluated, so the follow-up gives no independent replication.
+
+Both control packs reproduced the same receipt. The trainer materialized
+all 24 expected tokenized rows and reported 2,776 padded tokens per run.
+Independent seed-13 training reproduced the adapter SHA-256.
+
+[No-evidence delivery receipt](teacher-control/data-receipt.json) ·
+[Three-arm comparison and per-question outcomes](teacher-control/comparison.json) ·
+[Raw control results](teacher-control/runs.zip) ·
+[Materialized token labels](teacher-control/materialized-labels.json) ·
+[Independent training repeat](teacher-control/training-repeat.json)
+
+```bash
+python "$EXP/teacher_context_control.py" prepare --ade "$ADE" --model "$MODEL" \
+  --curation "$CURATION_LAB" --output ./control-pack
+python "$EXP/teacher_context_control.py" execute --ade "$ADE" --model "$MODEL" \
+  --packs ./control-pack --runs ./control-runs
+python "$EXP/teacher_context_control.py" compare --packs ./control-pack \
+  --runs ./control-runs --prior-runs ./teacher-runs --output ./control-comparison.json
+```
+
 ## Reproduce
 
 Prepare the input on Linux x86-64 with Python 3.11.15 and the
