@@ -15,6 +15,8 @@ cp -a "$ray_path" "$work/review/"
 python "$experiment/prepare_split_probe.py" "$work/review" "$checkout" "$work/probe"
 cp "$work/probe/"*.patch "$work/probe/probe.json" "$artifacts/"
 export GLOO_SOCKET_IFNAME=lo
+export RAY_TMPDIR="$work"
+mkdir -p "$RAY_TMPDIR/ray"
 export PYTHONPATH="$work/probe${PYTHONPATH:+:$PYTHONPATH}"
 python -u "$experiment/check_ddp_training_split.py" "$fixture" "$work/epoch" \
   --ray-commit "$revision" --contexts 64 256 --rows 4096 --rounds 3 \
