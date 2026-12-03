@@ -8,13 +8,13 @@ checkout=$3
 revision=$4
 wheel=$(realpath "$5")
 
-# Profile for the four-rank held-out CC-News validation run.
+# Measure the first expression bundle on the held-out four-rank workload.
 profile="${RAY_SPLIT_PROFILE:-ddp-holdout}"
 if [[ "$profile" == ddp-holdout ]]; then
     holdout="$artifacts/ddp-holdout"
     mkdir -p "$holdout"
     python "$experiment/select_ccnews_holdout.py" "$fixture" "$holdout/holdout.parquet" "$holdout/selection.json"
-    bash "$experiment/run_ddp_training.sh" "$holdout" "$holdout/holdout.parquet" "$checkout" "$revision" --rounds 3 --preserve-bundle-kib 512 2048 --ranks 4 --batch-rows 16
+    bash "$experiment/run_ddp_training.sh" "$holdout" "$holdout/holdout.parquet" "$checkout" "$revision" --rounds 3 --preserve-bundle-kib 2048 --first-bundle-kib 256 --ranks 4 --batch-rows 16
     rm -f -- "$holdout/holdout.parquet"
     exit 0
 fi
