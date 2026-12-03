@@ -1,0 +1,53 @@
+{
+  "release": {
+    "release": "0.5",
+    "records": 500,
+    "dataset_sha256": "c70fdb38df9fd5329ddb226942823977cd477241678f6bb58093efe827bf3588",
+    "inputs_sha256": "5360d9f2992558fb30729c81ecbeb9e4f55bc1b0b21b3787ad96ae98631b4c0f",
+    "scorer_sha256": "4286dd5aae0c01949b2dc75052733cf5ee0bb70c5df4142be2817fc5f8070181"
+  },
+  "inference": "deterministic mechanical control",
+  "runs": [
+    {
+      "revision": "baseline",
+      "resume_success": false,
+      "committed": 250,
+      "rejected_partial_utf8": true
+    },
+    {
+      "revision": "candidate",
+      "resume_success": true,
+      "committed": 250,
+      "completed": 500,
+      "recomputed": 250,
+      "discarded_bytes": 42,
+      "preserved_prefix_sha256": "c5b0d5898d41c3f160192288022bfe3842495789da5a09cfa9377b6fd612fc44",
+      "prediction_sha256": "23b812529cccbab421552076ebe9630bc5937471fd20ed73d079ce0e8a463c53",
+      "score_equal_to_uninterrupted": true,
+      "whole_resume_seconds": 0.24455570000282023
+    }
+  ],
+  "piccolo": {
+    "captured_sha256": "8afcda824d0db709212de540a461cb92cc405ab10269aa5939537aaefcb04b4b",
+    "recorded_model": "Piccolo-4B-Q4_K_M",
+    "committed": 9,
+    "replayed_after_resume": 9,
+    "fresh_model_calls": 0,
+    "official_subsets": [
+      "D1",
+      "D3",
+      "D4"
+    ],
+    "predictions_and_raw_outputs_identical": true,
+    "subset_metrics": {
+      "total": 18,
+      "valid": 18,
+      "missing": 0,
+      "correct": 12,
+      "accuracy": 0.6666666666666666,
+      "probabilistic": 18,
+      "ece": 0.2308223281951529,
+      "brier": 0.36910416702627213
+    }
+  }
+}
