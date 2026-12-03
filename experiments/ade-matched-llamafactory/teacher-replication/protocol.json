@@ -1,0 +1,70 @@
+{
+  "arms": [
+    "verified",
+    "perturbed",
+    "no_evidence"
+  ],
+  "batch_size": 32,
+  "candidate_hash_rank_window": [
+    1100,
+    1250
+  ],
+  "checkpoint_sha256": {
+    "13/no_evidence": "341741be6c5ebdebfd394b117d07588c749a4a14971600179f481834853a6065",
+    "13/perturbed": "e26ae14782ab04e57e4b5ec395ce1f27d5f8f2b4d4df28a122c5f517baa3f73c",
+    "13/verified": "aace312d3bc03cb69621deb32b39074af3cdc844a2d85c1b65021083a0178000",
+    "27/no_evidence": "8d1c2ca78b0751dcf4e92b752c18b19dd3ff850330c32e4470b547ece943586f",
+    "27/perturbed": "3405633d56cf0daaf619237ea73a9bdfb63a7a2a64d3eedfac739cc6cf3c0ea5",
+    "27/verified": "4423d2e0a69237cee76a9d34f0f3a324887ca3961f86705bb3ec65d1bd38f070",
+    "41/no_evidence": "6c9ce7acc73c18c69bbfbbd0f555dfa0910562d66d4f3375a091d910bec17967",
+    "41/perturbed": "1673453763c9ac581ed715d318ed2d62a886fffc5b99420e55d8a24a4552af73",
+    "41/verified": "8945d8b5641bbc3a701c38d5f5991089cbd6d87fdaf7e0e467a5c3630213ed7d"
+  },
+  "cohort_sha256": "a67c252201579775b6bb67c586d94fe8f7c3bc24a69d33f63947b0b9fe40d62c",
+  "device": "cuda",
+  "dtype": "bf16",
+  "excluded_known_previous_normalized_questions": 491,
+  "known_previous_hash_rank_windows": [
+    [
+      0,
+      128
+    ],
+    [
+      384,
+      512
+    ],
+    [
+      640,
+      768
+    ],
+    [
+      1024,
+      1088
+    ]
+  ],
+  "pack_sha256": {
+    "no_evidence": "69772d047a9baab6c3d92bc5a572ee768b6a5ec0e8f16a9d2e050a8fec6d4a23",
+    "perturbed": "f8d204613d8246105c4592eda42bac5774f31d9fdb68024b4336bfc608741a62",
+    "verified": "f8d204613d8246105c4592eda42bac5774f31d9fdb68024b4336bfc608741a62"
+  },
+  "previous_generation_protocol_sha256": "db1f7f1efc29e6076392f513bd8386d25a53bce014f1c0854d3fad1c708f1f24",
+  "previous_teacher_holdout_sha256": "715f0811f1b7df72544ca26fcdd89770c5e10d6d95518da34c98369dfa863ddf",
+  "primary_contrast": "verified_minus_no_evidence",
+  "questions": 96,
+  "secondary_contrasts": [
+    "verified_minus_perturbed",
+    "perturbed_minus_no_evidence"
+  ],
+  "seeds": [
+    13,
+    27,
+    41
+  ],
+  "settings": {
+    "max_new_tokens": 384,
+    "prompt_id": "answer_only",
+    "system": "Solve the math problem. Respond with the final number only, on a single line."
+  },
+  "test_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+}
