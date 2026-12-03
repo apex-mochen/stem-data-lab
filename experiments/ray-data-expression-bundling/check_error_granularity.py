@@ -68,7 +68,7 @@ def measure(failed, limit, target):
     if actual != expected:
         raise AssertionError((actual, expected))
     enc = json.dumps(actual, sort_keys=True, separators=(",", ":")).encode()
-    counts = re.findall(r"^Operator \d+ ([^\n:]+): (\d+) tasks executed", done.stats(), re.M)
+    counts = re.findall(r"^Operator \d+ ([^\n:]+): (\d+) tasks executed", done.stats(), re.MULTILINE)
     return {
         **result,
         "rows": len(actual),
@@ -82,9 +82,10 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("output", type=Path)
     parser.add_argument("--ray-temp", type=Path)
+    parser.add_argument("--ray-commit", default=HEAD)
     args = parser.parse_args()
-    if ray.__commit__ != HEAD:
-        raise ValueError(f"expected exact Ray build {HEAD}, got {ray.__commit__}")
+    if ray.__commit__ != args.ray_commit:
+        raise ValueError(f"expected exact Ray build {args.ray_commit}, got {ray.__commit__}")
     config = {"_temp_dir": str(args.ray_temp.resolve())} if args.ray_temp else {}
     ray.init(
         num_cpus=2,
