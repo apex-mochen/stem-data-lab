@@ -511,3 +511,53 @@ python check_prefix_latency.py cc-news.parquet immediate-0 --rows 4096 --round 0
 ~~~
 
 [Per-run measurements and queue counters](ccnews-immediate-first-results.json)
+
+
+## Compare the three policies on Ubuntu and Windows
+
+The [Ubuntu 24.04 run](https://github.com/apex-mochen/stem-data-lab/actions/runs/47040787612)
+applied the review candidate to the matching upstream checkout and Linux
+wheel at Ray da26a34. It reconstructed the same ordered 4,096 CC-News input
+texts used in the Windows prototype, then ran three rotated rounds at
+each filter threshold. Both measurements use four Ray CPU slots, an
+eight-row Arrow consumer, 16-row actor blocks, and one in-flight task per
+actor. The Windows run used Ray 8a4e3f2 at the 1,000-byte threshold. Hardware
+and Ray build differ across platforms, so the table compares policies
+within each runtime.
+
+| Platform | Minimum text bytes | Consumer | Off, median s | Fixed 512 KiB, median s | First small block, median s | First small block faster than fixed |
+| --- | ---: | --- | ---: | ---: | ---: | ---: |
+| Ubuntu | 1,000 | full iterator | 5.843 | 3.553 | 3.878 | 0/3 |
+| Windows | 1,000 | full iterator | 7.192 | 5.875 | 5.680 | 2/3 |
+| Ubuntu | 12,000 | full iterator | 5.254 | 3.938 | 3.979 | 1/3 |
+| Ubuntu | 1,000 | first batch | 2.851 | 2.678 | 3.046 | 1/3 |
+| Windows | 1,000 | first batch | 4.143 | 4.423 | 4.166 | 1/3 |
+| Ubuntu | 12,000 | first batch | 3.538 | 3.166 | 3.001 | 2/3 |
+
+All 36 Ubuntu runs matched their independent Arrow reference. The
+cross-platform check also matched the output digests for both consumers
+at 1,000 bytes. At that threshold on Ubuntu, the median expression input
+rows submitted by first output were
+160
+for fixed 512 KiB and
+176
+for the prototype. At 12,000 bytes those medians were
+1024
+and
+1056.
+
+Fixed 512 KiB had the lowest full-iterator median at both Ubuntu
+thresholds. The first-small-block prototype won the first-batch comparison
+against fixed 512 KiB in one of three rounds at 1,000 bytes and two of
+three at 12,000 bytes. The policy remains an experiment. The existing
+review candidate uses the fixed threshold when bundling is enabled.
+
+Download the CI artifact and run the comparator with the Windows receipt.
+It validates the rotated policy order and reads the tested execution
+strategy, stage counters, and row fingerprints.
+
+~~~bash
+python compare_prefix_platforms.py path/to/ray-contract-linux ccnews-immediate-first-results.json
+~~~
+
+[Measured times, queue counters, and input and output digests](ccnews-prefix-ubuntu-results.json)
