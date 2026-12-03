@@ -801,3 +801,9 @@ The [LLM Data Curation Lab replay](https://github.com/apex-mochen/llm-data-curat
 verifies all 21 steps against this frozen trace and the pinned GSM8K test file
 before publishing revised labels. Its portable export can verify the same
 repair independently.
+
+The [trajectory audit dashboard](https://github.com/apex-mochen/llm-data-curation-lab/blob/842f1d1df533f6cec092221c83a8771e25adab23/README.md#open-the-trajectory-audit-dashboard)
+shows all 20 model rollouts and switches between the five- and two-decision
+snapshots. Start at `gsm8k-test:1265` to trace a corrected label through the
+observed calculator turn, the review assignment, and the original GSM8K row.
+Independent human judgments are pending.
