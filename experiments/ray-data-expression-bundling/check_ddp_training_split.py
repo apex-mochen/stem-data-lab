@@ -1,4 +1,4 @@
-"""Benchmark a two-rank PyTorch DDP epoch reading Ray Data streaming splits."""
+"""Benchmark a PyTorch DDP epoch reading Ray Data streaming splits."""
 
 import argparse
 import hashlib
@@ -21,9 +21,8 @@ from torch import nn
 from torch.nn.parallel import DistributedDataParallel
 
 MODES = ("review", "coalesce", "preserve")
-RANKS = 2
+RAY_NODES = 2
 SEED = 173
-CPUS = 6
 
 
 class ByteDecoder(nn.Module):
@@ -70,13 +69,13 @@ class Trainer:
         torch.set_num_interop_threads(1)
         torch.use_deterministic_algorithms(True)
 
-    def open(self, port):
+    def open(self, port, world_size):
         timeout = timedelta(seconds=45)
         store = dist.TCPStore(
             "127.0.0.1", port, is_master=False, timeout=timeout, use_libuv=False
         )
         dist.init_process_group(
-            "gloo", store=store, rank=self.rank, world_size=RANKS, timeout=timeout
+            "gloo", store=store, rank=self.rank, world_size=world_size, timeout=timeout
         )
         return ray.get_runtime_context().get_node_id()
 
@@ -153,12 +152,13 @@ class Trainer:
 
 def verify_ranks(ranks, reference, context, batch_rows):
     all_ids = [value for rank in ranks for value in rank["ids"]]
-    retained = len(reference) - len(reference) % RANKS
+    world_size = len(ranks)
+    retained = len(reference) - len(reference) % world_size
     if len(all_ids) != retained or len(set(all_ids)) != retained:
         raise ValueError("the epoch must consume the expected distinct examples")
     for rank in ranks:
         ids = rank.pop("ids")
-        if len(ids) != retained // RANKS or rank["steps"] != math.ceil(
+        if len(ids) != retained // world_size or rank["steps"] != math.ceil(
             len(ids) / batch_rows
         ):
             raise ValueError("rank counts or optimizer steps diverged")
@@ -182,7 +182,7 @@ def execute(inputs, reference, trainers, mode, bundle_bytes, context, batch_rows
         raise ValueError("initial rank weights differ")
     started = perf_counter()
     splits = build_splits(
-        inputs, equal=True, mode=mode, ranks=RANKS, bundle_bytes=bundle_bytes
+        inputs, equal=True, mode=mode, ranks=len(trainers), bundle_bytes=bundle_bytes
     )
     coordinator = splits[0]._coord_actor
     try:
@@ -199,7 +199,7 @@ def execute(inputs, reference, trainers, mode, bundle_bytes, context, batch_rows
         ray.kill(coordinator)
     final = ray.get([worker.weights.remote() for worker in trainers], timeout=15)
     if len(set(final)) != 1 or final[0] == initial[0]:
-        raise ValueError("DDP did not apply the same optimizer updates on both ranks")
+        raise ValueError("DDP did not apply the same optimizer updates on all ranks")
     omitted = verify_ranks(ranks, reference, context, batch_rows)
     (expression,) = [
         stage for stage in summarize(stats) if stage["operator"].startswith("Filter(")
@@ -298,6 +298,7 @@ def main():
     parser.add_argument("--rows", type=int, default=4096)
     parser.add_argument("--contexts", type=int, nargs="+", default=[64, 256])
     parser.add_argument("--rounds", type=int, default=3)
+    parser.add_argument("--ranks", type=int, choices=(2, 4), default=2)
     parser.add_argument("--batch-rows", type=int, default=32)
     parser.add_argument(
         "--preserve-bundle-kib",
@@ -343,11 +344,13 @@ def main():
     reference = dict(
         zip(expected["row_id"].to_pylist(), expected["text"].to_pylist(), strict=True)
     )
-    if len(reference) < RANKS:
+    if len(reference) < args.ranks:
         parser.error("at least one filtered row is needed per rank")
 
     trials = []
-    with setup_cluster(output, RANKS, None, cpus=CPUS):
+    # Reserve the same capacity for data operators at each world size.
+    cpu_slots = args.ranks + 4
+    with setup_cluster(output, RAY_NODES, None, cpus=cpu_slots):
         ctx = ray.data.DataContext.get_current()
         ctx.execution_options.preserve_order = True
         ctx.enable_progress_bars = False
@@ -355,24 +358,29 @@ def main():
         ctx.max_tasks_in_flight_per_actor = 1
         ctx.execution_no_progress_timeout_s = 90
         nodes = sorted(node["NodeID"] for node in ray.nodes() if node["Alive"])
-        if len(nodes) != RANKS:
+        if len(nodes) != RAY_NODES:
             raise RuntimeError("expected two live Ray nodes")
+        placements = [nodes[rank % RAY_NODES] for rank in range(args.ranks)]
         trainers = [
             Trainer.options(
                 scheduling_strategy=NodeAffinitySchedulingStrategy(node, soft=False)
             ).remote(rank)
-            for rank, node in enumerate(nodes)
+            for rank, node in enumerate(placements)
         ]
         try:
             store = dist.TCPStore(
                 "127.0.0.1", 0, is_master=True, wait_for_workers=False, use_libuv=False
             )
             located = ray.get(
-                [worker.open.remote(store.port) for worker in trainers], timeout=65
+                [worker.open.remote(store.port, args.ranks) for worker in trainers],
+                timeout=90,
             )
-            if located != nodes:
-                raise RuntimeError("rank placement differs from the two assigned nodes")
-            print("Both Gloo ranks joined on the assigned Ray nodes", flush=True)
+            if located != placements:
+                raise RuntimeError("rank placement differs from the assigned nodes")
+            print(
+                f"All {args.ranks} Gloo ranks joined on the assigned Ray nodes",
+                flush=True,
+            )
             for round_no in range(args.rounds):
                 offset = round_no % len(policies)
                 order = policies[offset:] + policies[:offset]
@@ -410,8 +418,9 @@ def main():
         "torch_version": torch.__version__,
         "probe": probe,
         "batch_rows": args.batch_rows,
-        "ray_nodes": RANKS,
-        "ray_cpu_slots": CPUS,
+        "ray_nodes": RAY_NODES,
+        "ray_cpu_slots": cpu_slots,
+        "training_ranks": args.ranks,
         "training_seed": SEED,
         "summary": summarize_epochs(trials, policies),
         "trials": trials,
