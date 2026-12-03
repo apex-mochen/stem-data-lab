@@ -296,3 +296,29 @@ the same 4,307 rows and logged SIGSEGV after expected termination began.
 This shows that enabling expression bundling is unnecessary for the
 shutdown failure on this host. This single control is a shutdown check,
 so it is outside the paired throughput summary.
+
+## Rotated comparison against disabled expression bundling
+
+Three fresh clusters ran all three targets with one outstanding task per
+actor and a 192 MiB object store. Each target occupied each timing slot
+once. Timings cover the Parquet read through the completed write and
+exclude the warm-up and cluster lifecycle.
+
+| Target | Median input rows/s | Median speedup against the same cluster's control | Filter/project tasks |
+| --- | ---: | ---: | ---: |
+| Off | 624 | 1.00× | 384 |
+| 512 KiB | 844 | 1.56× | 34 |
+| 1 MiB | 853 | 1.53× | 18 |
+
+Both targets exceeded the disabled control in all three rounds. The
+slowest paired gain was 4.9% for 512 KiB and 3.4% for 1 MiB. The ranking
+between the two enabled targets changed across rounds. All nine writes
+matched the same ordered 4,307-row Arrow output. Two clusters logged the
+known Windows shutdown signal after the final write.
+
+~~~bash
+python sweep_targets.py fineweb-builder-local.parquet sweep-rotated-0 --round 0 --targets-kib 0 512 1024 --object-store-mib 192 --actor-in-flight 1 --progress-timeout 35 --checkout /path/to/patched/ray
+~~~
+
+Repeat with round 1 and 2 and new output directories.
+[Raw results and within-round ratios](actor-cap-three-way.json)
