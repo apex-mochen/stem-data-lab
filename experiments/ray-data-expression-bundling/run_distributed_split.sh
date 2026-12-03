@@ -8,10 +8,18 @@ checkout=$3
 revision=$4
 wheel=$(realpath "$5")
 
-# This CI branch isolates the bundle-size sweep from the older container replay.
-if [[ "${RAY_SPLIT_PROFILE:-ddp-sweep}" == ddp-sweep ]]; then
-    bash "$experiment/run_ddp_training.sh" "$artifacts/ddp-sweep" "$fixture" "$checkout" "$revision" \
-        --rounds 4 --preserve-bundle-kib 128 512 2048
+# Profile for the separate held-out CC-News validation run.
+profile="${RAY_SPLIT_PROFILE:-ddp-holdout}"
+if [[ "$profile" == ddp-holdout ]]; then
+    holdout="$artifacts/ddp-holdout"
+    mkdir -p "$holdout"
+    python "$experiment/select_ccnews_holdout.py" "$fixture" "$holdout/holdout.parquet" "$holdout/selection.json"
+    bash "$experiment/run_ddp_training.sh" "$holdout" "$holdout/holdout.parquet" "$checkout" "$revision" --rounds 3 --preserve-bundle-kib 512 2048
+    rm -f -- "$holdout/holdout.parquet"
+    exit 0
+fi
+if [[ "$profile" == ddp-sweep ]]; then
+    bash "$experiment/run_ddp_training.sh" "$artifacts/ddp-sweep" "$fixture" "$checkout" "$revision" --rounds 4 --preserve-bundle-kib 128 512 2048
     exit 0
 fi
 
