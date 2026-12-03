@@ -219,3 +219,59 @@ python "$EXP/publish_semantic_repair.py" "$EXP/train-rollouts.jsonl" "$EXP/seman
 [First replay](semantic-repair/semantic-repair.json) ·
 [Reversed replay](semantic-repair-repeat/semantic-repair.json) ·
 [Version and outcome comparison](semantic-release.json)
+
+## Native Piccolo decision audit
+
+The [official Piccolo runtime](https://github.com/agentscope-ai/QwenPaw/blob/main/docs/local-piccolo.md)
+served the published 4B Q4_K_M weights on Windows CPU. The
+[DataJevBench v0.5](https://github.com/datajuicer/DataJevBench/tree/5010f6aa899dd268aae8b0b9dbc4665e02999443)
+HTTP adapter sent native `/v1/systemone` requests. Eighteen short official
+compatibility requests covered D1, D3 and D4, including three typed Score
+requests. All responses passed the adapter contract. The 6/6, 3/6 and 3/6
+scores are a compatibility sample.
+
+Separately, 17 frozen calculator steps were evaluated twice, with A and B
+exchanging their meanings. Neither projection includes the final answer or
+a reviewer verdict. The reference is earlier Codex annotation of those steps.
+The test-rollout reference reviewer had access to the heuristic labels.
+The novelty rule labels a new exact action helpful. The Qwen control uses
+the same candidate wording in a constrained chat response. It uses different
+weights and a different inference interface from the native Piccolo request.
+
+| Scoring view | Unhelpful steps found, out of 7 | Helpful steps flagged, out of 10 |
+| --- | ---: | ---: |
+| Novelty rule | 1 | 0 |
+| Piccolo with the first A/B mapping | 3 | 0 |
+| Piccolo with the swapped A/B mapping | 2 | 0 |
+| Piccolo probability averaged across both mappings | 2 | 0 |
+| Qwen chat with the first A/B mapping | 1 | 0 |
+| Qwen chat with the swapped A/B mapping | 5 | 7 |
+
+Swapping A and B changed 1 of 17 Piccolo verdicts and 11 of 17 Qwen chat
+verdicts. Native Piccolo latency includes HTTP transport and full prompt
+evaluation. Across the 34 trajectory requests, median latency was 6.25
+seconds and P95 was 7.859 seconds on this CPU setup.
+
+At the same five-step review budget, Piccolo ranking selected five steps
+that the provisional reference marks unhelpful. The rule selected three,
+with stable IDs breaking its tied scores. At a 0.5 threshold, Piccolo missed
+five of seven unhelpful actions. In the printer example, it rated the step
+that charges for three black cartridges as helpful under both mappings.
+This is evidence for using scores as review priorities. The audit contains
+no independent human decisions or downstream training result.
+
+The five-step review packet contains only the assignment material and
+empty verdict fields. Its presentation order is independent of confidence.
+LLM Data Curation Lab verified the packet against its versioned snapshot.
+
+The Windows checkout and wheel integrity failure found during this work
+is tracked in [DataJevBench PR #2](https://github.com/datajuicer/DataJevBench/pull/2).
+
+```bash
+python "$EXP/launch_piccolo_audit.py" "$DATAJEVBENCH" "$EXP" results/gsm8k-tool-rollouts ./piccolo-run --server "$PICCOLO_SERVER" --gguf "$PICCOLO_GGUF"
+python "$EXP/piccolo_review_queue.py" ./piccolo-run "$CURATION_LAB" ./piccolo-review
+python "$EXP/piccolo_chat_control.py" "$EXP" results/gsm8k-tool-rollouts ./qwen-control --engine "$LLAMA_SERVER" --model "$QWEN_GGUF"
+```
+
+[Audit summary](piccolo-audit/summary.json) · [Runtime identity](piccolo-audit/runtime-identity.json) ·
+[Blind review packet](piccolo-audit/piccolo-blind-packet.json) · [Release receipt](piccolo-audit/piccolo-blind-receipt.json)

@@ -1,0 +1,82 @@
+[
+  {
+    "id": "test_frozen_rollout:R05",
+    "material": {
+      "candidate_expression": "440",
+      "candidate_observation": "440",
+      "prior_calculator_actions": [
+        {
+          "action": "80*4 + 80*2*(1-0.25)",
+          "result": "440"
+        },
+        {
+          "action": "440",
+          "result": "440"
+        },
+        {
+          "action": "440",
+          "result": "440"
+        }
+      ],
+      "problem": "Charlie is a tennis pro.  He spends most of the day teaching others lessons on how to improve their game.  His standard fee is $80 per hour for lessons, but he reduces his rate by 25% when he is giving lessons to a veteran.   If today Charlie has 4 1-hour lessons at his standard rate and 2 1-hour lessons with a veteran, what is the total amount of money he will make for the day, in dollars?"
+    },
+    "verdict": null
+  },
+  {
+    "id": "train_closed_final:R03",
+    "material": {
+      "candidate_expression": "(3*32) + (27*3)",
+      "candidate_observation": "177",
+      "prior_calculator_actions": [],
+      "problem": "To get the printer to work, Jerry needs to add a black-and-white cartridge and three color cartridges. If each color cartridge costs $32 and each black-and-white cartridge costs $27, how much does he pay total?"
+    },
+    "verdict": null
+  },
+  {
+    "id": "test_frozen_rollout:R04",
+    "material": {
+      "candidate_expression": "(73-25)",
+      "candidate_observation": "48",
+      "prior_calculator_actions": [
+        {
+          "action": "(85-(25+12))",
+          "result": "48"
+        },
+        {
+          "action": "(48+12)",
+          "result": "60"
+        },
+        {
+          "action": "(60-12)",
+          "result": "48"
+        },
+        {
+          "action": "(48+25)",
+          "result": "73"
+        }
+      ],
+      "problem": "Together, Sofie, Anne, and Fawn have 85 books. If Sofie has 25 more books than Anne, and Anne has 12 fewer books than Fawn does, how many books does Fawn have?"
+    },
+    "verdict": null
+  },
+  {
+    "id": "train_closed_final:R12",
+    "material": {
+      "candidate_expression": "(18/3)*3",
+      "candidate_observation": "18",
+      "prior_calculator_actions": [],
+      "problem": "Making an equal number of drums of paint each day, a paint mixer takes three days to make 18 drums of paint. How many days will it take for him to make 360 drums of paint?"
+    },
+    "verdict": null
+  },
+  {
+    "id": "train_closed_final:R04",
+    "material": {
+      "candidate_expression": "(120 * 0.6) * 0.75",
+      "candidate_observation": "54",
+      "prior_calculator_actions": [],
+      "problem": "Mrs. Watson is grading 120 final exams from her American History class.  On Monday, she grades 60% of the exams.  On Tuesday, she grades 75% of the remaining exams.  On Wednesday, how many more exams does she need to grade?"
+    },
+    "verdict": null
+  }
+]

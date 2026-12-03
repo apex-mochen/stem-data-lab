@@ -1,0 +1,10 @@
+{
+  "decision_rows_sha256": "49f4cfc2714e50db04662bdefeb0b971c53cb926e2e4d933609f7d10f0b66694",
+  "decision_summary_sha256": "72b68c191aaada9287f297f8626fde894eb3293a26a5cd831ca45b119d40db36",
+  "packet_sha256": "33c5761b904fed31af0e623af6a623a46a7a0668e505892aeb8f4d26834b05b8",
+  "pending_human_decisions": 5,
+  "purpose": "blind-calculator-step-review",
+  "request_set_sha256": "7e571b953290beff2f72fc86c1bae48b13801472afa1b910f4f5a74ad6090541",
+  "rows": 5,
+  "snapshot_sha256": "eeff58204f40d9f74ff4e710069e26dc8b4cd9b0d7b0ba8daa4103a88a8e19d3"
+}

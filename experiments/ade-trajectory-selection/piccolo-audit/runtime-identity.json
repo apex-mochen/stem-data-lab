@@ -1,0 +1,14 @@
+{
+  "model_repo": "agentscope-ai/Piccolo-4B-Q4_K_M",
+  "model_revision": "f59bb3818035bf8d5ec812c7a7022d9b03985f12",
+  "gguf_sha256": "e49d15041cf7d23b4ec269600afca36d92447e62a9c2f4465bed4cecefcaca2a",
+  "gguf_bytes": 2708805184,
+  "runtime_release": "piccolo-v1",
+  "runtime_upstream_commit": "f4d8af608a6b39946406f9439edfb6e83ca6a923",
+  "runtime_patch_sha256": "e20000f7b4bcfd6fc497db93cfc9f5d3a8a88f961b4d30098152ebe21ba5ebca",
+  "verified_windows_cpu_archive_sha256": "f68e59d5744a12b3c424b62eace590454c54833f35378cfec6f185dcaeed2c24",
+  "threads": 8,
+  "context": 4096,
+  "cache_prompt": false,
+  "backend": "Windows x64 CPU"
+}

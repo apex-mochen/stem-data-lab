@@ -1,0 +1,166 @@
+{
+  "benchmark_revision": "5010f6aa899dd268aae8b0b9dbc4665e02999443",
+  "equal_budget_review": {
+    "piccolo_order_average": {
+      "budget": 5,
+      "flagged_step_ids": [
+        "test_frozen_rollout:R05",
+        "train_closed_final:R12",
+        "train_closed_final:R04",
+        "test_frozen_rollout:R04",
+        "train_closed_final:R03"
+      ],
+      "unhelpful_in_reference": 5
+    },
+    "rule": {
+      "budget": 5,
+      "flagged_step_ids": [
+        "test_frozen_rollout:R05",
+        "test_frozen_rollout:R01",
+        "test_frozen_rollout:R02",
+        "test_frozen_rollout:R03",
+        "test_frozen_rollout:R04"
+      ],
+      "unhelpful_in_reference": 3
+    }
+  },
+  "gold_free_request_set_sha256": "7e571b953290beff2f72fc86c1bae48b13801472afa1b910f4f5a74ad6090541",
+  "median_request_seconds": 6.25,
+  "model": "Piccolo-4B-Q4_K_M",
+  "official_compatibility": {
+    "D1": {
+      "checked": 6,
+      "correct": 6
+    },
+    "D3": {
+      "checked": 6,
+      "correct": 3
+    },
+    "D4": {
+      "checked": 6,
+      "correct": 3
+    }
+  },
+  "p95_request_seconds": 7.859,
+  "reference": "Codex AI annotations from two frozen review packets",
+  "trajectory_step_audit": {
+    "all": {
+      "changed_decisions_under_permutation": 1,
+      "heuristic": {
+        "accuracy": 0.6470588235294118,
+        "false_negative": 6,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "true_negative": 10,
+        "true_positive": 1,
+        "unhelpful_recall": 0.14285714285714285
+      },
+      "single_order": {
+        "accuracy": 0.7647058823529411,
+        "false_negative": 4,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "true_negative": 10,
+        "true_positive": 3,
+        "unhelpful_recall": 0.42857142857142855
+      },
+      "swapped_order": {
+        "accuracy": 0.7058823529411765,
+        "false_negative": 5,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "true_negative": 10,
+        "true_positive": 2,
+        "unhelpful_recall": 0.2857142857142857
+      },
+      "two_order_average": {
+        "accuracy": 0.7058823529411765,
+        "false_negative": 5,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "true_negative": 10,
+        "true_positive": 2,
+        "unhelpful_recall": 0.2857142857142857
+      }
+    },
+    "test_frozen_rollout": {
+      "changed_decisions_under_permutation": 0,
+      "heuristic": {
+        "accuracy": 0.6,
+        "false_negative": 2,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "true_negative": 2,
+        "true_positive": 1,
+        "unhelpful_recall": 0.3333333333333333
+      },
+      "single_order": {
+        "accuracy": 0.6,
+        "false_negative": 2,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "true_negative": 2,
+        "true_positive": 1,
+        "unhelpful_recall": 0.3333333333333333
+      },
+      "swapped_order": {
+        "accuracy": 0.6,
+        "false_negative": 2,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "true_negative": 2,
+        "true_positive": 1,
+        "unhelpful_recall": 0.3333333333333333
+      },
+      "two_order_average": {
+        "accuracy": 0.6,
+        "false_negative": 2,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "true_negative": 2,
+        "true_positive": 1,
+        "unhelpful_recall": 0.3333333333333333
+      }
+    },
+    "train_closed_final": {
+      "changed_decisions_under_permutation": 1,
+      "heuristic": {
+        "accuracy": 0.6666666666666666,
+        "false_negative": 4,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "true_negative": 8,
+        "true_positive": 0,
+        "unhelpful_recall": 0.0
+      },
+      "single_order": {
+        "accuracy": 0.8333333333333334,
+        "false_negative": 2,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "true_negative": 8,
+        "true_positive": 2,
+        "unhelpful_recall": 0.5
+      },
+      "swapped_order": {
+        "accuracy": 0.75,
+        "false_negative": 3,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "true_negative": 8,
+        "true_positive": 1,
+        "unhelpful_recall": 0.25
+      },
+      "two_order_average": {
+        "accuracy": 0.75,
+        "false_negative": 3,
+        "false_positive": 0,
+        "false_positive_rate": 0.0,
+        "true_negative": 8,
+        "true_positive": 1,
+        "unhelpful_recall": 0.25
+      }
+    }
+  },
+  "valid_requests": 34
+}

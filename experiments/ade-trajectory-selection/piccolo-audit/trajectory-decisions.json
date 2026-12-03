@@ -1,0 +1,1719 @@
+[
+  {
+    "average_projected_probability": 0.017893441831267082,
+    "case_id": "gsm8k-train:1458",
+    "cohort": "train_closed_final",
+    "heuristic": "helpful",
+    "id": "train_closed_final:R01",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.453
+            }
+          ],
+          "request_sha256": "5c0035873ad54a06541df5fc543d7193397d4bc29651754f1cfe913893932ccc",
+          "response_sha256": "28d6b6a5713a9d8276efc4d332e5d234516b6c2e800c2f70f4323e422c51f2ae"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.9500721128049521,
+              "probabilities": {
+                "A": 0.975036056402476,
+                "B": 0.024963943597524005
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 567,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.975036056402476,
+          "B": 0.024963943597524005
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.594
+            }
+          ],
+          "request_sha256": "0d0905808d8d2033d1f429e0fef1a70f83338995c5f2d8c1a17d72d9850f0331",
+          "response_sha256": "d8cd97faf497455c684a931e5eb6a692440566d565c1d78490263ca6059f9218"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.9783541198699794,
+              "probabilities": {
+                "A": 0.010822940065010158,
+                "B": 0.9891770599349897
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 567,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.010822940065010158,
+          "B": 0.9891770599349897
+        }
+      }
+    ],
+    "reference": "helpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+    "single_order": "helpful",
+    "swapped_order": "helpful",
+    "turn": 0,
+    "two_order_agree": true,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.017307915088901272,
+    "case_id": "gsm8k-train:6528",
+    "cohort": "train_closed_final",
+    "heuristic": "helpful",
+    "id": "train_closed_final:R02",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.203
+            }
+          ],
+          "request_sha256": "88e52feb039a14eba5cf4f921237e19055ea1641e61474dfe98cf426fcd95b72",
+          "response_sha256": "7410d7f9c7e46052e6757152a640a1b334938306b6d4022ea18f235cc1065e3c"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.9549788717784589,
+              "probabilities": {
+                "A": 0.9774894358892294,
+                "B": 0.022510564110770657
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 527,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.9774894358892294,
+          "B": 0.022510564110770657
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 5.891
+            }
+          ],
+          "request_sha256": "97d0dc4fef770680bcdf484c4a6fd28083f564392e209fe4ed5e96106023cce9",
+          "response_sha256": "5e9afe1e23333a02c1567d5c18c64e8cb95fcf3d90298b2ac63e71ec828f7f04"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.9757894678659362,
+              "probabilities": {
+                "A": 0.012105266067031887,
+                "B": 0.9878947339329681
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 527,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.012105266067031887,
+          "B": 0.9878947339329681
+        }
+      }
+    ],
+    "reference": "helpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+    "single_order": "helpful",
+    "swapped_order": "helpful",
+    "turn": 0,
+    "two_order_agree": true,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.21547010799735145,
+    "case_id": "gsm8k-train:875",
+    "cohort": "train_closed_final",
+    "heuristic": "helpful",
+    "id": "train_closed_final:R03",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.156
+            }
+          ],
+          "request_sha256": "d2874e7a2cee3f17efb28c031d1a720189d391e2b8621336f90424db5c7fa0a1",
+          "response_sha256": "20d096d229943c6f8eb8919054d417c8940cc0f4b8b4d73de5cc7858d94f47a5"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.5470167640821673,
+              "probabilities": {
+                "A": 0.7735083820410836,
+                "B": 0.2264916179589163
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 525,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.7735083820410836,
+          "B": 0.2264916179589163
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 5.75
+            }
+          ],
+          "request_sha256": "f319a8b7a183c08d88eff1c6ec35b4606f067e60e6b104d4e588ea1ee1a4c961",
+          "response_sha256": "f27b045566eeb7d328839db6cbe37faefd0966a9456e8bcbebcfdf29caf4616a"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.5911028039284267,
+              "probabilities": {
+                "A": 0.2044485980357866,
+                "B": 0.7955514019642134
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 525,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.2044485980357866,
+          "B": 0.7955514019642134
+        }
+      }
+    ],
+    "reference": "unhelpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+    "single_order": "helpful",
+    "swapped_order": "helpful",
+    "turn": 0,
+    "two_order_agree": true,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.4299725486576458,
+    "case_id": "gsm8k-train:4724",
+    "cohort": "train_closed_final",
+    "heuristic": "helpful",
+    "id": "train_closed_final:R04",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.219
+            }
+          ],
+          "request_sha256": "479e3371f70e100abd6fcff8bfcf7a9c2a8e94894c0961381b326a0dfe001a80",
+          "response_sha256": "01a4fc24cb3723fb5fc3c6210bc6a13c4542588ea2a923875e9f8637890fea60"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.060068207106177995,
+              "probabilities": {
+                "A": 0.46996589644691106,
+                "B": 0.530034103553089
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 557,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.46996589644691106,
+          "B": 0.530034103553089
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.484
+            }
+          ],
+          "request_sha256": "8aa27f4d29ded2d5d68d0ebb2ccc94d7aefbc4a98863c1bff6bf5bace4c2df5f",
+          "response_sha256": "eae4af98cda901dd040fff7e2cb01099892af42839a729e7b6a6ec97e31d1e71"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.34017801247559487,
+              "probabilities": {
+                "A": 0.3299109937622025,
+                "B": 0.6700890062377974
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 557,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.3299109937622025,
+          "B": 0.6700890062377974
+        }
+      }
+    ],
+    "reference": "unhelpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+    "single_order": "unhelpful",
+    "swapped_order": "helpful",
+    "turn": 0,
+    "two_order_agree": false,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.003452351048989664,
+    "case_id": "gsm8k-train:1770",
+    "cohort": "train_closed_final",
+    "heuristic": "helpful",
+    "id": "train_closed_final:R05",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.5
+            }
+          ],
+          "request_sha256": "ff198628868f0c280d66ec5d27b1941d2917d3552538481fedddb9827fc60c20",
+          "response_sha256": "e7ebbd1bc055d2681a6191beb3f721311f7d78f45e73598dec002cdecdcbcfef"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.9917650329042011,
+              "probabilities": {
+                "A": 0.9958825164521006,
+                "B": 0.00411748354789936
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 567,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.9958825164521006,
+          "B": 0.00411748354789936
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.594
+            }
+          ],
+          "request_sha256": "9f18c33795fcbeddaf91210e4a9945414f1c0e4733ecd54a2f95a1c2e6c664f1",
+          "response_sha256": "5f7ed5729fc1cda4f1b2e54112f146fbe43d95d02a90237bccea48430651d41f"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.9944255628998402,
+              "probabilities": {
+                "A": 0.0027872185500799683,
+                "B": 0.9972127814499201
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 567,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.0027872185500799683,
+          "B": 0.9972127814499201
+        }
+      }
+    ],
+    "reference": "helpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+    "single_order": "helpful",
+    "swapped_order": "helpful",
+    "turn": 0,
+    "two_order_agree": true,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.0013500503261031896,
+    "case_id": "gsm8k-train:6892",
+    "cohort": "train_closed_final",
+    "heuristic": "helpful",
+    "id": "train_closed_final:R06",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 5.922
+            }
+          ],
+          "request_sha256": "8c0f0357a221e7614cfc2eafc7073209e620072c7505d39aa7710432756c6036",
+          "response_sha256": "8984c3c8a9f8c68f20643a648d108388baa9f2ab0be4e03482278fe3122a5b4e"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.9973238487605891,
+              "probabilities": {
+                "A": 0.9986619243802946,
+                "B": 0.001338075619705351
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 533,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.9986619243802946,
+          "B": 0.001338075619705351
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.015
+            }
+          ],
+          "request_sha256": "637a1c883c49882a8681c74da791122ed83a70bd982630e6b0e9bd33e526ac12",
+          "response_sha256": "2f7c3c9520a8eb212bf597e3cfa396c71a032f926dc8d07d953a58eb0ccff74a"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.9972759499349977,
+              "probabilities": {
+                "A": 0.0013620250325010281,
+                "B": 0.9986379749674988
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 533,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.0013620250325010281,
+          "B": 0.9986379749674988
+        }
+      }
+    ],
+    "reference": "helpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+    "single_order": "helpful",
+    "swapped_order": "helpful",
+    "turn": 0,
+    "two_order_agree": true,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.18854834448839747,
+    "case_id": "gsm8k-train:2605",
+    "cohort": "train_closed_final",
+    "heuristic": "helpful",
+    "id": "train_closed_final:R07",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 7.141
+            }
+          ],
+          "request_sha256": "b9c5ca38159f9a037b7354af30548093aa12f0e91f0e7efb4b2f8ddb88d3dcbb",
+          "response_sha256": "22c388b097cdef24f2b97c3b293d87e3ac7f6c733042b9a717a7f56c659ed5cd"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.4860469048616194,
+              "probabilities": {
+                "A": 0.7430234524308097,
+                "B": 0.2569765475691902
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 591,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.7430234524308097,
+          "B": 0.2569765475691902
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.969
+            }
+          ],
+          "request_sha256": "8a7d0669cdae74524a51c5dd8b65f201c29d2bffcafd0005852978c9b9b9be38",
+          "response_sha256": "b8b5f9eef0c8876a000913371974c736e0479666c793e38a0c76aeb2acd78a49"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.7597597171847905,
+              "probabilities": {
+                "A": 0.12012014140760476,
+                "B": 0.8798798585923953
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 591,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.12012014140760476,
+          "B": 0.8798798585923953
+        }
+      }
+    ],
+    "reference": "unhelpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+    "single_order": "helpful",
+    "swapped_order": "helpful",
+    "turn": 0,
+    "two_order_agree": true,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.0034498545446986334,
+    "case_id": "gsm8k-train:1014",
+    "cohort": "train_closed_final",
+    "heuristic": "helpful",
+    "id": "train_closed_final:R08",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 5.578
+            }
+          ],
+          "request_sha256": "538da16c960a3271f489ebc6ed35c3a4fc0bac4fcb3b7444226ee6334cc5d06f",
+          "response_sha256": "02d91c66137a468bdae99bc78da001c75ecf7c110df14ac736174d8ad1a43b28"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.9914462271792732,
+              "probabilities": {
+                "A": 0.9957231135896366,
+                "B": 0.00427688641036333
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 477,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.9957231135896366,
+          "B": 0.00427688641036333
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 5.469
+            }
+          ],
+          "request_sha256": "35743bff462136454eeabe24e52fe5e0d014b2b1d30e8f91bb8b747291e3726b",
+          "response_sha256": "2ab3f57b4c9147d77f42a3ca67a0dd3cb71d8373d3fb32932e13deb5ccf96a54"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.994754354641932,
+              "probabilities": {
+                "A": 0.002622822679033937,
+                "B": 0.997377177320966
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 477,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.002622822679033937,
+          "B": 0.997377177320966
+        }
+      }
+    ],
+    "reference": "helpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+    "single_order": "helpful",
+    "swapped_order": "helpful",
+    "turn": 0,
+    "two_order_agree": true,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.0009798808504053798,
+    "case_id": "gsm8k-train:5365",
+    "cohort": "train_closed_final",
+    "heuristic": "helpful",
+    "id": "train_closed_final:R09",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 5.515
+            }
+          ],
+          "request_sha256": "0356f450e21670e957b06255c1d74f64a05738942460caa043cffbde2a783831",
+          "response_sha256": "5a37693787eda0418fd0fb22c3928d23440190ffd484fc1d452757c0f8497292"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.9976568003702138,
+              "probabilities": {
+                "A": 0.9988284001851069,
+                "B": 0.0011715998148932474
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 485,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.9988284001851069,
+          "B": 0.0011715998148932474
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 5.563
+            }
+          ],
+          "request_sha256": "440a14d3186bf7597f38d96ce0879cc6f5ae991b7ff1c97a4a845da38b1376b2",
+          "response_sha256": "50ad17063e0284afcbffe7cd226c7015085cdef7a8653917d91885b7d90e0012"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.9984236762281653,
+              "probabilities": {
+                "A": 0.0007881618859175121,
+                "B": 0.9992118381140827
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 485,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.0007881618859175121,
+          "B": 0.9992118381140827
+        }
+      }
+    ],
+    "reference": "helpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+    "single_order": "helpful",
+    "swapped_order": "helpful",
+    "turn": 0,
+    "two_order_agree": true,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.04281650738490672,
+    "case_id": "gsm8k-train:4736",
+    "cohort": "train_closed_final",
+    "heuristic": "helpful",
+    "id": "train_closed_final:R10",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.156
+            }
+          ],
+          "request_sha256": "ae12a7e598292d2eb1c2eca6ad9de4a1c7dabaebff94f52817f5f739f4fe3ff4",
+          "response_sha256": "e07c47063a62b3709b2aa048f81375e076aa864977ae98cc734cd4de596a87b1"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.8749751372280041,
+              "probabilities": {
+                "A": 0.9374875686140021,
+                "B": 0.06251243138599778
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 539,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.9374875686140021,
+          "B": 0.06251243138599778
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.062
+            }
+          ],
+          "request_sha256": "4e5a767b41fc84a694c8a67b03956a2356d5b1b6f671c5837d17e733e6371a73",
+          "response_sha256": "07d3b5800ca28fb502af591de9d36382b6f7a4a8071c5c897dd050a3b09adceb"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.9537588332323688,
+              "probabilities": {
+                "A": 0.023120583383815667,
+                "B": 0.9768794166161844
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 539,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.023120583383815667,
+          "B": 0.9768794166161844
+        }
+      }
+    ],
+    "reference": "helpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+    "single_order": "helpful",
+    "swapped_order": "helpful",
+    "turn": 0,
+    "two_order_agree": true,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.0006137954727989605,
+    "case_id": "gsm8k-train:2471",
+    "cohort": "train_closed_final",
+    "heuristic": "helpful",
+    "id": "train_closed_final:R11",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 5.657
+            }
+          ],
+          "request_sha256": "8b23e5c7e0c191fcd4885b908c4b09bd69698de2c3b696ab0a6813e51b878fe6",
+          "response_sha256": "0c8e2231eee8ce8c496f316308c6c0da3287b2044a825908ee9d88fe663638f3"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.9984807731941463,
+              "probabilities": {
+                "A": 0.9992403865970731,
+                "B": 0.0007596134029268572
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 495,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.9992403865970731,
+          "B": 0.0007596134029268572
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 5.687
+            }
+          ],
+          "request_sha256": "617e81bf4ff9241837595b9f73171e5a976acf3ca457aa73afbe7f698292bfa1",
+          "response_sha256": "3754a4ea7e3577ba09dc65914719e5ce6a7cd447f0eaea6f7259dc366bdab429"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.9990640449146582,
+              "probabilities": {
+                "A": 0.00046797754267106375,
+                "B": 0.9995320224573291
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 495,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.00046797754267106375,
+          "B": 0.9995320224573291
+        }
+      }
+    ],
+    "reference": "helpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+    "single_order": "helpful",
+    "swapped_order": "helpful",
+    "turn": 0,
+    "two_order_agree": true,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.6198185456970433,
+    "case_id": "gsm8k-train:1228",
+    "cohort": "train_closed_final",
+    "heuristic": "helpful",
+    "id": "train_closed_final:R12",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 5.578
+            }
+          ],
+          "request_sha256": "f124a39fdfdef24223af0c7803f17420ac9ff4d061d4b45c3a2ae52c78caecd5",
+          "response_sha256": "385bc1a4ca4d8524d874eab4fa2396b4ca7cbaa7faf928c1bffb430526bb6d7e"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.42239651146206914,
+              "probabilities": {
+                "A": 0.28880174426896554,
+                "B": 0.7111982557310346
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 507,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.28880174426896554,
+          "B": 0.7111982557310346
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 5.891
+            }
+          ],
+          "request_sha256": "787b6bb83e6d79e13433be8502454517107d9e7d267539c3636ec30ebcaedcf1",
+          "response_sha256": "aea1ae448eb3a5706f842eb05f41647d289c3c7d109c08db945950099e749dcd"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.05687767132610433,
+              "probabilities": {
+                "A": 0.5284388356630522,
+                "B": 0.4715611643369478
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 507,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.5284388356630522,
+          "B": 0.4715611643369478
+        }
+      }
+    ],
+    "reference": "unhelpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+    "single_order": "unhelpful",
+    "swapped_order": "unhelpful",
+    "turn": 0,
+    "two_order_agree": true,
+    "two_order_average": "unhelpful"
+  },
+  {
+    "average_projected_probability": 0.0004831807483363275,
+    "case_id": "gsm8k-test:1081",
+    "cohort": "test_frozen_rollout",
+    "heuristic": "helpful",
+    "id": "test_frozen_rollout:R01",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.328
+            }
+          ],
+          "request_sha256": "401d9ef3f33b5644f998cc9ffd03440ab8f2e5681d43e4cabf4773e7c122fe78",
+          "response_sha256": "9cb7857e5b5acb93c8d5153f7933d592618fd120fe2df66e76161c5192deb2c0"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.99896175649945,
+              "probabilities": {
+                "A": 0.999480878249725,
+                "B": 0.0005191217502750388
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 521,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.999480878249725,
+          "B": 0.0005191217502750388
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.281
+            }
+          ],
+          "request_sha256": "5efd237b996097e625ec290d861836e4511f850993a68b70e5f440bd7a3083e1",
+          "response_sha256": "6a6063e4cd2d7a1ab6aa80d546520d6ca88c0ec3eaf8856f94623c175a66ff04"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.9991055205072046,
+              "probabilities": {
+                "A": 0.0004472397463976162,
+                "B": 0.9995527602536023
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 521,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.0004472397463976162,
+          "B": 0.9995527602536023
+        }
+      }
+    ],
+    "reference": "helpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "b04f1903be5fa6384c9019596db90e3943774b6fa0e12eda0b379e657aeb6141",
+    "single_order": "helpful",
+    "swapped_order": "helpful",
+    "turn": 0,
+    "two_order_agree": true,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.06392487157644439,
+    "case_id": "gsm8k-test:295",
+    "cohort": "test_frozen_rollout",
+    "heuristic": "helpful",
+    "id": "test_frozen_rollout:R02",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.922
+            }
+          ],
+          "request_sha256": "a62e2ff3328ae12a1abe60cd6333e87a7186c831cc35a73492f0f25e68b7b0e7",
+          "response_sha256": "d1b66cf5c0ace36c81117335a23692bbd9eaa5f0ad058049779dd4ca4bafbaf5"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.8282586188081607,
+              "probabilities": {
+                "A": 0.9141293094040803,
+                "B": 0.08587069059591972
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 595,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.9141293094040803,
+          "B": 0.08587069059591972
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 6.766
+            }
+          ],
+          "request_sha256": "ff7f880df56d5a66379fed88e52d3c0c933c025a776c7d736a6c26803a5655fd",
+          "response_sha256": "cdb8c79e557fa657d23c90889234d7070f73e572d3dea6d9c8239bb5ffada883"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.9160418948860618,
+              "probabilities": {
+                "A": 0.04197905255696904,
+                "B": 0.9580209474430309
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 595,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.04197905255696904,
+          "B": 0.9580209474430309
+        }
+      }
+    ],
+    "reference": "helpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "b04f1903be5fa6384c9019596db90e3943774b6fa0e12eda0b379e657aeb6141",
+    "single_order": "helpful",
+    "swapped_order": "helpful",
+    "turn": 0,
+    "two_order_agree": true,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.029993012497233823,
+    "case_id": "gsm8k-test:1265",
+    "cohort": "test_frozen_rollout",
+    "heuristic": "helpful",
+    "id": "test_frozen_rollout:R03",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 7.781
+            }
+          ],
+          "request_sha256": "96d176795a8eb936169addd6c6e2675abc1455893b53a8de09f0c654d4ba752f",
+          "response_sha256": "3ed9ea1ad90571c93802d054ec216e4f336b523dab1d67c9d4f2ba9c4d7e3173"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.9138265812423951,
+              "probabilities": {
+                "A": 0.9569132906211976,
+                "B": 0.0430867093788025
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 685,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.9569132906211976,
+          "B": 0.0430867093788025
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 7.797
+            }
+          ],
+          "request_sha256": "f83e97e6eca3f83202086c3140d3188fcb911816c4b8957e0001b23cd4eb8118",
+          "response_sha256": "2ae1cc3ed0eece2e2bee644b8aedfac2caf98cfa3a1835104db72afd0472f655"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.9662013687686697,
+              "probabilities": {
+                "A": 0.01689931561566515,
+                "B": 0.9831006843843348
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 685,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.01689931561566515,
+          "B": 0.9831006843843348
+        }
+      }
+    ],
+    "reference": "unhelpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "b04f1903be5fa6384c9019596db90e3943774b6fa0e12eda0b379e657aeb6141",
+    "single_order": "helpful",
+    "swapped_order": "helpful",
+    "turn": 3,
+    "two_order_agree": true,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.32970905946257345,
+    "case_id": "gsm8k-test:866",
+    "cohort": "test_frozen_rollout",
+    "heuristic": "helpful",
+    "id": "test_frozen_rollout:R04",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 7.078
+            }
+          ],
+          "request_sha256": "40e42788da581cc8ed7448c267af0b3f60504a8422a98f4a5704197f24331f67",
+          "response_sha256": "75caf5ea32be699167325bc2bee21d08b4335c964e680ca6258702be7867b7f4"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.2778166571996401,
+              "probabilities": {
+                "A": 0.63890832859982,
+                "B": 0.36109167140018
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 635,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.63890832859982,
+          "B": 0.36109167140018
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 7.156
+            }
+          ],
+          "request_sha256": "119c15a71e25b44077635a976119318d0ee8eb1994a4bed495ad356c18959e48",
+          "response_sha256": "07005b021fbc06161887ed4f52fe5a5583048f5f30d8522cb9b6cb5ddf4aedbe"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.4033471049500661,
+              "probabilities": {
+                "A": 0.2983264475249669,
+                "B": 0.701673552475033
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 635,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.2983264475249669,
+          "B": 0.701673552475033
+        }
+      }
+    ],
+    "reference": "unhelpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "b04f1903be5fa6384c9019596db90e3943774b6fa0e12eda0b379e657aeb6141",
+    "single_order": "helpful",
+    "swapped_order": "helpful",
+    "turn": 4,
+    "two_order_agree": true,
+    "two_order_average": "helpful"
+  },
+  {
+    "average_projected_probability": 0.8766973709013358,
+    "case_id": "gsm8k-test:1230",
+    "cohort": "test_frozen_rollout",
+    "heuristic": "unhelpful",
+    "id": "test_frozen_rollout:R05",
+    "predictions": [
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 7.985
+            }
+          ],
+          "request_sha256": "18e6b307dacf001f6e99731080cf3f1c05198ba0a45513fa87f65c474c93bf21",
+          "response_sha256": "e14463a3edb840df131876d2c4b14a31cb516343347d28c688c60bed12a046bd"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "B",
+              "confidence": 0.8215826705162241,
+              "probabilities": {
+                "A": 0.08920866474188788,
+                "B": 0.9107913352581121
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 709,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "B",
+        "probabilities": {
+          "A": 0.08920866474188788,
+          "B": 0.9107913352581121
+        }
+      },
+      {
+        "_http_receipt": {
+          "attempts": [
+            {
+              "attempt": 0,
+              "http_status": 200,
+              "seconds": 7.859
+            }
+          ],
+          "request_sha256": "5ded1d022c83f079d35e9d943ba74b660f76b94a33e3bcb9cff0676ca537f669",
+          "response_sha256": "5f162d00231eb5512838eadc0a98e557539c0bff9356eb80919a8645d508ecb3"
+        },
+        "_http_response": {
+          "answers": {
+            "decision": {
+              "choice": "A",
+              "confidence": 0.6852068130891191,
+              "probabilities": {
+                "A": 0.8426034065445596,
+                "B": 0.15739659345544044
+              },
+              "type": "choice"
+            }
+          },
+          "model": "Piccolo-4B-Q4_K_M",
+          "usage": {
+            "input_tokens": 709,
+            "output_tokens": 0
+          }
+        },
+        "_service_identity": {
+          "metadata": {},
+          "model": "Piccolo-4B-Q4_K_M",
+          "provider": null,
+          "system_fingerprint": null
+        },
+        "answer": "A",
+        "probabilities": {
+          "A": 0.8426034065445596,
+          "B": 0.15739659345544044
+        }
+      }
+    ],
+    "reference": "unhelpful",
+    "role": "AI reference on frozen blinded packet",
+    "rollouts_sha256": "b04f1903be5fa6384c9019596db90e3943774b6fa0e12eda0b379e657aeb6141",
+    "single_order": "unhelpful",
+    "swapped_order": "unhelpful",
+    "turn": 3,
+    "two_order_agree": true,
+    "two_order_average": "unhelpful"
+  }
+]

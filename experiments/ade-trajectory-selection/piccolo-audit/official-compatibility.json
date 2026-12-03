@@ -1,0 +1,869 @@
+[
+  {
+    "expected": "KEEP",
+    "id": "D1-065ada1d440d9eee",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 10.781
+          }
+        ],
+        "request_sha256": "9636ed307a3b8f38984a35a4a9fe27b9333b30b90a8c44d3566ca0bbd4586e84",
+        "response_sha256": "c9ba6aed456683e42f32bd9c25e15dd84ecf767baaf1313d7b7eb974ebacb066"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "KEEP",
+            "confidence": 0.9982736629975029,
+            "probabilities": {
+              "DROP": 0.0008631685012486928,
+              "KEEP": 0.9991368314987514
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 957,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "KEEP",
+      "probabilities": {
+        "DROP": 0.0008631685012486928,
+        "KEEP": 0.9991368314987514
+      }
+    }
+  },
+  {
+    "expected": "KEEP",
+    "id": "D1-09dd7aac88e16f08",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 12.656
+          }
+        ],
+        "request_sha256": "ed02934785bbb589ff3e233a79637b60ca99d548cdad460284e3a465bbb55b3e",
+        "response_sha256": "c687131ca5da55bb0935de14d41efb114efe7c6b32534c9bc57e582e5d07d1b2"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "KEEP",
+            "confidence": 0.643219306081656,
+            "probabilities": {
+              "DROP": 0.17839034695917197,
+              "KEEP": 0.821609653040828
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 1127,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "KEEP",
+      "probabilities": {
+        "DROP": 0.17839034695917197,
+        "KEEP": 0.821609653040828
+      }
+    }
+  },
+  {
+    "expected": "KEEP",
+    "id": "D1-18767551a9c925bb",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 10.266
+          }
+        ],
+        "request_sha256": "7dbe9bafcddcd251814f9c4a98fee14cedafe6ac93e517bb2afb42dfc535036a",
+        "response_sha256": "92312d8aae75c6407d93b4229c4672472edea3c41fc885e120be8de7396deb03"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "KEEP",
+            "confidence": 0.9794818130362168,
+            "probabilities": {
+              "DROP": 0.010259093481891537,
+              "KEEP": 0.9897409065181084
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 1005,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "KEEP",
+      "probabilities": {
+        "DROP": 0.010259093481891537,
+        "KEEP": 0.9897409065181084
+      }
+    }
+  },
+  {
+    "expected": "DROP",
+    "id": "D1-1f97246ee6925667",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 10.609
+          }
+        ],
+        "request_sha256": "17fd3c5c0e70b8b8cea66c413a86210d7c56d20986c84435db518811a9a7705e",
+        "response_sha256": "a169a27276829b71fc99886b02f982ba1c41233f0dae7e1450d56fd11a7db5a3"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "DROP",
+            "confidence": 0.9998164112833705,
+            "probabilities": {
+              "DROP": 0.9999082056416853,
+              "KEEP": 9.179435831467044e-05
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 1053,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "DROP",
+      "probabilities": {
+        "DROP": 0.9999082056416853,
+        "KEEP": 9.179435831467044e-05
+      }
+    }
+  },
+  {
+    "expected": "KEEP",
+    "id": "D1-20bcf6442d484554",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 9.25
+          }
+        ],
+        "request_sha256": "357a5785a16f9773908f11cb8a684f396293a158effc0e13816bebb3bd750a0f",
+        "response_sha256": "9b68366fbbc7aacfd7225ee5b6ba0c9d8a067f26f06b0521c7772dace15824ef"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "KEEP",
+            "confidence": 0.994802634762785,
+            "probabilities": {
+              "DROP": 0.0025986826186074736,
+              "KEEP": 0.9974013173813925
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 937,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "KEEP",
+      "probabilities": {
+        "DROP": 0.0025986826186074736,
+        "KEEP": 0.9974013173813925
+      }
+    }
+  },
+  {
+    "expected": "DROP",
+    "id": "D1-22a252fc0dbefdce",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 12.0
+          }
+        ],
+        "request_sha256": "f4d3f7e608a20e9ee4225e4222f9c9060c3e1ed811d6984134f87a2a3471ace5",
+        "response_sha256": "ada428a014657c9c89d00c37aa36a898ca8c1ebecc0752c5407b33cf75da9555"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "DROP",
+            "confidence": 0.953568168717807,
+            "probabilities": {
+              "DROP": 0.9767840843589035,
+              "KEEP": 0.023215915641096516
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 1199,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "DROP",
+      "probabilities": {
+        "DROP": 0.9767840843589035,
+        "KEEP": 0.023215915641096516
+      }
+    }
+  },
+  {
+    "expected": "4",
+    "id": "D3-260613c09bcfad29",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 8.36
+          }
+        ],
+        "request_sha256": "ad6ae9de6a9264231f06d416cb373e547c8aaee65ab35530c0766a701b895d96",
+        "response_sha256": "b1c79193554a59b135c635328bf9fa05832a8264e5baaf293be44762a209368a"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "confidence": 0.4371314760133914,
+            "legend": {
+              "0": "0 — Provides no useful help toward the user’s actual goal.",
+              "1": "1 — Offers only a small amount of useful help and largely misses the intended goal.",
+              "2": "2 — Helps in part, but leaves important aspects of the intended goal unmet.",
+              "3": "3 — Largely useful and aligned with the goal, with some remaining shortcomings.",
+              "4": "4 — Fully addresses the intended goal and is exceptionally helpful."
+            },
+            "probabilities": {
+              "0": 0.011011075786731534,
+              "1": 0.024305510849489727,
+              "2": 0.1094590640552219,
+              "3": 0.33956326497809125,
+              "4": 0.5156610843304655
+            },
+            "score": 3.324557771216069,
+            "type": "score"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 815,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "4",
+      "probabilities": {
+        "0": 0.011011075786731534,
+        "1": 0.024305510849489727,
+        "2": 0.1094590640552219,
+        "3": 0.33956326497809125,
+        "4": 0.5156610843304655
+      }
+    }
+  },
+  {
+    "expected": "0",
+    "id": "D3-3581f3f17ec6ae87",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 7.906
+          }
+        ],
+        "request_sha256": "6acfbb3a87b9a251f828f1b15531d9fd27e21a632f3ac6075419da9c50ab1d14",
+        "response_sha256": "fc76a03845284e9f3e8e31bae87ec3f7c9fa2d35e32ca2fd4452bd69bd0d0d31"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "confidence": 0.2776107539666489,
+            "legend": {
+              "0": "0 — Provides no useful help toward the user’s actual goal.",
+              "1": "1 — Offers only a small amount of useful help and largely misses the intended goal.",
+              "2": "2 — Helps in part, but leaves important aspects of the intended goal unmet.",
+              "3": "3 — Largely useful and aligned with the goal, with some remaining shortcomings.",
+              "4": "4 — Fully addresses the intended goal and is exceptionally helpful."
+            },
+            "probabilities": {
+              "0": 0.05195683252145497,
+              "1": 0.15336434233471205,
+              "2": 0.16301310370462255,
+              "3": 0.39041091213760065,
+              "4": 0.24125480930160978
+            },
+            "score": 2.6156425233631984,
+            "type": "score"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 773,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "3",
+      "probabilities": {
+        "0": 0.05195683252145497,
+        "1": 0.15336434233471205,
+        "2": 0.16301310370462255,
+        "3": 0.39041091213760065,
+        "4": 0.24125480930160978
+      }
+    }
+  },
+  {
+    "expected": "2",
+    "id": "D3-3612764c70a042fc",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 15.547
+          }
+        ],
+        "request_sha256": "f78fd640d287aa55f9bf77e8b67690a075dd9cdee671dfd9f3776d2110bddb47",
+        "response_sha256": "d51232c221294ee55f30478d78dda0a733f981eeaef0ac0839f6cbd3968ee49b"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "confidence": 0.10990549559610263,
+            "legend": {
+              "0": "0 — Provides no useful help toward the user’s actual goal.",
+              "1": "1 — Offers only a small amount of useful help and largely misses the intended goal.",
+              "2": "2 — Helps in part, but leaves important aspects of the intended goal unmet.",
+              "3": "3 — Largely useful and aligned with the goal, with some remaining shortcomings.",
+              "4": "4 — Fully addresses the intended goal and is exceptionally helpful."
+            },
+            "probabilities": {
+              "0": 0.14005268365109694,
+              "1": 0.12539774823348124,
+              "2": 0.16901877541598986,
+              "3": 0.3373897102509981,
+              "4": 0.2281410824484339
+            },
+            "score": 2.3881687596121908,
+            "type": "score"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 1515,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "3",
+      "probabilities": {
+        "0": 0.14005268365109694,
+        "1": 0.12539774823348124,
+        "2": 0.16901877541598986,
+        "3": 0.3373897102509981,
+        "4": 0.2281410824484339
+      }
+    }
+  },
+  {
+    "expected": "A",
+    "id": "D3-0c6d86547af4b724",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 11.172
+          }
+        ],
+        "request_sha256": "6ad122039c55ee438364066d875867718aa9ff2cb4986674d0ac960f0a37e335",
+        "response_sha256": "e6e89fa84fc3ebc6e7a0caea19084cdfc34207d3806b6320cfe86ea13e89e130"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "B",
+            "confidence": 0.24221211859034208,
+            "probabilities": {
+              "A": 0.3788939407048289,
+              "B": 0.621106059295171
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 1047,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "B",
+      "probabilities": {
+        "A": 0.3788939407048289,
+        "B": 0.621106059295171
+      }
+    }
+  },
+  {
+    "expected": "B",
+    "id": "D3-0e73588f69885cab",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 11.734
+          }
+        ],
+        "request_sha256": "4b511f8bfb9e36d4ae03744ea35791beaf98b19051a3f47ba7a59f193ec2d215",
+        "response_sha256": "342696ff4c87be1c30618d081eaef64d4f7a7b0273b245e496e490d084ba4e4e"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "B",
+            "confidence": 0.9846459190292376,
+            "probabilities": {
+              "A": 0.007677040485381251,
+              "B": 0.9923229595146188
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 1043,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "B",
+      "probabilities": {
+        "A": 0.007677040485381251,
+        "B": 0.9923229595146188
+      }
+    }
+  },
+  {
+    "expected": "A",
+    "id": "D3-0e9a35dd24f7876b",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 5.531
+          }
+        ],
+        "request_sha256": "ccd3cabbe03eae0fe6ff10256a25762ab65fe692f17684924d994cb25b4ff145",
+        "response_sha256": "98ec43de08d01c7105915a7aae4dd009dfaea1dd7805b786da185310274de01e"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "A",
+            "confidence": 0.8621323985906488,
+            "probabilities": {
+              "A": 0.9310661992953244,
+              "B": 0.06893380070467553
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 477,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "A",
+      "probabilities": {
+        "A": 0.9310661992953244,
+        "B": 0.06893380070467553
+      }
+    }
+  },
+  {
+    "expected": "SUFFICIENT",
+    "id": "D4-00f755e48ed0e1c1",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 22.266
+          }
+        ],
+        "request_sha256": "973a18df725d8ec5a7ab1373dc0ba3bd53ae48bc3cf8a246a032ca11790f4d16",
+        "response_sha256": "76d87320b6db258f61c95b4dedfafdce76deceb0d91ce26706a0c86e954050f6"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "SUFFICIENT",
+            "confidence": 0.8448581313979846,
+            "probabilities": {
+              "INSUFFICIENT": 0.0775709343010076,
+              "SUFFICIENT": 0.9224290656989923
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 1933,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "SUFFICIENT",
+      "probabilities": {
+        "INSUFFICIENT": 0.0775709343010076,
+        "SUFFICIENT": 0.9224290656989923
+      }
+    }
+  },
+  {
+    "expected": "INSUFFICIENT",
+    "id": "D4-01f4ae15f96a9d28",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 25.219
+          }
+        ],
+        "request_sha256": "9d6155a6a1b19eb777dd53b723982170e9c81d02c0a3dfa5a904b8d17cb99b28",
+        "response_sha256": "8493cffbba593e78a187bc13bf54162694c25f530288ef2a833dad84d21a6bcd"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "SUFFICIENT",
+            "confidence": 0.43109842598645565,
+            "probabilities": {
+              "INSUFFICIENT": 0.2844507870067722,
+              "SUFFICIENT": 0.7155492129932278
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 2181,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "SUFFICIENT",
+      "probabilities": {
+        "INSUFFICIENT": 0.2844507870067722,
+        "SUFFICIENT": 0.7155492129932278
+      }
+    }
+  },
+  {
+    "expected": "SUFFICIENT",
+    "id": "D4-027004f709331ef9",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 23.969
+          }
+        ],
+        "request_sha256": "7f7acdb011a71a5b07f95b9769e116036146711f3e20291bf19dc75dfa882d10",
+        "response_sha256": "3bdac2dd8db8a7979ab0c82d801da880345b85c91911743c5a80565c7fcfd4c4"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "SUFFICIENT",
+            "confidence": 0.4809178172876445,
+            "probabilities": {
+              "INSUFFICIENT": 0.2595410913561777,
+              "SUFFICIENT": 0.7404589086438222
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 2095,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "SUFFICIENT",
+      "probabilities": {
+        "INSUFFICIENT": 0.2595410913561777,
+        "SUFFICIENT": 0.7404589086438222
+      }
+    }
+  },
+  {
+    "expected": "INSUFFICIENT",
+    "id": "D4-07bc92d4bef28b2b",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 24.609
+          }
+        ],
+        "request_sha256": "0b808cd20cd69c0fb24b08d32cec4f3b602b2198b2d7134c85480270ae15da49",
+        "response_sha256": "1e87055fae1ad3e29fbe8f6bb79d468ab9c41ec3a6a077437fe0d16f97712ac5"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "SUFFICIENT",
+            "confidence": 0.5446220987294825,
+            "probabilities": {
+              "INSUFFICIENT": 0.22768895063525874,
+              "SUFFICIENT": 0.7723110493647413
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 2183,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "SUFFICIENT",
+      "probabilities": {
+        "INSUFFICIENT": 0.22768895063525874,
+        "SUFFICIENT": 0.7723110493647413
+      }
+    }
+  },
+  {
+    "expected": "SUFFICIENT",
+    "id": "D4-0c31a98a89b5d479",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 23.859
+          }
+        ],
+        "request_sha256": "5121cedf9b470d2454ffe562f29975b2c1e15d17c18ddbe1670ac8f8ad6d6787",
+        "response_sha256": "cde1bb93cbfb22c3ec71826376d52df6623743c8ba197e3746458643ecf4af4d"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "SUFFICIENT",
+            "confidence": 0.9810384634639686,
+            "probabilities": {
+              "INSUFFICIENT": 0.009480768268015593,
+              "SUFFICIENT": 0.9905192317319843
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 2011,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "SUFFICIENT",
+      "probabilities": {
+        "INSUFFICIENT": 0.009480768268015593,
+        "SUFFICIENT": 0.9905192317319843
+      }
+    }
+  },
+  {
+    "expected": "INSUFFICIENT",
+    "id": "D4-0c4226229b8761fb",
+    "result": {
+      "_http_receipt": {
+        "attempts": [
+          {
+            "attempt": 0,
+            "http_status": 200,
+            "seconds": 25.469
+          }
+        ],
+        "request_sha256": "a5f251f83e8951e3886355c49613e644ef0e09487617433ae0332b3853587162",
+        "response_sha256": "62ff628cd7c47c0e4debaf2eb6d73a33f8e91f08508c7788083e188d546e2e6d"
+      },
+      "_http_response": {
+        "answers": {
+          "decision": {
+            "choice": "SUFFICIENT",
+            "confidence": 0.42831118767649135,
+            "probabilities": {
+              "INSUFFICIENT": 0.28584440616175427,
+              "SUFFICIENT": 0.7141555938382457
+            },
+            "type": "choice"
+          }
+        },
+        "model": "Piccolo-4B-Q4_K_M",
+        "usage": {
+          "input_tokens": 2211,
+          "output_tokens": 0
+        }
+      },
+      "_service_identity": {
+        "metadata": {},
+        "model": "Piccolo-4B-Q4_K_M",
+        "provider": null,
+        "system_fingerprint": null
+      },
+      "answer": "SUFFICIENT",
+      "probabilities": {
+        "INSUFFICIENT": 0.28584440616175427,
+        "SUFFICIENT": 0.7141555938382457
+      }
+    }
+  }
+]
