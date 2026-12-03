@@ -6,7 +6,7 @@ import json
 import math
 import platform
 from concurrent.futures import ThreadPoolExecutor
-from contextlib import closing
+from contextlib import closing, contextmanager
 from pathlib import Path
 from time import perf_counter, sleep
 
@@ -16,7 +16,9 @@ import pyarrow.parquet as pq
 import ray
 from check_prefix_latency import fingerprint
 from prepare_split_probe import KEY, RULE
+from ray.cluster_utils import Cluster
 from ray.data.expressions import col
+from ray.util.scheduling_strategies import NodeAffinitySchedulingStrategy
 from replay import BUNDLE_KEY, AddTextLength, prepare_inputs
 
 
@@ -74,7 +76,128 @@ def summarize(stats):
     return stages
 
 
-def run(inputs, reference, *, equal, mode, batch_rows, slow_ms, ranks):
+@ray.remote(num_cpus=0)
+class RankConsumer:
+    def __init__(self):
+        self.batches = []
+
+    def location(self):
+        return {
+            "node_id": ray.get_runtime_context().get_node_id(),
+            "host": platform.node(),
+        }
+
+    def read(self, iterator, batch_rows, delay):
+        started = perf_counter()
+        self.batches, counters = consume(iterator, started, batch_rows, delay)
+        return {**counters, **self.location()}
+
+    def audit(self):
+        if not self.batches:
+            return [], None, None
+        table = pa.concat_tables(self.batches)
+        self.batches.clear()
+        return table["row_id"].to_pylist(), fingerprint(table), table.schema
+
+
+def audit_partitions(digests, reference, partitions):
+    ids = []
+    for (rank_ids, digest, schema), metrics in zip(digests, partitions, strict=True):
+        metrics["row_order_sha256"] = digest
+        if len(rank_ids) != metrics["rows"]:
+            raise RuntimeError("rank audit and measured row count disagree")
+        if rank_ids:
+            positions = pc.index_in(pa.array(rank_ids), value_set=reference["row_id"])
+            if positions.null_count or schema != reference.schema:
+                raise RuntimeError("rank returned unknown rows or changed the schema")
+            if fingerprint(reference.take(positions)) != digest:
+                raise RuntimeError("rank returned modified rows")
+        ids.extend(rank_ids)
+    return ids
+
+
+def local_partitions(splits, start, batch_rows, slow_ms):
+    pool = ThreadPoolExecutor(max_workers=len(splits))
+    try:
+        futures = [
+            pool.submit(
+                consume,
+                split,
+                start,
+                batch_rows,
+                (slow_ms / 1000 if i == len(splits) - 1 else 0),
+            )
+            for i, split in enumerate(splits)
+        ]
+        return [future.result(timeout=150) for future in futures]
+    finally:
+        pool.shutdown(wait=False)
+
+
+def remote_partitions(readers, splits, batch_rows, slow_ms):
+    refs = [
+        reader.read.remote(
+            split, batch_rows, slow_ms / 1000 if i == len(splits) - 1 else 0
+        )
+        for i, (reader, split) in enumerate(zip(readers, splits, strict=True))
+    ]
+    return ray.get(refs, timeout=150)
+
+
+@contextmanager
+def setup_cluster(root, nodes, address):
+    owned = None
+    try:
+        if address:
+            ray.init(address=address, log_to_driver=False)
+        elif nodes == 1:
+            ray.init(
+                num_cpus=4,
+                include_dashboard=False,
+                object_store_memory=128 << 20,
+                log_to_driver=False,
+                _temp_dir=str(root / "tmp"),
+            )
+        else:
+            owned = Cluster()
+            for _ in range(nodes):
+                owned.add_node(
+                    num_cpus=2,
+                    object_store_memory=128 << 20,
+                    include_dashboard=False,
+                    temp_dir=str(root / "tmp"),
+                )
+            ray.init(address=owned.address, log_to_driver=False)
+        yield
+    finally:
+        ray.shutdown()
+        if owned:
+            owned.shutdown()
+
+
+def distributed_consumers(ranks, nodes):
+    alive = [item for item in ray.nodes() if item["Alive"]]
+    head = ray.get_runtime_context().get_node_id()
+    alive.sort(key=lambda node: (node["NodeID"] != head, node["NodeID"]))
+    if (
+        len(alive) != nodes
+        or sum(node["Resources"].get("CPU", 0) for node in alive) != 4
+    ):
+        raise RuntimeError("expected the requested live nodes and four total CPU slots")
+    placements = [alive[i % nodes]["NodeID"] for i in range(ranks)]
+    consumers = [
+        RankConsumer.options(
+            scheduling_strategy=NodeAffinitySchedulingStrategy(node_id, soft=False)
+        ).remote()
+        for node_id in placements
+    ]
+    ready = ray.get([reader.location.remote() for reader in consumers], timeout=60)
+    if [r["node_id"] for r in ready] != placements:
+        raise RuntimeError("a rank consumer ran outside its assigned node")
+    return consumers, placements
+
+
+def run(inputs, reference, *, equal, mode, batch_rows, slow_ms, ranks, readers, hints):
     context = ray.data.DataContext.get_current()
     context.set_config(KEY, mode if mode in ("coalesce", "preserve") else None)
     if mode == "off":
@@ -95,49 +218,42 @@ def run(inputs, reference, *, equal, mode, batch_rows, slow_ms, ranks):
         .filter(expr=col("text_bytes") >= 1000)
         .select_columns(["row_id", "text", "text_bytes"])
     )
-    splits = ds.streaming_split(ranks, equal=equal)
+    splits = ds.streaming_split(ranks, equal=equal, locality_hints=hints)
     coordinator = splits[0]._coord_actor
-    pool = ThreadPoolExecutor(max_workers=ranks)
     try:
-        futures = [
-            pool.submit(
-                consume,
-                split,
-                start,
-                batch_rows,
-                (slow_ms / 1000 if i == ranks - 1 else 0),
+        if readers:
+            rank_metrics = remote_partitions(readers, splits, batch_rows, slow_ms)
+            seconds = perf_counter() - start
+            digests = ray.get([reader.audit.remote() for reader in readers], timeout=30)
+            ids = audit_partitions(digests, reference, rank_metrics)
+        else:
+            partitions = local_partitions(splits, start, batch_rows, slow_ms)
+            rank_metrics = [metrics for _, metrics in partitions]
+            seconds = max(m["finish_seconds"] for m in rank_metrics)
+            combined = pa.concat_tables(
+                [batch for batches, _ in partitions for batch in batches]
             )
-            for i, split in enumerate(splits)
-        ]
-        partitions = [future.result(timeout=150) for future in futures]
-        seconds = max(m["finish_seconds"] for _, m in partitions)
+            ids = combined["row_id"].to_pylist()
+            for batches, metrics in partitions:
+                metrics["row_order_sha256"] = (
+                    fingerprint(pa.concat_tables(batches)) if batches else None
+                )
         stats = ray.get(coordinator.stats.remote(), timeout=15)
     finally:
-        try:
-            ray.kill(coordinator)
-        finally:
-            pool.shutdown()
+        ray.kill(coordinator)
 
-    combined = pa.concat_tables(
-        [batch for batches, _ in partitions for batch in batches]
-    )
-    ids = combined["row_id"].to_pylist()
     unique = set(ids)
-    valid = reference.filter(
-        pc.is_in(reference["row_id"], value_set=combined["row_id"])
-    )
-    if len(unique) != len(combined) or not combined.sort_by("row_id").equals(valid):
+    valid = reference.filter(pc.is_in(reference["row_id"], value_set=pa.array(ids)))
+    if len(unique) != len(ids) or (
+        not readers and not combined.sort_by("row_id").equals(valid)
+    ):
         raise RuntimeError("streaming split returned duplicate or modified rows")
     expected_count = len(reference) - (len(reference) % ranks if equal else 0)
     if len(ids) != expected_count or (
         equal
-        and any(metrics["rows"] != expected_count // ranks for _, metrics in partitions)
+        and any(metrics["rows"] != expected_count // ranks for metrics in rank_metrics)
     ):
         raise RuntimeError("streaming split row count contract failed")
-    for batches, metrics in partitions:
-        metrics["row_order_sha256"] = (
-            fingerprint(pa.concat_tables(batches)) if batches else None
-        )
     stages = summarize(stats)
     expressions = [t for t in stages if t["operator"].startswith("Filter(")]
     if len(expressions) != 1:
@@ -150,7 +266,7 @@ def run(inputs, reference, *, equal, mode, batch_rows, slow_ms, ranks):
         "rows_per_second": len(ids) / seconds,
         "retained_rows_sha256": fingerprint(valid),
         "omitted_row_ids": sorted(set(reference["row_id"].to_pylist()) - unique),
-        "ranks": [v[1] for v in partitions],
+        "ranks": rank_metrics,
         "expression_tasks_with_outputs": expressions[0]["tasks"],
         "stages": stages,
         "dataset_bytes_spilled": stats.to_summary().dataset_bytes_spilled,
@@ -166,6 +282,9 @@ def main():
     parser.add_argument("--round", type=int, required=True)
     parser.add_argument("--batch-rows", type=int, default=32)
     parser.add_argument("--ranks", type=int, default=2)
+    parser.add_argument("--nodes", type=int, choices=(1, 2), default=1)
+    parser.add_argument("--address", help="use an already running two-node cluster")
+    parser.add_argument("--locality-hints", action="store_true")
     parser.add_argument("--slow-ms", nargs="+", type=int, default=[0, 80])
     parser.add_argument(
         "--modes",
@@ -184,6 +303,10 @@ def main():
         parser.error(
             "row counts must be positive and delays and round numbers nonnegative"
         )
+    if args.nodes == 2 and args.ranks < 2:
+        parser.error("two nodes require at least two rank consumers")
+    if (args.address or args.locality_hints) and args.nodes != 2:
+        parser.error("an external address and locality hints require two nodes")
     runtime = Path(ray.__file__).resolve().parent
     probe = json.loads((runtime.parent / "probe.json").read_bytes())
     if (
@@ -198,14 +321,12 @@ def main():
         parser.error("the input must retain at least one row per rank")
     source = pq.read_table(inputs).combine_chunks()
     source = source.append_column("text_bytes", pc.binary_length(source["text"]))
-    ray.init(
-        num_cpus=4,
-        include_dashboard=False,
-        object_store_memory=128 << 20,
-        log_to_driver=False,
-        _temp_dir=str(root / "tmp"),
-    )
-    try:
+    with setup_cluster(root, args.nodes, args.address):
+        readers, placements = (
+            distributed_consumers(args.ranks, args.nodes)
+            if args.nodes == 2
+            else ([], [])
+        )
         ctx = ray.data.DataContext.get_current()
         ctx.enable_progress_bars = False
         ctx.execution_options.preserve_order = True
@@ -227,6 +348,8 @@ def main():
                     batch_rows=args.batch_rows,
                     slow_ms=slow_ms,
                     ranks=args.ranks,
+                    readers=readers,
+                    hints=placements if args.locality_hints else None,
                 )
                 runs.append(result)
                 print(json.dumps(result), flush=True)
@@ -241,13 +364,14 @@ def main():
             "round": args.round,
             "batch_rows": args.batch_rows,
             "world_size": args.ranks,
+            "nodes": args.nodes,
+            "rank_placements": placements,
+            "locality_hints": args.locality_hints,
             "runs": runs,
         }
         (root / "results.json").write_text(
             json.dumps(result, indent=2) + "\n", encoding="utf8", newline="\n"
         )
-    finally:
-        ray.shutdown()
 
 
 if __name__ == "__main__":
