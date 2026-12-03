@@ -33,22 +33,28 @@ def _compute(node, expression):
     raise ValueError("unsupported arithmetic")
 
 
+def evaluate_expression(expression):
+    """Return the exact value and structural signature of a bounded expression."""
+    if len(expression) > 160:
+        raise ValueError("arithmetic expression exceeds 160 characters")
+    expression = GROUPED_INTEGER.sub(lambda match: match[0].replace(",", ""), expression.strip())
+    if "," in expression:
+        raise ValueError("unsupported arithmetic separator")
+    node = ast.parse(expression, mode="eval").body
+    return _compute(node, expression), ast.dump(node)
+
+
 def _check_action(annotation, verified):
     expression, sep, claimed = annotation.rpartition("=")
     claimed = claimed.strip()
     if not sep or not NUMBER.fullmatch(claimed) or len(annotation) > 160:
         return "unsupported", None
-    expression = GROUPED_INTEGER.sub(lambda match: match[0].replace(",", ""), expression.strip())
-    if "," in expression:
-        return "unsupported", None
     try:
-        node = ast.parse(expression, mode="eval").body
-        result = _compute(node, expression)
+        result, signature = evaluate_expression(expression)
     except (ValueError, SyntaxError, ZeroDivisionError):
         return "unsupported", None
     if result != Fraction(claimed.replace(",", "")):
         return "incorrect", str(result)
-    signature = ast.dump(node)
     if signature in verified:
         return "repeated_verified_action", str(result)
     verified.add(signature)

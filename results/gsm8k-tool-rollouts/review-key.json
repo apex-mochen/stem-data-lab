@@ -1,0 +1,27 @@
+{
+  "R01": {
+    "case_id": "gsm8k-test:1081",
+    "turn": 0,
+    "verdict": "new_action"
+  },
+  "R02": {
+    "case_id": "gsm8k-test:295",
+    "turn": 0,
+    "verdict": "new_action"
+  },
+  "R03": {
+    "case_id": "gsm8k-test:1265",
+    "turn": 3,
+    "verdict": "new_action"
+  },
+  "R04": {
+    "case_id": "gsm8k-test:866",
+    "turn": 4,
+    "verdict": "new_action"
+  },
+  "R05": {
+    "case_id": "gsm8k-test:1230",
+    "turn": 3,
+    "verdict": "repeated_action"
+  }
+}

@@ -678,3 +678,45 @@ the problem context and review. Do not use test split audit rows in training.
 The train audit can feed the LLM Data Curation Lab release replay. The replay
 publishes a reviewed revision of one real training case and verifies both
 versions against their pinned manifest and the original source row.
+
+## Real model rollouts and blind step review
+
+Run the local OpenAI-compatible endpoint with llama.cpp b12931 and Qwen2.5-1.5B-Instruct Q4_K_M.
+The [model revision](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/tree/91cad51170dc346986eccefdc2dd33a9da36ead9)
+uses GGUF SHA-256 6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e.
+The runner verifies the original GSM8K test file and picks 20 rows with seed 37.
+Each turn takes one model response. A valid calculator action receives an exact
+rational observation. A final answer is compared to the dataset's numeric answer.
+
+~~~bash
+python rollout_trajectory.py runs/gsm8k/test.jsonl runs/tool-rollouts --model qwen2.5-1.5b-q4km
+python -m pip install ./inspect_extension
+python inspect_extension/replay_gsm8k.py results/gsm8k-tool-rollouts/rollouts.jsonl runs/inspect-replay
+~~~
+
+The [frozen trial](results/gsm8k-tool-rollouts/summary.json) produced 16 final
+answers and 2 correct answers across 20 cases. Five cases used the calculator,
+with 21 observed actions and 7 repeats. The second trial reproduced all counts.
+One review item has a different generated expression between trials. Use the
+frozen first trial for labeling, scorer comparison and exact transcript review.
+
+The independent step label asks whether the step added relevant progress given its
+preceding actions. Give each case in the [blind packet](results/gsm8k-tool-rollouts/review-packet.json)
+one label from helpful, unhelpful or uncertain. The packet excludes ground truth,
+final outcome and heuristic predictions. After labels are collected, save them as
+a JSON object keyed by review ID and compare them to the fixed baseline.
+Uncertain labels are shown separately from agreement.
+
+~~~bash
+python compare_trajectory_review.py results/gsm8k-tool-rollouts/review-key.json labels.json
+~~~
+
+The calculator checks arithmetic, and the baseline uses structural novelty as a
+proxy for helpfulness. The frozen review set contains five cases, one per
+calculator-using rollout. It is a pilot review set. Raw evaluation trajectories
+are retained for diagnosis and should stay out of training data.
+
+The [Inspect extension](inspect_extension/README.md) resolves tool-call IDs and
+uses recorded results to score coverage, error rate and repetition. The offline
+replay imports all 20 trajectories, writes an Inspect evaluation log, and verifies
+that overwriting scores yields the same scores and evidence with zero model tokens.

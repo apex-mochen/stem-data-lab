@@ -1,0 +1,37 @@
+{
+  "model": "qwen2.5-1.5b-q4km",
+  "source_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+  "seed": 37,
+  "ordinals": [
+    1244,
+    187,
+    1265,
+    1299,
+    1054,
+    72,
+    1292,
+    756,
+    896,
+    1081,
+    220,
+    935,
+    1230,
+    577,
+    775,
+    866,
+    909,
+    295,
+    101,
+    186
+  ],
+  "count": 20,
+  "correct": 2,
+  "with_final": 16,
+  "with_calculator": 5,
+  "steps": {
+    "final": 16,
+    "new_action": 14,
+    "repeated_action": 7
+  },
+  "review_queue": 5
+}
