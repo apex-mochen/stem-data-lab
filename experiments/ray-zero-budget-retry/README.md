@@ -180,3 +180,63 @@ python experiments/ray-zero-budget-retry/public_dispatch_report.py `
 ```
 
 [Comparison](public-parquet-summary.json) · [Eight raw receipts](public-parquet-evidence.zip)
+
+## Native resource-budget backpressure on CC-News
+
+This replay reads 16 Parquet shards of 32,768 CC-News articles, trims text
+and computes character lengths with Arrow, and consumes the normalized
+records in 128-row batches. The scheduler has four CPUs and an 8 MiB Ray
+Data memory budget, with a separate 160 MiB plasma store. Both variants
+use the same public Dataset pipeline and the existing production policies
+and liveness guard. The slow consumer sleeps 20 ms after each batch.
+
+The callback samples the scheduler's native backpressure flag after each
+step. The completion and submission counters report changes on steps
+whose output budget was zero. They indicate when the scheduler accounted
+for work and sent tasks. Timing starts before the Parquet Dataset is
+created, excludes local Ray startup, and ends after the iterator finishes.
+The independent Arrow comparison that verifies every ID, character count
+and text digest runs outside the timed window. The ordered case also
+verifies exact row order. The tracked-output peak is Ray's reference
+accounting for the map operator.
+
+| Consumer | Median rows/s, baseline → candidate | Candidate faster | Task completions on zero-read steps | Submissions on zero-read steps |
+| --- | ---: | ---: | ---: | ---: |
+| Slow, unordered | 3,081.6 → 3,361.7 (+9.1%) | 2/3 pairs | 3 → 140 | 0 → 11 |
+| Fast, unordered | 5,480.3 → 5,510.0 (+0.5%) | 1/3 pairs | 0 → 5 | 0 → 0 |
+| Slow, ordered | 3,242.4 → 3,367.5 (+3.9%) | 2/3 pairs | 4 → 124 | 0 → 23 |
+
+All 18 runs matched the reference data. Median first-batch time moved
+from 3.867 to 3.881 s for the slow unordered case and from 3.785 to
+3.900 s for the fast case. Median peak map-output accounting was
+5.49 → 5.42 MiB for slow unordered, 3.05 → 3.61 MiB for fast unordered,
+and 5.22 → 5.40 MiB for slow ordered. Both slow cases admitted work on
+zero-read steps. Their three paired timings varied, with one regression in
+each case. This is a single-host Windows replay, and its main result is
+that the behavior holds under Ray's resource budget policy.
+
+The Windows runtime recorded access-violation messages in the Raylet logs
+of all 18 runs. The ten runs with timestamped C++ traces logged the first
+trace 5–38 ms after Raylet received its shutdown signal. The completed
+datasets, process exit codes and reference checks succeeded. This replay
+does not isolate the Windows shutdown issue.
+
+[Paired measurements and raw receipts](native-budget-summary.json)
+
+### Reproduce
+
+Prepare the pinned [CC-News fixture and shards](https://github.com/apex-mochen/stem-data-lab/tree/a181d046686a0b87a2150aa70583e4193bf4a57e/experiments/ray-data-expression-bundling#cc-news-scale-check).
+Use the same `558a8ca` runtime and the exact #68782 operator in the candidate
+copy as in the preceding public Parquet test. The runner checks that digest
+before starting Ray. Run the variants serially and alternate the order.
+
+```powershell
+$env:RAY_USAGE_STATS_ENABLED = '0'
+$env:RAY_DATA_METADATA_PREFETCH_ON_THREAD = '1'
+$env:PYTHONPATH = 'E:/ray-558-baseline'
+python experiments/ray-zero-budget-retry/native_budget_pipeline.py baseline $shards runs/slow-1-baseline
+$env:PYTHONPATH = 'E:/ray-558-candidate'
+python experiments/ray-zero-budget-retry/native_budget_pipeline.py candidate $shards runs/slow-1-candidate
+# Repeat for rounds 2 and 3. Use fast-N-* for --pause-ms 0 and ordered-N-* for --ordered.
+python experiments/ray-zero-budget-retry/native_budget_report.py runs runs/native-budget-summary.json
+```
