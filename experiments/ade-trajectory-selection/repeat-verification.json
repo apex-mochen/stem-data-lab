@@ -1,0 +1,23 @@
+{
+  "comparison_repeat_equal_excluding_wall_times": true,
+  "all_three_selector_files_equal": true,
+  "verified_policy_seed_runs_per_replay": 9,
+  "repeat_training_seconds_by_policy": {
+    "outcome": [
+      3.371280300001672,
+      3.3694623000046704,
+      2.0051028999951086
+    ],
+    "random": [
+      7.056090099998983,
+      4.339786600001389,
+      5.201572399993893
+    ],
+    "trace_quality": [
+      2.899863799997547,
+      3.153909799999383,
+      1.9639662000045064
+    ]
+  },
+  "deterministic_report_sha256": "f2630434344f23ec37ba840c642e07e8fff1b9403c5bc9382bdc305750877de5"
+}

@@ -1,0 +1,33 @@
+{
+  "agreement": {
+    "agreement": 0.6666666666666666,
+    "compared": 12,
+    "matrix": {
+      "helpful/helpful": 8,
+      "helpful/unhelpful": 4
+    },
+    "review_queue": 12,
+    "reviewer_labels": 12
+  },
+  "before": "0b278aad894f911f961875b5a599c3c30676e46a72d3deb49e534b150e1127e5",
+  "modified_step_ids": [
+    "gsm8k-train:4724:turn:0",
+    "gsm8k-train:1228:turn:0",
+    "gsm8k-train:2605:turn:0",
+    "gsm8k-train:875:turn:0"
+  ],
+  "num_moved": 0,
+  "repaired": "5daea88b95006d8541689e723fb60df310f4897ce6b2c077ed6369a6d2637300",
+  "review_packet_sha256": "226f092e64c6ac955484dceefe1181bb54abf73ac320df9c030ff04e51ced410",
+  "reviewer": {
+    "assignment_material_only": true,
+    "kind": "ai",
+    "name": "Codex"
+  },
+  "rollout_pool_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+  "verified_counts": {
+    "modified": 4,
+    "unchanged": 14
+  },
+  "verified_step_rows": 18
+}

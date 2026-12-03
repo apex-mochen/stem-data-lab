@@ -1,0 +1,86 @@
+[
+  {
+    "action": "(10 + 4 * 20) * 0.20",
+    "id": "R01",
+    "previous_actions": [],
+    "question": "Stefan goes to a restaurant to eat dinner with his family. They order an appetizer that costs $10 and 4 entrees that are $20 each. If they tip 20% of the total for the waiter, what is the total amount of money that they spend at the restaurant?",
+    "result": "18"
+  },
+  {
+    "action": "(2073+4112)-985",
+    "id": "R02",
+    "previous_actions": [],
+    "question": "At the Bertolli Farm, they grow 2073 tomatoes, 4112 cobs of corn, and 985 onions. How many fewer onions are grown than tomatoes and corn together?",
+    "result": "5200"
+  },
+  {
+    "action": "(3*32) + (27*3)",
+    "id": "R03",
+    "previous_actions": [],
+    "question": "To get the printer to work, Jerry needs to add a black-and-white cartridge and three color cartridges. If each color cartridge costs $32 and each black-and-white cartridge costs $27, how much does he pay total?",
+    "result": "177"
+  },
+  {
+    "action": "(120 * 0.6) * 0.75",
+    "id": "R04",
+    "previous_actions": [],
+    "question": "Mrs. Watson is grading 120 final exams from her American History class.  On Monday, she grades 60% of the exams.  On Tuesday, she grades 75% of the remaining exams.  On Wednesday, how many more exams does she need to grade?",
+    "result": "54"
+  },
+  {
+    "action": "(5000-450-450*3)/4",
+    "id": "R05",
+    "previous_actions": [],
+    "question": "Carolyn is planning out her final essay. The introduction will be 450 words, the conclusion will be triple the length of the introduction, and each of the four body sections will be the same length. If her essay has to be 5000 words total, how long is each section?",
+    "result": "800"
+  },
+  {
+    "action": "(140 * 0.40) * 0.50",
+    "id": "R06",
+    "previous_actions": [],
+    "question": "Sadie has 140 math homework problems for the week. 40 percent are Algebra problems, and half of the Algebra problems are solving linear equations.  How many solving linear equations problems does Sadie have to solve?",
+    "result": "28"
+  },
+  {
+    "action": "(400*3) - (400*3)*0.2 + 100",
+    "id": "R07",
+    "previous_actions": [],
+    "question": "John adopts a dog from a shelter.  The dog ends up having health problems and this requires 3 vet appointments,  which cost $400 each.  After the first appointment, John paid $100 for pet insurance that covers 80% of the subsequent visits.  How much did he pay in total?",
+    "result": "1060"
+  },
+  {
+    "action": "2*2+2",
+    "id": "R08",
+    "previous_actions": [],
+    "question": "Hazel walked 2 kilometers in the first hour. If she walked twice as far in the second hour, how far did she walk for 2 hours?",
+    "result": "6"
+  },
+  {
+    "action": "(96/12)*3",
+    "id": "R09",
+    "previous_actions": [],
+    "question": "It takes 3 beehives to make enough wax to make 12 candles. How many hives does it take to make 96 candles?",
+    "result": "24"
+  },
+  {
+    "action": "(9000 * 10)",
+    "id": "R10",
+    "previous_actions": [],
+    "question": "A banana plantation on Jakies Island can produce ten times as many bananas as a banana plantation on a nearby island. If the banana plantation on the nearby island produced 9000 bananas in a year, what's the total banana produce from the two islands that year?",
+    "result": "90000"
+  },
+  {
+    "action": "(3*250)-100",
+    "id": "R11",
+    "previous_actions": [],
+    "question": "John books 3 nights at a hotel room for $250 a night.  He has a $100 discount.  How much does he pay?",
+    "result": "650"
+  },
+  {
+    "action": "(18/3)*3",
+    "id": "R12",
+    "previous_actions": [],
+    "question": "Making an equal number of drums of paint each day, a paint mixer takes three days to make 18 drums of paint. How many days will it take for him to make 360 drums of paint?",
+    "result": "18"
+  }
+]

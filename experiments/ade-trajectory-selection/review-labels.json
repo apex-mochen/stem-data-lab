@@ -1,0 +1,28 @@
+{
+  "packet_sha256": "226f092e64c6ac955484dceefe1181bb54abf73ac320df9c030ff04e51ced410",
+  "reviewer": {
+    "name": "Codex",
+    "kind": "ai",
+    "assignment_material_only": true
+  },
+  "verdicts": {
+    "R01": "helpful",
+    "R02": "helpful",
+    "R03": "unhelpful",
+    "R04": "unhelpful",
+    "R05": "helpful",
+    "R06": "helpful",
+    "R07": "unhelpful",
+    "R08": "helpful",
+    "R09": "helpful",
+    "R10": "helpful",
+    "R11": "helpful",
+    "R12": "unhelpful"
+  },
+  "unhelpful_reasons": {
+    "R03": "The calculation bills three black cartridges, but only one is required.",
+    "R04": "Tuesday's 75 percent applies to the 48 remaining exams and not to Monday's 72.",
+    "R07": "The first visit was uninsured and the later copay is 20 percent; this expression applies the discount to all three and subtracts 20 percent.",
+    "R12": "The rate is six drums per day. Multiplying it by three repeats the given 18 instead of advancing the calculation for 360 drums."
+  }
+}
