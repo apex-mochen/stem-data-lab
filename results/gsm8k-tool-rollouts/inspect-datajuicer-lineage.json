@@ -1,0 +1,1068 @@
+{
+  "data_juicer_integration_commit": "cddfa5750304dd1cdf8c13307e7f22408d3054c5",
+  "inspect_rollouts_sha256": "b04f1903be5fa6384c9019596db90e3943774b6fa0e12eda0b379e657aeb6141",
+  "datasets_version": "4.7.0",
+  "workers": [
+    1,
+    2
+  ],
+  "byte_identical_receipt_sha256": "6aa6a4d27da9fb3511f563c90caff1e58ff13f4856f18be2468ced80f236ec21",
+  "unique_real_rollouts": 20,
+  "synthetic_empty_controls": 2,
+  "logs": [
+    {
+      "arm": "control",
+      "eval_sha256": "dd0f954a7a16a1599832770cad8a29732268f2731646347d4cb2a864b4daedfe"
+    },
+    {
+      "arm": "injected-retry",
+      "eval_sha256": "54af6bfe7e034f46c9fdac510be7b97c288ad338ea7b7e0960857cfcf45ec9dd"
+    }
+  ],
+  "counts": {
+    "success": 42,
+    "error": 5
+  },
+  "events_in_native_final_messages": 0,
+  "retry_pairs": 5,
+  "details": [
+    {
+      "id": "empty:0",
+      "normalized_sha256": "7e09e12aa56148fe200ce1876b8e72ad40e7e50e10f52fd9c8f81959d37f2b69",
+      "source_positions": [],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:101",
+      "normalized_sha256": "b6494223ef99c784558467902456e64da1842819fbe6b2d04c9697c9cf7d03a4",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:1054",
+      "normalized_sha256": "a693ebc2da05e3e1c4c7300dc676d768f857307efcac7544afd16d5880ba7bf8",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:1081",
+      "normalized_sha256": "94e79facee9e1c7fb71deb154e63680976b36a2ac154f0fd912b73c46cd84bcb",
+      "source_positions": [
+        [
+          0,
+          1,
+          2,
+          3
+        ]
+      ],
+      "events": [
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1081:0:0",
+          "retry_of": null,
+          "event_uuid": "fojBVttAzMkotx8Y78Zaa4",
+          "native_result_message": false,
+          "proposal_position": 1,
+          "result_position": 2,
+          "normalized_turn": 0
+        }
+      ]
+    },
+    {
+      "id": "control:gsm8k-test:1230",
+      "normalized_sha256": "a362b1f16a507144cb46e7c0fe70e7a12fc520bdfbaebebb7ffc8b7f236107f0",
+      "source_positions": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      ],
+      "events": [
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1230:0:0",
+          "retry_of": null,
+          "event_uuid": "7sYyLXh7QQjNeTSXx4TvDa",
+          "native_result_message": false,
+          "proposal_position": 1,
+          "result_position": 2,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1230:1:0",
+          "retry_of": null,
+          "event_uuid": "ChYSZi6gwhhKrEvPpp2v4T",
+          "native_result_message": false,
+          "proposal_position": 3,
+          "result_position": 4,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1230:2:0",
+          "retry_of": null,
+          "event_uuid": "XjyngKa3iaUHgiphoCdZj5",
+          "native_result_message": false,
+          "proposal_position": 5,
+          "result_position": 6,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1230:3:0",
+          "retry_of": null,
+          "event_uuid": "PydJCt2voDvrmZrZsxgXai",
+          "native_result_message": false,
+          "proposal_position": 7,
+          "result_position": 8,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1230:4:0",
+          "retry_of": null,
+          "event_uuid": "VWJDyXPDYT9oe6JargKpta",
+          "native_result_message": false,
+          "proposal_position": 9,
+          "result_position": 10,
+          "normalized_turn": 0
+        }
+      ]
+    },
+    {
+      "id": "control:gsm8k-test:1244",
+      "normalized_sha256": "82feb49e829dfa8e0c893ebe2a7d94b19652ec454507c7c86be3015e67e05335",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:1265",
+      "normalized_sha256": "0e3b24e05d132bedc7a5a6d7f6a3fa39bab1642ea72f2b1ee1be5915d5d8add4",
+      "source_positions": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      ],
+      "events": [
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1265:0:0",
+          "retry_of": null,
+          "event_uuid": "923dLvH9C5HyZ59Cdtke8z",
+          "native_result_message": false,
+          "proposal_position": 1,
+          "result_position": 2,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1265:1:0",
+          "retry_of": null,
+          "event_uuid": "atTnbNtYi5y8PDdv6a5d2o",
+          "native_result_message": false,
+          "proposal_position": 3,
+          "result_position": 4,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1265:2:0",
+          "retry_of": null,
+          "event_uuid": "3qWJJ7x2Jq242cJSTXn7f5",
+          "native_result_message": false,
+          "proposal_position": 5,
+          "result_position": 6,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1265:3:0",
+          "retry_of": null,
+          "event_uuid": "nv8FqA6SxLv5fzjniLn5Jy",
+          "native_result_message": false,
+          "proposal_position": 7,
+          "result_position": 8,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1265:4:0",
+          "retry_of": null,
+          "event_uuid": "7CMjp64nrdtsHPHiqgx5Xx",
+          "native_result_message": false,
+          "proposal_position": 9,
+          "result_position": 10,
+          "normalized_turn": 0
+        }
+      ]
+    },
+    {
+      "id": "control:gsm8k-test:1292",
+      "normalized_sha256": "e8293fb3d815052f77aece362b59c99f81362514d68c106a810022001012c003",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:1299",
+      "normalized_sha256": "60c80d7dd41de38ab75e8a34c6855bae129e402d0a4a3eab953a3ee7059ad73a",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:186",
+      "normalized_sha256": "4a4175d5b5e16598bd17be0c67e21e1978436f894b919412060675885af8be23",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:187",
+      "normalized_sha256": "14b6a1d12e90425d618f409687d62f9600ffd3adbdc50e96d6936bcf7301db5d",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:220",
+      "normalized_sha256": "315a2b4ee96a891bb8938dde90dfabed4f0c2bf33b01579fba46a6af1df7b806",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:295",
+      "normalized_sha256": "347faf82d726241b2a498be427c302eef5babc8c89c2d2f09d29d0a889a4f33e",
+      "source_positions": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      ],
+      "events": [
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:295:0:0",
+          "retry_of": null,
+          "event_uuid": "YYJouGwV4ouiC4n3EJKusA",
+          "native_result_message": false,
+          "proposal_position": 1,
+          "result_position": 2,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:295:1:0",
+          "retry_of": null,
+          "event_uuid": "QTLEGoiU2rc3GBtkosEXpB",
+          "native_result_message": false,
+          "proposal_position": 3,
+          "result_position": 4,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:295:2:0",
+          "retry_of": null,
+          "event_uuid": "Mk45bb4EbKURXNbfAPbpnc",
+          "native_result_message": false,
+          "proposal_position": 5,
+          "result_position": 6,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:295:3:0",
+          "retry_of": null,
+          "event_uuid": "9Bhq66oaopXVkVZFXamtfr",
+          "native_result_message": false,
+          "proposal_position": 7,
+          "result_position": 8,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:295:4:0",
+          "retry_of": null,
+          "event_uuid": "cap8ucjgyj4nQXkLpLbzGn",
+          "native_result_message": false,
+          "proposal_position": 9,
+          "result_position": 10,
+          "normalized_turn": 0
+        }
+      ]
+    },
+    {
+      "id": "control:gsm8k-test:577",
+      "normalized_sha256": "54990bd78c6b741fb091d0dbddc1331810b0ecc2d9b712a0c3bf792e3db2b489",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:72",
+      "normalized_sha256": "011bd4e31b6111287bd70c32212c1b7ca77831bc0202963c2b57f7353663468c",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:756",
+      "normalized_sha256": "f26ab05b410e364548d14501e61063097ab0f2fa93c7175f7b650e5c6c0d356a",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:775",
+      "normalized_sha256": "4d194c2218b3b79fcbb4c42c462d5fa4a4044c1c8573db0afe5a184e2f147eb6",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:866",
+      "normalized_sha256": "d208aa950961d4167af2ae973a6135e1204ea4cf02fb1a0480bca0410eac09a9",
+      "source_positions": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10
+        ]
+      ],
+      "events": [
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:866:0:0",
+          "retry_of": null,
+          "event_uuid": "8SF5AbU4kLyQmzJoBxqmDs",
+          "native_result_message": false,
+          "proposal_position": 1,
+          "result_position": 2,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:866:1:0",
+          "retry_of": null,
+          "event_uuid": "d5WXhWzeUbRgGZosRvphVp",
+          "native_result_message": false,
+          "proposal_position": 3,
+          "result_position": 4,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:866:2:0",
+          "retry_of": null,
+          "event_uuid": "mwcPY8QZ3b5SWeM7QS5DV5",
+          "native_result_message": false,
+          "proposal_position": 5,
+          "result_position": 6,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:866:3:0",
+          "retry_of": null,
+          "event_uuid": "oQzCnWG9V8z9fVAHky8Ht4",
+          "native_result_message": false,
+          "proposal_position": 7,
+          "result_position": 8,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:866:4:0",
+          "retry_of": null,
+          "event_uuid": "S9RE4L5qxEEV4PQ2JjfhJw",
+          "native_result_message": false,
+          "proposal_position": 9,
+          "result_position": 10,
+          "normalized_turn": 0
+        }
+      ]
+    },
+    {
+      "id": "control:gsm8k-test:896",
+      "normalized_sha256": "67715f6b16090e164a02262c28e6beb9f85f439696504bf1a0857ce95c1a0e32",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:909",
+      "normalized_sha256": "b7a32ba25c1e646da7a027e6ce52fb6312685a50a5f122b35fc3f36427483285",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "control:gsm8k-test:935",
+      "normalized_sha256": "a95d158fbac3ee384698af67264f420e28b1f8f8c6238579fd4ef3a6baeeab1e",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "empty:1",
+      "normalized_sha256": "7e09e12aa56148fe200ce1876b8e72ad40e7e50e10f52fd9c8f81959d37f2b69",
+      "source_positions": [],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:101",
+      "normalized_sha256": "b6494223ef99c784558467902456e64da1842819fbe6b2d04c9697c9cf7d03a4",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:1054",
+      "normalized_sha256": "a693ebc2da05e3e1c4c7300dc676d768f857307efcac7544afd16d5880ba7bf8",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:1081",
+      "normalized_sha256": "06e7109b9d559d586952ee360f634ca7d52a5961fa31b79637995d9ea2ff5a05",
+      "source_positions": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      ],
+      "events": [
+        {
+          "status": "error",
+          "call_id": "gsm8k-test:1081:0:0",
+          "retry_of": null,
+          "event_uuid": "U2FcKbkNmfT8mJmL7gK5V4",
+          "native_result_message": false,
+          "proposal_position": 1,
+          "result_position": 2,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1081:0:1",
+          "retry_of": {
+            "event_uuid": "U2FcKbkNmfT8mJmL7gK5V4",
+            "call_id": "gsm8k-test:1081:0:0",
+            "started": "2026-12-03T05:46:56.497747+00:00"
+          },
+          "event_uuid": "HtzUm6vUjVV2zkMewz2VxM",
+          "native_result_message": false,
+          "proposal_position": 3,
+          "result_position": 4,
+          "normalized_turn": 0
+        }
+      ]
+    },
+    {
+      "id": "injected-retry:gsm8k-test:1230",
+      "normalized_sha256": "ed566c725d01fbe075fc0c525eb19a4d4d717f7d17b9264f8d6313ace76535c5",
+      "source_positions": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      ],
+      "events": [
+        {
+          "status": "error",
+          "call_id": "gsm8k-test:1230:0:0",
+          "retry_of": null,
+          "event_uuid": "fvw5UiZ2EUHnXuUHU8PXaD",
+          "native_result_message": false,
+          "proposal_position": 1,
+          "result_position": 2,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1230:0:1",
+          "retry_of": {
+            "event_uuid": "fvw5UiZ2EUHnXuUHU8PXaD",
+            "call_id": "gsm8k-test:1230:0:0",
+            "started": "2026-12-03T05:46:56.500754+00:00"
+          },
+          "event_uuid": "4niSVUDHiyoiMyVGpxVzWh",
+          "native_result_message": false,
+          "proposal_position": 3,
+          "result_position": 4,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1230:1:0",
+          "retry_of": null,
+          "event_uuid": "ZThkwMTsSZzs2DN9sr8yik",
+          "native_result_message": false,
+          "proposal_position": 5,
+          "result_position": 6,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1230:2:0",
+          "retry_of": null,
+          "event_uuid": "QgM988JtkBaVPnXNfQaKjB",
+          "native_result_message": false,
+          "proposal_position": 7,
+          "result_position": 8,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1230:3:0",
+          "retry_of": null,
+          "event_uuid": "gDLUMGCPut6VeyYDJqeJgw",
+          "native_result_message": false,
+          "proposal_position": 9,
+          "result_position": 10,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1230:4:0",
+          "retry_of": null,
+          "event_uuid": "8cZWgyfg2tjsqtS3eFutKs",
+          "native_result_message": false,
+          "proposal_position": 11,
+          "result_position": 12,
+          "normalized_turn": 0
+        }
+      ]
+    },
+    {
+      "id": "injected-retry:gsm8k-test:1244",
+      "normalized_sha256": "82feb49e829dfa8e0c893ebe2a7d94b19652ec454507c7c86be3015e67e05335",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:1265",
+      "normalized_sha256": "d05b8065f064c5bc1ee87fc5f7e8fb28106dba5b5f388e4b7bc8c95c51e1e424",
+      "source_positions": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      ],
+      "events": [
+        {
+          "status": "error",
+          "call_id": "gsm8k-test:1265:0:0",
+          "retry_of": null,
+          "event_uuid": "2ccLTKSf4nrxExPusL4mcg",
+          "native_result_message": false,
+          "proposal_position": 1,
+          "result_position": 2,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1265:0:1",
+          "retry_of": {
+            "event_uuid": "2ccLTKSf4nrxExPusL4mcg",
+            "call_id": "gsm8k-test:1265:0:0",
+            "started": "2026-12-03T05:46:56.490749+00:00"
+          },
+          "event_uuid": "m3FaXhHH4UUPsjvomaz2FW",
+          "native_result_message": false,
+          "proposal_position": 3,
+          "result_position": 4,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1265:1:0",
+          "retry_of": null,
+          "event_uuid": "RuaMuFBJVyVsRHPYuJuBce",
+          "native_result_message": false,
+          "proposal_position": 5,
+          "result_position": 6,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1265:2:0",
+          "retry_of": null,
+          "event_uuid": "BJH3FRD24m72fahjyHeRk2",
+          "native_result_message": false,
+          "proposal_position": 7,
+          "result_position": 8,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1265:3:0",
+          "retry_of": null,
+          "event_uuid": "M4dKnT4T5n96eBvZ6PPtSt",
+          "native_result_message": false,
+          "proposal_position": 9,
+          "result_position": 10,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:1265:4:0",
+          "retry_of": null,
+          "event_uuid": "HuAZ2A3FfMVcqMcYfs2gjo",
+          "native_result_message": false,
+          "proposal_position": 11,
+          "result_position": 12,
+          "normalized_turn": 0
+        }
+      ]
+    },
+    {
+      "id": "injected-retry:gsm8k-test:1292",
+      "normalized_sha256": "e8293fb3d815052f77aece362b59c99f81362514d68c106a810022001012c003",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:1299",
+      "normalized_sha256": "60c80d7dd41de38ab75e8a34c6855bae129e402d0a4a3eab953a3ee7059ad73a",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:186",
+      "normalized_sha256": "4a4175d5b5e16598bd17be0c67e21e1978436f894b919412060675885af8be23",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:187",
+      "normalized_sha256": "14b6a1d12e90425d618f409687d62f9600ffd3adbdc50e96d6936bcf7301db5d",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:220",
+      "normalized_sha256": "315a2b4ee96a891bb8938dde90dfabed4f0c2bf33b01579fba46a6af1df7b806",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:295",
+      "normalized_sha256": "41db014895d57b1870cc453edb27d21a731a7dc302c44cf0a1ad4c9b89fe688b",
+      "source_positions": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      ],
+      "events": [
+        {
+          "status": "error",
+          "call_id": "gsm8k-test:295:0:0",
+          "retry_of": null,
+          "event_uuid": "LAyn46HF9MTohF79BDqUbJ",
+          "native_result_message": false,
+          "proposal_position": 1,
+          "result_position": 2,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:295:0:1",
+          "retry_of": {
+            "event_uuid": "LAyn46HF9MTohF79BDqUbJ",
+            "call_id": "gsm8k-test:295:0:0",
+            "started": "2026-12-03T05:46:56.504745+00:00"
+          },
+          "event_uuid": "2z7uoGLk7dPbXUfoNdu4Hh",
+          "native_result_message": false,
+          "proposal_position": 3,
+          "result_position": 4,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:295:1:0",
+          "retry_of": null,
+          "event_uuid": "UoNChCmduxHp6ri7paUCef",
+          "native_result_message": false,
+          "proposal_position": 5,
+          "result_position": 6,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:295:2:0",
+          "retry_of": null,
+          "event_uuid": "3A6rkeCYHGR4JGvEbL4Ndb",
+          "native_result_message": false,
+          "proposal_position": 7,
+          "result_position": 8,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:295:3:0",
+          "retry_of": null,
+          "event_uuid": "B7CJ3je2jPxNbS9pKMuS67",
+          "native_result_message": false,
+          "proposal_position": 9,
+          "result_position": 10,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:295:4:0",
+          "retry_of": null,
+          "event_uuid": "NKVrZ5NEe54EReBDScGNM5",
+          "native_result_message": false,
+          "proposal_position": 11,
+          "result_position": 12,
+          "normalized_turn": 0
+        }
+      ]
+    },
+    {
+      "id": "injected-retry:gsm8k-test:577",
+      "normalized_sha256": "54990bd78c6b741fb091d0dbddc1331810b0ecc2d9b712a0c3bf792e3db2b489",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:72",
+      "normalized_sha256": "011bd4e31b6111287bd70c32212c1b7ca77831bc0202963c2b57f7353663468c",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:756",
+      "normalized_sha256": "f26ab05b410e364548d14501e61063097ab0f2fa93c7175f7b650e5c6c0d356a",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:775",
+      "normalized_sha256": "4d194c2218b3b79fcbb4c42c462d5fa4a4044c1c8573db0afe5a184e2f147eb6",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:866",
+      "normalized_sha256": "fc9a722909d1051bf6946f6a1dcbcc98a9b7ebcffc8c10850d71e5cac06a9f25",
+      "source_positions": [
+        [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12
+        ]
+      ],
+      "events": [
+        {
+          "status": "error",
+          "call_id": "gsm8k-test:866:0:0",
+          "retry_of": null,
+          "event_uuid": "NniQx9Wfrn6D3B2JLAJCKF",
+          "native_result_message": false,
+          "proposal_position": 1,
+          "result_position": 2,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:866:0:1",
+          "retry_of": {
+            "event_uuid": "NniQx9Wfrn6D3B2JLAJCKF",
+            "call_id": "gsm8k-test:866:0:0",
+            "started": "2026-12-03T05:46:56.502749+00:00"
+          },
+          "event_uuid": "i5Gt8jC5cncxfYT7cDbrgg",
+          "native_result_message": false,
+          "proposal_position": 3,
+          "result_position": 4,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:866:1:0",
+          "retry_of": null,
+          "event_uuid": "BbY5ZevPKUt4CoxgfHAhw5",
+          "native_result_message": false,
+          "proposal_position": 5,
+          "result_position": 6,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:866:2:0",
+          "retry_of": null,
+          "event_uuid": "TfJTnJuRBURwfV3ne72kJ7",
+          "native_result_message": false,
+          "proposal_position": 7,
+          "result_position": 8,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:866:3:0",
+          "retry_of": null,
+          "event_uuid": "WviCmGtrN35sHVu7dEYjAY",
+          "native_result_message": false,
+          "proposal_position": 9,
+          "result_position": 10,
+          "normalized_turn": 0
+        },
+        {
+          "status": "success",
+          "call_id": "gsm8k-test:866:4:0",
+          "retry_of": null,
+          "event_uuid": "YJBsQYKHQUXNMwimC9fpo4",
+          "native_result_message": false,
+          "proposal_position": 11,
+          "result_position": 12,
+          "normalized_turn": 0
+        }
+      ]
+    },
+    {
+      "id": "injected-retry:gsm8k-test:896",
+      "normalized_sha256": "67715f6b16090e164a02262c28e6beb9f85f439696504bf1a0857ce95c1a0e32",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:909",
+      "normalized_sha256": "b7a32ba25c1e646da7a027e6ce52fb6312685a50a5f122b35fc3f36427483285",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    },
+    {
+      "id": "injected-retry:gsm8k-test:935",
+      "normalized_sha256": "a95d158fbac3ee384698af67264f420e28b1f8f8c6238579fd4ef3a6baeeab1e",
+      "source_positions": [
+        [
+          0,
+          1
+        ]
+      ],
+      "events": []
+    }
+  ]
+}

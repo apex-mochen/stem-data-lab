@@ -59,3 +59,31 @@ and reloaded the log and reproduced all execution scores and references with
 zero additional model tokens on both tested Inspect versions.
 The installed 0.2.0 wheel also reproduced all 20 scores and their metadata
 through the documented CLI on Inspect 0.3.292.
+
+## Preserve Inspect tool lineage during Data-Juicer normalization
+
+The native Inspect replay keeps calculator executions as tool events. Its
+final messages contain the proposals but no tool results. The export below
+uses each scored event UUID and proposal message ID to recover the result
+at its original proposal. Data-Juicer then emits source positions for the
+normalized turn. The audit checks that each proposal and its result share
+a turn and that a retry links to the earlier failed event in that turn.
+
+Use the published rollout JSONL to regenerate both logs with
+"replay_tool_executions.py". Then run the export in the Inspect
+environment and the audit in the
+[pinned combined Data-Juicer checkout](https://github.com/apex-mochen/data-juicer/tree/cddfa5750304dd1cdf8c13307e7f22408d3054c5).
+
+~~~bash
+python replay_datajuicer_lineage.py export control.eval injected-retry.eval mapped-input.json
+python replay_datajuicer_lineage.py audit mapped-input.json audited.json --workers 2
+~~~
+
+Use fresh output paths for each replay. The same 20 real GSM8K trajectories
+were replayed under the control and injected-retry conditions. The combined
+checkout retained all 47 tool execution links, including five injected
+failures and their corresponding retries. Two empty conversations tested
+Arrow schema handling. One- and two-worker outputs produced byte-identical
+receipts containing the normalized text and history digests, source
+positions and event IDs. This audit uses text-only calculator traces.
+[Replay receipt](../results/gsm8k-tool-rollouts/inspect-datajuicer-lineage.json)
