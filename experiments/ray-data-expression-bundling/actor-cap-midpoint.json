@@ -259,5 +259,72 @@
       ],
       "raylet_sigsegv_after_write": 1
     }
-  ]
+  ],
+  "bundling_off_shutdown_control": {
+    "ray_commit": "8a4e3f26144001559cbfa19f1b570c026a0d0f6d",
+    "input_sha256": "22a10c07caf6c3873bb96f5fb60e241789bbd8e4d218fa3a738543ef4f3cf928",
+    "writer_bytes": 131072,
+    "block_rows": 16,
+    "object_store_bytes": 201326592,
+    "actor_in_flight": 1,
+    "progress_timeout": 35,
+    "runs": [
+      {
+        "round": 0,
+        "expression_target_bytes": 0,
+        "seconds": 10.761854700002004,
+        "input_rows_per_second": 570.9053105872964,
+        "output_rows": 4307,
+        "output_files": 111,
+        "output_bytes": 13586468,
+        "canonical_sha256": "6020cefa67339de50ee54180c753eca36dd3a32ac0c39cfae956e430311737f0",
+        "stages": {
+          "ListFiles": {
+            "logical_ops": [
+              "ListFiles"
+            ],
+            "tasks": 1,
+            "queue_strategy": "EstimateSize"
+          },
+          "ReadFilesParquetV2": {
+            "logical_ops": [
+              "ReadFiles"
+            ],
+            "tasks": 1,
+            "queue_strategy": "EstimateSize"
+          },
+          "StreamingRepartition[num_rows_per_block=16,strict=True]": {
+            "logical_ops": [
+              "StreamingRepartition"
+            ],
+            "tasks": 1,
+            "queue_strategy": "ExactMultipleSize"
+          },
+          "MapBatches(AddTextLength)": {
+            "logical_ops": [
+              "MapBatches"
+            ],
+            "tasks": 384,
+            "queue_strategy": "EstimateSize"
+          },
+          "Filter(col('text_bytes') >= 1000)->Project": {
+            "logical_ops": [
+              "Filter",
+              "Project"
+            ],
+            "tasks": 384,
+            "queue_strategy": "EstimateSize"
+          },
+          "Write": {
+            "logical_ops": [
+              "Write"
+            ],
+            "tasks": 111,
+            "queue_strategy": "EstimateBytes"
+          }
+        }
+      }
+    ],
+    "raylet_sigsegv_after_write": 1
+  }
 }

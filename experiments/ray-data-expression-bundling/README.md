@@ -289,3 +289,10 @@ directory for each round. The 2 MiB comparison was performed in separate
 clusters and is reported above.
 
 [Raw paired data and task counts](actor-cap-midpoint.json)
+
+The shutdown signal also appeared in a fresh control cluster with a zero
+expression-bundle target in both the warm-up and timed pipeline. It wrote
+the same 4,307 rows and logged SIGSEGV after expected termination began.
+This shows that enabling expression bundling is unnecessary for the
+shutdown failure on this host. This single control is a shutdown check,
+so it is outside the paired throughput summary.
