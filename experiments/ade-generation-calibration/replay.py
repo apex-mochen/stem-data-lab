@@ -66,6 +66,25 @@ def digest_jsonl(rows):
     return digest(b"".join(json_line(row).encode() for row in rows))
 
 
+def replay_completion(row, max_tokens, tokenizer):
+    result = row["results"][str(max_tokens)]
+    tokens = row["token_ids"]
+    if (
+        not 0 < len(tokens) <= max_tokens or result["tokens"] != len(tokens)
+        or any(token in EOS for token in tokens[:-1])
+        or tokenizer.decode(tokens, skip_special_tokens=True) != result["completion"]
+    ):
+        raise ValueError("Recorded text or stopping boundary disagrees with token IDs")
+    finished = tokens[-1] in EOS
+    reviewed = verdict(result["completion"], finished, row["gold"])
+    if any(reviewed[key] != result[key] for key in reviewed):
+        raise ValueError("Stored verdict disagrees with replayed completion and stop reason")
+    return {
+        "completion": result["completion"], "finished": finished,
+        "token_ids_sha256": digest(as_json(tokens)), "analysis": reviewed,
+    }
+
+
 def expected_cases(directory, protocol_path, previous_training, tokenizer_path):
     from tokenizers import Tokenizer
 
@@ -104,25 +123,11 @@ def expected_cases(directory, protocol_path, previous_training, tokenizer_path):
             source = questions[row["source_row"]]
             if row["gold"] != source["answer"]:
                 raise ValueError("Evaluation stored a different expected answer")
-            result = row["results"][limit]
-            tokens = row["token_ids"]
-            if (
-                not 0 < len(tokens) <= int(limit) or result["tokens"] != len(tokens)
-                or any(token in EOS for token in tokens[:-1])
-                or tokenizer.decode(tokens, skip_special_tokens=True) != result["completion"]
-            ):
-                raise ValueError("Recorded text or stopping boundary disagrees with token IDs")
-            finished = tokens[-1] in EOS
-            reviewed = verdict(result["completion"], finished, row["gold"])
-            if any(reviewed[key] != result[key] for key in reviewed):
-                raise ValueError("Stored verdict disagrees with replayed completion and stop reason")
             case_id = f"{model_id}/{row['source_row']}"
             cases[case_id] = {
                 "id": case_id, "model_id": model_id, "adapter_sha256": expected_adapter,
                 "source_row": row["source_row"], "question": source["question"], "target": row["gold"],
-                "completion": result["completion"], "finished": finished,
-                "token_ids_sha256": digest(as_json(row["token_ids"])),
-                "analysis": reviewed,
+                **replay_completion(row, int(limit), tokenizer),
             }
     return summary, cases
 
@@ -141,10 +146,9 @@ def stage_release(path, expected, lineage):
     return identity
 
 
-def run(args):
-    summary, cases = expected_cases(args.holdout, args.protocol, args.training_report, args.tokenizer)
+def publish_verified_cases(args, summary, cases, *, purpose):
     lineage = {
-        "purpose": "frozen-ade-math-holdout-v1", "protocol_sha256": summary["protocol_sha256"],
+        "purpose": purpose, "protocol_sha256": summary["protocol_sha256"],
         "holdout_sha256": summary["holdout_sha256"], "cases_sha256": digest_jsonl(list(cases.values())),
     }
     args.output.mkdir(parents=True, exist_ok=False)
@@ -193,6 +197,11 @@ def run(args):
     }
     (args.output / "replay-receipt.json").write_bytes(as_json(receipt))
     print(json.dumps(receipt), flush=True)
+
+
+def run(args):
+    summary, cases = expected_cases(args.holdout, args.protocol, args.training_report, args.tokenizer)
+    publish_verified_cases(args, summary, cases, purpose="frozen-ade-math-holdout-v1")
 
 
 if __name__ == "__main__":

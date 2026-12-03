@@ -1,0 +1,13 @@
+{
+  "cases_sha256": "3a2744da432a9c13c3fc58c54f12b27099ea08930d800e560f5cead767c91afd",
+  "curation_snapshot_sha256": "48872bb30527204c1723cd1715a903701548f0c0255da22c9c1816102978d7bd",
+  "fresh_curation_replay_matches": true,
+  "holdout_sha256": "a67c252201579775b6bb67c586d94fe8f7c3bc24a69d33f63947b0b9fe40d62c",
+  "inspect_samples": 864,
+  "inspect_version": "0.3.295.dev1+g12d8b0398",
+  "model_usage": {},
+  "offline_scores_verified": 1728,
+  "protocol_sha256": "59de86a39ace036037e47fde6deec39e078c98b30eccd966b1a2cbec3d96fb03",
+  "purpose": "teacher-context-replication-v1",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+}

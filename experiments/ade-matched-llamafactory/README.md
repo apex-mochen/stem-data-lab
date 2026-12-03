@@ -213,6 +213,63 @@ python "$EXP/teacher_context_control.py" compare --packs ./control-pack \
   --runs ./control-runs --prior-runs ./teacher-runs --output ./control-comparison.json
 ```
 
+## Independent teacher-context replication
+
+The [committed cohort](teacher-replication/cohort.json) contains 96 GSM8K
+test questions from a fixed hash-rank window. It excludes normalized
+matches with official training questions, the preceding comparison and
+the recorded earlier GSM8K evaluations listed in the
+[protocol](teacher-replication/protocol.json). Both files were published
+and verified before inference. The protocol pins all nine previously
+trained adapters and both training pack receipts.
+
+The evaluation keeps the same answer-only prompt, 384-token cap and
+end-token scoring. The replication uses batches of 32 on one CUDA device
+for every checkpoint. The primary comparison is verified context
+versus no evidence. Verified versus perturbed and perturbed versus no
+evidence are secondary. Intervals pair questions across all arms and
+keep the three training seeds fixed.
+
+| Calculator evidence | Seed 13 | Seed 27 | Seed 41 | Correct / responses |
+| --- | ---: | ---: | ---: | ---: |
+| Verified | 18 | 12 | 15 | 45 / 288 |
+| Perturbed | 14 | 15 | 15 | 44 / 288 |
+| None | 12 | 13 | 14 | 39 / 288 |
+
+The primary difference was +2.08 percentage points, with a paired 95%
+interval of 0.00 to +4.51 points. Verified versus perturbed was +0.35
+points (−2.43 to +3.47). All three number-NLL intervals included zero.
+The strict output parser counted zero correct in each arm. The replication
+puts the earlier +5.21-point estimate in context and leaves the effect of
+observation correctness uncertain.
+
+Native Inspect rescored all 864 outputs with the strict and extended
+parsers, verifying 1,728 scores without model calls. The content-addressed
+Curation Lab snapshot rebuilt with the same digest. The earlier native
+replay also reproduced its existing receipt after the replay helper was
+shared.
+
+[Paired comparison](teacher-replication/comparison.json) ·
+[Generation outputs and training receipts](teacher-replication/runs.zip) ·
+[Inspect and Curation Lab replay receipt](teacher-replication/replay-receipt.json)
+
+Use the original local checkpoint directories from the teacher and control
+training runs. The published result archives contain training receipts
+and predictions. The separate Inspect replay can score those recorded
+predictions offline and verifies the generated token IDs and stop boundary.
+
+```bash
+python "$EXP/teacher_context_replication.py" freeze --data "$GSM8K" --output ./replication-plan
+python "$EXP/teacher_context_replication.py" execute --freeze ./replication-plan \
+  --model "$MODEL" --teacher-runs ./teacher-runs --control-runs ./control-runs \
+  --output ./replication-runs
+python "$EXP/teacher_context_replication.py" compare --freeze ./replication-plan \
+  --runs ./replication-runs --output ./replication-comparison.json
+python "$EXP/teacher_context_inspect.py" --freeze ./replication-plan \
+  --runs ./replication-runs --tokenizer "$MODEL/tokenizer.json" \
+  --curation "$CURATION_LAB" --output ./replication-inspect
+```
+
 ## Reproduce
 
 Prepare the input on Linux x86-64 with Python 3.11.15 and the
