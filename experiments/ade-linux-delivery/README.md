@@ -1,0 +1,82 @@
+# ADE Linux Builder-to-Engine replay
+
+The ADE Data Selection search trial takes a pinned corpus through the Builder
+input package, selector compilation and realization, the Engine SFT dataset
+handoff, and the archived Trial Record. This replay supplies an existing
+96-row math rollout corpus and a frozen 24-row selection to ADE's scripted
+workflow. The Builder's proposal, training response and review are scripted.
+The run uses ADE's real Linux process locks, workflow, selection and artifact
+code.
+
+## Inputs and checks
+
+- The 96 trajectories come from the
+  [math rollout experiment](../ade-trajectory-selection) and its
+  [published training-pack receipt](../ade-semantic-repair-training/pack-receipt.json).
+  The model-generated trajectories use problems from
+  [GSM8K](https://github.com/openai/grade-school-math).
+  The source SHA-256 is
+  `0d9e9b751c107add6f3d1efd1f128cf9899c8d4110dc6ac1a2a665110806eb9a`.
+- Two Builder attempts receive the original bytes and declare that digest in
+  their input manifests. The SFT handler receives all 24 expected IDs in
+  order, 3,039 selected tokens as measured by ADE, and the exact selected
+  payload from the frozen receipt. The archived selection repeats the same
+  order.
+- Reversing the source rows at the original path rejects the old pin in
+  Builder packaging and Engine pool construction. Re-pinning permits a fresh
+  pool load and rejects an old realized selection at final binding. Restoring
+  the original file permits Builder packaging again.
+
+## Results
+
+Ubuntu 24.04.5 ran in a QEMU 11.1.0 guest with WHPX, four vCPUs, 4 GiB
+of RAM and four Rayon tokenizer threads. The table reports medians from
+three pairs of fresh processes. Baseline ran first in pairs one and three.
+Each long-pool process measured the first handoff and immediately repeated
+it with a warm in-process cache. The long-pool timings start at artifact
+compilation and end at final Engine binding. The 96-row workflow timings
+cover fixture creation through the completed Trial. All memory values
+are process peak RSS.
+
+| Workload | Cold or full workflow (s), before → after | Warm handoff (s), before → after | Peak RSS (MiB), before → after |
+| --- | ---: | ---: | ---: |
+| 96 recorded math rollouts through Builder, SFT handler and Trial Record | 3.269 → 3.111 | — | 180.20 → 180.08 |
+| 3,840 OpenThoughts rows through compiler and Engine binding | 28.829 → 27.573 | 3.224 → 1.940 | 1,268.29 → 522.08 |
+
+All six 96-row runs finished at revision 27 and matched on the source
+and selected data digests, ordered IDs, token count, archived order, and
+source-replacement tests. Their runtime ranges overlap. The short run
+supports workflow compatibility.
+
+For the 125,355,676-byte OpenThoughts pool, median peak RSS fell 58.8%.
+Warm throughput rose from 1,191 to 1,980 rows/s. Cold throughput rose
+from 133.2 to 139.3 rows/s. All inventory and training objects, 24 selected
+IDs, final Engine payloads and 558 truncation decisions matched across
+the 12 Linux handoffs and the earlier Windows receipts.
+
+[Per-run receipts and tokenizer digests](linux-results.json)
+
+
+## Reproduce
+
+Use Python 3.11.15 on Linux and the
+[Qwen2.5 1.5B Instruct tokenizer at revision 989aa79](https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306).
+Use ADE revisions `77070e8f6f825391dae04853ef6fdb0d27bc2815` and
+`b231ade51bf43c66367db7210ab6ea182b24c342` in separate checkouts. The CPU
+dependency snapshot is in [requirements-cpu.txt](requirements-cpu.txt).
+
+```bash
+EXP=experiments/ade-linux-delivery
+python -m pip install -r "$EXP/requirements-cpu.txt"
+HF_HUB_OFFLINE=1 RAYON_NUM_THREADS=4 python "$EXP/replay.py" \
+  --ade "$ADE_CHECKOUT" --revision "$(git -C "$ADE_CHECKOUT" rev-parse HEAD)" \
+  --receipt experiments/ade-semantic-repair-training/pack-receipt.json \
+  --pool "$EXP/original-pool.jsonl" --tokenizer "$QWEN_TOKENIZER" \
+  --output ./one-linux-workflow
+```
+
+For the separate 3,840-row OpenThoughts benchmark, use the pinned shard and
+the [existing preparation and replay commands](../ade-long-pool-memory#reproduce).
+The long-pool worker, tokenizer, system prompt and source bytes are identical
+to the Windows benchmark. Measurements on the two operating systems are
+independent. Training throughput and downstream accuracy require an SFT run.
