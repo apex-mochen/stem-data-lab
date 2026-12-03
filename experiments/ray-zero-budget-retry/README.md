@@ -94,3 +94,41 @@ python experiments/ray-zero-budget-retry/overlapping_completion.py candidate run
 
 [Baseline receipt](overlap-baseline.json) · [Candidate receipt](overlap-candidate.json) ·
 [Repeat comparison](overlap-repeat.json)
+
+## Scheduling a successor without reopening output reads
+
+The dispatch fixture queues three 32-row inputs under a two-CPU Ray Data
+limit. The first two tasks buffer one block each. It closes their
+operator's output read budget and completes the second task. The first
+task remains blocked, and the third task records when its worker starts
+before it is allowed to emit output.
+
+The fixture uses the actual resource manager, resource-budget policy,
+operator selector and task dispatch. The fixed policy controls only output
+reads, and the liveness override is disabled for the controlled window.
+
+| Result during the zero-read window | Baseline | Candidate |
+| --- | ---: | ---: |
+| Third worker started | 0 / 4 | 4 / 4 |
+| Buffered outputs | 2 | 2 |
+| Buffered and tracked bytes | 776 | 776 |
+
+The baseline stayed at its logical CPU limit throughout a 750 ms window
+with a ready terminal reference. The third task ran after output reads
+reopened. The candidate started the third task while the first still
+held a slot and output reads remained closed. Both variants emitted all
+96 IDs exactly once. Order-preserving runs emitted them in input order.
+The four modes use the same inline/threaded metadata and ordering matrix
+as the overlapping completion experiment. This tests dispatch under a
+controlled read limit on a local cluster.
+
+```powershell
+$env:RAY_USAGE_STATS_ENABLED = '0'
+$env:PYTHONPATH = 'E:/ray-558-baseline'
+python experiments/ray-zero-budget-retry/successor_dispatch.py baseline runs/ray-dispatch-baseline
+$env:PYTHONPATH = 'E:/ray-558-candidate'
+python experiments/ray-zero-budget-retry/successor_dispatch.py candidate runs/ray-dispatch-candidate
+```
+
+[Baseline dispatch](successor-baseline.json) ·
+[Candidate dispatch](successor-candidate.json) · [Reversed repeat](successor-repeat.json)

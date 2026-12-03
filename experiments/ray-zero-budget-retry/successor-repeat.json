@@ -1,0 +1,22 @@
+{
+  "reversed_variant_order": true,
+  "unordered_results_compared_as_sorted": true,
+  "variants": {
+    "baseline": {
+      "modes_verified": 4,
+      "raw_receipt_sha256_by_round": [
+        "e39d48c58c898d418aa4cd750a89fba302929c36fdacdc2ec08b63885b28f43c",
+        "e39d48c58c898d418aa4cd750a89fba302929c36fdacdc2ec08b63885b28f43c"
+      ],
+      "successor_started_before_reopen": false
+    },
+    "candidate": {
+      "modes_verified": 4,
+      "raw_receipt_sha256_by_round": [
+        "c71777353059241e15f9e518f7123773c90d7b3098f1adb816ca5623992065ea",
+        "c71777353059241e15f9e518f7123773c90d7b3098f1adb816ca5623992065ea"
+      ],
+      "successor_started_before_reopen": true
+    }
+  }
+}
