@@ -21,6 +21,7 @@ cleanup() {
         fi
     done
     docker network rm "$network" >/dev/null 2>&1 || true
+    rm -f -- "$work/auth-token"
 }
 trap cleanup EXIT
 
@@ -33,7 +34,7 @@ cp "$work/probe/"*.patch "$work/probe/probe.json" "$artifacts/"
 cp "$wheel" "$work/image/"
 
 cat > "$work/image/Dockerfile" <<'EOF'
-ARG BASE_IMAGE
+ARG BASE_IMAGE=python:3.12-slim-bookworm
 FROM $BASE_IMAGE
 COPY *.whl /tmp/wheels/
 RUN python -m pip install --no-cache-dir /tmp/wheels/*.whl pyarrow==26.0.1 pandas==2.3.3 fsspec==2026.2.0 aiohttp==3.14.5
@@ -46,10 +47,13 @@ printf '%s\n' "$base_image" >> "$artifacts/runtime-image.txt"
 
 # Keep both Ray nodes on a dedicated network with no published ports.
 docker network create --internal "$network"
+(umask 077; python -c 'import secrets; print(secrets.token_hex(32))' > "$work/auth-token")
 run_node() {
     docker run --detach --init --network "$network" --hostname "$1" --cpus 2 --shm-size 512m \
         --env PYTHONPATH=/probe:/experiment --env RAY_USAGE_STATS_ENABLED=0 \
         --env PYTHONUTF8=1 --env PYTHONDONTWRITEBYTECODE=1 \
+        --env RAY_AUTH_MODE=token --env RAY_AUTH_TOKEN_PATH=/run/ray-auth-token \
+        --mount "type=bind,source=$work/auth-token,target=/run/ray-auth-token,readonly" \
         --mount "type=bind,source=$work/probe,target=/probe,readonly" \
         --mount "type=bind,source=$experiment,target=/experiment,readonly" \
         --mount "type=bind,source=$work/data,target=/replay" \
@@ -75,17 +79,20 @@ network_sample() {
     done
 }
 
+run_trial() {
+    local name=$1 round=$2
+    shift 2
+    network_sample > "$artifacts/$name-net-before.txt"
+    docker exec "$head" python -u /experiment/check_streaming_split.py /replay/cc-news.parquet "/replay/$name" \
+        --address "$head_ip:6379" --nodes 2 --ranks 4 --rows 4096 --slow-ms 80 \
+        --ray-commit "$revision" --round "$round" "$@" \
+        2>&1 | tee "$artifacts/$name.log"
+    network_sample > "$artifacts/$name-net-after.txt"
+    cp "$work/data/$name/results.json" "$artifacts/$name.json"
+}
+
 for round in 0 1 2; do
-    for condition in plain hints; do
-        name="$condition-$round"
-        hints=()
-        if [[ "$condition" == hints ]]; then hints=(--locality-hints); fi
-        network_sample > "$artifacts/$name-net-before.txt"
-        docker exec "$head" python -u /experiment/check_streaming_split.py /replay/cc-news.parquet "/replay/$name" \
-            --address "$head_ip:6379" --nodes 2 --ranks 4 --rows 4096 --slow-ms 80 \
-            --ray-commit "$revision" --round "$round" "${hints[@]}" \
-            2>&1 | tee "$artifacts/$name.log"
-        network_sample > "$artifacts/$name-net-after.txt"
-        cp "$work/data/$name/results.json" "$artifacts/$name.json"
-    done
+    run_trial "plain-$round" "$round"
+    run_trial "hints-$round" "$round" --locality-hints --unordered
 done
+run_trial hints-lossless 0 --locality-hints --unordered --lossless

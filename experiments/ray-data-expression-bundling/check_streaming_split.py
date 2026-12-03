@@ -285,6 +285,11 @@ def main():
     parser.add_argument("--nodes", type=int, choices=(1, 2), default=1)
     parser.add_argument("--address", help="use an already running two-node cluster")
     parser.add_argument("--locality-hints", action="store_true")
+    parser.add_argument(
+        "--unordered",
+        action="store_true",
+        help="allow Ray to dispatch completed blocks out of input order",
+    )
     parser.add_argument("--slow-ms", nargs="+", type=int, default=[0, 80])
     parser.add_argument(
         "--modes",
@@ -329,7 +334,7 @@ def main():
         )
         ctx = ray.data.DataContext.get_current()
         ctx.enable_progress_bars = False
-        ctx.execution_options.preserve_order = True
+        ctx.execution_options.preserve_order = not args.unordered
         ctx.enable_tensor_extension_casting = False
         ctx.max_tasks_in_flight_per_actor = 1
         ctx.execution_no_progress_timeout_s = 90
@@ -367,6 +372,7 @@ def main():
             "nodes": args.nodes,
             "rank_placements": placements,
             "locality_hints": args.locality_hints,
+            "preserve_order": not args.unordered,
             "runs": runs,
         }
         (root / "results.json").write_text(
