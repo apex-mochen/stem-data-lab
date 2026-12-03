@@ -26,6 +26,7 @@ def main():
     parser.add_argument("--round", type=int, required=True)
     parser.add_argument("--targets-kib", nargs="+", type=int, default=[0, 64, 512])
     parser.add_argument("--rows", type=int, default=6144)
+    parser.add_argument("--cpus", type=int, default=4)
     parser.add_argument("--object-store-mib", type=int, default=192)
     parser.add_argument("--actor-in-flight", type=int)
     parser.add_argument("--progress-timeout", type=int)
@@ -35,8 +36,8 @@ def main():
         for value in (args.actor_in_flight, args.progress_timeout)
     ):
         parser.error("actor in-flight cap and progress timeout must be positive")
-    if args.rows < 1:
-        parser.error("rows must be positive")
+    if min(args.rows, args.cpus) < 1:
+        parser.error("rows and cpus must be positive")
     targets = args.targets_kib
     if (
         min(targets) < 0
@@ -65,7 +66,7 @@ def main():
         {"TMP": str(scratch), "TEMP": str(scratch), "RAY_TMPDIR": str(scratch)}
     )
     ray.init(
-        num_cpus=4,
+        num_cpus=args.cpus,
         include_dashboard=False,
         object_store_memory=args.object_store_mib << 20,
         log_to_driver=False,
@@ -100,6 +101,7 @@ def main():
             "ray_commit": ray.__commit__,
             "input_sha256": input_sha256,
             "input_rows": args.rows,
+            "cpus": args.cpus,
             "writer_bytes": common["writer_bytes"],
             "block_rows": common["block_rows"],
             "object_store_bytes": args.object_store_mib << 20,

@@ -365,3 +365,42 @@ To enable this recipe in your fork, install it as
 `.github/workflows/ray-data-linux.yml` and push the named workflow branch
 with a credential authorized to edit workflows. Linux timing remains
 unverified pending that run.
+
+## CPU headroom under the constrained object store
+
+Two more fresh clusters ran the same 6,144 FineWeb rows with six Ray CPU
+slots, two actors, one outstanding task per actor, and the same 192 MiB
+object store. The previous four-slot result used the same runtime and
+input. Each cluster ran 512 KiB and 2 MiB in opposite order.
+
+| CPU slots | 512 KiB median seconds | 2 MiB median seconds |
+| --- | ---: | ---: |
+| 4 | 5.89 | 33.45 |
+| 6 | 10.27 | 36.98 |
+
+Adding CPU slots did not eliminate the slow 2 MiB runs. At both CPU counts,
+the driver reported an active expression task and zero output blocks
+around 30.5 seconds. The stage progress snapshots are sampled about every
+five seconds and describe the driver's view of task state. Every write
+matched the same canonical output of 4,307 rows.
+
+~~~bash
+python sweep_targets.py fineweb-builder-local.parquet sweep-6cpu-0 --round 0 --targets-kib 512 2048 --cpus 6 --object-store-mib 192 --actor-in-flight 1 --progress-timeout 35 --checkout /path/to/patched/ray
+python extract_stage_progress.py /path/to/ray-data-dataset.log
+~~~
+
+Repeat with round 1 and a new output directory.
+[Timings, task counts, and expression stage samples](expression-cpu-headroom.json)
+
+A one-round diagnostic kept four CPU slots and the physical object store
+at 192 MiB. It raised the requested streaming-executor memory fraction
+from 0.50 to 0.75 and set the no-progress timeout to 45 seconds. The
+512 KiB and 2 MiB writes completed in 6.58 and 30.28 seconds respectively.
+This budget increase still left a prolonged 2 MiB run. Both outputs
+matched the reference, and Windows reported a spill-file cleanup error
+after the writes. The fraction was tested once and does not establish
+the cause of the delay.
+
+~~~bash
+RAY_DATA_OBJECT_STORE_MEMORY_LIMIT_FRACTION=0.75 python sweep_targets.py fineweb-builder-local.parquet sweep-fraction-0 --round 0 --targets-kib 512 2048 --cpus 4 --object-store-mib 192 --actor-in-flight 1 --progress-timeout 45 --checkout /path/to/patched/ray
+~~~
