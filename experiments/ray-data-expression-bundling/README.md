@@ -640,3 +640,80 @@ python summarize_streaming_split.py split-0/results.json split-1/results.json sp
 ~~~
 
 [Per-rank digests, task and output block counts, and trial timings](streaming-split-results.json)
+
+### Two and four training consumers on Ubuntu and Windows
+
+The [Ubuntu workflow](https://github.com/apex-mochen/stem-data-lab/actions/runs/47047672569)
+rebuilt the same 4,096 ordered CC-News inputs and the same split probe on Ray
+da26a34. Both runtimes used four CPU slots, 128 MiB of object store capacity,
+32-row consumer batches and three trial orders. In the delayed condition only
+the last rank sleeps for 80 ms after each batch. Compare timings within an
+operating system because the hardware and Ray wheel differ.
+
+| Host | Ranks | Last-rank delay | Baseline → preserve, median output rows/s | Faster pairs |
+| --- | ---: | ---: | ---: | ---: |
+| Windows | 2 | 0 ms | 264.33 → 299.60 (+13.3%) | 2/3 |
+| Windows | 2 | 80 ms | 259.78 → 314.41 (+21.0%) | 3/3 |
+| Ubuntu | 2 | 0 ms | 257.92 → 307.51 (+19.2%) | 2/3 |
+| Ubuntu | 2 | 80 ms | 238.15 → 291.76 (+22.5%) | 3/3 |
+| Windows | 4 | 80 ms | 219.30 → 282.77 (+28.9%) | 2/3 |
+| Ubuntu | 4 | 80 ms | 231.38 → 306.40 (+32.4%) | 3/3 |
+
+Every equal-split group passed the per-rank order and membership checks
+in all three pairs. Each policy's layout was reproducible across both
+runtimes. The block-preserving probe used 19 expression tasks for the
+same 256 output blocks, down from 256 tasks in the staged candidate.
+Five focused expression and fan-out tests also passed on Ubuntu.
+
+The four-rank equal split gives each consumer 628 of the 2,515 filtered rows.
+The rank layout check includes row count, ordered content hash and omitted
+row IDs. Each case runs from an independent Arrow reference. The alternative
+that coalesces output blocks is a control for the effect of changing those
+boundaries. The block-preserving probe dropped the same three remainder rows as the
+staged candidate, IDs 4093–4095. Coalescing dropped IDs 3803, 3804 and
+3806 and changed the rank digests. In the lossless control, all three
+policies matched the full 2,515-row reference digest on both runtimes.
+The staged and block-preserving layouts each gave the four ranks
+625, 638, 628 and 624 rows, with the same order within each rank.
+
+The [cross-platform run report](streaming-split-platform-results.json)
+records the individual rank hashes and epoch timings. The comparison takes the
+two-rank Windows report, the three four-rank Windows receipts and the Ubuntu
+workflow artifacts.
+
+~~~bash
+python compare_split_platforms.py --windows-two streaming-split-results.json \
+  --windows-four win-4-0/results.json win-4-1/results.json win-4-2/results.json \
+  --windows-lossless win-4-lossless/results.json \
+  --ubuntu downloaded-artifact/streaming-split --output streaming-split-platform-results.json
+~~~
+
+#### Four consumers with 16,384 input rows
+
+The Windows run took the full pinned fixture, removed the per-batch delay,
+and measured the staged and block-preserving policies in two opposite
+orders. Each rank received the same 3,091 ordered rows in both paired
+runs. The three omitted IDs matched. Expression tasks fell from 1,024 to
+81 while output remained at 1,024 blocks. Ray reported zero spill bytes.
+
+| Windows round | Staged candidate, s | Preserve output blocks, s |
+| --- | ---: | ---: |
+| 0, staged first | 34.406 | 27.195 |
+| 1, preserve first | 30.126 | 30.788 |
+
+Median output throughput was 384.88 vs 428.12 rows/s (+11.2%). The
+block-preserving probe was faster in one of two pairs, so the larger
+replay confirms rank-level compatibility and fewer tasks with variable
+throughput. Both scale and cross-platform experiments used one Ray node
+with logical consumers. Separate nodes and actual model training were
+outside the measurement.
+
+~~~bash
+for round in 0 1; do
+  python check_streaming_split.py cc-news.parquet "win-scale-$round" --round "$round" \
+    --ray-commit 8a4e3f26144001559cbfa19f1b570c026a0d0f6d --ranks 4 --rows 16384 \
+    --slow-ms 0 --modes review preserve
+done
+~~~
+
+Include the two JSON receipts with `--windows-scale` in the comparison command.

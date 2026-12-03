@@ -16,9 +16,16 @@ def layout(run):
     )
 
 
-def summarize(rounds, lossless):
-    receipts = [*rounds, lossless]
+def verify_receipts(receipts):
+    if not receipts or any(not r["runs"] for r in receipts):
+        raise ValueError("all run receipts must contain measurements")
+    ranks = len(receipts[0]["runs"][0]["ranks"])
+    if any(
+        len(run["ranks"]) != ranks for receipt in receipts for run in receipt["runs"]
+    ):
+        raise ValueError("run receipts disagree on the number of ranks")
     for key in (
+        "system",
         "ray_commit",
         "candidate_rule",
         "input_rows",
@@ -27,11 +34,23 @@ def summarize(rounds, lossless):
         "reference_sha256",
         "batch_rows",
     ):
-        if any(r[key] != rounds[0][key] for r in receipts):
+        if any(r[key] != receipts[0][key] for r in receipts):
             raise ValueError(f"run receipts disagree on {key}")
 
+
+def summarize_equal(rounds):
+    verify_receipts(rounds)
+    if sorted(r["round"] for r in rounds) != [0, 1, 2]:
+        raise ValueError("expected measured rounds 0, 1 and 2")
+    wanted = {(r["mode"], r["slow_rank_delay_ms"]) for r in rounds[0]["runs"]}
+    if any(
+        len(r["runs"]) != len(wanted)
+        or {(s["mode"], s["slow_rank_delay_ms"]) for s in r["runs"]} != wanted
+        for r in rounds
+    ):
+        raise ValueError("rounds must measure each identical condition once")
     groups = {}
-    for delay in (0, 80):
+    for delay in sorted({d for _, d in wanted}):
         arms = [
             {r["mode"]: r for r in receipt["runs"] if r["slow_rank_delay_ms"] == delay}
             for receipt in rounds
@@ -93,6 +112,12 @@ def summarize(rounds, lossless):
                 for mode in MODES
             },
         }
+    return groups
+
+
+def summarize(rounds, lossless):
+    verify_receipts([*rounds, lossless])
+    groups = summarize_equal(rounds)
     runs = lossless["runs"]
     if tuple(run["mode"] for run in runs) != MODES or any(
         run["equal"]
@@ -115,8 +140,6 @@ def main():
     parser.add_argument("--output", type=Path, required=True)
     args = parser.parse_args()
     rounds = [json.loads(path.read_bytes()) for path in args.rounds]
-    if sorted(r["round"] for r in rounds) != [0, 1, 2]:
-        parser.error("expected measured rounds 0, 1 and 2")
     result = summarize(rounds, json.loads(args.lossless.read_bytes()))
     args.output.write_text(
         json.dumps(result, indent=2) + "\n", encoding="utf8", newline="\n"
