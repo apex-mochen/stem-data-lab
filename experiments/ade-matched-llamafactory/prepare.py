@@ -48,7 +48,7 @@ def assistant_work(case):
     return "<think>\n" + "\n".join(work) + f"\n</think>\n#### {case['final']}"
 
 
-def tokenized_rows(rows, model):
+def tokenized_examples(rows, model):
     from llamafactory.data.processor.supervised import SupervisedDatasetProcessor
     from llamafactory.data.template import get_template_and_fix_tokenizer
     from llamafactory.hparams import DataArguments
@@ -70,6 +70,11 @@ def tokenized_rows(rows, model):
         )
         if not (len(ids) == len(labels) < CUTOFF and labels[0] == -100):
             raise ValueError("Unexpected truncation or prompt labels")
+        yield ids, labels
+
+
+def tokenized_rows(rows, model):
+    for ids, labels in tokenized_examples(rows, model):
         yield len(ids), sum(label != -100 for label in labels), digest(as_json([ids, labels]))
 
 
