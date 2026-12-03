@@ -1,0 +1,13 @@
+{
+  "cases_sha256": "57f2a8414ebe2a3825b092b5e56df488fdb8bda49ca608b6e156ddad43e8efe1",
+  "curation_snapshot_sha256": "5548a9f6db5aeafe738eae3f03d2466662d20dc5b4036d2f5c8bf4a5e80a162c",
+  "fresh_curation_replay_matches": true,
+  "holdout_sha256": "2b8c9323472f96b863196dfd9b5b3f3b1676140c188e51387909262e5fe55d10",
+  "inspect_samples": 640,
+  "inspect_version": "0.3.295.dev1+g12d8b0398",
+  "model_usage": {},
+  "offline_scores_verified": 1280,
+  "protocol_sha256": "db1f7f1efc29e6076392f513bd8386d25a53bce014f1c0854d3fad1c708f1f24",
+  "purpose": "frozen-ade-math-holdout-v1",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539"
+}

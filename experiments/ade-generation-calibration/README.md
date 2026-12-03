@@ -14,7 +14,10 @@ these answers as missing. The revised scorer retains the strict outcome and
 also accepts a unique final numeric box or concluding bold number. It
 requires an end token and rejects competing numeric markers or trailing
 arithmetic. Rescoring uses the frozen completions without further model
-calls.
+calls. In development row 3139, the boxed terminal value 32 matched the
+reference and moved from missing to correct. In row 3302, the terminal
+box supplied 160 against the reference 400 and moved from missing to
+wrong. The two outcomes distinguish answer formatting from correctness.
 
 The selected prompt asks for the final number on a single line and caps
 generation at **384 tokens**. It got **28 correct out of 96** balanced
@@ -30,7 +33,40 @@ Membership is checked against the normalized training questions and the
 three earlier recorded test ranges. The same frozen setting applies to all
 previously trained adapters and the base model.
 
-[Piccolo full blind panel](REVIEW.md)
+## Frozen holdout results
+
+The base checkpoint and all nine BF16 LoRA adapters each answered the same
+64 questions greedily. The adapters share the training token budget and
+three paired seeds from the matched-budget study.
+
+| Training selection | Seed 13 | Seed 27 | Seed 41 | Correct / responses |
+| --- | ---: | ---: | ---: | ---: |
+| Base checkpoint | | | | 12 / 64 (18.75%) |
+| Random | 9 | 9 | 8 | 26 / 192 (13.54%) |
+| Correct outcome | 8 | 13 | 10 | 31 / 192 (16.15%) |
+| Correct outcome and step quality | 11 | 10 | 10 | 31 / 192 (16.15%) |
+
+The step-quality arm tied the correct-outcome arm, with a paired question
+bootstrap interval of −2.60 to +3.13 percentage points. It averaged +2.60
+points over random selection, with an interval of −1.04 to +6.77.
+Intervals resample the 64 questions while keeping the three seeds fixed.
+The unadapted checkpoint had the highest observed accuracy. Under the strict
+output parser, the base had two correct verdicts and every adapter had one.
+The recorded outputs and both verdicts remain available for inspection.
+
+The frozen cohort contains two questions, source rows 220 and 1230, that
+also appeared in an earlier calculator rollout set. Neither was used to
+calibrate this run. Removing both in an additional analysis produced
+17.74% for base, 12.37% for random, and 15.05% for each targeted strategy.
+The 64-question report remains the primary analysis.
+
+[Per-run counts, emitted tokens and contrasts](holdout-comparison.json) ·
+[Recorded completions and token IDs](holdout-results.tar.gz) ·
+[Offline Inspect and lineage replay receipt](replay-receipt.json)
+
+The [full Piccolo blind panel](REVIEW.md) covers all 17 frozen step decisions.
+Independent human verdicts are still pending. These holdout numbers concern
+selection on one candidate pool and one model checkpoint.
 
 ## Reproduce
 
@@ -59,3 +95,21 @@ To replay the scoring change with no generator calls, copy
 `initial-results.json.gz` as `development-results.json` in a directory
 with the published `development-cohort.json`. Use the `rescore` phase with
 that initial protocol and its SHA-256.
+
+To compare the recorded holdout and replay its verdicts, extract
+`holdout-results.tar.gz` into an empty directory. Set `PRIOR_ROLLOUTS` to
+the [earlier calculator rollout file](https://github.com/apex-mochen/stem-data-lab/blob/3ca5f0cbd2d4140c93bc736cae59fffc20149b59/results/gsm8k-tool-rollouts/rollouts.jsonl).
+Set `CURATION` to a checkout of
+[LLM Data Curation Lab](https://github.com/apex-mochen/llm-data-curation-lab/tree/f4c22d05e2af24fb54c09971e0919c9d80d026b1).
+Install Inspect AI at the version recorded in the replay receipt and
+`tokenizers==0.22.2`.
+
+```bash
+mkdir ./recorded-holdout
+tar -xzf "$EXP/holdout-results.tar.gz" -C ./recorded-holdout
+python "$EXP/compare_holdout.py" ./recorded-holdout ./comparison.json \
+  --prior-tool-rollouts "$PRIOR_ROLLOUTS"
+python "$EXP/replay.py" ./recorded-holdout "$EXP/development/frozen-protocol.json" \
+  experiments/ade-matched-llamafactory/results.json "$CURATION" ./replay \
+  --tokenizer "$MODEL/tokenizer.json"
+```

@@ -1,0 +1,166 @@
+{
+  "arms": {
+    "13/outcome": {
+      "correct": 8,
+      "emitted_tokens": 7574,
+      "missing_final": 16,
+      "seconds": 80.74302209999587,
+      "strict_correct": 1,
+      "unfinished": 2,
+      "wrong_final": 38
+    },
+    "13/random": {
+      "correct": 9,
+      "emitted_tokens": 7712,
+      "missing_final": 15,
+      "seconds": 89.93365300000005,
+      "strict_correct": 1,
+      "unfinished": 4,
+      "wrong_final": 36
+    },
+    "13/trace_quality": {
+      "correct": 11,
+      "emitted_tokens": 8500,
+      "missing_final": 14,
+      "seconds": 81.43940699999803,
+      "strict_correct": 1,
+      "unfinished": 2,
+      "wrong_final": 37
+    },
+    "27/outcome": {
+      "correct": 13,
+      "emitted_tokens": 8164,
+      "missing_final": 15,
+      "seconds": 78.23007049999433,
+      "strict_correct": 1,
+      "unfinished": 3,
+      "wrong_final": 33
+    },
+    "27/random": {
+      "correct": 9,
+      "emitted_tokens": 7584,
+      "missing_final": 17,
+      "seconds": 88.90187889999652,
+      "strict_correct": 1,
+      "unfinished": 3,
+      "wrong_final": 35
+    },
+    "27/trace_quality": {
+      "correct": 10,
+      "emitted_tokens": 8107,
+      "missing_final": 14,
+      "seconds": 80.7935628999985,
+      "strict_correct": 1,
+      "unfinished": 4,
+      "wrong_final": 36
+    },
+    "41/outcome": {
+      "correct": 10,
+      "emitted_tokens": 7817,
+      "missing_final": 15,
+      "seconds": 84.67511389999709,
+      "strict_correct": 1,
+      "unfinished": 2,
+      "wrong_final": 37
+    },
+    "41/random": {
+      "correct": 8,
+      "emitted_tokens": 7324,
+      "missing_final": 15,
+      "seconds": 98.0016037000023,
+      "strict_correct": 1,
+      "unfinished": 2,
+      "wrong_final": 39
+    },
+    "41/trace_quality": {
+      "correct": 10,
+      "emitted_tokens": 7932,
+      "missing_final": 15,
+      "seconds": 123.90794889999961,
+      "strict_correct": 1,
+      "unfinished": 2,
+      "wrong_final": 37
+    },
+    "base": {
+      "correct": 12,
+      "emitted_tokens": 8248,
+      "missing_final": 14,
+      "seconds": 78.67358269999386,
+      "strict_correct": 2,
+      "unfinished": 3,
+      "wrong_final": 35
+    }
+  },
+  "cohort_size": 64,
+  "mean_accuracy": {
+    "base": 0.1875,
+    "outcome": 0.16145833333333334,
+    "random": 0.13541666666666666,
+    "trace_quality": 0.16145833333333334
+  },
+  "paired_differences": {
+    "outcome_minus_random": {
+      "mean": 0.026041666666666664,
+      "question_bootstrap_95": [
+        -0.010416666666666668,
+        0.07291666666666666
+      ]
+    },
+    "trace_quality_minus_outcome": {
+      "mean": 1.734723475976807e-18,
+      "question_bootstrap_95": [
+        -0.026041666666666664,
+        0.03125
+      ]
+    },
+    "trace_quality_minus_random": {
+      "mean": 0.026041666666666668,
+      "question_bootstrap_95": [
+        -0.010416666666666664,
+        0.06770833333333333
+      ]
+    }
+  },
+  "prior_tool_rollout_sensitivity": {
+    "cohort_size": 62,
+    "excluded_source_rows": [
+      220,
+      1230
+    ],
+    "mean_accuracy": {
+      "base": 0.1774193548387097,
+      "outcome": 0.15053763440860216,
+      "random": 0.12365591397849462,
+      "trace_quality": 0.15053763440860216
+    },
+    "paired_differences": {
+      "outcome_minus_random": {
+        "mean": 0.026881720430107524,
+        "question_bootstrap_95": [
+          -0.010752688172043012,
+          0.07526881720430108
+        ]
+      },
+      "trace_quality_minus_outcome": {
+        "mean": 1.7906822977825105e-18,
+        "question_bootstrap_95": [
+          -0.026881720430107524,
+          0.03225806451612903
+        ]
+      },
+      "trace_quality_minus_random": {
+        "mean": 0.026881720430107527,
+        "question_bootstrap_95": [
+          -0.010752688172043008,
+          0.06989247311827958
+        ]
+      }
+    },
+    "prior_rows": 20,
+    "prior_sha256_lf": "b04f1903be5fa6384c9019596db90e3943774b6fa0e12eda0b379e657aeb6141"
+  },
+  "source": {
+    "cohort": "2b8c9323472f96b863196dfd9b5b3f3b1676140c188e51387909262e5fe55d10",
+    "protocol": "db1f7f1efc29e6076392f513bd8386d25a53bce014f1c0854d3fad1c708f1f24"
+  }
+}

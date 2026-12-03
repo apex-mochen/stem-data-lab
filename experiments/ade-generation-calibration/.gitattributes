@@ -1,2 +1,3 @@
 *.json -text
 *.jsonl -text
+study.py -text
