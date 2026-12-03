@@ -1,0 +1,14 @@
+{
+  "source_sha256": "b04f1903be5fa6384c9019596db90e3943774b6fa0e12eda0b379e657aeb6141",
+  "pull_requests": [
+    1334,
+    1338
+  ],
+  "rows": 24,
+  "empty_rows": 4,
+  "workers": [
+    1,
+    4
+  ],
+  "exact_output_and_source_indices": true
+}
