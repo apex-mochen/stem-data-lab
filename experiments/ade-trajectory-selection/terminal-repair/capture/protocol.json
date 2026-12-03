@@ -1,0 +1,26 @@
+{
+  "arms": [
+    "baseline",
+    "calculator",
+    "withheld_first"
+  ],
+  "baseline_prompt": "Solve the math problem. A calculator is available and should be used for the arithmetic. At each turn reply on one line, using either CALC <arithmetic expression> or FINAL <number>. Use only numbers, parentheses, +, -, *, or / in calculator expressions. After CALC you will get the observed result before your next turn. Example replies: CALC (12+3)*2 or FINAL 30. Do not write explanations.",
+  "engine_version": "version: 1.1.0-dev (build 12931, commit cdaf1d9e8)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "format": "calculator-first-terminal-repair-v1",
+  "max_turns": 5,
+  "model": "qwen2.5-1.5b-q4km",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "repair_prompt": "Solve the math problem. A calculator is available and should be used for the arithmetic. At each turn reply on one line, using either CALC <arithmetic expression> or FINAL <number>. Use only numbers, parentheses, +, -, *, or / in calculator expressions. After CALC you will get the observed result before your next turn. Example replies: CALC (12+3)*2 or FINAL 30. Do not write explanations. Your first reply must be CALC with arithmetic relevant to the question. Only reply FINAL after you have attempted that calculation.",
+  "seed": 41,
+  "selection_audit_sha256": "d70d5edbf53afe95543746670ccff50818410c6fd0ef7ca6feb82f7b6b50c37d",
+  "source_ids": [
+    "gsm8k-train:1892",
+    "gsm8k-train:1271",
+    "gsm8k-train:2614",
+    "gsm8k-train:488",
+    "gsm8k-train:3545",
+    "gsm8k-train:439"
+  ],
+  "source_rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+  "train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+}

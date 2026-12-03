@@ -275,3 +275,49 @@ python "$EXP/piccolo_chat_control.py" "$EXP" results/gsm8k-tool-rollouts ./qwen-
 
 [Audit summary](piccolo-audit/summary.json) · [Runtime identity](piccolo-audit/runtime-identity.json) ·
 [Blind review packet](piccolo-audit/piccolo-blind-packet.json) · [Release receipt](piccolo-audit/piccolo-blind-receipt.json)
+
+## Recovering evidence from terminal-only trajectories
+
+The [matched-pack audit](../ade-matched-llamafactory#does-the-piccolo-penalty-change-the-training-pack)
+identified six training trajectories with only a wrong final answer whose
+review could affect selection. We froze those six cases and ran two fresh
+sessions with the original Qwen2.5-1.5B weights and llama-server build.
+For each case the unmodified prompt provided a contemporary baseline.
+The calculator-first prompt generated one shared first reply, followed
+by paired continuations differing only in visibility of the first
+calculator observation. Later feedback remained visible in both branches.
+
+| Outcome | Original prompt | Calculator-first | First result withheld |
+| --- | ---: | ---: | ---: |
+| Correct final answers | 0/6 | 0/6 | 0/6 |
+| Valid first calculator actions | 0/6 | 3/6 | 3/6 |
+
+Five baseline trajectories reproduced the original collection after
+excluding token-usage receipts. One re-generated a different wrong answer.
+Three calculator-first runs still returned a final before using a tool.
+The two sessions produced identical pinned Curation Lab releases.
+The three reviewable steps are pending independent verdicts.
+
+The separate reference repair starts from the official GSM8K **training**
+row and verifies each annotated expression with exact fractions. All
+25 expressions matched their recorded values, and the final calculation
+agreed with the source answer in all six cases. The teacher-derived
+snapshot preserves the original rollout fingerprints and reference spans.
+The correct reference answers are a property of this construction.
+The snapshot is a candidate for future training comparisons.
+
+[Generation protocol](terminal-repair/capture/protocol.json) ·
+[Rollout and blinded-review receipt](terminal-repair/rollout/receipt.json) ·
+[Teacher repair receipt](terminal-repair/teacher/receipt.json)
+
+Pass the same pinned Curation Lab checkout used by the
+[full review panel](../ade-generation-calibration/REVIEW.md).
+
+```bash
+python "$EXP/terminal_repair.py" generate --data "$GSM8K" \
+  --engine "$LLAMA_SERVER" --model "$QWEN_GGUF" --output ./terminal-capture
+python "$EXP/terminal_repair.py" publish --curation "$CURATION_LAB" \
+  --input ./terminal-capture --output ./terminal-rollout
+python "$EXP/terminal_repair.py" stage-teacher --curation "$CURATION_LAB" \
+  --data "$GSM8K" --output ./terminal-teacher
+```

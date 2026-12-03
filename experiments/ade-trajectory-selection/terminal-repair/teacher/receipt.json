@@ -1,0 +1,8 @@
+{
+  "rows": 6,
+  "selection_audit_sha256": "d70d5edbf53afe95543746670ccff50818410c6fd0ef7ca6feb82f7b6b50c37d",
+  "snapshot_sha256": "1466ca3e2cab98cf76f819ac5483ffb7c8fc2906e31fdd14d5bf1f0ad4a9f52c",
+  "source_rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+  "train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+  "verified_actions": 25
+}

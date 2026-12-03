@@ -1,0 +1,21 @@
+{
+  "format": "curation-jsonl-v1",
+  "shard_rows": 8,
+  "rows": 6,
+  "bytes": 14698,
+  "sha256": "4d669396a72853bd48a2cc7057f62555718e6d68d0cf505786547f6f38222a28",
+  "provenance": {
+    "source_rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+    "selection_audit_sha256": "d70d5edbf53afe95543746670ccff50818410c6fd0ef7ca6feb82f7b6b50c37d",
+    "protocol_sha256": "286f1f3a49627957a8770e616beaa64b7a15c7a5fc1b68bf8b4d96fc5d1241b0",
+    "purpose": "provisional-repair"
+  },
+  "shards": [
+    {
+      "path": "4d669396a72853bd48a2cc7057f62555718e6d68d0cf505786547f6f38222a28.jsonl",
+      "rows": 6,
+      "bytes": 14698,
+      "sha256": "4d669396a72853bd48a2cc7057f62555718e6d68d0cf505786547f6f38222a28"
+    }
+  ]
+}

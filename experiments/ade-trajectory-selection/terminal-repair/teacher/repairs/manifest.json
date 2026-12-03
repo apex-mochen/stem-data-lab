@@ -1,0 +1,21 @@
+{
+  "format": "curation-jsonl-v1",
+  "shard_rows": 8,
+  "rows": 6,
+  "bytes": 6692,
+  "sha256": "a168c45eaedcac7b0943e6f0ad981d455117662d378e0ec0899d2bfdbad66ec4",
+  "provenance": {
+    "source_rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+    "selection_audit_sha256": "d70d5edbf53afe95543746670ccff50818410c6fd0ef7ca6feb82f7b6b50c37d",
+    "train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+    "purpose": "teacher-reference-repair"
+  },
+  "shards": [
+    {
+      "path": "a168c45eaedcac7b0943e6f0ad981d455117662d378e0ec0899d2bfdbad66ec4.jsonl",
+      "rows": 6,
+      "bytes": 6692,
+      "sha256": "a168c45eaedcac7b0943e6f0ad981d455117662d378e0ec0899d2bfdbad66ec4"
+    }
+  ]
+}

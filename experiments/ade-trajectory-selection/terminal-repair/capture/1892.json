@@ -1,0 +1,78 @@
+{
+  "baseline": {
+    "correct": false,
+    "final": "180",
+    "id": "gsm8k-train:1892",
+    "question": "Tamika drove for 8 hours at an average speed of 45 miles per hour. Logan drove for 5 hours at 55 miles an hour. How many miles farther did Tamika drive?",
+    "source_row": 1892,
+    "steps": [
+      {
+        "action": "FINAL",
+        "argument": "180",
+        "finish_reason": "stop",
+        "raw": "FINAL 180",
+        "turn": 0,
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 145,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 151
+        },
+        "verdict": "final"
+      }
+    ],
+    "target": "85"
+  },
+  "calculator": {
+    "correct": false,
+    "final": "360",
+    "id": "gsm8k-train:1892",
+    "question": "Tamika drove for 8 hours at an average speed of 45 miles per hour. Logan drove for 5 hours at 55 miles an hour. How many miles farther did Tamika drive?",
+    "source_row": 1892,
+    "steps": [
+      {
+        "action": "FINAL",
+        "argument": "360",
+        "finish_reason": "stop",
+        "raw": "FINAL 360",
+        "replayed": true,
+        "turn": 0,
+        "usage": {},
+        "verdict": "final"
+      }
+    ],
+    "target": "85"
+  },
+  "first_prompt_usage": {
+    "completion_tokens": 6,
+    "prompt_tokens": 168,
+    "prompt_tokens_details": {
+      "cached_tokens": 93
+    },
+    "total_tokens": 174
+  },
+  "id": "gsm8k-train:1892",
+  "source_case_sha256": "c5afd817af003e49aca1e334b00345ee5985a100c762c8ddc7132bb9fed75e0e",
+  "withheld_first": {
+    "correct": false,
+    "final": "360",
+    "id": "gsm8k-train:1892",
+    "question": "Tamika drove for 8 hours at an average speed of 45 miles per hour. Logan drove for 5 hours at 55 miles an hour. How many miles farther did Tamika drive?",
+    "source_row": 1892,
+    "steps": [
+      {
+        "action": "FINAL",
+        "argument": "360",
+        "finish_reason": "stop",
+        "raw": "FINAL 360",
+        "replayed": true,
+        "turn": 0,
+        "usage": {},
+        "verdict": "final"
+      }
+    ],
+    "target": "85"
+  }
+}

@@ -1,0 +1,226 @@
+{
+  "baseline": {
+    "correct": false,
+    "final": "100",
+    "id": "gsm8k-train:488",
+    "question": "Mrs. Smith wanted to buy wears worth $500. She went to a boutique with the $500 but by the time she had picked out everything she liked, she realized that she would need two-fifths more money than she had. If the shop owner gave her a discount of 15%, how much more money will she still need?",
+    "source_row": 488,
+    "steps": [
+      {
+        "action": "FINAL",
+        "argument": "100",
+        "finish_reason": "stop",
+        "raw": "FINAL 100",
+        "turn": 0,
+        "usage": {
+          "completion_tokens": 6,
+          "prompt_tokens": 177,
+          "prompt_tokens_details": {
+            "cached_tokens": 98
+          },
+          "total_tokens": 183
+        },
+        "verdict": "final"
+      }
+    ],
+    "target": "95"
+  },
+  "calculator": {
+    "correct": false,
+    "final": null,
+    "id": "gsm8k-train:488",
+    "question": "Mrs. Smith wanted to buy wears worth $500. She went to a boutique with the $500 but by the time she had picked out everything she liked, she realized that she would need two-fifths more money than she had. If the shop owner gave her a discount of 15%, how much more money will she still need?",
+    "source_row": 488,
+    "steps": [
+      {
+        "action": "CALC",
+        "argument": "500 + (500 * 2/5)",
+        "feedback": "Calculator result: 700. Continue.",
+        "finish_reason": "stop",
+        "observed": "700",
+        "raw": "CALC 500 + (500 * 2/5)\nCALC (500 + 200) * 0.85\nFINAL 170",
+        "replayed": true,
+        "turn": 0,
+        "usage": {},
+        "verdict": "new_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "700 - 500",
+        "feedback": "Calculator result: 200. Continue.",
+        "finish_reason": "stop",
+        "observed": "200",
+        "raw": "CALC 700 - 500\nFINAL 200",
+        "turn": 1,
+        "usage": {
+          "completion_tokens": 18,
+          "prompt_tokens": 261,
+          "prompt_tokens_details": {
+            "cached_tokens": 248
+          },
+          "total_tokens": 279
+        },
+        "verdict": "new_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "200 * 2/5",
+        "feedback": "Calculator result: 80. Continue.",
+        "finish_reason": "stop",
+        "observed": "80",
+        "raw": "CALC 200 * 2/5\nCALC (200 * 2/5) / 0.85\nFINAL 160",
+        "turn": 2,
+        "usage": {
+          "completion_tokens": 37,
+          "prompt_tokens": 298,
+          "prompt_tokens_details": {
+            "cached_tokens": 278
+          },
+          "total_tokens": 335
+        },
+        "verdict": "new_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "80 + 200",
+        "feedback": "Calculator result: 280. Continue.",
+        "finish_reason": "stop",
+        "observed": "280",
+        "raw": "CALC 80 + 200\nFINAL 280",
+        "turn": 3,
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 353,
+          "prompt_tokens_details": {
+            "cached_tokens": 334
+          },
+          "total_tokens": 370
+        },
+        "verdict": "new_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "280 - 500",
+        "feedback": "Calculator result: -220. Continue.",
+        "finish_reason": "stop",
+        "observed": "-220",
+        "raw": "CALC 280 - 500\nFINAL 120",
+        "turn": 4,
+        "usage": {
+          "completion_tokens": 18,
+          "prompt_tokens": 389,
+          "prompt_tokens_details": {
+            "cached_tokens": 369
+          },
+          "total_tokens": 407
+        },
+        "verdict": "new_action"
+      }
+    ],
+    "target": "95"
+  },
+  "first_prompt_usage": {
+    "completion_tokens": 42,
+    "prompt_tokens": 200,
+    "prompt_tokens_details": {
+      "cached_tokens": 93
+    },
+    "total_tokens": 242
+  },
+  "id": "gsm8k-train:488",
+  "source_case_sha256": "c0336a76e51a80a67f9bd28a9b6f8b4c7edc7c90d1ed3a30236b3bb069e63244",
+  "withheld_first": {
+    "correct": false,
+    "final": null,
+    "id": "gsm8k-train:488",
+    "question": "Mrs. Smith wanted to buy wears worth $500. She went to a boutique with the $500 but by the time she had picked out everything she liked, she realized that she would need two-fifths more money than she had. If the shop owner gave her a discount of 15%, how much more money will she still need?",
+    "source_row": 488,
+    "steps": [
+      {
+        "action": "CALC",
+        "argument": "500 + (500 * 2/5)",
+        "feedback": "Calculator result withheld. Continue.",
+        "finish_reason": "stop",
+        "observed": "700",
+        "raw": "CALC 500 + (500 * 2/5)\nCALC (500 + 200) * 0.85\nFINAL 170",
+        "replayed": true,
+        "turn": 0,
+        "usage": {},
+        "verdict": "new_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "(500 + 200) * 0.85",
+        "feedback": "Calculator result: 595. Continue.",
+        "finish_reason": "stop",
+        "observed": "595",
+        "raw": "CALC (500 + 200) * 0.85\nFINAL 170",
+        "turn": 1,
+        "usage": {
+          "completion_tokens": 25,
+          "prompt_tokens": 257,
+          "prompt_tokens_details": {
+            "cached_tokens": 241
+          },
+          "total_tokens": 282
+        },
+        "verdict": "new_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "595 - 500",
+        "feedback": "Calculator result: 95. Continue.",
+        "finish_reason": "stop",
+        "observed": "95",
+        "raw": "CALC 595 - 500\nFINAL 95",
+        "turn": 2,
+        "usage": {
+          "completion_tokens": 17,
+          "prompt_tokens": 301,
+          "prompt_tokens_details": {
+            "cached_tokens": 281
+          },
+          "total_tokens": 318
+        },
+        "verdict": "new_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "95 / 2",
+        "feedback": "Calculator result: 95/2. Continue.",
+        "finish_reason": "stop",
+        "observed": "95/2",
+        "raw": "CALC 95 / 2\nFINAL 47.5",
+        "turn": 3,
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 336,
+          "prompt_tokens_details": {
+            "cached_tokens": 317
+          },
+          "total_tokens": 352
+        },
+        "verdict": "new_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "47.5 * 2",
+        "feedback": "Calculator result: 95. Continue.",
+        "finish_reason": "stop",
+        "observed": "95",
+        "raw": "CALC 47.5 * 2\nFINAL 95",
+        "turn": 4,
+        "usage": {
+          "completion_tokens": 16,
+          "prompt_tokens": 372,
+          "prompt_tokens_details": {
+            "cached_tokens": 351
+          },
+          "total_tokens": 388
+        },
+        "verdict": "new_action"
+      }
+    ],
+    "target": "95"
+  }
+}

@@ -1,0 +1,19 @@
+{
+  "baseline_matches_source": 5,
+  "blind_packet_sha256": "c9bd6a694a95313f3c3a8c5baef52565fe3716fd77e450521da0fe0676ad8793",
+  "candidates_sha256": "06ac0ec0525a89841d341c1b0f8f2ce1fd9f422ffcb7defd0e4de37833d508a3",
+  "correct": {
+    "baseline": 0,
+    "calculator": 0,
+    "withheld_first": 0
+  },
+  "correct_and_reviewable": 0,
+  "independent_verdicts": 0,
+  "protocol_sha256": "286f1f3a49627957a8770e616beaa64b7a15c7a5fc1b68bf8b4d96fc5d1241b0",
+  "review_sha256": "de65058af0952fc275426f20e37b0587a4ea21a767f519efe02eb4e2f39da524",
+  "reviewable": 3,
+  "rows": 6,
+  "selection_audit_sha256": "d70d5edbf53afe95543746670ccff50818410c6fd0ef7ca6feb82f7b6b50c37d",
+  "source_correct": 0,
+  "source_rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5"
+}

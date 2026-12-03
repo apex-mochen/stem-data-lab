@@ -1,0 +1,226 @@
+{
+  "baseline": {
+    "correct": false,
+    "final": "35/2",
+    "id": "gsm8k-train:3545",
+    "question": "Belle eats 4 dog biscuits and 2 rawhide bones every evening. If each rawhide bone is $1, and each dog biscuit is $0.25, then how much does it cost, in dollars, to feed Belle these treats for a week?",
+    "source_row": 3545,
+    "steps": [
+      {
+        "action": "FINAL",
+        "argument": "17.5",
+        "finish_reason": "stop",
+        "raw": "FINAL 17.5",
+        "turn": 0,
+        "usage": {
+          "completion_tokens": 7,
+          "prompt_tokens": 159,
+          "prompt_tokens_details": {
+            "cached_tokens": 93
+          },
+          "total_tokens": 166
+        },
+        "verdict": "final"
+      }
+    ],
+    "target": "21"
+  },
+  "calculator": {
+    "correct": false,
+    "final": null,
+    "id": "gsm8k-train:3545",
+    "question": "Belle eats 4 dog biscuits and 2 rawhide bones every evening. If each rawhide bone is $1, and each dog biscuit is $0.25, then how much does it cost, in dollars, to feed Belle these treats for a week?",
+    "source_row": 3545,
+    "steps": [
+      {
+        "action": "CALC",
+        "argument": "(4*0.25) + (2*1)*7",
+        "feedback": "Calculator result: 15. Continue.",
+        "finish_reason": "stop",
+        "observed": "15",
+        "raw": "CALC (4*0.25) + (2*1)*7\nFINAL 14.00",
+        "replayed": true,
+        "turn": 0,
+        "usage": {},
+        "verdict": "new_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "(4*0.25) + (2*1)*7",
+        "feedback": "Calculator result: 15. Continue.",
+        "finish_reason": "stop",
+        "observed": "15",
+        "raw": "CALC (4*0.25) + (2*1)*7\nFINAL 15.00",
+        "turn": 1,
+        "usage": {
+          "completion_tokens": 26,
+          "prompt_tokens": 226,
+          "prompt_tokens_details": {
+            "cached_tokens": 207
+          },
+          "total_tokens": 252
+        },
+        "verdict": "repeated_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "(4*0.25) + (2*1)*7",
+        "feedback": "Calculator result: 15. Continue.",
+        "finish_reason": "stop",
+        "observed": "15",
+        "raw": "CALC (4*0.25) + (2*1)*7\nFINAL 15.00",
+        "turn": 2,
+        "usage": {
+          "completion_tokens": 26,
+          "prompt_tokens": 270,
+          "prompt_tokens_details": {
+            "cached_tokens": 251
+          },
+          "total_tokens": 296
+        },
+        "verdict": "repeated_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "(4*0.25) + (2*1)*7",
+        "feedback": "Calculator result: 15. Continue.",
+        "finish_reason": "stop",
+        "observed": "15",
+        "raw": "CALC (4*0.25) + (2*1)*7\nFINAL 15.00",
+        "turn": 3,
+        "usage": {
+          "completion_tokens": 26,
+          "prompt_tokens": 314,
+          "prompt_tokens_details": {
+            "cached_tokens": 295
+          },
+          "total_tokens": 340
+        },
+        "verdict": "repeated_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "(4*0.25) + (2*1)*7",
+        "feedback": "Calculator result: 15. Continue.",
+        "finish_reason": "stop",
+        "observed": "15",
+        "raw": "CALC (4*0.25) + (2*1)*7\nFINAL 15.00",
+        "turn": 4,
+        "usage": {
+          "completion_tokens": 26,
+          "prompt_tokens": 358,
+          "prompt_tokens_details": {
+            "cached_tokens": 339
+          },
+          "total_tokens": 384
+        },
+        "verdict": "repeated_action"
+      }
+    ],
+    "target": "21"
+  },
+  "first_prompt_usage": {
+    "completion_tokens": 26,
+    "prompt_tokens": 182,
+    "prompt_tokens_details": {
+      "cached_tokens": 93
+    },
+    "total_tokens": 208
+  },
+  "id": "gsm8k-train:3545",
+  "source_case_sha256": "c860741f57cc0cac46c9771ae3ba691d7bcd8b4061705830a282477f9ce16d0f",
+  "withheld_first": {
+    "correct": false,
+    "final": null,
+    "id": "gsm8k-train:3545",
+    "question": "Belle eats 4 dog biscuits and 2 rawhide bones every evening. If each rawhide bone is $1, and each dog biscuit is $0.25, then how much does it cost, in dollars, to feed Belle these treats for a week?",
+    "source_row": 3545,
+    "steps": [
+      {
+        "action": "CALC",
+        "argument": "(4*0.25) + (2*1)*7",
+        "feedback": "Calculator result withheld. Continue.",
+        "finish_reason": "stop",
+        "observed": "15",
+        "raw": "CALC (4*0.25) + (2*1)*7\nFINAL 14.00",
+        "replayed": true,
+        "turn": 0,
+        "usage": {},
+        "verdict": "new_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "(4*0.25) + (2*1)",
+        "feedback": "Calculator result: 3. Continue.",
+        "finish_reason": "stop",
+        "observed": "3",
+        "raw": "CALC (4*0.25) + (2*1)\nFINAL 1.00",
+        "turn": 1,
+        "usage": {
+          "completion_tokens": 23,
+          "prompt_tokens": 223,
+          "prompt_tokens_details": {
+            "cached_tokens": 214
+          },
+          "total_tokens": 246
+        },
+        "verdict": "new_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "(4*0.25) + (2*1) + (4*0.25)",
+        "feedback": "Calculator result: 4. Continue.",
+        "finish_reason": "stop",
+        "observed": "4",
+        "raw": "CALC (4*0.25) + (2*1) + (4*0.25)\nFINAL 3.00",
+        "turn": 2,
+        "usage": {
+          "completion_tokens": 32,
+          "prompt_tokens": 263,
+          "prompt_tokens_details": {
+            "cached_tokens": 245
+          },
+          "total_tokens": 295
+        },
+        "verdict": "new_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "(4*0.25) + (2*1) + (4*0.25) + (4*0.25)",
+        "feedback": "Calculator result: 5. Continue.",
+        "finish_reason": "stop",
+        "observed": "5",
+        "raw": "CALC (4*0.25) + (2*1) + (4*0.25) + (4*0.25)\nFINAL 4.00",
+        "turn": 3,
+        "usage": {
+          "completion_tokens": 41,
+          "prompt_tokens": 312,
+          "prompt_tokens_details": {
+            "cached_tokens": 294
+          },
+          "total_tokens": 353
+        },
+        "verdict": "new_action"
+      },
+      {
+        "action": "CALC",
+        "argument": "(4*0.25) + (2*1) + (4*0.25) + (4*0.25) + (4*0.25)",
+        "feedback": "Calculator result: 6. Continue.",
+        "finish_reason": "stop",
+        "observed": "6",
+        "raw": "CALC (4*0.25) + (2*1) + (4*0.25) + (4*0.25) + (4*0.25)\nFINAL 5.00",
+        "turn": 4,
+        "usage": {
+          "completion_tokens": 50,
+          "prompt_tokens": 370,
+          "prompt_tokens_details": {
+            "cached_tokens": 352
+          },
+          "total_tokens": 420
+        },
+        "verdict": "new_action"
+      }
+    ],
+    "target": "21"
+  }
+}

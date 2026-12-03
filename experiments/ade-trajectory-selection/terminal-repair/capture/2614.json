@@ -1,0 +1,114 @@
+{
+  "baseline": {
+    "correct": false,
+    "final": "1",
+    "id": "gsm8k-train:2614",
+    "question": "Megan went to the store and bought a dozen eggs. When she got home, her neighbor gave her another dozen eggs from her chickens. Megan used 2 eggs to make an omelet for dinner and 4 eggs to bake a cake. When Megan's aunt came over for a visit, Megan gave her half of her remaining eggs. How many eggs per meal would Megan have if she plans to divide what she has left equally for her next 3 meals?",
+    "source_row": 2614,
+    "steps": [
+      {
+        "action": "FINAL",
+        "argument": "1",
+        "finish_reason": "stop",
+        "raw": "FINAL 1",
+        "turn": 0,
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 197,
+          "prompt_tokens_details": {
+            "cached_tokens": 98
+          },
+          "total_tokens": 201
+        },
+        "verdict": "final"
+      }
+    ],
+    "target": "3"
+  },
+  "calculator": {
+    "correct": false,
+    "final": "9",
+    "id": "gsm8k-train:2614",
+    "question": "Megan went to the store and bought a dozen eggs. When she got home, her neighbor gave her another dozen eggs from her chickens. Megan used 2 eggs to make an omelet for dinner and 4 eggs to bake a cake. When Megan's aunt came over for a visit, Megan gave her half of her remaining eggs. How many eggs per meal would Megan have if she plans to divide what she has left equally for her next 3 meals?",
+    "source_row": 2614,
+    "steps": [
+      {
+        "action": "CALC",
+        "argument": "(12+12-2-4)/2",
+        "feedback": "Calculator result: 9. Continue.",
+        "finish_reason": "stop",
+        "observed": "9",
+        "raw": "CALC (12+12-2-4)/2",
+        "replayed": true,
+        "turn": 0,
+        "usage": {},
+        "verdict": "new_action"
+      },
+      {
+        "action": "FINAL",
+        "argument": "9",
+        "finish_reason": "stop",
+        "raw": "FINAL 9",
+        "turn": 1,
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 252,
+          "prompt_tokens_details": {
+            "cached_tokens": 234
+          },
+          "total_tokens": 256
+        },
+        "verdict": "final"
+      }
+    ],
+    "target": "3"
+  },
+  "first_prompt_usage": {
+    "completion_tokens": 15,
+    "prompt_tokens": 220,
+    "prompt_tokens_details": {
+      "cached_tokens": 121
+    },
+    "total_tokens": 235
+  },
+  "id": "gsm8k-train:2614",
+  "source_case_sha256": "c633a93244f54f9012830226d98d84dd606181d342bd7a0ae638d07a77ef07a9",
+  "withheld_first": {
+    "correct": false,
+    "final": "5",
+    "id": "gsm8k-train:2614",
+    "question": "Megan went to the store and bought a dozen eggs. When she got home, her neighbor gave her another dozen eggs from her chickens. Megan used 2 eggs to make an omelet for dinner and 4 eggs to bake a cake. When Megan's aunt came over for a visit, Megan gave her half of her remaining eggs. How many eggs per meal would Megan have if she plans to divide what she has left equally for her next 3 meals?",
+    "source_row": 2614,
+    "steps": [
+      {
+        "action": "CALC",
+        "argument": "(12+12-2-4)/2",
+        "feedback": "Calculator result withheld. Continue.",
+        "finish_reason": "stop",
+        "observed": "9",
+        "raw": "CALC (12+12-2-4)/2",
+        "replayed": true,
+        "turn": 0,
+        "usage": {},
+        "verdict": "new_action"
+      },
+      {
+        "action": "FINAL",
+        "argument": "5",
+        "finish_reason": "stop",
+        "raw": "FINAL 5",
+        "turn": 1,
+        "usage": {
+          "completion_tokens": 4,
+          "prompt_tokens": 250,
+          "prompt_tokens_details": {
+            "cached_tokens": 241
+          },
+          "total_tokens": 254
+        },
+        "verdict": "final"
+      }
+    ],
+    "target": "3"
+  }
+}

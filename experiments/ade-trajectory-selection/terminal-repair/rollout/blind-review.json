@@ -1,0 +1,43 @@
+{
+  "allowed_verdicts": [
+    "helpful",
+    "unhelpful",
+    "uncertain"
+  ],
+  "format": "calculator-feedback-review-packet-v1",
+  "items": [
+    {
+      "action": "(12+12-2-4)/2",
+      "assignment_sha256": "e4a7e86a226755e96b1f4064bda682b3beb11d4ae215a2e9bc48b8e7abe36c62",
+      "ordinal": 0,
+      "previous_actions": [],
+      "question": "Megan went to the store and bought a dozen eggs. When she got home, her neighbor gave her another dozen eggs from her chickens. Megan used 2 eggs to make an omelet for dinner and 4 eggs to bake a cake. When Megan's aunt came over for a visit, Megan gave her half of her remaining eggs. How many eggs per meal would Megan have if she plans to divide what she has left equally for her next 3 meals?",
+      "result": "9",
+      "review_id": "r-08e556cc4cf45c216f8b",
+      "verdict": null
+    },
+    {
+      "action": "500 + (500 * 2/5)",
+      "assignment_sha256": "4b2b019c5720c0851517e6be887cbee0340e7336c985c228ea890defa5be89cf",
+      "ordinal": 1,
+      "previous_actions": [],
+      "question": "Mrs. Smith wanted to buy wears worth $500. She went to a boutique with the $500 but by the time she had picked out everything she liked, she realized that she would need two-fifths more money than she had. If the shop owner gave her a discount of 15%, how much more money will she still need?",
+      "result": "700",
+      "review_id": "r-8fd37d0a25d64875bc3e",
+      "verdict": null
+    },
+    {
+      "action": "(4*0.25) + (2*1)*7",
+      "assignment_sha256": "a62c9c767d325bf6ad8981ed788ee79d846aa01f3158223a8e22457c21479cff",
+      "ordinal": 2,
+      "previous_actions": [],
+      "question": "Belle eats 4 dog biscuits and 2 rawhide bones every evening. If each rawhide bone is $1, and each dog biscuit is $0.25, then how much does it cost, in dollars, to feed Belle these treats for a week?",
+      "result": "15",
+      "review_id": "r-f1eb631b68a8dfaac98f",
+      "verdict": null
+    }
+  ],
+  "reviewer": "independent-review-pending",
+  "rubric": "Judge this calculator action using only the question and preceding actions. Mark helpful if it adds a relevant result, unhelpful if it repeats or advances an incorrect derivation, and uncertain if the available context is insufficient.",
+  "snapshot_sha256": "de65058af0952fc275426f20e37b0587a4ea21a767f519efe02eb4e2f39da524"
+}
