@@ -1,0 +1,90 @@
+name: Ray Data Linux expression contracts
+
+on:
+  push:
+    branches: [feat/ray-linux-contract-dec03]
+    paths:
+      - .github/workflows/ray-data-contract-linux.yml
+      - experiments/ray-data-expression-bundling/verify_current_contract.py
+      - experiments/ray-data-expression-bundling/check_error_granularity.py
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    env:
+      RAY_USAGE_STATS_ENABLED: "0"
+      PYTHONDONTWRITEBYTECODE: "1"
+      PYTHONUTF8: "1"
+      RAY_REVIEW_EXPECTED_COMMIT: da26a34de6f0136d1f12351bb611392545ae67cd
+      RAY_CANDIDATE: 42143b134948695dac7e14e984ff7a16ec0ae931
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
+        with:
+          python-version: "3.12"
+      - name: Apply the candidate to the matching upstream build
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p contract-artifacts
+          wheel=ray-3.0.0.dev0-cp312-cp312-manylinux2014_x86_64.whl
+          url="https://ray-wheels.s3.us-west-2.amazonaws.com/master/$RAY_REVIEW_EXPECTED_COMMIT/$wheel"
+          curl --fail --silent --show-error --retry 2 --max-time 180 "$url" --output "$RUNNER_TEMP/$wheel"
+          sha256sum "$RUNNER_TEMP/$wheel" > contract-artifacts/wheel.sha256
+          grep -q '^89dda5165a9fb3b65b7572193c9fe9acf82e3a1aae8e950cf120f8fe5c6971b4 ' contract-artifacts/wheel.sha256
+          python -m pip install "ray[data] @ file://$RUNNER_TEMP/$wheel" pyarrow==26.0.1 pandas==2.3.3 fsspec==2026.2.0 aiohttp==3.14.5 pytest==9.2.0
+          candidate="$RUNNER_TEMP/candidate"
+          git init "$candidate"
+          git -C "$candidate" fetch --depth 2 --no-tags https://github.com/apex-mochen/ray.git "$RAY_CANDIDATE"
+          test "$(git -C "$candidate" rev-parse FETCH_HEAD)" = "$RAY_CANDIDATE"
+          git -C "$candidate" diff FETCH_HEAD^ FETCH_HEAD -- python/ray/data > contract-artifacts/candidate.patch
+          test -s contract-artifacts/candidate.patch
+          checkout="$RUNNER_TEMP/ray-review"
+          git init "$checkout"
+          git -C "$checkout" sparse-checkout set --no-cone /python/ray/data/context.py /python/ray/data/_internal/logical/optimizers.py /python/ray/data/_internal/logical/rules/bundle_expression_inputs.py /python/ray/data/tests/test_execution_optimizer_integrations.py
+          git -C "$checkout" fetch --depth 1 --no-tags https://github.com/ray-project/ray.git "$RAY_REVIEW_EXPECTED_COMMIT"
+          git -C "$checkout" checkout --detach FETCH_HEAD
+          test "$(git -C "$checkout" rev-parse HEAD)" = "$RAY_REVIEW_EXPECTED_COMMIT"
+          git -C "$checkout" apply --check "$GITHUB_WORKSPACE/contract-artifacts/candidate.patch"
+          git -C "$checkout" apply "$GITHUB_WORKSPACE/contract-artifacts/candidate.patch"
+          python - <<'PY' | tee contract-artifacts/runtime.txt
+          import os
+          import platform
+          import shutil
+          from pathlib import Path
+          import ray
+
+          assert ray.__commit__ == os.environ["RAY_REVIEW_EXPECTED_COMMIT"], ray.__commit__
+          source = Path(os.environ["RUNNER_TEMP"]) / "ray-review" / "python" / "ray"
+          installed = Path(ray.__file__).resolve().parent
+          for module in (
+              "data/context.py",
+              "data/_internal/logical/optimizers.py",
+              "data/_internal/logical/rules/bundle_expression_inputs.py",
+          ):
+              shutil.copyfile(source / module, installed / module)
+          print(platform.platform(), platform.python_version(), "Ray", ray.__commit__)
+          PY
+      - name: Check row results, batch boundaries, and branch sharing
+        shell: bash
+        run: |
+          set -euo pipefail
+          export RAY_REVIEW_CHECKOUT="$RUNNER_TEMP/ray-review"
+          python -m pytest --noconftest -q experiments/ray-data-expression-bundling/verify_current_contract.py --junitxml=contract-artifacts/contract.xml 2>&1 | tee contract-artifacts/contract.log
+      - name: Verify healthy, tolerant, and strict block handling
+        shell: bash
+        run: |
+          set -euo pipefail
+          python experiments/ray-data-expression-bundling/check_error_granularity.py contract-artifacts/error-granularity.json --ray-commit "$RAY_REVIEW_EXPECTED_COMMIT" --ray-temp "$RUNNER_TEMP/ray-errors" 2>&1 | tee contract-artifacts/error-granularity.log
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        if: always()
+        with:
+          name: ray-contract-linux
+          path: contract-artifacts/
+          retention-days: 14
