@@ -197,13 +197,13 @@ def distributed_consumers(ranks, nodes):
     return consumers, placements
 
 
-def build_splits(inputs, *, equal, mode, ranks, hints=None):
+def build_splits(inputs, *, equal, mode, ranks, hints=None, bundle_bytes=512 << 10):
     context = ray.data.DataContext.get_current()
     context.set_config(KEY, mode if mode in ("coalesce", "preserve") else None)
     if mode == "off":
         context.remove_config(BUNDLE_KEY)
     else:
-        context.set_config(BUNDLE_KEY, 512 << 10)
+        context.set_config(BUNDLE_KEY, bundle_bytes)
     ds = (
         ray.data.read_parquet(inputs)
         .repartition(target_num_rows_per_block=16, strict=True)

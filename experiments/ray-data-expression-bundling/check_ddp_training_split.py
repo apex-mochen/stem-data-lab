@@ -93,6 +93,8 @@ class Trainer:
 
     def train(self, split, batch_rows):
         waits, update_times, ids = [], [], []
+        started = perf_counter()
+        first_batch = None
         tokens_sha = hashlib.sha256()
         loss_sha = hashlib.sha256()
         batches = iter(
@@ -107,6 +109,8 @@ class Trainer:
                 available = perf_counter()
                 if batch is None:
                     break
+                if first_batch is None:
+                    first_batch = available - started
                 waits.append(available - request)
                 ids.extend(batch["row_id"].to_pylist())
                 data = encode(batch["text"].to_pylist(), self.context)
@@ -134,6 +138,7 @@ class Trainer:
             "loss_sha256": loss_sha.hexdigest(),
             "steps": len(update_times),
             "targets": len(ids) * self.context,
+            "first_batch_seconds": first_batch,
             "input_wait_seconds": sum(waits),
             "input_wait_p95_seconds": sorted(waits)[math.ceil(0.95 * len(waits)) - 1],
             "training_seconds": sum(update_times),
@@ -171,12 +176,14 @@ def verify_ranks(ranks, reference, context, batch_rows):
     return sorted(reference.keys() - set(all_ids))
 
 
-def execute(inputs, reference, trainers, mode, context, batch_rows):
+def execute(inputs, reference, trainers, mode, bundle_bytes, context, batch_rows):
     initial = ray.get([worker.reset.remote(context) for worker in trainers], timeout=90)
     if len(set(initial)) != 1:
         raise ValueError("initial rank weights differ")
     started = perf_counter()
-    splits = build_splits(inputs, equal=True, mode=mode, ranks=RANKS)
+    splits = build_splits(
+        inputs, equal=True, mode=mode, ranks=RANKS, bundle_bytes=bundle_bytes
+    )
     coordinator = splits[0]._coord_actor
     try:
         ranks = ray.get(
@@ -198,7 +205,7 @@ def execute(inputs, reference, trainers, mode, context, batch_rows):
         stage for stage in summarize(stats) if stage["operator"].startswith("Filter(")
     ]
     return {
-        "mode": mode,
+        "target_bundle_bytes": bundle_bytes if mode != "review" else None,
         "context": context,
         "seconds": seconds,
         "targets_per_second": sum(rank["targets"] for rank in ranks) / seconds,
@@ -212,7 +219,7 @@ def execute(inputs, reference, trainers, mode, context, batch_rows):
     }
 
 
-def summarize_epochs(trials):
+def summarize_epochs(trials, policies):
     groups = {}
     for trial in trials:
         arm = groups.setdefault(trial["context"], {}).setdefault(trial["round"], {})
@@ -226,8 +233,8 @@ def summarize_epochs(trials):
     result = {}
     for context, rounds in groups.items():
         arms = list(rounds.values())
-        if any(set(arm) != set(MODES) for arm in arms):
-            raise ValueError("each round must cover all three policies")
+        if any(set(arm) != set(policies) for arm in arms):
+            raise ValueError("each round must cover all configured policies")
         if (
             len(
                 {
@@ -244,6 +251,10 @@ def summarize_epochs(trials):
                 "median_epoch_seconds": median(arm[mode]["seconds"] for arm in arms),
                 "median_targets_per_second": median(
                     arm[mode]["targets_per_second"] for arm in arms
+                ),
+                "median_slowest_rank_first_batch_seconds": median(
+                    max(rank["first_batch_seconds"] for rank in arm[mode]["ranks"])
+                    for arm in arms
                 ),
                 "median_slowest_rank_input_wait_seconds": median(
                     max(rank["input_wait_seconds"] for rank in arm[mode]["ranks"])
@@ -274,7 +285,7 @@ def summarize_epochs(trials):
                     for arm in arms
                 ),
             }
-            for mode in MODES
+            for mode in policies
         }
     return result
 
@@ -288,7 +299,25 @@ def main():
     parser.add_argument("--contexts", type=int, nargs="+", default=[64, 256])
     parser.add_argument("--rounds", type=int, default=3)
     parser.add_argument("--batch-rows", type=int, default=32)
+    parser.add_argument(
+        "--preserve-bundle-kib",
+        type=int,
+        nargs="+",
+        metavar="KIB",
+        help="compare the staged policy with these block-preserving bundle targets",
+    )
     args = parser.parse_args()
+    target_kib = args.preserve_bundle_kib
+    if target_kib is None:
+        policy_settings = {mode: (mode, 512 << 10) for mode in MODES}
+    else:
+        if min(target_kib) <= 0 or len(set(target_kib)) != len(target_kib):
+            parser.error("bundle targets must be positive and distinct")
+        policy_settings = {"review": ("review", 512 << 10)}
+        policy_settings.update(
+            {f"preserve-{kib}kib": ("preserve", kib << 10) for kib in target_kib}
+        )
+    policies = tuple(policy_settings)
     if ray.__commit__ != args.ray_commit or not dist.is_gloo_available():
         parser.error("the expected Ray revision and PyTorch Gloo backend are required")
     if (
@@ -345,19 +374,22 @@ def main():
                 raise RuntimeError("rank placement differs from the two assigned nodes")
             print("Both Gloo ranks joined on the assigned Ray nodes", flush=True)
             for round_no in range(args.rounds):
-                offset = round_no % len(MODES)
-                order = MODES[offset:] + MODES[:offset]
+                offset = round_no % len(policies)
+                order = policies[offset:] + policies[:offset]
                 for context in (
                     args.contexts if round_no % 2 == 0 else reversed(args.contexts)
                 ):
-                    for mode in order:
+                    for policy in order:
+                        mode, bundle_bytes = policy_settings[policy]
                         trial = {
                             "round": round_no,
+                            "mode": policy,
                             **execute(
                                 inputs,
                                 reference,
                                 trainers,
                                 mode,
+                                bundle_bytes,
                                 context,
                                 args.batch_rows,
                             ),
@@ -381,7 +413,7 @@ def main():
         "ray_nodes": RANKS,
         "ray_cpu_slots": CPUS,
         "training_seed": SEED,
-        "summary": summarize_epochs(trials),
+        "summary": summarize_epochs(trials, policies),
         "trials": trials,
     }
     (output / "results.json").write_text(

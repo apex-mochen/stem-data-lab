@@ -5,6 +5,7 @@ artifacts=$1
 fixture=$2
 checkout=$3
 revision=$4
+shift 4
 work=$(mktemp -d)
 mkdir -p "$artifacts" "$work/review"
 python -m pip install 'torch==2.11.0+cpu' \
@@ -19,6 +20,6 @@ export RAY_TMPDIR="$work"
 mkdir -p "$RAY_TMPDIR/ray"
 export PYTHONPATH="$work/probe${PYTHONPATH:+:$PYTHONPATH}"
 python -u "$experiment/check_ddp_training_split.py" "$fixture" "$work/epoch" \
-  --ray-commit "$revision" --contexts 64 256 --rows 4096 --rounds 3 \
+  --ray-commit "$revision" --contexts 64 256 --rows 4096 "$@" \
   2>&1 | tee "$artifacts/epochs.log"
 cp "$work/epoch/results.json" "$artifacts/epochs.json"
