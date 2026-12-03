@@ -145,14 +145,14 @@ def remote_partitions(readers, splits, batch_rows, slow_ms):
 
 
 @contextmanager
-def setup_cluster(root, nodes, address):
+def setup_cluster(root, nodes, address, *, cpus=4):
     owned = None
     try:
         if address:
             ray.init(address=address, log_to_driver=False)
         elif nodes == 1:
             ray.init(
-                num_cpus=4,
+                num_cpus=cpus,
                 include_dashboard=False,
                 object_store_memory=128 << 20,
                 log_to_driver=False,
@@ -162,7 +162,7 @@ def setup_cluster(root, nodes, address):
             owned = Cluster()
             for _ in range(nodes):
                 owned.add_node(
-                    num_cpus=2,
+                    num_cpus=cpus // nodes,
                     object_store_memory=128 << 20,
                     include_dashboard=False,
                     temp_dir=str(root / "tmp"),
@@ -197,14 +197,13 @@ def distributed_consumers(ranks, nodes):
     return consumers, placements
 
 
-def run(inputs, reference, *, equal, mode, batch_rows, slow_ms, ranks, readers, hints):
+def build_splits(inputs, *, equal, mode, ranks, hints=None):
     context = ray.data.DataContext.get_current()
     context.set_config(KEY, mode if mode in ("coalesce", "preserve") else None)
     if mode == "off":
         context.remove_config(BUNDLE_KEY)
     else:
         context.set_config(BUNDLE_KEY, 512 << 10)
-    start = perf_counter()
     ds = (
         ray.data.read_parquet(inputs)
         .repartition(target_num_rows_per_block=16, strict=True)
@@ -218,7 +217,12 @@ def run(inputs, reference, *, equal, mode, batch_rows, slow_ms, ranks, readers, 
         .filter(expr=col("text_bytes") >= 1000)
         .select_columns(["row_id", "text", "text_bytes"])
     )
-    splits = ds.streaming_split(ranks, equal=equal, locality_hints=hints)
+    return ds.streaming_split(ranks, equal=equal, locality_hints=hints)
+
+
+def run(inputs, reference, *, equal, mode, batch_rows, slow_ms, ranks, readers, hints):
+    start = perf_counter()
+    splits = build_splits(inputs, equal=equal, mode=mode, ranks=ranks, hints=hints)
     coordinator = splits[0]._coord_actor
     try:
         if readers:
