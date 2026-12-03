@@ -273,3 +273,19 @@ python sweep_targets.py fineweb-builder-local.parquet sweep-cap-0 --round 0 --ta
 ~~~
 
 [Raw timings and task counts](actor-in-flight-diagnostic.json)
+
+### 1 MiB with the same object-store budget and actor cap
+
+Two fresh clusters repeated the same paired test with 512 KiB and 1 MiB.
+The 1 MiB target took 6.53 seconds in each round and reduced expression tasks
+from 34 to 18. The 512 KiB control took 6.18 and 7.31 seconds. The faster
+configuration differed between rounds, so the observed medians of 917 and
+941 input rows/s leave any throughput improvement unconfirmed. All timed
+writes matched the same 4,307-row reference. Both clusters again logged a
+raylet SIGSEGV after the writes during shutdown.
+
+Repeat the preceding command with targets 512 and 1024. Use a new output
+directory for each round. The 2 MiB comparison was performed in separate
+clusters and is reported above.
+
+[Raw paired data and task counts](actor-cap-midpoint.json)
