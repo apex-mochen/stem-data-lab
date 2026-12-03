@@ -1,0 +1,14 @@
+{
+  "holdout_sha256": "c1a161bece288ebbc852f5cc7ed4d2fd25b760ecdb0bb8c4396299fed48d7820",
+  "packet_sha256": "fbeb6b1412e27b411e3152c5550c56e2d662959a92571d5344303b1d2d19857e",
+  "pending": 24,
+  "predictions_sha256": "0cc47a3f158354e4c52d8ff040d032f9019d6192c172b90054e329b5cbef2298",
+  "purpose": "blind-final-answer-format-audit",
+  "rows": 24,
+  "snapshot_sha256": "d628e0b29e84ecb1adedf067ac038ff4415c1fd2a98833dc9743d6dec50d7f4f",
+  "strata_counts": {
+    "cap": 8,
+    "terminal_box": 8,
+    "terminal_sentence": 8
+  }
+}

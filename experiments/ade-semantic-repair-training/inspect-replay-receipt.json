@@ -1,0 +1,10 @@
+{
+  "holdout_sha256": "c1a161bece288ebbc852f5cc7ed4d2fd25b760ecdb0bb8c4396299fed48d7820",
+  "inspect_version": "0.3.295.dev1+g12d8b0398",
+  "model_revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "model_usage": {},
+  "native_log_format": ".eval",
+  "predictions_sha256": "0cc47a3f158354e4c52d8ff040d032f9019d6192c172b90054e329b5cbef2298",
+  "samples": 2560,
+  "scores_verified": 5120
+}

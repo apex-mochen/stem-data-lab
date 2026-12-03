@@ -1,13 +1,11 @@
 """Test transfer from matched ADE training packs with a fixed SFT budget."""
 
 import argparse
-from fractions import Fraction
 import hashlib
 import json
 import math
 from pathlib import Path
 import random
-import re
 import time
 
 import torch
@@ -15,6 +13,7 @@ from torch import nn
 from torch.nn import functional as F
 from transformers import AutoModelForCausalLM, AutoTokenizer
 
+from math_scoring import parsed_answer
 from prepare import ARMS, sha, wire
 
 SEEDS = (13, 27, 41)
@@ -26,7 +25,6 @@ RANK = 8
 ALPHA = 16
 LR = 1e-4
 TUNED_LAYERS = 8
-NUMBER = r"[+-]?(?:\d[\d,]*(?:\.\d+)?|\.\d+)(?:/\d+)?"
 
 
 class LowRankLinear(nn.Module):
@@ -131,21 +129,6 @@ def fit(model, data, params, schedule_for_seed, widths, pad, device):
             "per_step_supervised_tokens": token_counts, "first_loss": losses[0], "last_loss": losses[-1]}
 
 
-def parsed_answer(text):
-    for line in reversed(text.strip().splitlines()):
-        match = re.fullmatch(rf"\s*####\s*({NUMBER})\s*\.?\s*", line)
-        if match:
-            break
-    else:
-        match = re.fullmatch(rf"\s*({NUMBER})\s*\.?\s*", text)
-    if match:
-        try:
-            return str(Fraction(match[1].replace(",", "")))
-        except (ValueError, ZeroDivisionError):
-            pass
-    return None
-
-
 @torch.inference_mode()
 def evaluate(model, tokenizer, heldout, projected, device):
     model.eval()
@@ -211,6 +194,25 @@ def run(args):
                "target_tokens_sha256": sha(wire(targets)), "dtype": "bfloat16", "torch": torch.__version__,
                "device": torch.cuda.get_device_name(device) if device.type == "cuda" else "cpu"}
 
+    if args.prompt_check:
+        from prompt_eval import BATCH_SIZE, MAX_TOKENS, REASONED_SYSTEM, SHORT_CAP, generate_audit, projection
+
+        prompt_text = {"direct": receipt["system"], "reasoned": REASONED_SYSTEM}
+        suites = {name: projection(tokenizer, text, held) for name, text in prompt_text.items()}
+        summary.update(prompt_text=prompt_text, prompt_token_digests={key: val[1] for key, val in suites.items()},
+                       audit_batch_size=BATCH_SIZE, audit_cap=MAX_TOKENS, audit_short_prefix=SHORT_CAP)
+
+        def save_prompt_check(arm, seed, train):
+            results = {}
+            for mode, (tokens, _) in suites.items():
+                rows, metrics = generate_audit(model, tokenizer, held, tokens, device, strict_parser=parsed_answer)
+                payload = wire(rows)
+                (args.output / f"{arm}-{seed}-{mode}.json").write_bytes(payload)
+                results[mode] = {**metrics, "predictions_sha256": sha(payload)}
+                print(json.dumps({"arm": arm, "seed": seed, "mode": mode, **metrics}), flush=True)
+            summary["runs"].append({"arm": arm, "seed": seed, "training": train, "modes": results})
+            (args.output / "summary.json").write_bytes(wire(summary))
+
     def save_score(arm, seed, train):
         scores = evaluate(model, tokenizer, held, holdout, device)
         out = wire(scores)
@@ -223,8 +225,9 @@ def run(args):
         (args.output / "summary.json").write_bytes(wire(summary))
         print(json.dumps({k: v for k, v in result.items() if k != "training"}), flush=True)
 
+    score_run = save_prompt_check if args.prompt_check else save_score
     if args.base:
-        save_score("base", None, None)
+        score_run("base", None, None)
     for offset, seed in enumerate(args.seeds):
         order = schedule(seed, len(targets))
         widths = [max(len(projection[arm_row][0]) + len(projection[arm_row][1])
@@ -245,7 +248,7 @@ def run(args):
                           schedule_sha256=sha(wire(order)), trainable_parameters=sum(p.numel() for p in params))
             if device.type == "cuda":
                 record["train_peak_cuda_allocated_mib"] = torch.cuda.max_memory_allocated(device) / 1024 ** 2
-            save_score(arm, seed, record)
+            score_run(arm, seed, record)
             for attention, name, original in originals:
                 setattr(attention, name, original)
             del originals, params
@@ -258,4 +261,5 @@ if __name__ == "__main__":
     parser.add_argument("--device", default="cuda")
     parser.add_argument("--seeds", type=int, nargs="+", default=SEEDS)
     parser.add_argument("--base", action="store_true")
+    parser.add_argument("--prompt-check", action="store_true")
     run(parser.parse_args())

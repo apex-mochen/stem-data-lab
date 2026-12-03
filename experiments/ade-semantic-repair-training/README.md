@@ -76,6 +76,9 @@ and training pack were built again in a separate output directory for this run.
 [Paired estimates and replay receipts](results.json) ·
 [Question-level outcomes](predictions.jsonl)
 
+The [answer-format sensitivity follow-up](PROMPT-AUDIT.md) checks the same
+adapters with and without a request for reasoning, then replays scoring in Inspect.
+
 ## Reproduce
 
 Use the original GSM8K train/test JSONL files, ADE commit
