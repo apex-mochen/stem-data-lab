@@ -1,0 +1,128 @@
+{
+  "reviewer": {
+    "name": "Codex",
+    "kind": "ai"
+  },
+  "repairs": [
+    {
+      "source_row": 4724,
+      "original_expression": "(120 * 0.6) * 0.75",
+      "replacement_expression": "(120 - 120 * 0.6) * 0.75",
+      "reason": "Calculate Tuesday's work from exams remaining after Monday."
+    },
+    {
+      "source_row": 3601,
+      "original_expression": "(8+8)*2+2+2",
+      "replacement_expression": "8 - 2",
+      "reason": "Find the water needed for one smaller tank."
+    },
+    {
+      "source_row": 1228,
+      "original_expression": "(18/3)*3",
+      "replacement_expression": "18 / 3",
+      "reason": "Find the number of drums produced per day."
+    },
+    {
+      "source_row": 1374,
+      "original_expression": "(6/2) * (6 + 6/2) * 5",
+      "replacement_expression": "6 + 6 / 2",
+      "reason": "Find Darla and Katie's combined book count before multiplying for Gary."
+    },
+    {
+      "source_row": 4784,
+      "original_expression": "(200*2)/2",
+      "replacement_expression": "200 / 2",
+      "reason": "Find the leopard count from the lion count."
+    },
+    {
+      "source_row": 4816,
+      "original_expression": "(11-1)*2",
+      "replacement_expression": "11 - 1",
+      "reason": "Find the number of chicken pieces shared by friends."
+    },
+    {
+      "source_row": 3894,
+      "original_expression": "(50*5*5)/25/10",
+      "replacement_expression": "50 * 5 / 25",
+      "reason": "Find gallons needed for one workweek, using the five stated workdays."
+    },
+    {
+      "source_row": 7382,
+      "original_expression": "(5*1)*20/16",
+      "replacement_expression": "5 * 16",
+      "reason": "Convert the required five pounds to ounces before comparing steak sizes."
+    },
+    {
+      "source_row": 2605,
+      "original_expression": "(400*3) - (400*3)*0.2 + 100",
+      "replacement_expression": "400 * 2 * 0.2",
+      "reason": "Find the copay for the two covered visits."
+    },
+    {
+      "source_row": 4735,
+      "original_expression": "5*12+64+5*12+64",
+      "replacement_expression": "5 * 12 + 64",
+      "reason": "Find fluid ounces per day before multiplying by seven."
+    },
+    {
+      "source_row": 1493,
+      "original_expression": "1+1+300/100",
+      "replacement_expression": "300 / 100",
+      "reason": "Find the driving time for the remaining 300 miles at the implied driving rate."
+    },
+    {
+      "source_row": 1196,
+      "original_expression": "40*(4/3+1)",
+      "replacement_expression": "40 * 3",
+      "reason": "Find the Franzia age from Carlo Rosi's age."
+    },
+    {
+      "source_row": 875,
+      "original_expression": "(3*32) + (27*3)",
+      "replacement_expression": "3 * 32",
+      "reason": "Find the cost of the three color cartridges before adding one black cartridge."
+    },
+    {
+      "source_row": 3337,
+      "original_expression": "(1/2)*6 + (2/3)*12 + 6",
+      "replacement_expression": "6 / 2",
+      "reason": "Find the number of white-spotted blue mushrooms."
+    },
+    {
+      "source_row": 4042,
+      "original_expression": "(8000+4000)*20/300",
+      "replacement_expression": "300 * (4000 / 8000)",
+      "reason": "Find the added parcel area at the same price per square meter."
+    },
+    {
+      "source_row": 7044,
+      "original_expression": "(9-3)*4+5",
+      "replacement_expression": "9 - 4",
+      "reason": "Count the knives beyond the first knife and the next three."
+    },
+    {
+      "source_row": 1889,
+      "original_expression": "(80-20)*2",
+      "replacement_expression": "80 - 20",
+      "reason": "Find Reed's spending from Trevor's spending."
+    },
+    {
+      "source_row": 638,
+      "original_expression": "(200*2)*(0.2*5)+(0.8*5000)+(1*10)",
+      "replacement_expression": "200 * 0.2",
+      "reason": "Count the winning tickets before splitting prize categories."
+    },
+    {
+      "source_row": 3757,
+      "original_expression": "(16+5)*2",
+      "replacement_expression": "16 + 5",
+      "reason": "Find Heath's age in five years before solving for Jude."
+    },
+    {
+      "source_row": 3293,
+      "original_expression": "(80 + 75 + 90 + 85) / 4",
+      "replacement_expression": "85 * 4",
+      "reason": "Find the total points needed across four tests."
+    }
+  ]
+}

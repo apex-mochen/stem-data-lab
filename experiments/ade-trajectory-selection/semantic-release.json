@@ -1,0 +1,26 @@
+{
+  "baseline_sha256": "c41fb59ae7cd7ca547c3786236493f688419bf497fb3f5ca524ec7a959aace61",
+  "different_branch_finals_on_repeat": [
+    "gsm8k-train:4724",
+    "gsm8k-train:4784",
+    "gsm8k-train:4816",
+    "gsm8k-train:3894",
+    "gsm8k-train:4735",
+    "gsm8k-train:3293"
+  ],
+  "initial_replay_sha256": "8667a093edf220da147b20aba913cd90573536ffae0c4f5dcf357bbf6778ed2a",
+  "moved": 0,
+  "purpose": "semantic-repair-evaluation",
+  "repaired_sha256": "4cfe6ca8c56ad08ed793384dbe3a86d76ebd07cf92e6d7e5bdbafe394144e441",
+  "repeat_replay_sha256": "895519cd2604039d810c3828d18c0c9f806676de6000e0cb1bc08e80b4324d6a",
+  "semantic_edits_sha256": "8795ef9b7b8448fb525abe93b5efe2bcb550256156c680d7c01757f401537695",
+  "source_rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+  "stable_repair_only_success_ids": [
+    "gsm8k-train:1374",
+    "gsm8k-train:875"
+  ],
+  "verified_case_rows": 18,
+  "verified_changes": {
+    "modified": 18
+  }
+}

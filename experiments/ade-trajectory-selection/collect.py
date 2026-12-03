@@ -1,6 +1,7 @@
 """Collect reproducible calculator rollouts from the official GSM8K train split."""
 
 import argparse
+from contextlib import contextmanager
 import hashlib
 import json
 from pathlib import Path
@@ -21,13 +22,8 @@ MODEL_ID = "qwen2.5-1.5b-q4km"
 MODEL_SHA256 = "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e"
 
 
-def collect(args):
-    train = read_split(args.data, "train")
-    test = read_split(args.data, "test")
-    clean, excluded = exclude_overlap(train, test)
-    clean_questions = {row["question"] for row in clean}
-    ordinals = [idx for idx, row in enumerate(train) if row["question"] in clean_questions]
-    sampled = random.Random(args.seed).sample(ordinals, args.count)
+@contextmanager
+def local_server(args):
     with args.model.open("rb") as file:
         if hashlib.file_digest(file, "sha256").hexdigest() != MODEL_SHA256:
             raise ValueError("unexpected GGUF model bytes")
@@ -35,7 +31,6 @@ def collect(args):
     with socket.socket() as probe:
         probe.bind((host, args.port))
     endpoint = f"http://{host}:{args.port}"
-    args.output.mkdir(parents=True)
     server_version = subprocess.check_output(
         [str(args.engine), "--version"], stderr=subprocess.STDOUT, text=True
     ).strip()
@@ -44,7 +39,6 @@ def collect(args):
         "--host", host, "--port", str(args.port), "--parallel", "1",
         "--ctx-size", "2048", "--threads", str(args.threads), "--n-gpu-layers", "0",
     ]
-    started = time.perf_counter()
     with (args.output / "engine.log").open("wb") as log:
         server = subprocess.Popen(server_args, stdout=log, stderr=subprocess.STDOUT)
         try:
@@ -59,20 +53,7 @@ def collect(args):
                     time.sleep(0.5)
             else:
                 raise RuntimeError("llama-server health check expired")
-            cases = []
-            with (args.output / "train-rollouts.jsonl").open(
-                "w", encoding="utf-8", newline="\n"
-            ) as stream:
-                for ordinal in sampled:
-                    case = run_case(
-                        train[ordinal], ordinal, endpoint + "/v1/chat/completions",
-                        MODEL_ID, args.seed,
-                    )
-                    case["id"] = f"gsm8k-train:{ordinal}"
-                    cases.append(case)
-                    stream.write(json.dumps(case, ensure_ascii=False) + "\n")
-                    stream.flush()
-                    print(len(cases), case["id"], case["correct"], len(case["steps"]), flush=True)
+            yield endpoint + "/v1/chat/completions", server_version
         finally:
             if server.poll() is None:
                 server.terminate()
@@ -81,6 +62,29 @@ def collect(args):
                 except subprocess.TimeoutExpired:
                     server.kill()
                     server.wait()
+
+
+def collect(args):
+    train = read_split(args.data, "train")
+    test = read_split(args.data, "test")
+    clean, excluded = exclude_overlap(train, test)
+    clean_questions = {row["question"] for row in clean}
+    ordinals = [idx for idx, row in enumerate(train) if row["question"] in clean_questions]
+    sampled = random.Random(args.seed).sample(ordinals, args.count)
+    args.output.mkdir(parents=True)
+    started = time.perf_counter()
+    cases = []
+    with local_server(args) as (endpoint, server_version):
+        with (args.output / "train-rollouts.jsonl").open(
+            "w", encoding="utf-8", newline="\n"
+        ) as stream:
+            for ordinal in sampled:
+                case = run_case(train[ordinal], ordinal, endpoint, MODEL_ID, args.seed)
+                case["id"] = f"gsm8k-train:{ordinal}"
+                cases.append(case)
+                stream.write(json.dumps(case, ensure_ascii=False) + "\n")
+                stream.flush()
+                print(len(cases), case["id"], case["correct"], len(case["steps"]), flush=True)
     report = {
         "splits_sha256": SPLITS,
         "rollouts_sha256": hashlib.sha256((args.output / "train-rollouts.jsonl").read_bytes()).hexdigest(),

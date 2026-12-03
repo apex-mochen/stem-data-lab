@@ -56,6 +56,7 @@ def run_case(
     reveal_result=True,
     system_prompt=SYSTEM,
     prefix=(),
+    first_result_offset=0,
 ):
     messages = [
         {"role": "system", "content": system_prompt},
@@ -104,8 +105,9 @@ def run_case(
                 )
                 verified.add(expression_key)
                 step.update(observed=str(value), verdict=verdict)
+                shown_value = value + first_result_offset if turn == 0 else value
                 feedback = (
-                    f"Calculator result: {value}. Continue."
+                    f"Calculator result: {shown_value}. Continue."
                     if reveal_result
                     else "Calculator result withheld. Continue."
                 )

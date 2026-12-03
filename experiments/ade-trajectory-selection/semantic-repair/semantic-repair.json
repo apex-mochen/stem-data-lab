@@ -1,0 +1,78 @@
+{
+  "arms": {
+    "original": {
+      "copied_first_result": 4,
+      "correct": 0,
+      "generated_suffix_turns": 54,
+      "rows": 18,
+      "with_final": 6
+    },
+    "perturbed": {
+      "copied_first_result": 7,
+      "correct": 0,
+      "generated_suffix_turns": 42,
+      "rows": 18,
+      "with_final": 13
+    },
+    "repair": {
+      "copied_first_result": 4,
+      "correct": 3,
+      "generated_suffix_turns": 55,
+      "rows": 18,
+      "with_final": 10
+    }
+  },
+  "baseline_matches_frozen_final": 16,
+  "engine": "version: 1.1.0-dev (build 12931, commit cdaf1d9e8)\nbuilt with Clang 22.1.8 for Windows x86_64",
+  "excluded": [
+    {
+      "reason": "prefix observation equals the final answer",
+      "source_row": 1493
+    },
+    {
+      "reason": "prefix observation equals the final answer",
+      "source_row": 3337
+    }
+  ],
+  "model": "qwen2.5-1.5b-q4km",
+  "model_sha256": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "paired_flips": {
+    "original": {
+      "control_only_correct": 0,
+      "repair_only_correct": 3
+    },
+    "perturbed": {
+      "control_only_correct": 0,
+      "repair_only_correct": 3
+    }
+  },
+  "pairs_sha256": "8667a093edf220da147b20aba913cd90573536ffae0c4f5dcf357bbf6778ed2a",
+  "reviewer": {
+    "kind": "ai",
+    "name": "Codex"
+  },
+  "seed": 41,
+  "selected_rows": [
+    4724,
+    3601,
+    1228,
+    1374,
+    4784,
+    4816,
+    3894,
+    7382,
+    2605,
+    4735,
+    1196,
+    875,
+    4042,
+    7044,
+    1889,
+    638,
+    3757,
+    3293
+  ],
+  "semantic_edits_sha256": "8795ef9b7b8448fb525abe93b5efe2bcb550256156c680d7c01757f401537695",
+  "source_rollout_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+  "source_train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+}

@@ -169,3 +169,53 @@ python "$EXP/step_mask.py" "$GSM8K" "$EXP/train-rollouts.jsonl" "$ADE" "$CURATIO
 ```
 
 [Step mask provenance and results](step-mask.json)
+
+## Does a corrected step change the model continuation?
+
+This diagnostic starts from the same frozen training-split rollouts. Codex
+wrote 20 replacements for flawed first calculator actions. Two rows were
+excluded because an observation in one of the three branches was equal to
+the gold final answer. None of the injected observations in the remaining
+18 rows supplies the final answer. The rationale for each edit is saved
+separately and is never shown to the model.
+
+The original branch replays the recorded first action and its exact result.
+The repaired branch replaces the action with a relevant intermediate
+calculation and presents its exact result. The perturbed control uses the
+same repaired action and shows a result one larger. Subsequent calculator
+results are exact in every branch. The existing Qwen2.5 1.5B creates all
+continuations. Both runs use the same model, seed and prompts, with the
+branch order reversed in the second run.
+
+| Branch | Correct, run 1 / 2 | Finished, run 1 / 2 | Echoed first observation as final, run 1 / 2 |
+| --- | ---: | ---: | ---: |
+| Original action with exact feedback | 0 / 0 | 6 / 7 | 4 / 4 |
+| Repaired action with exact feedback | 3 / 3 | 10 / 11 | 4 / 3 |
+| Repaired action with perturbed feedback | 0 / 1 | 13 / 12 | 7 / 7 |
+
+Each entry is a count out of 18 cases per run. Six cases changed at least
+one branch's final value or completion status across runs. Two cases were
+correct in the repaired branch and incorrect in both controls on both
+runs. In the printer example, the original calculation charges for three
+black cartridges and reaches 177. Correcting the first action to the cost
+of three color cartridges returns 96, and the model then adds 27 to reach
+123. When the observation is changed to 97, the model instead reaches 124.
+The arithmetic edit improves this continuation while the wrong-observation
+control reveals its remaining dependence on the tool feedback.
+
+Both rollout corpora feed a versioned LLM Data Curation Lab replay. It verifies
+18 case identities, all 18 changes and unchanged row order. The two stable
+case IDs are recorded as evidence for further review. This selected training
+split diagnostic used an AI editor, and measures continuation after a
+supplied edit. It has no independent human judgments or downstream training
+result.
+
+```bash
+python "$EXP/semantic_replay.py" "$GSM8K" "$EXP/train-rollouts.jsonl" "$EXP/semantic-edits.json" ./semantic-first --engine "$LLAMA_SERVER" --model "$QWEN_GGUF"
+python "$EXP/semantic_replay.py" "$GSM8K" "$EXP/train-rollouts.jsonl" "$EXP/semantic-edits.json" ./semantic-repeat --engine "$LLAMA_SERVER" --model "$QWEN_GGUF" --reverse-order
+python "$EXP/publish_semantic_repair.py" "$EXP/train-rollouts.jsonl" "$EXP/semantic-edits.json" "$EXP/semantic-repair" "$EXP/semantic-repair-repeat" "$CURATION_LAB" ./semantic-release
+```
+
+[First replay](semantic-repair/semantic-repair.json) ·
+[Reversed replay](semantic-repair-repeat/semantic-repair.json) ·
+[Version and outcome comparison](semantic-release.json)

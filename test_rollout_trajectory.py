@@ -95,3 +95,18 @@ class RolloutReviewTests(unittest.TestCase):
         self.assertTrue(pair["withheld"]["steps"][0]["replayed"])
         self.assertTrue(pair["exact"]["correct"])
         self.assertFalse(pair["withheld"]["correct"])
+
+    def test_offset_changes_only_first_visible_calculator_observation(self):
+        row = {"question": "What is 4 plus one?", "answer": "Gold.\n#### 5"}
+        seen = []
+
+        def complete(endpoint, model, messages, seed):
+            seen.append(messages[-1]["content"])
+            return ("CALC 4+1" if len(seen) == 1 else "FINAL 5"), "stop", {}
+
+        prefix = ({"raw": "CALC 2+2", "finish_reason": "stop"},)
+        with patch("rollout_trajectory.complete", side_effect=complete):
+            case = run_case(row, 0, "endpoint", "model", 0, prefix=prefix, first_result_offset=1)
+        self.assertEqual(seen, ["Calculator result: 5. Continue.", "Calculator result: 5. Continue."])
+        self.assertEqual([step["observed"] for step in case["steps"][:2]], ["4", "5"])
+        self.assertTrue(case["correct"])
