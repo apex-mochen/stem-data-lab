@@ -28,7 +28,7 @@ match the uninterrupted replay, and the 18-case subset scores 12 correct.
 The full CLI run uses a mechanical adapter. The Piccolo comparison makes
 zero new model calls.
 
-The change targets process interruption with one writer per run directory.
+The initial change targets process interruption with one writer per run directory.
 The regression suite covers truncated UTF-8, an intact record without its
 final newline, a malformed complete line, and a mismatched request digest.
 On Windows, all 35 repository tests pass with the prior Windows checkout
@@ -49,4 +49,39 @@ directory. The optional Piccolo input is the recorded
 EXP=experiments/datajevbench-interrupted-resume
 python "$EXP/replay.py" "$BASELINE" "$CANDIDATE" "$RECORDS" "$INPUTS" ./resume-replay \
   --piccolo experiments/ade-trajectory-selection/piccolo-audit/official-compatibility.json
+```
+
+## Concurrent resume and scoring
+
+A second CLI process can start `run --resume` while the first process is
+still evaluating the same directory. Both see the same committed prefix and
+generate the same next attempt number. The follow-up in
+[DataJevBench #3](https://github.com/datajuicer/DataJevBench/pull/3) makes
+run directory writes exclusive across `run`, `run --resume` and `score`.
+The operating system releases the lock when the owner exits. A read-only
+score hashes the JSONL snapshot it actually parsed.
+
+The [CLI replay](concurrent_resume.py) pauses the first process after 250 of
+the 500 official tasks. The adapter selects labels mechanically and has no
+model or external service dependency. On Windows and Ubuntu, the previous
+revision accepts the second process, doubles the remaining attempts and
+ends with 750 rows and 250 duplicated IDs. The final score command fails.
+
+On the candidate, the second resume and score both exit while the first
+writer is active. The owner has made the only requests, and the 250 committed
+rows remain byte-identical. After terminating the test owner, the harness
+appends a 30-byte incomplete UTF-8 record and resumes. It keeps the prefix,
+recovers 500 unique rows and matches the uninterrupted control's overall
+and subset scores. The earlier 18-response Piccolo replay also matches the
+uninterrupted prediction distributions and raw outputs, with zero new model
+calls. All 37 checks passed on Ubuntu. All 37 passed on Windows in the
+integration with the pending Windows compatibility fix in #2.
+
+[Concurrency and replay receipts](concurrent-resume-receipt.json)
+
+```bash
+python "$EXP/concurrent_resume.py" "$PREVIOUS" ./before-lock \
+  --expected before --revision a75388ccececeedf8f000a6a866c6de77c83c1ce
+python "$EXP/concurrent_resume.py" "$CANDIDATE" ./after-lock \
+  --expected after --revision "$(git -C "$CANDIDATE" rev-parse HEAD)"
 ```

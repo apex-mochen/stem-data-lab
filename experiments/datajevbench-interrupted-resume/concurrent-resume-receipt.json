@@ -1,0 +1,112 @@
+{
+  "upstream_pr": "https://github.com/datajuicer/DataJevBench/pull/3",
+  "concurrent_cli_replays": {
+    "windows": {
+      "parent": {
+        "revision": "a75388ccececeedf8f000a6a866c6de77c83c1ce",
+        "setting": "before",
+        "source_rows": 500,
+        "locked_prefix_rows": 250,
+        "prefix_sha256": "8cb4aa685614e147f369a837701a7c4ccbb4ffe74dd0dcd2f35a376a7c6e3841",
+        "journal_rows": 750,
+        "duplicate_ids": 250,
+        "concurrent_resume_exit": 0,
+        "concurrent_score_exit": 0,
+        "final_score_exit": 1,
+        "discarded_partial_bytes": null
+      },
+      "candidate": {
+        "revision": "e3bbef6c30dbcbca71d169d97f52605663df7d1e",
+        "setting": "after",
+        "source_rows": 500,
+        "locked_prefix_rows": 250,
+        "prefix_sha256": "3bbd98a73e99e56478eab8dd51eef9c4ecc97e9d254c8dba606b0822719bb26e",
+        "journal_rows": 500,
+        "duplicate_ids": 0,
+        "concurrent_resume_exit": 1,
+        "concurrent_score_exit": 1,
+        "final_score_exit": 0,
+        "discarded_partial_bytes": 30,
+        "score_matches_uninterrupted_run": true,
+        "scored_rows": 500,
+        "overall": {
+          "total": 500,
+          "valid": 500,
+          "missing": 0,
+          "correct": 169,
+          "accuracy": 0.338,
+          "probabilistic": 0,
+          "ece": null,
+          "brier": null
+        }
+      }
+    },
+    "ubuntu": {
+      "parent": {
+        "revision": "a75388ccececeedf8f000a6a866c6de77c83c1ce",
+        "setting": "before",
+        "source_rows": 500,
+        "locked_prefix_rows": 250,
+        "prefix_sha256": "9f977de16589e8cb9a941316736e9783832e2c5f96063b0b4ed7e61a9c4462cd",
+        "journal_rows": 750,
+        "duplicate_ids": 250,
+        "concurrent_resume_exit": 0,
+        "concurrent_score_exit": 0,
+        "final_score_exit": 1,
+        "discarded_partial_bytes": null
+      },
+      "candidate": {
+        "revision": "e3bbef6c30dbcbca71d169d97f52605663df7d1e",
+        "setting": "after",
+        "source_rows": 500,
+        "locked_prefix_rows": 250,
+        "prefix_sha256": "9097b76e572e4ca124cd165cd82cb245d55c34b221be74c882e28b50e2afe1bf",
+        "journal_rows": 500,
+        "duplicate_ids": 0,
+        "concurrent_resume_exit": 1,
+        "concurrent_score_exit": 1,
+        "final_score_exit": 0,
+        "discarded_partial_bytes": 30,
+        "score_matches_uninterrupted_run": true,
+        "scored_rows": 500,
+        "overall": {
+          "total": 500,
+          "valid": 500,
+          "missing": 0,
+          "correct": 169,
+          "accuracy": 0.338,
+          "probabilistic": 0,
+          "ece": null,
+          "brier": null
+        }
+      }
+    }
+  },
+  "checks": {
+    "ubuntu": "37 passed on the proposed head",
+    "windows": "37 passed with PR #2 integrated in a separate validation checkout"
+  },
+  "recorded_piccolo_control": {
+    "captured_sha256": "8afcda824d0db709212de540a461cb92cc405ab10269aa5939537aaefcb04b4b",
+    "recorded_model": "Piccolo-4B-Q4_K_M",
+    "committed": 9,
+    "replayed_after_resume": 9,
+    "fresh_model_calls": 0,
+    "official_subsets": [
+      "D1",
+      "D3",
+      "D4"
+    ],
+    "predictions_and_raw_outputs_identical": true,
+    "subset_metrics": {
+      "total": 18,
+      "valid": 18,
+      "missing": 0,
+      "correct": 12,
+      "accuracy": 0.6666666666666666,
+      "probabilistic": 18,
+      "ece": 0.2308223281951529,
+      "brier": 0.36910416702627213
+    }
+  }
+}
