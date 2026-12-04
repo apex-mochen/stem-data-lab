@@ -1,0 +1,1149 @@
+{
+  "versions": {
+    "ray": "2.52.0",
+    "pyarrow": "26.0.1",
+    "pyav": "13.1.0"
+  },
+  "metadata_cutoff_seconds": 22.433333333333334,
+  "input_durations": {
+    "video3-no-audio.mp4": 49.583333333333336,
+    "video12.mp4": 4.0,
+    "video10.mp4": 20.0,
+    "video2.mp4": 23.166666666666668,
+    "video3.mp4": 49.583333333333336,
+    "video13.mp4": 4.212538396062322,
+    "video4.mp4": 22.433333333333334,
+    "video14.mp4": 1.7934569408978203
+  },
+  "fixture_video_bytes_after_text_filter": 21764210,
+  "kept": [
+    [
+      0,
+      49.583333333333336
+    ],
+    [
+      3,
+      23.166666666666668
+    ],
+    [
+      4,
+      49.583333333333336
+    ],
+    [
+      6,
+      22.433333333333334
+    ]
+  ],
+  "receipts": [
+    {
+      "run": "1-whole",
+      "arm": "whole",
+      "seconds": 12.786633099996834,
+      "staged_bytes": 21764210,
+      "video_get_bytes": 21764210,
+      "video_http_status_counts": {
+        "HEAD 200": 7,
+        "GET 200": 7
+      },
+      "scored": [
+        [
+          0,
+          49.583333333333336
+        ],
+        [
+          3,
+          23.166666666666668
+        ],
+        [
+          4,
+          49.583333333333336
+        ],
+        [
+          6,
+          22.433333333333334
+        ]
+      ],
+      "media_requests": [
+        {
+          "key": "video2.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video12.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video2.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 2522962
+        },
+        {
+          "key": "video10.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 6285517
+        },
+        {
+          "key": "video12.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 4685174
+        },
+        {
+          "key": "video13.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 1524617
+        },
+        {
+          "key": "video10.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 3173234
+        },
+        {
+          "key": "video3.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video4.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video4.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 1156869
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 2415837
+        }
+      ]
+    },
+    {
+      "run": "1-range",
+      "arm": "range",
+      "seconds": 13.474788100000296,
+      "staged_bytes": 0,
+      "video_get_bytes": 814441,
+      "video_http_status_counts": {
+        "HEAD 200": 7,
+        "GET 206": 23
+      },
+      "scored": [
+        [
+          0,
+          49.583333333333336
+        ],
+        [
+          3,
+          23.166666666666668
+        ],
+        [
+          4,
+          49.583333333333336
+        ],
+        [
+          6,
+          22.433333333333334
+        ]
+      ],
+      "media_requests": [
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=6270648-6285516",
+          "bytes": 14869
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-32815",
+          "bytes": 32768
+        },
+        {
+          "key": "video12.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video12.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video12.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=4683633-4685173",
+          "bytes": 1541
+        },
+        {
+          "key": "video12.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-98028",
+          "bytes": 97981
+        },
+        {
+          "key": "video10.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video10.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video10.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=3172150-3173233",
+          "bytes": 1084
+        },
+        {
+          "key": "video10.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-153054",
+          "bytes": 153007
+        },
+        {
+          "key": "video2.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video2.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video2.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=2503879-2522961",
+          "bytes": 19083
+        },
+        {
+          "key": "video2.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-32815",
+          "bytes": 32768
+        },
+        {
+          "key": "video3.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=2376609-2409376",
+          "bytes": 32768
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=2409377-2415836",
+          "bytes": 6460
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-32815",
+          "bytes": 32768
+        },
+        {
+          "key": "video13.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=1519733-1524616",
+          "bytes": 4884
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-32815",
+          "bytes": 32768
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=74-56853",
+          "bytes": 56780
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=56854-89621",
+          "bytes": 32768
+        },
+        {
+          "key": "video4.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video4.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video4.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=32768-65535",
+          "bytes": 32768
+        }
+      ]
+    },
+    {
+      "run": "2-range",
+      "arm": "range",
+      "seconds": 12.814052599998831,
+      "staged_bytes": 0,
+      "video_get_bytes": 814441,
+      "video_http_status_counts": {
+        "HEAD 200": 7,
+        "GET 206": 23
+      },
+      "scored": [
+        [
+          0,
+          49.583333333333336
+        ],
+        [
+          3,
+          23.166666666666668
+        ],
+        [
+          4,
+          49.583333333333336
+        ],
+        [
+          6,
+          22.433333333333334
+        ]
+      ],
+      "media_requests": [
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=6270648-6285516",
+          "bytes": 14869
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-32815",
+          "bytes": 32768
+        },
+        {
+          "key": "video12.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video12.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video12.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=4683633-4685173",
+          "bytes": 1541
+        },
+        {
+          "key": "video12.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-98028",
+          "bytes": 97981
+        },
+        {
+          "key": "video10.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video10.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video10.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=3172150-3173233",
+          "bytes": 1084
+        },
+        {
+          "key": "video10.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-153054",
+          "bytes": 153007
+        },
+        {
+          "key": "video2.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video2.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video2.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=2503879-2522961",
+          "bytes": 19083
+        },
+        {
+          "key": "video2.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-32815",
+          "bytes": 32768
+        },
+        {
+          "key": "video3.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=2376609-2409376",
+          "bytes": 32768
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=2409377-2415836",
+          "bytes": 6460
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-32815",
+          "bytes": 32768
+        },
+        {
+          "key": "video13.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=1519733-1524616",
+          "bytes": 4884
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-32815",
+          "bytes": 32768
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=74-56853",
+          "bytes": 56780
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=56854-89621",
+          "bytes": 32768
+        },
+        {
+          "key": "video4.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video4.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video4.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=32768-65535",
+          "bytes": 32768
+        }
+      ]
+    },
+    {
+      "run": "2-whole",
+      "arm": "whole",
+      "seconds": 13.617760400004045,
+      "staged_bytes": 21764210,
+      "video_get_bytes": 21764210,
+      "video_http_status_counts": {
+        "HEAD 200": 7,
+        "GET 200": 7
+      },
+      "scored": [
+        [
+          0,
+          49.583333333333336
+        ],
+        [
+          3,
+          23.166666666666668
+        ],
+        [
+          4,
+          49.583333333333336
+        ],
+        [
+          6,
+          22.433333333333334
+        ]
+      ],
+      "media_requests": [
+        {
+          "key": "video2.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video12.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video2.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 2522962
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 6285517
+        },
+        {
+          "key": "video10.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video10.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 3173234
+        },
+        {
+          "key": "video12.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 4685174
+        },
+        {
+          "key": "video3.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 2415837
+        },
+        {
+          "key": "video13.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video4.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 1524617
+        },
+        {
+          "key": "video4.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 1156869
+        }
+      ]
+    },
+    {
+      "run": "3-whole",
+      "arm": "whole",
+      "seconds": 13.443782300004386,
+      "staged_bytes": 21764210,
+      "video_get_bytes": 21764210,
+      "video_http_status_counts": {
+        "HEAD 200": 7,
+        "GET 200": 7
+      },
+      "scored": [
+        [
+          0,
+          49.583333333333336
+        ],
+        [
+          3,
+          23.166666666666668
+        ],
+        [
+          4,
+          49.583333333333336
+        ],
+        [
+          6,
+          22.433333333333334
+        ]
+      ],
+      "media_requests": [
+        {
+          "key": "video2.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video12.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video2.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 2522962
+        },
+        {
+          "key": "video10.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 6285517
+        },
+        {
+          "key": "video12.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 4685174
+        },
+        {
+          "key": "video13.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video4.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 1524617
+        },
+        {
+          "key": "video3.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video10.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 3173234
+        },
+        {
+          "key": "video4.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 1156869
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 200,
+          "range": null,
+          "bytes": 2415837
+        }
+      ]
+    },
+    {
+      "run": "3-range",
+      "arm": "range",
+      "seconds": 11.239476499999,
+      "staged_bytes": 0,
+      "video_get_bytes": 814441,
+      "video_http_status_counts": {
+        "HEAD 200": 7,
+        "GET 206": 23
+      },
+      "scored": [
+        [
+          0,
+          49.583333333333336
+        ],
+        [
+          3,
+          23.166666666666668
+        ],
+        [
+          4,
+          49.583333333333336
+        ],
+        [
+          6,
+          22.433333333333334
+        ]
+      ],
+      "media_requests": [
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=6270648-6285516",
+          "bytes": 14869
+        },
+        {
+          "key": "video3-no-audio.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-32815",
+          "bytes": 32768
+        },
+        {
+          "key": "video12.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video12.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video12.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=4683633-4685173",
+          "bytes": 1541
+        },
+        {
+          "key": "video12.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-98028",
+          "bytes": 97981
+        },
+        {
+          "key": "video10.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video10.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video10.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=3172150-3173233",
+          "bytes": 1084
+        },
+        {
+          "key": "video10.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-153054",
+          "bytes": 153007
+        },
+        {
+          "key": "video2.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video2.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video2.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=2503879-2522961",
+          "bytes": 19083
+        },
+        {
+          "key": "video2.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-32815",
+          "bytes": 32768
+        },
+        {
+          "key": "video3.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=2376609-2409376",
+          "bytes": 32768
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=2409377-2415836",
+          "bytes": 6460
+        },
+        {
+          "key": "video3.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-32815",
+          "bytes": 32768
+        },
+        {
+          "key": "video13.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=1519733-1524616",
+          "bytes": 4884
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=48-32815",
+          "bytes": 32768
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=74-56853",
+          "bytes": 56780
+        },
+        {
+          "key": "video13.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=56854-89621",
+          "bytes": 32768
+        },
+        {
+          "key": "video4.mp4",
+          "method": "HEAD",
+          "status": 200,
+          "range": null,
+          "bytes": 0
+        },
+        {
+          "key": "video4.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=0-32767",
+          "bytes": 32768
+        },
+        {
+          "key": "video4.mp4",
+          "method": "GET",
+          "status": 206,
+          "range": "bytes=32768-65535",
+          "bytes": 32768
+        }
+      ]
+    }
+  ]
+}
