@@ -1,0 +1,266 @@
+{
+  "cases": {
+    "clean": {
+      "after": {
+        "capture_ids": [
+          "openthoughts-0001",
+          "openthoughts-0002",
+          "openthoughts-0005",
+          "openthoughts-0009",
+          "openthoughts-0011",
+          "openthoughts-0022",
+          "openthoughts-0025",
+          "openthoughts-0027",
+          "openthoughts-0028",
+          "openthoughts-0030",
+          "openthoughts-0033",
+          "openthoughts-0034",
+          "openthoughts-0035",
+          "openthoughts-0036",
+          "openthoughts-0043",
+          "openthoughts-0045",
+          "openthoughts-0046",
+          "openthoughts-0047",
+          "openthoughts-0050",
+          "openthoughts-0051",
+          "openthoughts-0053",
+          "openthoughts-0058",
+          "openthoughts-0061",
+          "openthoughts-0072"
+        ],
+        "cases": {
+          "alternate_rows": {
+            "rejected_before_loading": "SFT training dataset_info.json file_name does not match data_ref"
+          },
+          "clean": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "equivalent_relative_file": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "legacy": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "multiple_aliases": {
+            "rejected_before_loading": "SFT training requires exactly one bound dataset name"
+          },
+          "staged_descriptor": {
+            "rejected_before_loading": "SFT training info_ref must point to dataset_info.json"
+          }
+        }
+      },
+      "before": {
+        "capture_ids": [
+          "openthoughts-0001",
+          "openthoughts-0002",
+          "openthoughts-0005",
+          "openthoughts-0009",
+          "openthoughts-0011",
+          "openthoughts-0022",
+          "openthoughts-0025",
+          "openthoughts-0027",
+          "openthoughts-0028",
+          "openthoughts-0030",
+          "openthoughts-0033",
+          "openthoughts-0034",
+          "openthoughts-0035",
+          "openthoughts-0036",
+          "openthoughts-0043",
+          "openthoughts-0045",
+          "openthoughts-0046",
+          "openthoughts-0047",
+          "openthoughts-0050",
+          "openthoughts-0051",
+          "openthoughts-0053",
+          "openthoughts-0058",
+          "openthoughts-0061",
+          "openthoughts-0072"
+        ],
+        "cases": {
+          "alternate_rows": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "94669c64c26de47e79ed50133d72b8ed1a437b97be71c671a64a5612c545f2e7",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "clean": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "equivalent_relative_file": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "legacy": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "multiple_aliases": {
+            "input_tokens": 5432,
+            "ordered_token_sha256": "670f846a5ceeb83073a2dfe87fbe55f99b9f49eca0f4aed58f18e5c216f88b3b",
+            "rows": 48,
+            "supervised_tokens": 1210
+          },
+          "staged_descriptor": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "94669c64c26de47e79ed50133d72b8ed1a437b97be71c671a64a5612c545f2e7",
+            "rows": 24,
+            "supervised_tokens": 605
+          }
+        }
+      }
+    },
+    "refill": {
+      "after": {
+        "capture_ids": [
+          "openthoughts-0001",
+          "openthoughts-0005",
+          "openthoughts-0009",
+          "openthoughts-0022",
+          "openthoughts-0028",
+          "openthoughts-0030",
+          "openthoughts-0033",
+          "openthoughts-0034",
+          "openthoughts-0043",
+          "openthoughts-0046",
+          "openthoughts-0047",
+          "openthoughts-0053",
+          "openthoughts-0072",
+          "openthoughts-0007",
+          "openthoughts-0015",
+          "openthoughts-0038",
+          "openthoughts-0052",
+          "openthoughts-0063",
+          "openthoughts-0075",
+          "openthoughts-0083",
+          "openthoughts-0088",
+          "openthoughts-0108",
+          "openthoughts-0133",
+          "openthoughts-0151"
+        ],
+        "cases": {
+          "alternate_rows": {
+            "rejected_before_loading": "SFT training dataset_info.json file_name does not match data_ref"
+          },
+          "clean": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "equivalent_relative_file": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "legacy": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "multiple_aliases": {
+            "rejected_before_loading": "SFT training requires exactly one bound dataset name"
+          },
+          "staged_descriptor": {
+            "rejected_before_loading": "SFT training info_ref must point to dataset_info.json"
+          }
+        }
+      },
+      "before": {
+        "capture_ids": [
+          "openthoughts-0001",
+          "openthoughts-0005",
+          "openthoughts-0009",
+          "openthoughts-0022",
+          "openthoughts-0028",
+          "openthoughts-0030",
+          "openthoughts-0033",
+          "openthoughts-0034",
+          "openthoughts-0043",
+          "openthoughts-0046",
+          "openthoughts-0047",
+          "openthoughts-0053",
+          "openthoughts-0072",
+          "openthoughts-0007",
+          "openthoughts-0015",
+          "openthoughts-0038",
+          "openthoughts-0052",
+          "openthoughts-0063",
+          "openthoughts-0075",
+          "openthoughts-0083",
+          "openthoughts-0088",
+          "openthoughts-0108",
+          "openthoughts-0133",
+          "openthoughts-0151"
+        ],
+        "cases": {
+          "alternate_rows": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "4f86716d120263ad4d0dcf49d261a5fc8362ed450113aebaa887daede6ed9d0d",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "clean": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "equivalent_relative_file": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "legacy": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "multiple_aliases": {
+            "input_tokens": 5432,
+            "ordered_token_sha256": "eebe140155600b61b83e0cdcd44de82106a9cc4e51886c1d9df4ba0718e7dccc",
+            "rows": 48,
+            "supervised_tokens": 1210
+          },
+          "staged_descriptor": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "4f86716d120263ad4d0dcf49d261a5fc8362ed450113aebaa887daede6ed9d0d",
+            "rows": 24,
+            "supervised_tokens": 605
+          }
+        }
+      }
+    }
+  },
+  "executed_handler_sha256": {
+    "candidate": "59c329b5c7961b78fc95b9798927a5db885ad9a9a281df9cfc3b8148141eada5",
+    "parent": "21da051ea43dcece4a2344bf6613714ac17c2930221bc7c2e2d0a5e3054c1a88"
+  },
+  "git_handler_sha256": {
+    "candidate": "d32b3ebd5e9f93725da243a827ae9b57325a3c241652b02002606920ed546033",
+    "parent": "8fa1efd1fb1ff84c36ffa565bda5fbc85ca5d04dc10c027052af89067bec3722"
+  },
+  "revisions": {
+    "candidate": "c90640e825ba98587c7dea86c264a17cd75d8c5b",
+    "parent": "a515ba1cd28704c5c4b1b051454e0927c62b2b22"
+  }
+}
