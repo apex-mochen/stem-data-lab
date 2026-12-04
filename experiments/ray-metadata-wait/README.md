@@ -56,3 +56,55 @@ python "$exp/replay.py" --shards "$CC_NEWS_SHARDS" --temp ./ray-metadata-run \
   --output ./metadata-receipt.json --pairs 3
 python "$exp/summarize.py" ./metadata-receipt.json
 ~~~
+
+## Fetch already-local metadata first
+
+The fetch thread currently waits for the whole batch of metadata references
+within its timeout. The [experimental patch](ready-subset-ray.patch) polls
+for local references, then waits for the first reference when none are
+available. Per-operator FIFO emission and block-error routing stay in the
+existing executor.
+
+In a local Ray probe, an actor held one real metadata reference until the
+test released it. Fetching the other, already-local reference took a median
+108.53 ms on the stock fetcher and 1.21 ms with the patch over five pairs.
+The held reference stayed pending in every run.
+[Object-reference receipt](ready-subset-real-refs.json)
+
+Both end-to-end series reused the same eight CC-News Parquet shards, two map
+stages, and four-CPU local Ray setup. Each cell has three paired runs. The
+80 ms profile delays availability for every sixth submitted metadata
+reference using an operator-side clock. It exercises mixed readiness without
+adding delay to the map tasks or the consumer.
+
+| Implementation under test | No added latency, median paired wall-time change | 80 ms gate, median paired wall-time change |
+| --- | ---: | ---: |
+| Prototype wait policy | −4.02% | −8.83% |
+| Applied metadata fetcher patch | +2.99% | +2.34% |
+
+The applied patch produced the same IDs, normalized text fingerprints, and
+character lengths in all runs. The isolated latency reduction did not
+translate into a repeatable throughput gain in this workload. The gate is a
+local test condition. Multi-node metadata transfers and cluster throughput
+remain unmeasured. The patch is retained for investigation.
+[Prototype receipt](ready-subset-prototype.json) ·
+[Applied patch receipt](ready-subset-native.json)
+
+Add the experiment directory to `PYTHONPATH` so Ray workers can import the
+map functions. Use the same stock nightly described above. For the applied
+patch run, apply the patch to a separate copy of the corresponding Ray
+source and pass that file via `--patch-source`. On Windows, apply with
+`git -c core.autocrlf=false apply` to reproduce the tested file digest.
+
+~~~bash
+exp=experiments/ray-metadata-wait
+PYTHONPATH="$PWD/$exp${PYTHONPATH:+:$PYTHONPATH}" \
+  python "$exp/replay_ready_subset.py" --shards "$CC_NEWS_SHARDS" \
+  --temp ./ready-subset-run --output ./ready-subset.json --pairs 3 \
+  --patch-source "$PATCHED_RAY/python/ray/data/_internal/execution/metadata_fetcher.py"
+python "$exp/summarize_ready_subset.py" ./ready-subset.json
+python "$exp/test_ready_subset.py"
+python "$exp/check_ready_subset_patch.py" \
+  "$PATCHED_RAY/python/ray/data/_internal/execution/metadata_fetcher.py" \
+  --real-ref-temp ./ready-ref-probe
+~~~

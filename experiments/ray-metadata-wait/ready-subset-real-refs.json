@@ -1,0 +1,54 @@
+{
+  "actual_ray_object_refs": [
+    {
+      "pair": 1,
+      "mode": "stock",
+      "ready_completion_ms": 102.3646000030567
+    },
+    {
+      "pair": 1,
+      "mode": "native_patch",
+      "ready_completion_ms": 1.4789999986533076
+    },
+    {
+      "pair": 2,
+      "mode": "native_patch",
+      "ready_completion_ms": 1.2075000049662776
+    },
+    {
+      "pair": 2,
+      "mode": "stock",
+      "ready_completion_ms": 102.02050000225427
+    },
+    {
+      "pair": 3,
+      "mode": "stock",
+      "ready_completion_ms": 115.86269999679644
+    },
+    {
+      "pair": 3,
+      "mode": "native_patch",
+      "ready_completion_ms": 1.1619999932008795
+    },
+    {
+      "pair": 4,
+      "mode": "native_patch",
+      "ready_completion_ms": 1.0884000002988614
+    },
+    {
+      "pair": 4,
+      "mode": "stock",
+      "ready_completion_ms": 113.37249999633059
+    },
+    {
+      "pair": 5,
+      "mode": "stock",
+      "ready_completion_ms": 108.53079999651527
+    },
+    {
+      "pair": 5,
+      "mode": "native_patch",
+      "ready_completion_ms": 1.3079999989713542
+    }
+  ]
+}

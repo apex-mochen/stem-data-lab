@@ -1,0 +1,50 @@
+diff --git a/python/ray/data/_internal/execution/metadata_fetcher.py b/python/ray/data/_internal/execution/metadata_fetcher.py
+index 7050324..b91a1f9 100644
+--- a/python/ray/data/_internal/execution/metadata_fetcher.py
++++ b/python/ray/data/_internal/execution/metadata_fetcher.py
+@@ -458,2 +458,28 @@ class ThreadedMetadataFetcher(MetadataFetcher):
+
++    def _wait_for_ready_subset(
++        self, pending: List["ray.ObjectRef"]
++    ) -> Tuple[List["ray.ObjectRef"], List["ray.ObjectRef"]]:
++        if len(pending) == 1:
++            return self._wait_for_objects(
++                pending, num_returns=1, timeout=_FETCH_WAIT_TIMEOUT_S, fetch_local=True
++            )
++
++        # Publish any local metadata before spending time on a slow peer.
++        ready, pending = self._wait_for_objects(
++            pending, num_returns=len(pending), timeout=0, fetch_local=True
++        )
++        if ready:
++            return ready, pending
++
++        ready, pending = self._wait_for_objects(
++            pending, num_returns=1, timeout=_FETCH_WAIT_TIMEOUT_S, fetch_local=True
++        )
++        if not ready or not pending:
++            return ready, pending
++
++        extra, pending = self._wait_for_objects(
++            pending, num_returns=len(pending), timeout=0, fetch_local=True
++        )
++        return ready + extra, pending
++
+     def _fetch(self, pending: List["ray.ObjectRef"]) -> List["ray.ObjectRef"]:
+@@ -461,4 +487,4 @@ class ThreadedMetadataFetcher(MetadataFetcher):
+
+-        1. ``ray.wait(fetch_local=True)`` pulls the metadata objects to this
+-           (driver) node and reports which are locally available.
++        1. Pull metadata objects to the driver and take the ready subset.
++           If none are local, wait up to the timeout for the first one.
+         2. ``ray.get`` the ready refs in one batch (``timeout=0`` — they're
+@@ -471,8 +497,3 @@ class ThreadedMetadataFetcher(MetadataFetcher):
+         """
+-        ready, not_ready = self._wait_for_objects(
+-            pending,
+-            num_returns=len(pending),
+-            timeout=_FETCH_WAIT_TIMEOUT_S,
+-            fetch_local=True,
+-        )
++        ready, not_ready = self._wait_for_ready_subset(pending)
+         if not ready:
