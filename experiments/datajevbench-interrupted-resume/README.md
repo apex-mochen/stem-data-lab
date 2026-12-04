@@ -85,3 +85,38 @@ python "$EXP/concurrent_resume.py" "$PREVIOUS" ./before-lock \
 python "$EXP/concurrent_resume.py" "$CANDIDATE" ./after-lock \
   --expected after --revision "$(git -C "$CANDIDATE" rev-parse HEAD)"
 ```
+
+## Verify saved evidence before resuming or scoring
+
+Resume revalidates each reusable prediction against the original saved
+response before altering the journal or requesting missing results. The
+verification follows the same HTTP, Predict, and generic adapter rules as
+the scorer. Scoring also checks the task IDs against the original diagnostic
+limit while retaining the official full-release denominators.
+
+The published 500-task release verifies with its original hashes. A saved
+500-row mechanical-control journal incorrectly paired with the metadata of
+a 250-task diagnostic run was previously accepted as complete. The candidate
+rejects it in both scoring modes. With the 18 previously recorded Piccolo
+responses, a clean interrupted run still retains nine rows and replays the
+remaining nine. A separate inconsistent journal pairs a saved prediction
+with a different answer from its recorded response. The parent calls the
+offline adapter nine times and modifies that journal. The candidate stops
+before the first callback and keeps the journal byte-identical. Neither run
+calls a model service.
+
+The candidate passed all 39 tests on Ubuntu. All 39 also passed on Windows
+with the separate checkout compatibility change from #2 applied. The exact
+candidate's standalone Windows suite has the existing path separator
+assertion failure. [Windows and Ubuntu receipts](verified-journal-receipt.json)
+
+Use the published Piccolo recording listed above. Put one clean DataJevBench
+checkout on `PYTHONPATH` for each invocation. The output directory must be new.
+
+```bash
+PICCOLO=experiments/ade-trajectory-selection/piccolo-audit/official-compatibility.json
+PYTHONPATH="$PARENT" python "$EXP/replay_verified_journal.py" \
+  "$PARENT" "$PICCOLO" ./prior-journal
+PYTHONPATH="$CANDIDATE" python "$EXP/replay_verified_journal.py" \
+  "$CANDIDATE" "$PICCOLO" ./verified-journal --expect-verified
+```

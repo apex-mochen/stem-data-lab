@@ -1,0 +1,376 @@
+{
+  "baseline": "e3bbef6c30dbcbca71d169d97f52605663df7d1e",
+  "candidate": "0b7e6569284698eb76524b247b5e30efb46fb036",
+  "windows_integration": "995abb8b5a0a0fe4cb1f573095c2c00947c108f7",
+  "ubuntu_tests_passed": 39,
+  "windows_integration_tests_passed": 39,
+  "replay_receipts_equal_between_platforms": true,
+  "baseline_receipt": {
+    "release": {
+      "dataset_sha256": "c70fdb38df9fd5329ddb226942823977cd477241678f6bb58093efe827bf3588",
+      "inputs_sha256": "5360d9f2992558fb30729c81ecbeb9e4f55bc1b0b21b3787ad96ae98631b4c0f",
+      "scorer_sha256": "4286dd5aae0c01949b2dc75052733cf5ee0bb70c5df4142be2817fc5f8070181"
+    },
+    "official_tasks": 500,
+    "official_control_score": {
+      "overall": {
+        "total": 500,
+        "valid": 500,
+        "missing": 0,
+        "correct": 167,
+        "accuracy": 0.334,
+        "probabilistic": 0,
+        "ece": null,
+        "brier": null
+      },
+      "by_subset": {
+        "D1": {
+          "total": 90,
+          "valid": 90,
+          "missing": 0,
+          "correct": 45,
+          "accuracy": 0.5,
+          "probabilistic": 0,
+          "ece": null,
+          "brier": null
+        },
+        "D2": {
+          "total": 90,
+          "valid": 90,
+          "missing": 0,
+          "correct": 1,
+          "accuracy": 0.011111111111111112,
+          "probabilistic": 0,
+          "ece": null,
+          "brier": null
+        },
+        "D3": {
+          "total": 80,
+          "valid": 80,
+          "missing": 0,
+          "correct": 34,
+          "accuracy": 0.425,
+          "probabilistic": 0,
+          "ece": null,
+          "brier": null
+        },
+        "D4": {
+          "total": 100,
+          "valid": 100,
+          "missing": 0,
+          "correct": 51,
+          "accuracy": 0.51,
+          "probabilistic": 0,
+          "ece": null,
+          "brier": null
+        },
+        "D5": {
+          "total": 80,
+          "valid": 80,
+          "missing": 0,
+          "correct": 25,
+          "accuracy": 0.3125,
+          "probabilistic": 0,
+          "ece": null,
+          "brier": null
+        },
+        "D6": {
+          "total": 60,
+          "valid": 60,
+          "missing": 0,
+          "correct": 11,
+          "accuracy": 0.18333333333333332,
+          "probabilistic": 0,
+          "ece": null,
+          "brier": null
+        }
+      },
+      "complete": true,
+      "attempted": 500,
+      "errors": 0
+    },
+    "mixed_diagnostic": [
+      {
+        "write": false,
+        "rejected": false,
+        "attempted": 500,
+        "complete": true
+      },
+      {
+        "write": true,
+        "rejected": false,
+        "attempted": 500,
+        "complete": true
+      }
+    ],
+    "declared_diagnostic_limit": 250,
+    "piccolo": {
+      "captured_responses_sha256": "8afcda824d0db709212de540a461cb92cc405ab10269aa5939537aaefcb04b4b",
+      "retained": 9,
+      "replayed": 9,
+      "matched_score": {
+        "overall": {
+          "total": 500,
+          "valid": 18,
+          "missing": 482,
+          "correct": 12,
+          "accuracy": 0.024,
+          "probabilistic": 18,
+          "ece": null,
+          "brier": null
+        },
+        "by_subset": {
+          "D1": {
+            "total": 90,
+            "valid": 6,
+            "missing": 84,
+            "correct": 6,
+            "accuracy": 0.06666666666666667,
+            "probabilistic": 6,
+            "ece": null,
+            "brier": null
+          },
+          "D2": {
+            "total": 90,
+            "valid": 0,
+            "missing": 90,
+            "correct": 0,
+            "accuracy": 0.0,
+            "probabilistic": 0,
+            "ece": null,
+            "brier": null
+          },
+          "D3": {
+            "total": 80,
+            "valid": 6,
+            "missing": 74,
+            "correct": 3,
+            "accuracy": 0.0375,
+            "probabilistic": 6,
+            "ece": null,
+            "brier": null
+          },
+          "D4": {
+            "total": 100,
+            "valid": 6,
+            "missing": 94,
+            "correct": 3,
+            "accuracy": 0.03,
+            "probabilistic": 6,
+            "ece": null,
+            "brier": null
+          },
+          "D5": {
+            "total": 80,
+            "valid": 0,
+            "missing": 80,
+            "correct": 0,
+            "accuracy": 0.0,
+            "probabilistic": 0,
+            "ece": null,
+            "brier": null
+          },
+          "D6": {
+            "total": 60,
+            "valid": 0,
+            "missing": 60,
+            "correct": 0,
+            "accuracy": 0.0,
+            "probabilistic": 0,
+            "ece": null,
+            "brier": null
+          }
+        },
+        "complete": false,
+        "attempted": 18,
+        "errors": 0
+      },
+      "inconsistent_prediction_rejected": false,
+      "inconsistent_journal_preserved": false,
+      "callbacks_after_inconsistent_prefix": 9,
+      "fresh_model_calls": 0
+    }
+  },
+  "candidate_receipt": {
+    "release": {
+      "dataset_sha256": "c70fdb38df9fd5329ddb226942823977cd477241678f6bb58093efe827bf3588",
+      "inputs_sha256": "5360d9f2992558fb30729c81ecbeb9e4f55bc1b0b21b3787ad96ae98631b4c0f",
+      "scorer_sha256": "4286dd5aae0c01949b2dc75052733cf5ee0bb70c5df4142be2817fc5f8070181"
+    },
+    "official_tasks": 500,
+    "official_control_score": {
+      "overall": {
+        "total": 500,
+        "valid": 500,
+        "missing": 0,
+        "correct": 167,
+        "accuracy": 0.334,
+        "probabilistic": 0,
+        "ece": null,
+        "brier": null
+      },
+      "by_subset": {
+        "D1": {
+          "total": 90,
+          "valid": 90,
+          "missing": 0,
+          "correct": 45,
+          "accuracy": 0.5,
+          "probabilistic": 0,
+          "ece": null,
+          "brier": null
+        },
+        "D2": {
+          "total": 90,
+          "valid": 90,
+          "missing": 0,
+          "correct": 1,
+          "accuracy": 0.011111111111111112,
+          "probabilistic": 0,
+          "ece": null,
+          "brier": null
+        },
+        "D3": {
+          "total": 80,
+          "valid": 80,
+          "missing": 0,
+          "correct": 34,
+          "accuracy": 0.425,
+          "probabilistic": 0,
+          "ece": null,
+          "brier": null
+        },
+        "D4": {
+          "total": 100,
+          "valid": 100,
+          "missing": 0,
+          "correct": 51,
+          "accuracy": 0.51,
+          "probabilistic": 0,
+          "ece": null,
+          "brier": null
+        },
+        "D5": {
+          "total": 80,
+          "valid": 80,
+          "missing": 0,
+          "correct": 25,
+          "accuracy": 0.3125,
+          "probabilistic": 0,
+          "ece": null,
+          "brier": null
+        },
+        "D6": {
+          "total": 60,
+          "valid": 60,
+          "missing": 0,
+          "correct": 11,
+          "accuracy": 0.18333333333333332,
+          "probabilistic": 0,
+          "ece": null,
+          "brier": null
+        }
+      },
+      "complete": true,
+      "attempted": 500,
+      "errors": 0
+    },
+    "mixed_diagnostic": [
+      {
+        "write": false,
+        "rejected": true
+      },
+      {
+        "write": true,
+        "rejected": true
+      }
+    ],
+    "declared_diagnostic_limit": 250,
+    "piccolo": {
+      "captured_responses_sha256": "8afcda824d0db709212de540a461cb92cc405ab10269aa5939537aaefcb04b4b",
+      "retained": 9,
+      "replayed": 9,
+      "matched_score": {
+        "overall": {
+          "total": 500,
+          "valid": 18,
+          "missing": 482,
+          "correct": 12,
+          "accuracy": 0.024,
+          "probabilistic": 18,
+          "ece": null,
+          "brier": null
+        },
+        "by_subset": {
+          "D1": {
+            "total": 90,
+            "valid": 6,
+            "missing": 84,
+            "correct": 6,
+            "accuracy": 0.06666666666666667,
+            "probabilistic": 6,
+            "ece": null,
+            "brier": null
+          },
+          "D2": {
+            "total": 90,
+            "valid": 0,
+            "missing": 90,
+            "correct": 0,
+            "accuracy": 0.0,
+            "probabilistic": 0,
+            "ece": null,
+            "brier": null
+          },
+          "D3": {
+            "total": 80,
+            "valid": 6,
+            "missing": 74,
+            "correct": 3,
+            "accuracy": 0.0375,
+            "probabilistic": 6,
+            "ece": null,
+            "brier": null
+          },
+          "D4": {
+            "total": 100,
+            "valid": 6,
+            "missing": 94,
+            "correct": 3,
+            "accuracy": 0.03,
+            "probabilistic": 6,
+            "ece": null,
+            "brier": null
+          },
+          "D5": {
+            "total": 80,
+            "valid": 0,
+            "missing": 80,
+            "correct": 0,
+            "accuracy": 0.0,
+            "probabilistic": 0,
+            "ece": null,
+            "brier": null
+          },
+          "D6": {
+            "total": 60,
+            "valid": 0,
+            "missing": 60,
+            "correct": 0,
+            "accuracy": 0.0,
+            "probabilistic": 0,
+            "ece": null,
+            "brier": null
+          }
+        },
+        "complete": false,
+        "attempted": 18,
+        "errors": 0
+      },
+      "inconsistent_prediction_rejected": true,
+      "inconsistent_journal_preserved": true,
+      "callbacks_after_inconsistent_prefix": 0,
+      "fresh_model_calls": 0
+    }
+  }
+}
