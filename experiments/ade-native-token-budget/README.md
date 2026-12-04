@@ -44,6 +44,32 @@ loader runs. The default recipe and explicitly disabled options preserve
 the exact ordered input IDs and labels for both packs. These checks cover
 CPU data preparation with the vendored LlamaFactory backend.
 
+## Exact-budget selection on OpenThoughts
+
+Each seed starts from ADE's 384-row random baseline. In each deterministic
+exchange, a cutoff row and a complete row are replaced by two complete rows
+from the same 3,840-row pool. The exchange keeps the exact number of input
+and supervised tokens, the sum of per-example lengths rounded to multiples
+of eight, the four 4,096-token length bucket counts, and the positions of
+unchanged rows. The greedy rule takes up to six exchanges per seed.
+
+| Seed | Input tokens in each arm | Supervised tokens in each arm | Complete targets | Cutoff rows |
+| --- | ---: | ---: | ---: | ---: |
+| 13 | 3,345,303 | 3,068,412 | 323 → 329 | 61 → 55 |
+| 27 | 3,474,839 | 3,188,916 | 327 → 333 | 57 → 51 |
+| 41 | 3,315,162 | 3,011,750 | 324 → 330 | 60 → 54 |
+
+Completeness here means the closing thought marker and terminal EOS survive
+in the supervised labels. ADE `d34aefe` compiled and realized all six
+selections, bound them to the Engine, and localized the retained artifacts
+on Ubuntu. The native LlamaFactory loader emitted 2,304 ordered rows whose
+input IDs and labels matched their full-pool receipts. Two independent
+selection runs produced byte-identical manifests. This experiment covers
+label retention with packing off and stops before training. Model quality,
+training speed, and GPU memory remain unmeasured.
+
+[Native handoff receipt](matched-native-receipt.json)
+
 ## Reproduce
 
 Prepare the pinned [OpenThoughts shard](../ade-long-pool-memory#reproduce)
@@ -64,3 +90,18 @@ PYTHONPATH="$ADE:$ADE/third_party/llamafactory/src" \
 
 Use a fresh output path for each checkout. See [the receipt](receipt.json)
 for the version pins, native digests, and case outcomes.
+
+For the matched selection experiment, use Linux, ADE `d34aefe`, and the same
+pinned fixture and tokenizer.
+
+~~~bash
+exp=experiments/ade-native-token-budget
+export PYTHONPATH="$ADE:$ADE/third_party/llamafactory/src"
+python "$exp/audit.py" "$FIXTURE/pool.jsonl" "$FIXTURE/input.json" "$TOKENIZER" \
+  --output ./audit.json --rows-output ./native-rows.jsonl
+python "$exp/matched_selection.py" --source "$FIXTURE/pool.jsonl" \
+  --audit ./audit.json --rows ./native-rows.jsonl --output ./matched.json
+python "$exp/verify_selection.py" --source "$FIXTURE/pool.jsonl" \
+  --meta "$FIXTURE/input.json" --tokenizer "$TOKENIZER" --rows ./native-rows.jsonl \
+  --selection ./matched.json --output ./matched-handoff
+~~~

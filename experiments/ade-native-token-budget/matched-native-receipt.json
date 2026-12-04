@@ -1,0 +1,329 @@
+{
+  "ade_revision": "d34aefe7b12d127442501cbf568ee3747e0a3107",
+  "runtime": {
+    "platform": "Ubuntu 24.04.5",
+    "python": "3.11.15",
+    "transformers": "4.56.1",
+    "datasets": "4.0.0",
+    "torch": "2.10.0+cpu"
+  },
+  "source_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+  "tokenizer_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "pool_native_sha256": "b4144de8d5535241522d0f297b0b9993cd3758445d52c08b0896591088c33e65",
+  "row_receipts_sha256": "05a7699fa341d6071ea4846782a8cebe7d0f988b0490c42f105a78888b2d1c1a",
+  "two_selection_manifests_sha256": "386917373124a9aa64043ebb170249f45aadee75e9982415b0f922bc66b3851e",
+  "matches": {
+    "13": {
+      "exchanges": [
+        {
+          "removed": [
+            "openthoughts-1027",
+            "openthoughts-2478"
+          ],
+          "added": [
+            "openthoughts-0032",
+            "openthoughts-2370"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-0577",
+            "openthoughts-2681"
+          ],
+          "added": [
+            "openthoughts-0037",
+            "openthoughts-0777"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-0652",
+            "openthoughts-3429"
+          ],
+          "added": [
+            "openthoughts-0048",
+            "openthoughts-1108"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-0128",
+            "openthoughts-3817"
+          ],
+          "added": [
+            "openthoughts-0064",
+            "openthoughts-0042"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-1267",
+            "openthoughts-1484"
+          ],
+          "added": [
+            "openthoughts-0076",
+            "openthoughts-1285"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-3497",
+            "openthoughts-3653"
+          ],
+          "added": [
+            "openthoughts-0080",
+            "openthoughts-0430"
+          ]
+        }
+      ],
+      "baseline": {
+        "ordered_native_sha256": "71038b82a3ccdc347b7c671b450320e95201792ad1ffd1ef79549f53143b8a27",
+        "totals": {
+          "examples": 384,
+          "input_tokens": 3345303,
+          "supervised_tokens": 3068412,
+          "per_example_pad_to_8_tokens": 3346488,
+          "length_buckets": {
+            "0": 77,
+            "1": 130,
+            "2": 66,
+            "3": 111
+          },
+          "expected_cutoff": 61,
+          "complete_targets": 323,
+          "closed_thought": 334,
+          "terminal_eos": 323
+        },
+        "data_sha256": "ec2e1a23269b0dd0a6708aedcf66633b7edcbc4eb103d851e7cad28a8a70a2d5"
+      },
+      "matched": {
+        "ordered_native_sha256": "703e64d180f3e48ab4ca87dbed73bd1451b63cca3fee4915b6743b7e064f42f3",
+        "totals": {
+          "examples": 384,
+          "input_tokens": 3345303,
+          "supervised_tokens": 3068412,
+          "per_example_pad_to_8_tokens": 3346488,
+          "length_buckets": {
+            "0": 77,
+            "1": 130,
+            "2": 66,
+            "3": 111
+          },
+          "expected_cutoff": 55,
+          "complete_targets": 329,
+          "closed_thought": 339,
+          "terminal_eos": 329
+        },
+        "data_sha256": "d4580a7d186d7871501d1ce7d7583960fb81300899b2f9f1ba9046e6418ff741"
+      }
+    },
+    "27": {
+      "exchanges": [
+        {
+          "removed": [
+            "openthoughts-1534",
+            "openthoughts-1695"
+          ],
+          "added": [
+            "openthoughts-0021",
+            "openthoughts-0385"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-2934",
+            "openthoughts-2033"
+          ],
+          "added": [
+            "openthoughts-0032",
+            "openthoughts-3077"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-2875",
+            "openthoughts-1128"
+          ],
+          "added": [
+            "openthoughts-0037",
+            "openthoughts-0224"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-2585",
+            "openthoughts-1024"
+          ],
+          "added": [
+            "openthoughts-0064",
+            "openthoughts-2117"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-0749",
+            "openthoughts-1988"
+          ],
+          "added": [
+            "openthoughts-0080",
+            "openthoughts-2271"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-0291",
+            "openthoughts-3549"
+          ],
+          "added": [
+            "openthoughts-0118",
+            "openthoughts-0910"
+          ]
+        }
+      ],
+      "baseline": {
+        "ordered_native_sha256": "f12e21994237c2748ca82b135a484c1245c468b1d217e4de7598d64498cb0940",
+        "totals": {
+          "examples": 384,
+          "input_tokens": 3474839,
+          "supervised_tokens": 3188916,
+          "per_example_pad_to_8_tokens": 3475944,
+          "length_buckets": {
+            "0": 74,
+            "1": 122,
+            "2": 71,
+            "3": 117
+          },
+          "expected_cutoff": 57,
+          "complete_targets": 327,
+          "closed_thought": 339,
+          "terminal_eos": 327
+        },
+        "data_sha256": "e2a8f0e53fcfd561997c2efff46d00983663b8cd5b08259ee0e473fa08cffeb6"
+      },
+      "matched": {
+        "ordered_native_sha256": "db356abf82cb70b36b3a8e4b84a75ec0cf1f13994dd455af664eaaf37c64519d",
+        "totals": {
+          "examples": 384,
+          "input_tokens": 3474839,
+          "supervised_tokens": 3188916,
+          "per_example_pad_to_8_tokens": 3475944,
+          "length_buckets": {
+            "0": 74,
+            "1": 122,
+            "2": 71,
+            "3": 117
+          },
+          "expected_cutoff": 51,
+          "complete_targets": 333,
+          "closed_thought": 344,
+          "terminal_eos": 333
+        },
+        "data_sha256": "c0b35f177e6b30da3224cc82d87c998e33c74ca231229e9c63634e37acd7d209"
+      }
+    },
+    "41": {
+      "exchanges": [
+        {
+          "removed": [
+            "openthoughts-0533",
+            "openthoughts-3524"
+          ],
+          "added": [
+            "openthoughts-0002",
+            "openthoughts-3253"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-0114",
+            "openthoughts-1739"
+          ],
+          "added": [
+            "openthoughts-0021",
+            "openthoughts-0476"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-2620",
+            "openthoughts-3367"
+          ],
+          "added": [
+            "openthoughts-0037",
+            "openthoughts-0074"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-1740",
+            "openthoughts-2896"
+          ],
+          "added": [
+            "openthoughts-0048",
+            "openthoughts-0156"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-2699",
+            "openthoughts-0132"
+          ],
+          "added": [
+            "openthoughts-0064",
+            "openthoughts-0495"
+          ]
+        },
+        {
+          "removed": [
+            "openthoughts-1267",
+            "openthoughts-1484"
+          ],
+          "added": [
+            "openthoughts-0076",
+            "openthoughts-1285"
+          ]
+        }
+      ],
+      "baseline": {
+        "ordered_native_sha256": "d04763086fdd5b7994ce089e1bd479e642e731aea20c351569b318f68c754b86",
+        "totals": {
+          "examples": 384,
+          "input_tokens": 3315162,
+          "supervised_tokens": 3011750,
+          "per_example_pad_to_8_tokens": 3316384,
+          "length_buckets": {
+            "0": 96,
+            "1": 110,
+            "2": 71,
+            "3": 107
+          },
+          "expected_cutoff": 60,
+          "complete_targets": 324,
+          "closed_thought": 338,
+          "terminal_eos": 324
+        },
+        "data_sha256": "e4ee3795a24e8db71923c756a98e316f3540897d0f7c0fd5d741a85d213b0f9c"
+      },
+      "matched": {
+        "ordered_native_sha256": "1079e168b79e3f39a5d40ce38f36d33aa93ed3399e0acef3b02713cea860886d",
+        "totals": {
+          "examples": 384,
+          "input_tokens": 3315162,
+          "supervised_tokens": 3011750,
+          "per_example_pad_to_8_tokens": 3316384,
+          "length_buckets": {
+            "0": 96,
+            "1": 110,
+            "2": 71,
+            "3": 107
+          },
+          "expected_cutoff": 54,
+          "complete_targets": 330,
+          "closed_thought": 341,
+          "terminal_eos": 330
+        },
+        "data_sha256": "55c3f840a8e208f462bb2784e3e0ea5200b10c51ca5c6a3f29ec9a6303a8ea37"
+      }
+    }
+  }
+}

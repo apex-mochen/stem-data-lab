@@ -5,7 +5,7 @@ import ast
 import json
 import sys
 from collections import Counter
-from contextlib import redirect_stdout
+from contextlib import ExitStack, redirect_stdout
 from hashlib import file_digest, sha256
 from io import BytesIO
 from pathlib import Path
@@ -38,11 +38,11 @@ def baselines(source, stats):
         returned = ast.parse(artifact.content).body[0].body[-1]
         ids = ast.literal_eval(returned.value)
         assert len(ids) == len(set(ids)) == 384
-        selected[seed] = set(ids)
+        selected[seed] = ids
     return selected
 
 
-def audit(source, tokenizer_path, system_prompt):
+def audit(source, tokenizer_path, system_prompt, *, row_output=None):
     start = perf_counter()
     inventory, packed, stats = build_fixed_pool(
         str(source), str(tokenizer_path), system_prompt
@@ -65,7 +65,7 @@ def audit(source, tokenizer_path, system_prompt):
     processor = SupervisedDatasetProcessor(template, tokenizer, None, args)
     close = tokenizer.convert_tokens_to_ids("</think>")
     eos = tokenizer.eos_token_id
-    selected = baselines(source, stats)
+    selected = {seed: set(ids) for seed, ids in baselines(source, stats).items()}
     selected_counts = {seed: Counter() for seed in selected}
     native = sha256()
     counts, changes = Counter(), Counter()
@@ -115,12 +115,20 @@ def audit(source, tokenizer_path, system_prompt):
                     "ends_with_eos": ends_with_eos,
                 }
             )
-        native.update(
-            json.dumps(
-                [candidate["candidate_id"], ids, labels], separators=(",", ":")
-            ).encode()
-            + b"\n"
-        )
+        native_row = json.dumps(
+            [candidate["candidate_id"], ids, labels], separators=(",", ":")
+        ).encode()
+        native.update(native_row + b"\n")
+        if row_output is not None:
+            row_output.write(json.dumps({
+                "candidate_id": candidate["candidate_id"],
+                "input_tokens": len(ids),
+                "supervised_tokens": len(supervised),
+                "expected_cutoff": truncated,
+                "closed_thought": closing_present,
+                "terminal_eos": ends_with_eos,
+                "native_row_sha256": sha256(native_row).hexdigest(),
+            }, separators=(",", ":")) + "\n")
     with (tokenizer_path / "tokenizer.json").open("rb") as stream:
         tokenizer_file_digest = file_digest(stream, "sha256").hexdigest()
     assert counts["rows"] == stats["training_rows"]
@@ -148,9 +156,12 @@ if __name__ == "__main__":
     parser.add_argument("meta", type=Path)
     parser.add_argument("tokenizer", type=Path)
     parser.add_argument("--output", required=True, type=Path)
+    parser.add_argument("--rows-output", type=Path, help="Write one tokenization receipt per candidate.")
     args = parser.parse_args()
     system_prompt = json.loads(args.meta.read_text(encoding="utf8"))["system_prompt"]
-    with redirect_stdout(sys.stderr):
-        result = audit(args.source, args.tokenizer, system_prompt)
+    with ExitStack() as stack:
+        stack.enter_context(redirect_stdout(sys.stderr))
+        rows = stack.enter_context(args.rows_output.open("x", encoding="utf8", newline="\n")) if args.rows_output else None
+        result = audit(args.source, args.tokenizer, system_prompt, row_output=rows)
     with args.output.open("x", encoding="utf8", newline="\n") as output:
         output.write(json.dumps(result, indent=2) + "\n")
