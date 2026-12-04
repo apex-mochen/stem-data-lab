@@ -1,0 +1,396 @@
+{
+  "verified_deliveries": 16,
+  "selected_rows_per_delivery": 384,
+  "retained_cache_bytes": 127096848,
+  "summary": {
+    "parent": {
+      "cold_compiles": [
+        3,
+        3
+      ],
+      "cold_batch_seconds_median": 44.51796254999863,
+      "peak_working_set_mib_median": 895.248046875,
+      "warm_seconds_median": 2.1384549499998684
+    },
+    "candidate": {
+      "cold_compiles": [
+        1,
+        1
+      ],
+      "cold_batch_seconds_median": 24.05490959999952,
+      "peak_working_set_mib_median": 963.263671875,
+      "warm_seconds_median": 2.244648199997755
+    }
+  },
+  "checks": {
+    "failed_build_wakes_waiter_and_retries": true,
+    "oversize_shares_active_build_only": true,
+    "different_keys_compile_concurrently": true
+  },
+  "runs": {
+    "parent": [
+      {
+        "source_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+        "tokenizer_json_sha256": "558cae8d12efd5c8dc798e5f9f5340ff67b7dc265bb878aaf20820cbce2812c6",
+        "concurrent": 3,
+        "cold_seconds": 47.91995589999715,
+        "cold_compiles": 3,
+        "peak_working_set_bytes": 870772736,
+        "retained_cache_bytes": 127096848,
+        "selected_rows_per_delivery": 384,
+        "cold": [
+          {
+            "seconds": 45.12535040000512,
+            "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+            "artifact_sha256": {
+              "run://pool-replay-0/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-0/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+              "run://pool-replay-0/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+              "run://pool-replay-0/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-0/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+              "run://pool-replay-0/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+              "run://pool-replay-0/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://pool-replay-0/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+              "run://pool-replay-0/final-realization/training-binding.json": "fb0f8464db355b3c5755f9bf570d725fb7c5b03cecf1966f00e30d5d123ff4c5",
+              "initial_payload": "f26e5d5a7e5cd5a57618c3976933cef11e414d4295bc51cb6becee4fc34f6213",
+              "final_payload": "a74c914e660ca5fa5400321492b1a42de3ec702d0b3006b87d9334e0b5ba306a"
+            }
+          },
+          {
+            "seconds": 47.77422340000339,
+            "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+            "artifact_sha256": {
+              "run://pool-replay-1/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-1/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+              "run://pool-replay-1/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+              "run://pool-replay-1/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-1/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+              "run://pool-replay-1/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+              "run://pool-replay-1/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://pool-replay-1/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+              "run://pool-replay-1/final-realization/training-binding.json": "ab10456f8b4f28d7fc9373a669c5b64717b334fdbe156e4ec45feccfd64701bb",
+              "initial_payload": "0fc59a7974d946bbfce9e50757b80cc01c11c1b870c87afac57285ecabd42276",
+              "final_payload": "1a6f8f6c766bed5be1f007a22506d729460e98770672cb42f5b90ffcbedd613e"
+            }
+          },
+          {
+            "seconds": 47.911907699999574,
+            "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+            "artifact_sha256": {
+              "run://pool-replay-2/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-2/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+              "run://pool-replay-2/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+              "run://pool-replay-2/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-2/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+              "run://pool-replay-2/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+              "run://pool-replay-2/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://pool-replay-2/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+              "run://pool-replay-2/final-realization/training-binding.json": "4f231790c30128defc7e7e673a81949c8235bebd6b600f78acb908ffc32c617d",
+              "initial_payload": "7e3b91c856d4c09cc1cde42735552e64ac600ca0585672408dfe5851ca26d025",
+              "final_payload": "2fb5d07f71dec9d45faf9686937578b2ee12648d252e783faf83ca702f9c87e3"
+            }
+          }
+        ],
+        "warm": {
+          "seconds": 2.2032895000011194,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://pool-replay-0/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://pool-replay-0/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://pool-replay-0/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://pool-replay-0/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://pool-replay-0/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://pool-replay-0/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://pool-replay-0/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://pool-replay-0/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+            "run://pool-replay-0/final-realization/training-binding.json": "fb0f8464db355b3c5755f9bf570d725fb7c5b03cecf1966f00e30d5d123ff4c5",
+            "initial_payload": "f26e5d5a7e5cd5a57618c3976933cef11e414d4295bc51cb6becee4fc34f6213",
+            "final_payload": "a74c914e660ca5fa5400321492b1a42de3ec702d0b3006b87d9334e0b5ba306a"
+          }
+        },
+        "compilations": [
+          {
+            "seconds": 41.30311060000531,
+            "bytes": 127096848
+          },
+          {
+            "seconds": 42.314573499999824,
+            "bytes": 127096848
+          },
+          {
+            "seconds": 43.90936579999834,
+            "bytes": 127096848
+          }
+        ]
+      },
+      {
+        "source_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+        "tokenizer_json_sha256": "558cae8d12efd5c8dc798e5f9f5340ff67b7dc265bb878aaf20820cbce2812c6",
+        "concurrent": 3,
+        "cold_seconds": 41.11596920000011,
+        "cold_compiles": 3,
+        "peak_working_set_bytes": 1006698496,
+        "retained_cache_bytes": 127096848,
+        "selected_rows_per_delivery": 384,
+        "cold": [
+          {
+            "seconds": 39.82232799999474,
+            "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+            "artifact_sha256": {
+              "run://pool-replay-0/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-0/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+              "run://pool-replay-0/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+              "run://pool-replay-0/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-0/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+              "run://pool-replay-0/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+              "run://pool-replay-0/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://pool-replay-0/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+              "run://pool-replay-0/final-realization/training-binding.json": "fb0f8464db355b3c5755f9bf570d725fb7c5b03cecf1966f00e30d5d123ff4c5",
+              "initial_payload": "f26e5d5a7e5cd5a57618c3976933cef11e414d4295bc51cb6becee4fc34f6213",
+              "final_payload": "a74c914e660ca5fa5400321492b1a42de3ec702d0b3006b87d9334e0b5ba306a"
+            }
+          },
+          {
+            "seconds": 41.10616409999784,
+            "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+            "artifact_sha256": {
+              "run://pool-replay-1/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-1/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+              "run://pool-replay-1/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+              "run://pool-replay-1/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-1/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+              "run://pool-replay-1/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+              "run://pool-replay-1/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://pool-replay-1/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+              "run://pool-replay-1/final-realization/training-binding.json": "ab10456f8b4f28d7fc9373a669c5b64717b334fdbe156e4ec45feccfd64701bb",
+              "initial_payload": "0fc59a7974d946bbfce9e50757b80cc01c11c1b870c87afac57285ecabd42276",
+              "final_payload": "1a6f8f6c766bed5be1f007a22506d729460e98770672cb42f5b90ffcbedd613e"
+            }
+          },
+          {
+            "seconds": 39.75517519999994,
+            "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+            "artifact_sha256": {
+              "run://pool-replay-2/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-2/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+              "run://pool-replay-2/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+              "run://pool-replay-2/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-2/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+              "run://pool-replay-2/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+              "run://pool-replay-2/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://pool-replay-2/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+              "run://pool-replay-2/final-realization/training-binding.json": "4f231790c30128defc7e7e673a81949c8235bebd6b600f78acb908ffc32c617d",
+              "initial_payload": "7e3b91c856d4c09cc1cde42735552e64ac600ca0585672408dfe5851ca26d025",
+              "final_payload": "2fb5d07f71dec9d45faf9686937578b2ee12648d252e783faf83ca702f9c87e3"
+            }
+          }
+        ],
+        "warm": {
+          "seconds": 2.0736203999986174,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://pool-replay-0/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://pool-replay-0/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://pool-replay-0/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://pool-replay-0/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://pool-replay-0/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://pool-replay-0/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://pool-replay-0/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://pool-replay-0/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+            "run://pool-replay-0/final-realization/training-binding.json": "fb0f8464db355b3c5755f9bf570d725fb7c5b03cecf1966f00e30d5d123ff4c5",
+            "initial_payload": "f26e5d5a7e5cd5a57618c3976933cef11e414d4295bc51cb6becee4fc34f6213",
+            "final_payload": "a74c914e660ca5fa5400321492b1a42de3ec702d0b3006b87d9334e0b5ba306a"
+          }
+        },
+        "compilations": [
+          {
+            "seconds": 35.19640349999827,
+            "bytes": 127096848
+          },
+          {
+            "seconds": 35.21600919999764,
+            "bytes": 127096848
+          },
+          {
+            "seconds": 36.7219929999992,
+            "bytes": 127096848
+          }
+        ]
+      }
+    ],
+    "candidate": [
+      {
+        "source_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+        "tokenizer_json_sha256": "558cae8d12efd5c8dc798e5f9f5340ff67b7dc265bb878aaf20820cbce2812c6",
+        "concurrent": 3,
+        "cold_seconds": 22.752601499996672,
+        "cold_compiles": 1,
+        "peak_working_set_bytes": 1011929088,
+        "retained_cache_bytes": 127096848,
+        "selected_rows_per_delivery": 384,
+        "cold": [
+          {
+            "seconds": 22.512986099995032,
+            "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+            "artifact_sha256": {
+              "run://pool-replay-0/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-0/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+              "run://pool-replay-0/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+              "run://pool-replay-0/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-0/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+              "run://pool-replay-0/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+              "run://pool-replay-0/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://pool-replay-0/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+              "run://pool-replay-0/final-realization/training-binding.json": "fb0f8464db355b3c5755f9bf570d725fb7c5b03cecf1966f00e30d5d123ff4c5",
+              "initial_payload": "f26e5d5a7e5cd5a57618c3976933cef11e414d4295bc51cb6becee4fc34f6213",
+              "final_payload": "a74c914e660ca5fa5400321492b1a42de3ec702d0b3006b87d9334e0b5ba306a"
+            }
+          },
+          {
+            "seconds": 22.744032799993875,
+            "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+            "artifact_sha256": {
+              "run://pool-replay-1/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-1/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+              "run://pool-replay-1/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+              "run://pool-replay-1/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-1/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+              "run://pool-replay-1/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+              "run://pool-replay-1/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://pool-replay-1/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+              "run://pool-replay-1/final-realization/training-binding.json": "ab10456f8b4f28d7fc9373a669c5b64717b334fdbe156e4ec45feccfd64701bb",
+              "initial_payload": "0fc59a7974d946bbfce9e50757b80cc01c11c1b870c87afac57285ecabd42276",
+              "final_payload": "1a6f8f6c766bed5be1f007a22506d729460e98770672cb42f5b90ffcbedd613e"
+            }
+          },
+          {
+            "seconds": 22.664069499995094,
+            "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+            "artifact_sha256": {
+              "run://pool-replay-2/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-2/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+              "run://pool-replay-2/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+              "run://pool-replay-2/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-2/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+              "run://pool-replay-2/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+              "run://pool-replay-2/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://pool-replay-2/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+              "run://pool-replay-2/final-realization/training-binding.json": "4f231790c30128defc7e7e673a81949c8235bebd6b600f78acb908ffc32c617d",
+              "initial_payload": "7e3b91c856d4c09cc1cde42735552e64ac600ca0585672408dfe5851ca26d025",
+              "final_payload": "2fb5d07f71dec9d45faf9686937578b2ee12648d252e783faf83ca702f9c87e3"
+            }
+          }
+        ],
+        "warm": {
+          "seconds": 2.1568886999957613,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://pool-replay-0/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://pool-replay-0/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://pool-replay-0/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://pool-replay-0/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://pool-replay-0/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://pool-replay-0/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://pool-replay-0/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://pool-replay-0/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+            "run://pool-replay-0/final-realization/training-binding.json": "fb0f8464db355b3c5755f9bf570d725fb7c5b03cecf1966f00e30d5d123ff4c5",
+            "initial_payload": "f26e5d5a7e5cd5a57618c3976933cef11e414d4295bc51cb6becee4fc34f6213",
+            "final_payload": "a74c914e660ca5fa5400321492b1a42de3ec702d0b3006b87d9334e0b5ba306a"
+          }
+        },
+        "compilations": [
+          {
+            "seconds": 16.678045399996336,
+            "bytes": 127096848
+          }
+        ]
+      },
+      {
+        "source_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+        "tokenizer_json_sha256": "558cae8d12efd5c8dc798e5f9f5340ff67b7dc265bb878aaf20820cbce2812c6",
+        "concurrent": 3,
+        "cold_seconds": 25.357217700002366,
+        "cold_compiles": 1,
+        "peak_working_set_bytes": 1008181248,
+        "retained_cache_bytes": 127096848,
+        "selected_rows_per_delivery": 384,
+        "cold": [
+          {
+            "seconds": 25.085872300005576,
+            "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+            "artifact_sha256": {
+              "run://pool-replay-0/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-0/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+              "run://pool-replay-0/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+              "run://pool-replay-0/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-0/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+              "run://pool-replay-0/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+              "run://pool-replay-0/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://pool-replay-0/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+              "run://pool-replay-0/final-realization/training-binding.json": "fb0f8464db355b3c5755f9bf570d725fb7c5b03cecf1966f00e30d5d123ff4c5",
+              "initial_payload": "f26e5d5a7e5cd5a57618c3976933cef11e414d4295bc51cb6becee4fc34f6213",
+              "final_payload": "a74c914e660ca5fa5400321492b1a42de3ec702d0b3006b87d9334e0b5ba306a"
+            }
+          },
+          {
+            "seconds": 25.347698599995056,
+            "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+            "artifact_sha256": {
+              "run://pool-replay-1/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-1/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+              "run://pool-replay-1/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+              "run://pool-replay-1/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-1/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+              "run://pool-replay-1/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+              "run://pool-replay-1/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://pool-replay-1/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+              "run://pool-replay-1/final-realization/training-binding.json": "ab10456f8b4f28d7fc9373a669c5b64717b334fdbe156e4ec45feccfd64701bb",
+              "initial_payload": "0fc59a7974d946bbfce9e50757b80cc01c11c1b870c87afac57285ecabd42276",
+              "final_payload": "1a6f8f6c766bed5be1f007a22506d729460e98770672cb42f5b90ffcbedd613e"
+            }
+          },
+          {
+            "seconds": 25.27696200000355,
+            "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+            "artifact_sha256": {
+              "run://pool-replay-2/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-2/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+              "run://pool-replay-2/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+              "run://pool-replay-2/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+              "run://pool-replay-2/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+              "run://pool-replay-2/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+              "run://pool-replay-2/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+              "run://pool-replay-2/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+              "run://pool-replay-2/final-realization/training-binding.json": "4f231790c30128defc7e7e673a81949c8235bebd6b600f78acb908ffc32c617d",
+              "initial_payload": "7e3b91c856d4c09cc1cde42735552e64ac600ca0585672408dfe5851ca26d025",
+              "final_payload": "2fb5d07f71dec9d45faf9686937578b2ee12648d252e783faf83ca702f9c87e3"
+            }
+          }
+        ],
+        "warm": {
+          "seconds": 2.3324076999997487,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://pool-replay-0/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://pool-replay-0/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://pool-replay-0/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://pool-replay-0/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://pool-replay-0/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://pool-replay-0/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://pool-replay-0/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://pool-replay-0/final-realization/realization-report.json": "a73846e37cc2fcadef8f6c2a8d68014deb93c1d05a8c06f8d2649a18276f6a9b",
+            "run://pool-replay-0/final-realization/training-binding.json": "fb0f8464db355b3c5755f9bf570d725fb7c5b03cecf1966f00e30d5d123ff4c5",
+            "initial_payload": "f26e5d5a7e5cd5a57618c3976933cef11e414d4295bc51cb6becee4fc34f6213",
+            "final_payload": "a74c914e660ca5fa5400321492b1a42de3ec702d0b3006b87d9334e0b5ba306a"
+          }
+        },
+        "compilations": [
+          {
+            "seconds": 18.79402229999687,
+            "bytes": 127096848
+          }
+        ]
+      }
+    ]
+  }
+}
