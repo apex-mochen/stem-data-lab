@@ -1,0 +1,19 @@
+{
+  "alternate_heldout_score_sha256": "9224ce413dc3fb8e8a21305c407f8d30e5a30e41e3d06afc9241c00eed35a19d",
+  "baseline_sha256": "a06b426eb18f968e33e41c2eca0ba4e6e049b10039886c48a7d3ff4223066098",
+  "development_rows": 12,
+  "development_score_sha256": "d132100d76d7c1a5bf533914662db0e5711a1f760bbeb177afac4d2e2b0ad2f3",
+  "final_score_sha256": "a9afd7706a26f916beebeef8aa374efb7cc36ae0e03dc7bb6958203c0fd160e2",
+  "format": "piccolo-review-score-binding-v1",
+  "heldout_rows": 5,
+  "historical_reports_replayed": 3,
+  "independent_verdicts": 0,
+  "matches_one_shot_score": true,
+  "original_packet_retained": true,
+  "partial_score_sha256": "7cc5474e4ac92b8cb3ea9705cad23fe566c5bdbfc468b964ca34ed5248d5185d",
+  "piccolo_panel_sha256": "0681ab5d042f00ecf06d3a889f7698e5a83d5aadc3864cc58aea1e5d5d5da2ab",
+  "queue_sha256": "3e8e7d6a20faa943e782c56a59ee6067146ee2e3f345a061e384faa439f8fbd7",
+  "rejected_stale_and_edited_packets": true,
+  "threshold_invariant_to_heldout_verdicts": true,
+  "verified_rows": 17
+}

@@ -42,3 +42,40 @@ python "$EXP/review_panel.py" --curation "$CURATION" --audit "$AUDIT" \
 ```
 
 The score command also accepts zero return files to verify the pending queue.
+
+## Publish staggered returns as verifiable score versions
+
+Use the [Curation Lab release with incremental verdicts](https://github.com/apex-mochen/llm-data-curation-lab/tree/f9a9ecd26493204cd50131c4bf8131bcb8fd79a8).
+The binding copies the original assignment bytes into the score workflow and
+ties the new queue to the original panel digest. Reviewers can continue to
+return the original blind packet. `publish` validates returned material before
+merging verdicts against the selected parent score digest. `inspect` verifies
+the stored ledger and reconstructs a historical score report by digest.
+
+```bash
+PANEL="$EXP/piccolo-panel"
+RELEASE=./versioned-piccolo
+python "$EXP/review_releases.py" --curation "$CURATION" --audit "$AUDIT" \
+  --panel "$PANEL" --release "$RELEASE" bind
+python "$EXP/review_releases.py" --curation "$CURATION" --audit "$AUDIT" \
+  --panel "$PANEL" --release "$RELEASE" publish --extend BASELINE_SHA256 returned-a.json
+python "$EXP/review_releases.py" --curation "$CURATION" --audit "$AUDIT" \
+  --panel "$PANEL" --release "$RELEASE" publish --extend FIRST_SCORE_SHA256 returned-b.json
+python "$EXP/review_releases.py" --curation "$CURATION" --audit "$AUDIT" \
+  --panel "$PANEL" --release "$RELEASE" inspect FIRST_SCORE_SHA256
+```
+
+Use the baseline digest printed by `bind` for the first import. Use the
+latest `score_sha256` for subsequent imports. If an import reports a stale
+parent, inspect the current score release before retrying.
+
+The [replay receipt](piccolo-panel/versioned-replay.json) covers two independent
+replays on the 17 frozen examples with simulated verdicts. Each final report
+matched a one-shot score, and all three historical reports were reproducible.
+Replacing the five held-out verdicts changed the held-out confusion matrix
+while preserving the threshold and development results. The replay collected
+zero independent human verdicts.
+
+```bash
+python "$EXP/check_review_releases.py" "$CURATION" "$AUDIT" "$PANEL" ./piccolo-release-check
+```

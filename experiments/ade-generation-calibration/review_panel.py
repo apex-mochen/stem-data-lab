@@ -113,10 +113,8 @@ def confusion(rows, threshold):
     return result
 
 
-def score(audit, panel, returns):
-    from curation_lab.feedback_packet import _packet_verdicts, export_packet
-    from curation_lab.review import _reconcile_review_decisions
-    from curation_lab.trajectory_review import LABELS, PURPOSE
+def verified_panel(audit, panel):
+    from curation_lab.feedback_packet import export_packet
 
     receipt = json.loads((panel / "panel-receipt.json").read_bytes())
     decisions, materials, hashes = validate_sources(audit)
@@ -127,20 +125,10 @@ def score(audit, panel, returns):
     packet = export_packet(release, snapshot_sha256=snapshot)
     if sha(wire(packet)) != receipt["blind_packet_sha256"]:
         raise ValueError("Panel packet differs from the verified assignment snapshot")
-    metadata = {key: val for key, val in packet.items() if key != "items"}
-    verdicts = []
-    for path in returns:
-        verdicts.extend(_packet_verdicts(
-            json.loads(path.read_bytes()), snapshot_sha256=snapshot,
-            metadata=metadata, expected_items=packet["items"],
-        ))
-    reconciled = _reconcile_review_decisions(
-        release, verdicts, snapshot_sha256=snapshot, purpose=PURPOSE, valid_verdicts=LABELS,
-    )
     by_source = {row["id"]: row for row in decisions}
     rows = []
-    for mapping, original, response in zip(receipt["assignments"], packet["items"], reconciled["decisions"], strict=True):
-        if mapping["review_id"] != original["review_id"] or mapping["ordinal"] != response["ordinal"]:
+    for mapping, original in zip(receipt["assignments"], packet["items"], strict=True):
+        if mapping["review_id"] != original["review_id"] or mapping["ordinal"] != original["ordinal"]:
             raise ValueError("Review-to-source mapping changed")
         source = by_source.get(mapping["source_id"])
         if source is None:
@@ -150,11 +138,44 @@ def score(audit, panel, returns):
             original[key] != value for key, value in material.items()
         ):
             raise ValueError("Packed material does not match its cited model source")
-        rows.append(dict(mapping, verdict=response["verdict"], cohort=source["cohort"],
+        rows.append(dict(mapping, cohort=source["cohort"],
                          score=source["average_projected_probability"], heuristic=source["heuristic"]))
     if len({row["source_id"] for row in rows}) != len(decisions):
         raise ValueError("Review-to-source mapping is incomplete")
+    return packet, rows
 
+
+def read_verdicts(packet, returns):
+    from curation_lab.feedback_packet import _packet_verdicts
+
+    metadata = {key: val for key, val in packet.items() if key != "items"}
+    verdicts = []
+    for path in returns:
+        verdicts.extend(_packet_verdicts(
+            json.loads(path.read_bytes()), snapshot_sha256=packet["snapshot_sha256"],
+            metadata=metadata, expected_items=packet["items"],
+        ))
+    return verdicts
+
+
+def score(audit, panel, returns):
+    from curation_lab.review import _reconcile_review_decisions
+    from curation_lab.trajectory_review import LABELS, PURPOSE
+
+    packet, rows = verified_panel(audit, panel)
+    snapshot = packet["snapshot_sha256"]
+    reconciled = _reconcile_review_decisions(
+        panel / "review-release", read_verdicts(packet, returns),
+        snapshot_sha256=snapshot, purpose=PURPOSE, valid_verdicts=LABELS,
+    )
+    for row, response in zip(rows, reconciled["decisions"], strict=True):
+        if row["ordinal"] != response["ordinal"]:
+            raise ValueError("Review ordinal changed during reconciliation")
+        row["verdict"] = response["verdict"]
+    return summarize(snapshot, rows, reconciled["counts"])
+
+
+def summarize(snapshot, rows, counts):
     model_rank = sorted(rows, key=lambda item: (-item["score"], item["review_id"]))
     rule_rank = sorted(rows, key=lambda item: (item["heuristic"] != "unhelpful", item["review_id"]))
     budget = {
@@ -174,7 +195,7 @@ def score(audit, panel, returns):
             "development": confusion(development, selected),
             "heldout": confusion(evaluation, selected) if all(row["verdict"] for row in evaluation) else None,
         }
-    return {"snapshot_sha256": snapshot, "counts": reconciled["counts"], "budget": budget,
+    return {"snapshot_sha256": snapshot, "counts": counts, "budget": budget,
             "calibration": calibration, "rows": rows}
 
 
