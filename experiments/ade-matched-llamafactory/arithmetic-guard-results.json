@@ -1,0 +1,132 @@
+{
+  "ade_revision": "f7993898863202fd7bd700a0c0d736305842bab1",
+  "budget_reference_sha256": "ed4e4e3a0cb087e4c95025c63a1d86d49763a960087ffdd2fdf9ee5da19a6774",
+  "budgets": {
+    "calculator_rows": 9,
+    "incorrect_finals": 8,
+    "input_tokens": 2716,
+    "padded_tokens": 2776,
+    "rows": 24,
+    "supervised_tokens": 605,
+    "trace_penalty": 68
+  },
+  "comparisons": {
+    "all-audited-selected": {
+      "blocked_ids": [
+        "gsm8k-train:1014",
+        "gsm8k-train:1458",
+        "gsm8k-train:1770",
+        "gsm8k-train:2471",
+        "gsm8k-train:5365",
+        "gsm8k-train:6528",
+        "gsm8k-train:6892"
+      ],
+      "status": "infeasible"
+    },
+    "gsm8k-train-1014": {
+      "blocked_ids": [
+        "gsm8k-train:1014"
+      ],
+      "status": "infeasible"
+    },
+    "gsm8k-train-1458": {
+      "added": [
+        "gsm8k-train:4532",
+        "gsm8k-train:7382",
+        "gsm8k-train:5472",
+        "gsm8k-train:178"
+      ],
+      "blocked_ids": [
+        "gsm8k-train:1458"
+      ],
+      "delivery_sha256": "18dc87b9b7d97af1ebcb9faab100ce81a36ed2578f4b738a116e1e3bf59cf869",
+      "removed": [
+        "gsm8k-train:2614",
+        "gsm8k-train:3545",
+        "gsm8k-train:1458",
+        "gsm8k-train:439"
+      ],
+      "selected_ids": [
+        "gsm8k-train:2723",
+        "gsm8k-train:1892",
+        "gsm8k-train:3161",
+        "gsm8k-train:2324",
+        "gsm8k-train:2269",
+        "gsm8k-train:1271",
+        "gsm8k-train:5365",
+        "gsm8k-train:5665",
+        "gsm8k-train:488",
+        "gsm8k-train:2310",
+        "gsm8k-train:6892",
+        "gsm8k-train:1770",
+        "gsm8k-train:5491",
+        "gsm8k-train:1014",
+        "gsm8k-train:809",
+        "gsm8k-train:1177",
+        "gsm8k-train:1847",
+        "gsm8k-train:6528",
+        "gsm8k-train:2471",
+        "gsm8k-train:1106",
+        "gsm8k-train:4532",
+        "gsm8k-train:7382",
+        "gsm8k-train:5472",
+        "gsm8k-train:178"
+      ],
+      "status": "optimal"
+    },
+    "gsm8k-train-1770": {
+      "blocked_ids": [
+        "gsm8k-train:1770"
+      ],
+      "status": "infeasible"
+    },
+    "gsm8k-train-2471": {
+      "blocked_ids": [
+        "gsm8k-train:2471"
+      ],
+      "status": "infeasible"
+    },
+    "gsm8k-train-5365": {
+      "blocked_ids": [
+        "gsm8k-train:5365"
+      ],
+      "status": "infeasible"
+    },
+    "gsm8k-train-6528": {
+      "blocked_ids": [
+        "gsm8k-train:6528"
+      ],
+      "status": "infeasible"
+    },
+    "gsm8k-train-6892": {
+      "blocked_ids": [
+        "gsm8k-train:6892"
+      ],
+      "status": "infeasible"
+    }
+  },
+  "controlled_scope": "change displayed feedback only, keep recorded calculator output and pool bytes fixed",
+  "pool_sha256": "ad56694efc33e3c5fbf24e7297e00b406046d745376bfe866ce4fc35983810e6",
+  "real_feedback_counts": {
+    "match": 18
+  },
+  "real_pool_rows": 74,
+  "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5",
+  "selected_pack_sha256": "44973c447953be03c83e0a55808882743985c32044100d9329ac97be23c68471",
+  "curation_revision": "f63a3802ee33d00145569f8ec98d726565f0cbb5",
+  "independent_identical_runs": 2,
+  "native_loader": {
+    "clean": {
+      "rows": 24,
+      "input_tokens": 2716,
+      "supervised_tokens": 605,
+      "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813"
+    },
+    "gsm8k-train-1458": {
+      "rows": 24,
+      "input_tokens": 2716,
+      "supervised_tokens": 605,
+      "ordered_token_sha256": "8a3232a0cd59db4955ba827b2bc37b24fecf3cdffa5d2b23226a5484720632e5"
+    }
+  }
+}
