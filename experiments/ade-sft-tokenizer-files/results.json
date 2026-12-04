@@ -1,0 +1,112 @@
+{
+  "parent": "e20b80e0fb3880f857c0888e12e27d34a21b4992",
+  "candidate": "da5550314754e3b24c82a0e030283dbe50ff0cc8",
+  "tokenizer_json_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+  "runtime": "Windows Python 3.12.14, PyTorch 2.11.0 CPU, Transformers 4.56.1, Ray 2.52.0",
+  "verified_same_native_inputs_before_and_after_the_edit_across_checkouts": true,
+  "parent_replay": {
+    "source_sha256": "11951add1fcd1d65c9f1c410276d7ac21219f67753959050074f272349f59ea5",
+    "original_tokenizer_files_sha256": null,
+    "same_native_template_and_eos": true,
+    "source_train_gate": "accepted",
+    "legacy_contract_readable": true,
+    "engine_binding": {
+      "original_pool_tokenizer": null,
+      "changed_pool_tokenizer": null,
+      "bootstrap": "accepted",
+      "final": "accepted",
+      "original_selected_tokens": 428,
+      "changed_selected_tokens": 412
+    },
+    "staged_train_gate": {
+      "local_clean": "reached launch preparation",
+      "local_modified": "reached launch preparation",
+      "ray_worker_modified": "accepted"
+    },
+    "original_native": {
+      "clean": {
+        "examples": 24,
+        "input_tokens": 2716,
+        "supervised_tokens": 605,
+        "ordered_native_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+        "selected_data_sha256": "44973c447953be03c83e0a55808882743985c32044100d9329ac97be23c68471"
+      },
+      "refill": {
+        "examples": 24,
+        "input_tokens": 2716,
+        "supervised_tokens": 605,
+        "ordered_native_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+        "selected_data_sha256": "9436a118662b9de3384c2415abbc88d12af27ff81176ec48799d24573a8aca10"
+      }
+    },
+    "changed_native": {
+      "clean": {
+        "examples": 24,
+        "input_tokens": 2590,
+        "supervised_tokens": 581,
+        "ordered_native_sha256": "3b50e9269b1887c8261edd1e3bc8dacfe35d1d76b01edf3d496a7d4b5fe53669",
+        "selected_data_sha256": "44973c447953be03c83e0a55808882743985c32044100d9329ac97be23c68471"
+      },
+      "refill": {
+        "examples": 24,
+        "input_tokens": 2596,
+        "supervised_tokens": 581,
+        "ordered_native_sha256": "6188b548d92668469911f77d6b10f30e28c1c14d1446bf394c4d244537e3991b",
+        "selected_data_sha256": "9436a118662b9de3384c2415abbc88d12af27ff81176ec48799d24573a8aca10"
+      }
+    }
+  },
+  "candidate_replay": {
+    "source_sha256": "11951add1fcd1d65c9f1c410276d7ac21219f67753959050074f272349f59ea5",
+    "original_tokenizer_files_sha256": "70121227bcece96ca02a2f551e476cefb32271048e59f5356ded0cd6b3d86b6e",
+    "same_native_template_and_eos": true,
+    "source_train_gate": "SFT tokenizer files changed after experiment compilation",
+    "legacy_contract_readable": true,
+    "engine_binding": {
+      "original_pool_tokenizer": "70121227bcece96ca02a2f551e476cefb32271048e59f5356ded0cd6b3d86b6e",
+      "changed_pool_tokenizer": "482d07814116317d0bb991f77727d598d48bf9c6575ceb97283d69eacc64d739",
+      "bootstrap": "Data Selection pool tokenizer does not match the SFT prompt contract",
+      "final": "Data Selection pool tokenizer does not match the SFT prompt contract",
+      "original_selected_tokens": 428,
+      "changed_selected_tokens": 412
+    },
+    "refreshed_contract_accepted": true,
+    "staged_train_gate": {
+      "local_clean": "reached launch preparation",
+      "local_modified": "SFT staged tokenizer files do not match on the local worker",
+      "ray_worker_modified": "SFT staged tokenizer files do not match on the Ray worker"
+    },
+    "original_native": {
+      "clean": {
+        "examples": 24,
+        "input_tokens": 2716,
+        "supervised_tokens": 605,
+        "ordered_native_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+        "selected_data_sha256": "44973c447953be03c83e0a55808882743985c32044100d9329ac97be23c68471"
+      },
+      "refill": {
+        "examples": 24,
+        "input_tokens": 2716,
+        "supervised_tokens": 605,
+        "ordered_native_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+        "selected_data_sha256": "9436a118662b9de3384c2415abbc88d12af27ff81176ec48799d24573a8aca10"
+      }
+    },
+    "changed_native": {
+      "clean": {
+        "examples": 24,
+        "input_tokens": 2590,
+        "supervised_tokens": 581,
+        "ordered_native_sha256": "3b50e9269b1887c8261edd1e3bc8dacfe35d1d76b01edf3d496a7d4b5fe53669",
+        "selected_data_sha256": "44973c447953be03c83e0a55808882743985c32044100d9329ac97be23c68471"
+      },
+      "refill": {
+        "examples": 24,
+        "input_tokens": 2596,
+        "supervised_tokens": 581,
+        "ordered_native_sha256": "6188b548d92668469911f77d6b10f30e28c1c14d1446bf394c4d244537e3991b",
+        "selected_data_sha256": "9436a118662b9de3384c2415abbc88d12af27ff81176ec48799d24573a8aca10"
+      }
+    }
+  }
+}
