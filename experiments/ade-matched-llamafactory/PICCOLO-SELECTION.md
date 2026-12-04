@@ -45,6 +45,9 @@ trajectory. The control measures a model-score separation at the same budget.
 The new scores have no independent human verdicts and no new training effects
 were measured.
 
+The [paired SFT follow-up](PICCOLO-SFT.md) tests these same two training packs
+on a separately frozen set of held-out questions.
+
 Ubuntu replayed the two exact-budget extrema in independent directories with
 the ADE `3770503` binder. The vendored LlamaFactory loader verified 24 rows,
 2,716 input and 605 supervised tokens in each. The two packs have distinct

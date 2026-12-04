@@ -1,0 +1,182 @@
+{
+  "base": {
+    "arm": "base",
+    "correct": 2,
+    "mean_number_nll": 2.561483880663521,
+    "predictions_sha256": "f6c5ad3e4984b5279b888ee387d0b98ae678be11055131b3734aae10bddfcc51",
+    "rows": 64,
+    "seed": null,
+    "training": null,
+    "unparsed": 5,
+    "unterminated": 4
+  },
+  "heldout_questions": 64,
+  "paired_estimates": {
+    "correct": {
+      "minimum_minus_maximum": 0.0,
+      "paired_question_bootstrap_95": [
+        0.0,
+        0.0
+      ],
+      "seed_deltas": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "number_nll": {
+      "minimum_minus_maximum": 0.0027842216312718698,
+      "paired_question_bootstrap_95": [
+        0.0014772349728824899,
+        0.0042017859018086455
+      ],
+      "seed_deltas": [
+        0.004094565969050251,
+        0.0016312016878146079,
+        0.0026268972369507503
+      ]
+    }
+  },
+  "protocol_sha256": "407606e6501f45a0c30a7e7fc5b5d5b9eb9371edaf5209e6a36a0acd14b7375e",
+  "replayed_seed": 13,
+  "reproduction": "Both adapter hashes and all ordered predictions and losses match.",
+  "runs": [
+    {
+      "arm": "strict_maximum",
+      "correct": 2,
+      "mean_number_nll": 2.5296797318599906,
+      "predictions_sha256": "ed02a35f0747f696b12accfc912af32962b32a1f962649c3780cfe706dc2519e",
+      "rows": 64,
+      "seed": 13,
+      "training": {
+        "adapter_sha256": "235c7529b1a89a899d7c99a6d1d2eee38a4fbdb8eafbb6eb582c4708e071b670",
+        "first_loss": 5.90003834600034,
+        "initial_adapter_sha256": "c4f3c7fb8e308630748af9d67e9176b8f10fe9f86a455723cbc76d6d725c7b3d",
+        "input_tokens": 2716,
+        "last_loss": 3.6399847666422525,
+        "padded_tokens": 2776,
+        "schedule_sha256": "41e2496438af65048f55a9dc48159cc44711e818807f06ca9f856cb720bd73e4",
+        "seconds": 9.683785299999727,
+        "steps": 12,
+        "supervised_tokens": 605
+      },
+      "unparsed": 5,
+      "unterminated": 4
+    },
+    {
+      "arm": "strict_minimum",
+      "correct": 2,
+      "mean_number_nll": 2.5337742978290407,
+      "predictions_sha256": "a8c540b6dc2186417757cedeb3ea0b0b036ed92021e4deb5100350cb98dbbc15",
+      "rows": 64,
+      "seed": 13,
+      "training": {
+        "adapter_sha256": "411cc82940e87744e398ff596751f83444427aaeea98365ccaba543567a8a513",
+        "first_loss": 3.6125077467698317,
+        "initial_adapter_sha256": "c4f3c7fb8e308630748af9d67e9176b8f10fe9f86a455723cbc76d6d725c7b3d",
+        "input_tokens": 2716,
+        "last_loss": 5.335401388315054,
+        "padded_tokens": 2776,
+        "schedule_sha256": "41e2496438af65048f55a9dc48159cc44711e818807f06ca9f856cb720bd73e4",
+        "seconds": 7.526527500000157,
+        "steps": 12,
+        "supervised_tokens": 605
+      },
+      "unparsed": 5,
+      "unterminated": 4
+    },
+    {
+      "arm": "strict_minimum",
+      "correct": 2,
+      "mean_number_nll": 2.528954091012565,
+      "predictions_sha256": "587963985dc22c240de288ac66baf7fc0f4176029ff85cd6351c51cb60778973",
+      "rows": 64,
+      "seed": 27,
+      "training": {
+        "adapter_sha256": "f20c95551cd115cdbbb71e00b168f3016a48999c869dc07c877c3673b430a99d",
+        "first_loss": 5.942930857340495,
+        "initial_adapter_sha256": "ff5ff2a855914664be0ebdf46db30e4fe094892b04135fdd20ea79ad792e64ac",
+        "input_tokens": 2716,
+        "last_loss": 4.581518875925164,
+        "padded_tokens": 2776,
+        "schedule_sha256": "8ac745a00826614b9aa15e40e613b388a10867f3a45d6087a8cb4865d5aedb31",
+        "seconds": 7.685859400000481,
+        "steps": 12,
+        "supervised_tokens": 605
+      },
+      "unparsed": 6,
+      "unterminated": 4
+    },
+    {
+      "arm": "strict_maximum",
+      "correct": 2,
+      "mean_number_nll": 2.5273228893247506,
+      "predictions_sha256": "3cf511a4815c7e2b55220e81fdb8e2accb0308410f70e946764d0b47853660a7",
+      "rows": 64,
+      "seed": 27,
+      "training": {
+        "adapter_sha256": "21100bfd9790bfeb720189ebe61d8bb3ff8fc1989e69aa03adaf56cff4b314bb",
+        "first_loss": 5.7388356526692705,
+        "initial_adapter_sha256": "ff5ff2a855914664be0ebdf46db30e4fe094892b04135fdd20ea79ad792e64ac",
+        "input_tokens": 2716,
+        "last_loss": 3.6280533810879323,
+        "padded_tokens": 2776,
+        "schedule_sha256": "8ac745a00826614b9aa15e40e613b388a10867f3a45d6087a8cb4865d5aedb31",
+        "seconds": 10.421299200000249,
+        "steps": 12,
+        "supervised_tokens": 605
+      },
+      "unparsed": 6,
+      "unterminated": 4
+    },
+    {
+      "arm": "strict_maximum",
+      "correct": 2,
+      "mean_number_nll": 2.52905590112429,
+      "predictions_sha256": "802ce7fda26615c0fb6c917a4fb11646156a6df05fc2c0c7847b80e25e156c33",
+      "rows": 64,
+      "seed": 41,
+      "training": {
+        "adapter_sha256": "ae2cc4f0cde0b1b83e2594bbbefe7f824f8bf63ff5de0d45c43c8bb58df87b89",
+        "first_loss": 1.6677099609375,
+        "initial_adapter_sha256": "ddffad58348933d90d0a4f829363c2c3eab5ee6aacc49c325a48ba0d280ee962",
+        "input_tokens": 2716,
+        "last_loss": 3.409403076171875,
+        "padded_tokens": 2776,
+        "schedule_sha256": "118ff80c54d0c1ff0917ba9c4820d0c876b8f1060eb364633751c284b433ec5d",
+        "seconds": 9.56667539999944,
+        "steps": 12,
+        "supervised_tokens": 605
+      },
+      "unparsed": 5,
+      "unterminated": 4
+    },
+    {
+      "arm": "strict_minimum",
+      "correct": 2,
+      "mean_number_nll": 2.5316827983612407,
+      "predictions_sha256": "6add22479acac6b3242e3150009a73be33d6e7120da9b3e0e5c8d97520520109",
+      "rows": 64,
+      "seed": 41,
+      "training": {
+        "adapter_sha256": "7e6a63162cd6d3fc3e7e251de82e45f9c8415dafacbd4c0345a9a98ce2f7de83",
+        "first_loss": 1.706896240234375,
+        "initial_adapter_sha256": "ddffad58348933d90d0a4f829363c2c3eab5ee6aacc49c325a48ba0d280ee962",
+        "input_tokens": 2716,
+        "last_loss": 3.618003989165684,
+        "padded_tokens": 2776,
+        "schedule_sha256": "118ff80c54d0c1ff0917ba9c4820d0c876b8f1060eb364633751c284b433ec5d",
+        "seconds": 10.514708699999574,
+        "steps": 12,
+        "supervised_tokens": 605
+      },
+      "unparsed": 5,
+      "unterminated": 4
+    }
+  ],
+  "seeds": [
+    13,
+    27,
+    41
+  ]
+}

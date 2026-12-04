@@ -1,0 +1,9 @@
+{
+  "inspect_version": "0.3.295.dev1+g12d8b0398",
+  "model_usage": {},
+  "native_format": ".eval",
+  "predictions_sha256": "91de6fa731e0a734b8edb9d7ae546e0eb59dabbeffc290155a6887e4a0640ea3",
+  "protocol_sha256": "407606e6501f45a0c30a7e7fc5b5d5b9eb9371edaf5209e6a36a0acd14b7375e",
+  "samples": 448,
+  "verified_exact_scores": 448
+}
