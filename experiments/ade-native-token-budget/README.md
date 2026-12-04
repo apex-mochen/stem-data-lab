@@ -105,3 +105,43 @@ python "$exp/verify_selection.py" --source "$FIXTURE/pool.jsonl" \
   --meta "$FIXTURE/input.json" --tokenizer "$TOKENIZER" --rows ./native-rows.jsonl \
   --selection ./matched.json --output ./matched-handoff
 ~~~
+
+## Check Python syntax in retained labels
+
+The 3,840 OpenThoughts rows in this frozen pool all use Python coding
+prompts. The audit compiles the sole fenced Python block without executing
+the program. Truncated labels and outputs containing multiple code blocks
+receive separate statuses. The audit measures syntax and output format.
+
+| Seed | Valid Python targets in random selection | After matching label completeness | After syntax repair |
+| --- | ---: | ---: | ---: |
+| 13 | 322 | 328 | 328 |
+| 27 | 326 | 332 | 333 |
+| 41 | 324 | 330 | 330 |
+
+Seed 27 replaced an invalid target and one unaffected row with two valid
+targets. It retained 384 ordered rows, 3,474,839 input tokens, 3,188,916
+supervised tokens, and the same length buckets and marker counts. The
+preceding pack reproduced its ordered label digest and bound data digest.
+ADE then bound the revised pack, LlamaFactory reproduced the row receipts,
+and parsing the decoded supervised labels confirmed the change.
+
+Seed 13 still has one target with two code blocks. The audit provides its
+ID, training position, and label fingerprint for review. The delivered
+checks cover syntax and label integrity. Task-level correctness and model
+performance remain unmeasured.
+
+Windows Python 3.12 and Ubuntu Python 3.11 produced byte-identical
+[audit results](python-target-audit.json) and repair selections. The
+[native receipt](python-target-native-receipt.json) records the two seed-27
+packs.
+
+~~~bash
+python "$exp/audit_python_targets.py" --source "$FIXTURE/pool.jsonl" \
+  --rows ./native-rows.jsonl --matched ./matched.json \
+  --receipt "$exp/matched-native-receipt.json" \
+  --output ./python-target-audit.json --selection-output ./syntax-repair.json
+python "$exp/verify_selection.py" --source "$FIXTURE/pool.jsonl" \
+  --meta "$FIXTURE/input.json" --tokenizer "$TOKENIZER" --rows ./native-rows.jsonl \
+  --selection ./syntax-repair.json --output ./syntax-handoff --check-python-targets
+~~~

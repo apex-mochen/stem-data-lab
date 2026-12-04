@@ -1,0 +1,56 @@
+{
+  "source_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+  "checked": {
+    "27": {
+      "baseline": {
+        "ordered_native_sha256": "db356abf82cb70b36b3a8e4b84a75ec0cf1f13994dd455af664eaaf37c64519d",
+        "totals": {
+          "examples": 384,
+          "input_tokens": 3474839,
+          "supervised_tokens": 3188916,
+          "per_example_pad_to_8_tokens": 3475944,
+          "length_buckets": {
+            "0": 74,
+            "1": 122,
+            "2": 71,
+            "3": 117
+          },
+          "expected_cutoff": 51,
+          "complete_targets": 333,
+          "closed_thought": 344,
+          "terminal_eos": 333
+        },
+        "python_labels": {
+          "syntax_error": 1,
+          "syntax_ok": 332,
+          "truncated_labels": 51
+        },
+        "data_sha256": "c0b35f177e6b30da3224cc82d87c998e33c74ca231229e9c63634e37acd7d209"
+      },
+      "matched": {
+        "ordered_native_sha256": "52aaa2c9e9354c8e09df6ebb0cbdb4e6931ab74eb98150d3e32d5d148d827c0f",
+        "totals": {
+          "examples": 384,
+          "input_tokens": 3474839,
+          "supervised_tokens": 3188916,
+          "per_example_pad_to_8_tokens": 3475944,
+          "length_buckets": {
+            "0": 74,
+            "1": 122,
+            "2": 71,
+            "3": 117
+          },
+          "expected_cutoff": 51,
+          "complete_targets": 333,
+          "closed_thought": 344,
+          "terminal_eos": 333
+        },
+        "python_labels": {
+          "syntax_ok": 333,
+          "truncated_labels": 51
+        },
+        "data_sha256": "08741492573afac5d2c78d3ee12d827ce0d93a64821047c55f83b6fa71ba41f7"
+      }
+    }
+  }
+}

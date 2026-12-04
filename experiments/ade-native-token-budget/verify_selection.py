@@ -3,6 +3,7 @@
 import argparse
 import asyncio
 import json
+from collections import Counter
 from contextlib import redirect_stdout
 from hashlib import file_digest, sha256
 from io import StringIO
@@ -21,6 +22,7 @@ from llamafactory.data import get_dataset, get_template_and_fix_tokenizer
 from llamafactory.hparams import DataArguments, ModelArguments
 from transformers import AutoTokenizer, Seq2SeqTrainingArguments
 
+from audit_python_targets import python_label_status
 from matched_selection import totals
 
 
@@ -29,7 +31,7 @@ def digest_file(path):
         return file_digest(stream, "sha256").hexdigest()
 
 
-def verify_native(localized, ids, rows, tokenizer_path, system, output):
+def verify_native(localized, ids, rows, tokenizer_path, system, output, *, check_python_targets=False):
     request = localized.sft["request"]
     args = DataArguments(
         dataset=request["dataset_name"], dataset_dir=request["dataset_dir"],
@@ -48,6 +50,7 @@ def verify_native(localized, ids, rows, tokenizer_path, system, output):
     ordered = sha256()
     close = tokenizer.convert_tokens_to_ids("</think>")
     observed = {}
+    code_status = Counter()
     for candidate, row in zip(ids, dataset, strict=True):
         payload = json.dumps([candidate, row["input_ids"], row["labels"]], separators=(",", ":")).encode()
         expected = rows[candidate]
@@ -62,7 +65,18 @@ def verify_native(localized, ids, rows, tokenizer_path, system, output):
             "terminal_eos": tokenizer.eos_token_id in labels[-2:],
             "expected_cutoff": expected["expected_cutoff"],
         }
-    return {"ordered_native_sha256": ordered.hexdigest(), "totals": totals(ids, observed)}
+        if check_python_targets:
+            last_tokens = labels[-2:]
+            if tokenizer.eos_token_id in last_tokens:
+                eos_position = len(labels) - len(last_tokens) + last_tokens.index(tokenizer.eos_token_id)
+                decoded = tokenizer.decode(labels[:eos_position], clean_up_tokenization_spaces=False)
+            else:
+                decoded = ""
+            code_status[python_label_status(decoded, observed[candidate])] += 1
+    report = {"ordered_native_sha256": ordered.hexdigest(), "totals": totals(ids, observed)}
+    if check_python_targets:
+        report["python_labels"] = dict(sorted(code_status.items()))
+    return report
 
 
 def replay(args):
@@ -121,7 +135,10 @@ def replay(args):
             dataset = localized.sft["dataset"]
             if io.read_json(dataset["selection_ref"])["selected_ids"] != ids:
                 raise ValueError(f"{name} selection order changed during handoff")
-            report = verify_native(localized, ids, rows, args.tokenizer, system, args.output / name)
+            report = verify_native(
+                localized, ids, rows, args.tokenizer, system, args.output / name,
+                check_python_targets=args.check_python_targets,
+            )
             prior = case[totals_key]
             prior["length_buckets"] = {int(key): value for key, value in prior["length_buckets"].items()}
             if report["totals"] != prior:
@@ -136,6 +153,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for field in ("source", "meta", "tokenizer", "rows", "selection", "output"):
         parser.add_argument(f"--{field}", type=Path, required=True)
+    parser.add_argument("--check-python-targets", action="store_true")
     args = parser.parse_args()
     args.output.mkdir(parents=True, exist_ok=False)
     receipt = replay(args)
