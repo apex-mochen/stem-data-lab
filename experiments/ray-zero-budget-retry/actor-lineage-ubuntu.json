@@ -1,0 +1,106 @@
+[
+  {
+    "variant": "baseline",
+    "metadata": "inline",
+    "terminal_error": "ActorDiedError",
+    "time_to_terminal_after_node_removal_s": 16.095721400000002,
+    "plans_at_zero": 0,
+    "plans_after_drain": 1,
+    "attempts_at_zero": 1,
+    "replacement_actor_s_after_terminal_ready": 10.179288999999926,
+    "replacement_actor_started_before_reads_reopened": false,
+    "zero_budget_steps": 230,
+    "queue_bytes_before_and_at_failure": [
+      0,
+      0
+    ],
+    "pre_failure_rows": 21,
+    "reconstruction_placements": [
+      "producer",
+      "backup"
+    ],
+    "output_rows": 64,
+    "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+    "source_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+    "operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+    "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e"
+  },
+  {
+    "variant": "baseline",
+    "metadata": "threaded",
+    "terminal_error": "ActorDiedError",
+    "time_to_terminal_after_node_removal_s": 16.19340360000001,
+    "plans_at_zero": 0,
+    "plans_after_drain": 1,
+    "attempts_at_zero": 1,
+    "replacement_actor_s_after_terminal_ready": 8.427240600000005,
+    "replacement_actor_started_before_reads_reopened": false,
+    "zero_budget_steps": 230,
+    "queue_bytes_before_and_at_failure": [
+      0,
+      0
+    ],
+    "pre_failure_rows": 21,
+    "reconstruction_placements": [
+      "producer",
+      "backup"
+    ],
+    "output_rows": 64,
+    "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+    "source_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+    "operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+    "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e"
+  },
+  {
+    "variant": "candidate",
+    "metadata": "inline",
+    "terminal_error": "ActorDiedError",
+    "time_to_terminal_after_node_removal_s": 15.589167299999986,
+    "plans_at_zero": 1,
+    "plans_after_drain": 1,
+    "attempts_at_zero": 1,
+    "replacement_actor_s_after_terminal_ready": 6.56497689999992,
+    "replacement_actor_started_before_reads_reopened": false,
+    "zero_budget_steps": 225,
+    "queue_bytes_before_and_at_failure": [
+      0,
+      0
+    ],
+    "pre_failure_rows": 21,
+    "reconstruction_placements": [
+      "producer",
+      "backup"
+    ],
+    "output_rows": 64,
+    "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+    "source_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+    "operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+    "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e"
+  },
+  {
+    "variant": "candidate",
+    "metadata": "threaded",
+    "terminal_error": "ActorDiedError",
+    "time_to_terminal_after_node_removal_s": 16.205394400000046,
+    "plans_at_zero": 1,
+    "plans_after_drain": 1,
+    "attempts_at_zero": 2,
+    "replacement_actor_s_after_terminal_ready": 4.337359600000013,
+    "replacement_actor_started_before_reads_reopened": true,
+    "zero_budget_steps": 238,
+    "queue_bytes_before_and_at_failure": [
+      0,
+      0
+    ],
+    "pre_failure_rows": 21,
+    "reconstruction_placements": [
+      "producer",
+      "backup"
+    ],
+    "output_rows": 64,
+    "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+    "source_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+    "operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+    "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e"
+  }
+]

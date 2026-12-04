@@ -355,3 +355,64 @@ for case in retry_replica retry_producer_only no_retry_replica; do
   done
 done
 ```
+
+## Actor lineage recovery during a paused Parquet consumer
+
+This replay uses the public `read_parquet().map_batches().iter_batches()` path
+and the same pinned 64 CC-News records. The UDF emits two Arrow batches and
+holds the first attempt between them. The driver consumes the first physical
+output block, then pauses task output reads. After adding a spare producer
+Raylet, the replay force-stops the original producer and observes the actor
+terminal reference without asking Ray to fetch it locally. It holds the read
+budget at zero for six more seconds.
+
+Ray Data lineage reconstruction is enabled and Ray Core job-level lineage
+reconstruction is disabled. The worker actor has no restarts. Its pending
+task allows retries until the node is declared dead, at which point the
+terminal error is `ActorDiedError`. The harness suppresses the liveness guard
+for the paused map only, so the measured window stays at zero instead of
+allowing an emergency read. The job uses a single input shard and Ray Data's
+default unordered mode, since this version disables lineage reconstruction
+with `preserve_order=True`.
+
+The published results separate the time for Ray to observe the failed node,
+whether a lineage plan starts during the zero-budget interval, and when the
+replacement actor starts processing. The replacement runs on the spare
+Raylet. The reconstructed output is concatenated with the actual pre-failure
+prefix and checked against an independent Arrow reference, including row
+order and the computed Unicode character counts.
+
+| Metadata fetching | Plans before reads reopen, baseline → candidate | Replacement starts after the terminal ref becomes ready, baseline → candidate |
+| --- | ---: | ---: |
+| Inline | 0 → 1 | 10.18 → 6.56 s |
+| Threaded | 0 → 1 | 8.43 → 4.34 s |
+
+The two builds both reproduced all 64 rows in both metadata modes. In each
+run the driver already had 21 rows when the original producer exited, and the
+replacement supplied the remaining 43 without duplication. The candidate's
+threaded replacement started before reads reopened. Its inline replacement
+started shortly after reopening, even though the plan was queued during the
+pause. Ray observed the terminal failure 15.59–16.21 seconds after removing
+the node. These are two paired runs on one four-vCPU Ubuntu 24.04.5 VM, with a
+head and two distinct producer Raylets and 96 MiB of object store per Raylet.
+
+[Replay code](actor_lineage_pipeline.py) · [Raw paired receipts](actor-lineage-ubuntu.json)
+
+Use the pinned baseline and candidate Linux installs, the CC-News shard,
+and separate local Raylets in the same Linux machine or VM. Set the metadata
+mode before Python imports Ray. Run each revision for each mode.
+
+```bash
+export RAY_USAGE_STATS_ENABLED=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+export RAY_DATA_METADATA_PREFETCH_ON_THREAD=0
+"$BASELINE_PYTHON" experiments/ray-zero-budget-retry/actor_lineage_pipeline.py \
+  --variant baseline --shard "$SHARDS/00.parquet" --output "$OUT/baseline-inline.json"
+"$CANDIDATE_PYTHON" experiments/ray-zero-budget-retry/actor_lineage_pipeline.py \
+  --variant candidate --shard "$SHARDS/00.parquet" --output "$OUT/candidate-inline.json"
+```
+
+For threaded mode, set `RAY_DATA_METADATA_PREFETCH_ON_THREAD=1`, add
+`--threaded`, and use separate output paths. The forced read window measures
+actor recovery while the executor cannot consume stream output. It leaves
+default guard timing, cross-host fault detection and production throughput
+outside the comparison.
