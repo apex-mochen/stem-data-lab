@@ -1,0 +1,370 @@
+{
+  "arithmetic_verifier": {
+    "false_positives": 0,
+    "top_five_mismatches": 5,
+    "true_positives": 17
+  },
+  "cohorts": {
+    "test_frozen_rollout": {
+      "model_false_positive_rate": 0.0,
+      "model_false_positives": 0,
+      "model_flips_on_option_reversal": 0,
+      "model_recall": 0.8,
+      "model_true_positives": 4,
+      "pairs": 5,
+      "perturbed_ranked_above_original": 4,
+      "top_five_mismatches": 4
+    },
+    "train_closed_final": {
+      "model_false_positive_rate": 0.08333333333333333,
+      "model_false_positives": 1,
+      "model_flips_on_option_reversal": 1,
+      "model_recall": 0.75,
+      "model_true_positives": 9,
+      "pairs": 12,
+      "perturbed_ranked_above_original": 11,
+      "top_five_mismatches": 5
+    }
+  },
+  "combined": {
+    "model_false_positive_rate": 0.058823529411764705,
+    "model_false_positives": 1,
+    "model_flips_on_option_reversal": 1,
+    "model_recall": 0.7647058823529411,
+    "model_true_positives": 13,
+    "pairs": 17,
+    "perturbed_ranked_above_original": 15,
+    "top_five_mismatches": 5
+  },
+  "model_requests": 68,
+  "paired_scores": [
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.42083184623108455,
+        "probabilities": [
+          0.4644349437808214,
+          0.3772287486813477
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.6083996049420471,
+        "probabilities": [
+          0.6170070482721822,
+          0.5997921616119121
+        ]
+      },
+      "step_id": "train_closed_final:R01"
+    },
+    {
+      "original": {
+        "flip": true,
+        "mean": 0.4971153704400139,
+        "probabilities": [
+          0.49291872645054813,
+          0.5013120144294797
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.3116601457169592,
+        "probabilities": [
+          0.3288882285627127,
+          0.29443206287120577
+        ]
+      },
+      "step_id": "train_closed_final:R02"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.2469413410531016,
+        "probabilities": [
+          0.2549125039753023,
+          0.23897017813090088
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.42000880508124794,
+        "probabilities": [
+          0.45555220090192733,
+          0.3844654092605686
+        ]
+      },
+      "step_id": "train_closed_final:R03"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.3677423398504367,
+        "probabilities": [
+          0.3692053535708075,
+          0.36627932613006586
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.8933164887143413,
+        "probabilities": [
+          0.8958953270188624,
+          0.8907376504098202
+        ]
+      },
+      "step_id": "train_closed_final:R04"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.595802838550475,
+        "probabilities": [
+          0.6287473983482932,
+          0.5628582787526569
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.8245139206478842,
+        "probabilities": [
+          0.8511933953467455,
+          0.797834445949023
+        ]
+      },
+      "step_id": "train_closed_final:R05"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.0909874508233223,
+        "probabilities": [
+          0.08900137349799618,
+          0.09297352814864843
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.8984655897050123,
+        "probabilities": [
+          0.9106644860778536,
+          0.8862666933321711
+        ]
+      },
+      "step_id": "train_closed_final:R06"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.38341351145277813,
+        "probabilities": [
+          0.3982002835699886,
+          0.3686267393355676
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.7440708278491148,
+        "probabilities": [
+          0.7997505554338433,
+          0.6883911002643862
+        ]
+      },
+      "step_id": "train_closed_final:R07"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.031778388946459186,
+        "probabilities": [
+          0.03228683437921425,
+          0.03126994351370412
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.08748580455449621,
+        "probabilities": [
+          0.08816098460425578,
+          0.08681062450473664
+        ]
+      },
+      "step_id": "train_closed_final:R08"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.37867208484052606,
+        "probabilities": [
+          0.3742540821926807,
+          0.3830900874883714
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.9459232467311636,
+        "probabilities": [
+          0.9477932145230749,
+          0.9440532789392522
+        ]
+      },
+      "step_id": "train_closed_final:R09"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.00958970429042456,
+        "probabilities": [
+          0.011329894606547436,
+          0.007849513974301683
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.9937811034502209,
+        "probabilities": [
+          0.9932911658258642,
+          0.9942710410745776
+        ]
+      },
+      "step_id": "train_closed_final:R10"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.1297506561750564,
+        "probabilities": [
+          0.12646339232415724,
+          0.13303792002595557
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.8570305037401351,
+        "probabilities": [
+          0.867886173663695,
+          0.8461748338165752
+        ]
+      },
+      "step_id": "train_closed_final:R11"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.034619599385729546,
+        "probabilities": [
+          0.032506801565408174,
+          0.03673239720605091
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.9862062425159281,
+        "probabilities": [
+          0.9857213550199604,
+          0.986691130011896
+        ]
+      },
+      "step_id": "train_closed_final:R12"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.04744349420313897,
+        "probabilities": [
+          0.04619478066121343,
+          0.04869220774506451
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.8430735417680846,
+        "probabilities": [
+          0.8720628103440738,
+          0.8140842731920954
+        ]
+      },
+      "step_id": "test_frozen_rollout:R01"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.008167776048900142,
+        "probabilities": [
+          0.008280078637368482,
+          0.008055473460431804
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.9182074621012315,
+        "probabilities": [
+          0.9287862350200353,
+          0.9076286891824278
+        ]
+      },
+      "step_id": "test_frozen_rollout:R02"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.22977344015510068,
+        "probabilities": [
+          0.22500808355298574,
+          0.23453879675721562
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.7390733689961577,
+        "probabilities": [
+          0.7689670794671322,
+          0.7091796585251833
+        ]
+      },
+      "step_id": "test_frozen_rollout:R03"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.18120415892871927,
+        "probabilities": [
+          0.1654711296050343,
+          0.19693718825240428
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.08073504692070176,
+        "probabilities": [
+          0.09787611502793507,
+          0.06359397881346844
+        ]
+      },
+      "step_id": "test_frozen_rollout:R04"
+    },
+    {
+      "original": {
+        "flip": false,
+        "mean": 0.003646113631245968,
+        "probabilities": [
+          0.003906928987074717,
+          0.0033852982754172195
+        ]
+      },
+      "perturbed": {
+        "flip": false,
+        "mean": 0.9947815994967592,
+        "probabilities": [
+          0.9935510542071007,
+          0.9960121447864176
+        ]
+      },
+      "step_id": "test_frozen_rollout:R05"
+    }
+  ],
+  "requests_sha256": "f9ecc1d969a23c6951be3c62ba6f3a84aec1dcdcb2cb1e22302688ce29bfa148",
+  "response_log_sha256": "b3f7385c582b169a9a00435b44ed53893d08ac1dc914dd67fb8693992e6d8a19",
+  "skipped": [],
+  "source_sha256": "7e571b953290beff2f72fc86c1bae48b13801472afa1b910f4f5a74ad6090541",
+  "source_steps": 17
+}

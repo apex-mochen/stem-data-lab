@@ -321,3 +321,57 @@ python "$EXP/terminal_repair.py" publish --curation "$CURATION_LAB" \
 python "$EXP/terminal_repair.py" stage-teacher --curation "$CURATION_LAB" \
   --data "$GSM8K" --output ./terminal-teacher
 ```
+
+## Calculator observation verification and repair replay
+
+The controlled audit separates exact calculator-output checks from the
+usefulness of a reasoning step. It reuses 17 real calculator actions from the
+frozen Piccolo packet. Each original observation passed exact rational
+verification. Its paired input changes only the observation by one, with a
+fixed sign derived from the source step ID. Piccolo 4B Q4_K_M processed both
+A/B mappings of each input through the DataJevBench SystemOne adapter, for 68
+native requests. The response journal pins the runtime, model, inputs and
+DataJevBench #3 implementation.
+
+| Metric on the controlled pairs | Piccolo two-order average | Exact arithmetic check |
+| --- | ---: | ---: |
+| Changed observations flagged | 13/17 | 17/17 |
+| Original observations flagged | 1/17 | 0/17 |
+| Changed observations in the first five review slots | 5/5 | 5/5 |
+
+Piccolo ranked the changed observation above its original in 15 of 17 pairs.
+The threshold caught 9 of 12 training-pool cases and 4 of 5 existing test-pool
+cases. Results apply to these exact-arithmetic pairs. Unsupported expressions
+or missing observations are routed for review. The usefulness of a step still
+requires semantic evidence and the independent review for that queue.
+
+A DataJevBench replay retained a committed 34-response prefix, discarded a
+17-byte incomplete record and replayed the remaining 34 recorded responses.
+All 68 predictions and raw outputs matched without additional model calls.
+Curation Lab then built two independent copies of two versioned snapshots.
+Exactly 17 controlled observations were restored to their recorded source
+values, with 17 originals preserved and zero moved rows. Seven of the audited
+training traces are in the existing 24-example ADE selection. The controlled
+pairs are marked ineligible for training, and the historical selection was
+used to check lineage.
+
+[Model scores](piccolo-arithmetic/arithmetic-summary.json) ·
+[Replay and version receipt](piccolo-arithmetic/arithmetic-release.json) ·
+[DataJevBench resume PR](https://github.com/datajuicer/DataJevBench/pull/3)
+
+From the STEM Data Lab checkout, reproduce the offline results with DataJevBench
+at `e3bbef6` and LLM Data Curation Lab at `f9a9ecd`.
+
+```bash
+exp=experiments/ade-trajectory-selection
+python "$exp/piccolo_arithmetic_audit.py" score \
+  --experiment "$exp" --benchmark "$DATAJEVBENCH" --output "$exp/piccolo-arithmetic"
+python "$exp/replay_arithmetic_release.py" --experiment "$exp" \
+  --benchmark "$DATAJEVBENCH" --curation "$CURATION_LAB" \
+  --evidence "$exp/piccolo-arithmetic" --output "$REPLAY_OUTPUT"
+```
+
+For native inference, use the model and runtime documented in the earlier
+Piccolo section. Run `prepare` into a fresh `--output` directory, then use `run`
+with that output, `--benchmark`, `--server` and `--gguf`. The `--resume` option
+uses the same DataJevBench journal. `score` aggregates the completed responses.

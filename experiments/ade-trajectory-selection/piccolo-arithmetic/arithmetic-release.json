@@ -1,0 +1,97 @@
+{
+  "curation_replay": {
+    "after_manifest_sha256": "832b8d20b61edaaef3f952af6287a88cab4e57ea511cf8973735e5a07b1c65be",
+    "before_manifest_sha256": "8bb9da91b9b935b0a1b21c8337d4495d5c941bffcdf999a9c058a1662baaa357",
+    "changed_rows": [
+      "train_closed_final:R01:controlled",
+      "train_closed_final:R02:controlled",
+      "train_closed_final:R03:controlled",
+      "train_closed_final:R04:controlled",
+      "train_closed_final:R05:controlled",
+      "train_closed_final:R06:controlled",
+      "train_closed_final:R07:controlled",
+      "train_closed_final:R08:controlled",
+      "train_closed_final:R09:controlled",
+      "train_closed_final:R10:controlled",
+      "train_closed_final:R11:controlled",
+      "train_closed_final:R12:controlled",
+      "test_frozen_rollout:R01:controlled",
+      "test_frozen_rollout:R02:controlled",
+      "test_frozen_rollout:R03:controlled",
+      "test_frozen_rollout:R04:controlled",
+      "test_frozen_rollout:R05:controlled"
+    ],
+    "changes": {
+      "modified": 17,
+      "unchanged": 17
+    },
+    "moved": 0,
+    "row_ids": [
+      "train_closed_final:R01:original",
+      "train_closed_final:R01:controlled",
+      "train_closed_final:R02:original",
+      "train_closed_final:R02:controlled",
+      "train_closed_final:R03:original",
+      "train_closed_final:R03:controlled",
+      "train_closed_final:R04:original",
+      "train_closed_final:R04:controlled",
+      "train_closed_final:R05:original",
+      "train_closed_final:R05:controlled",
+      "train_closed_final:R06:original",
+      "train_closed_final:R06:controlled",
+      "train_closed_final:R07:original",
+      "train_closed_final:R07:controlled",
+      "train_closed_final:R08:original",
+      "train_closed_final:R08:controlled",
+      "train_closed_final:R09:original",
+      "train_closed_final:R09:controlled",
+      "train_closed_final:R10:original",
+      "train_closed_final:R10:controlled",
+      "train_closed_final:R11:original",
+      "train_closed_final:R11:controlled",
+      "train_closed_final:R12:original",
+      "train_closed_final:R12:controlled",
+      "test_frozen_rollout:R01:original",
+      "test_frozen_rollout:R01:controlled",
+      "test_frozen_rollout:R02:original",
+      "test_frozen_rollout:R02:controlled",
+      "test_frozen_rollout:R03:original",
+      "test_frozen_rollout:R03:controlled",
+      "test_frozen_rollout:R04:original",
+      "test_frozen_rollout:R04:controlled",
+      "test_frozen_rollout:R05:original",
+      "test_frozen_rollout:R05:controlled"
+    ]
+  },
+  "datajevbench_recovery": {
+    "committed_prefix_rows": 34,
+    "discarded_partial_result_bytes": 17,
+    "new_model_calls": 0,
+    "prefix_bytes_sha256_lf": "7a77d79a00648325cc170eef066c7f37d5a42813f31043353dcafd6f175709d2",
+    "recorded_responses_replayed": 34,
+    "verified_identical_predictions": 68
+  },
+  "human_semantic_verdicts": 0,
+  "independent_identical_publications": 2,
+  "new_training_runs": 0,
+  "prior_selection_coverage": {
+    "reference_sha256": "ed4e4e3a0cb087e4c95025c63a1d86d49763a960087ffdd2fdf9ee5da19a6774",
+    "selected_ids_with_observation_audit": [
+      "gsm8k-train:5365",
+      "gsm8k-train:6892",
+      "gsm8k-train:1770",
+      "gsm8k-train:1014",
+      "gsm8k-train:1458",
+      "gsm8k-train:6528",
+      "gsm8k-train:2471"
+    ],
+    "selected_rows": 24
+  },
+  "provenance": {
+    "purpose": "controlled-calculator-observation-verification",
+    "requests_sha256": "f9ecc1d969a23c6951be3c62ba6f3a84aec1dcdcb2cb1e22302688ce29bfa148",
+    "response_log_sha256": "b3f7385c582b169a9a00435b44ed53893d08ac1dc914dd67fb8693992e6d8a19",
+    "source_projection_sha256": "7e571b953290beff2f72fc86c1bae48b13801472afa1b910f4f5a74ad6090541",
+    "training_eligible": false
+  }
+}

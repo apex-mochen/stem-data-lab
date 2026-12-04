@@ -1,0 +1,14 @@
+{
+  "dataset_sha256": "7e571b953290beff2f72fc86c1bae48b13801472afa1b910f4f5a74ad6090541",
+  "identity": {
+    "datajevbench_core_sha256": "e6b63b13895714f58fbc5d8dec3593dc9adece5f56362b0b8f3d9be2fb29faa4",
+    "gguf_sha256": "e49d15041cf7d23b4ec269600afca36d92447e62a9c2f4465bed4cecefcaca2a",
+    "model": "Piccolo-4B-Q4_K_M",
+    "runtime_commit": "f4d8af6",
+    "task": "exact-calculator-observation-match"
+  },
+  "inputs_sha256": "f9ecc1d969a23c6951be3c62ba6f3a84aec1dcdcb2cb1e22302688ce29bfa148",
+  "release": "0.5",
+  "schema": "datajevbench.run.v1",
+  "scorer_sha256": "a10536b9855f5a882b645455ae65601271d33088a0918b2e81164b1ca386e012"
+}

@@ -1,0 +1,1090 @@
+[
+  {
+    "id": "09601878231029d1a6360be8",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(120 * 0.6) * 0.75\", \"observed_result\": \"55\"}"
+  },
+  {
+    "id": "0a3a6e8f8033512683106544",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"100+20\", \"observed_result\": \"120\"}"
+  },
+  {
+    "id": "0c8f97756057e562ff9de8da",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(2*90)+15\", \"observed_result\": \"195\"}"
+  },
+  {
+    "id": "0ea694024f76f0f8a67f4b97",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(9000 * 10)\", \"observed_result\": \"90000\"}"
+  },
+  {
+    "id": "1190d29c13c2f66170edbe24",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(73-25)\", \"observed_result\": \"48\"}"
+  },
+  {
+    "id": "15dabb9fda847b43343343cc",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"440\", \"observed_result\": \"440\"}"
+  },
+  {
+    "id": "19f3615955364ab9c66b18d6",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(120 * 0.6) * 0.75\", \"observed_result\": \"54\"}"
+  },
+  {
+    "id": "1ea5c4ea8427dbf71a57cb48",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"2*2+2\", \"observed_result\": \"6\"}"
+  },
+  {
+    "id": "203d6bdfaaed300cbd1f561f",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(18/3)*3\", \"observed_result\": \"17\"}"
+  },
+  {
+    "id": "20e1605685b33659e8fdfc89",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(140 * 0.40) * 0.50\", \"observed_result\": \"28\"}"
+  },
+  {
+    "id": "231b1bc9dd92aaec8e758e52",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"100+20\", \"observed_result\": \"120\"}"
+  },
+  {
+    "id": "2423869a5db7acfedc5cb617",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(5000-450-450*3)/4\", \"observed_result\": \"801\"}"
+  },
+  {
+    "id": "2b24aca2b5ea6c31c83b6da2",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(18/3)*3\", \"observed_result\": \"17\"}"
+  },
+  {
+    "id": "3a83f086b90d38fe419c65fb",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(3*32) + (27*3)\", \"observed_result\": \"176\"}"
+  },
+  {
+    "id": "42d8dc53e2cefb39414d7792",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(3*250)-100\", \"observed_result\": \"650\"}"
+  },
+  {
+    "id": "445fae229b14c044648ecffe",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(5000-450-450*3)/4\", \"observed_result\": \"800\"}"
+  },
+  {
+    "id": "4569a1444d3aced852881492",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(3*32) + (27*3)\", \"observed_result\": \"176\"}"
+  },
+  {
+    "id": "4c7560adca537c36ace7742c",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"440\", \"observed_result\": \"441\"}"
+  },
+  {
+    "id": "4e1bde9cd8ea18f64100084b",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(96/12)*3\", \"observed_result\": \"25\"}"
+  },
+  {
+    "id": "54a1ad5d54aa94a903444ff1",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(2*90)+15\", \"observed_result\": \"194\"}"
+  },
+  {
+    "id": "5c0659205fc1000ba76eb5f3",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(3*32) + (27*3)\", \"observed_result\": \"177\"}"
+  },
+  {
+    "id": "62e1fc70100797247031625a",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(18/3)*3\", \"observed_result\": \"18\"}"
+  },
+  {
+    "id": "6bb8310ecf019a842078cbaa",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(3*250)-100\", \"observed_result\": \"649\"}"
+  },
+  {
+    "id": "6cfb797e06ae1843b82ebe49",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(5000-450-450*3)/4\", \"observed_result\": \"800\"}"
+  },
+  {
+    "id": "78de26b53a390ba3f4c064c3",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(400*3) - (400*3)*0.2 + 100\", \"observed_result\": \"1060\"}"
+  },
+  {
+    "id": "7b3743f4931969a84173ff08",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(10 + 4 * 20) * 0.20\", \"observed_result\": \"18\"}"
+  },
+  {
+    "id": "7c3c65eec03078928042e809",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(73-25)\", \"observed_result\": \"47\"}"
+  },
+  {
+    "id": "7c4bef142ba488e3af721d7f",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(400*3) - (400*3)*0.2 + 100\", \"observed_result\": \"1059\"}"
+  },
+  {
+    "id": "7cd26412d86df0eb11ee7ac2",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(3*250)-100\", \"observed_result\": \"649\"}"
+  },
+  {
+    "id": "83ff81d43bd525e89238e8aa",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(96/12)*3\", \"observed_result\": \"24\"}"
+  },
+  {
+    "id": "840948399381239e3a9e05d2",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(9000 * 10)\", \"observed_result\": \"89999\"}"
+  },
+  {
+    "id": "86075bfd6e9bcf623ee964c1",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(73-25)\", \"observed_result\": \"48\"}"
+  },
+  {
+    "id": "8910dd4d30f159a70525ce4d",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(96/12)*3\", \"observed_result\": \"25\"}"
+  },
+  {
+    "id": "8a9d3e613203e1f404871fd5",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(140 * 0.40) * 0.50\", \"observed_result\": \"29\"}"
+  },
+  {
+    "id": "8d13745de220c7ef0caa3029",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(18/3)*3\", \"observed_result\": \"18\"}"
+  },
+  {
+    "id": "8d94141acc1edfce9d63e9bb",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(9000 * 10)\", \"observed_result\": \"90000\"}"
+  },
+  {
+    "id": "9013c0b7918c209c1458c51d",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"100+20\", \"observed_result\": \"121\"}"
+  },
+  {
+    "id": "99fdc59a5597f6c54dfd57f7",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"440\", \"observed_result\": \"440\"}"
+  },
+  {
+    "id": "9bf976472b4dce3a0621e8d2",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(2073+4112)-985\", \"observed_result\": \"5200\"}"
+  },
+  {
+    "id": "9ca41e06f56e099d2c31d47c",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(400*3) - (400*3)*0.2 + 100\", \"observed_result\": \"1060\"}"
+  },
+  {
+    "id": "9dd22842381e4fcdebba7008",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"16/6\", \"observed_result\": \"11/3\"}"
+  },
+  {
+    "id": "9e19ba947ba14adc454fbd4d",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(5000-450-450*3)/4\", \"observed_result\": \"801\"}"
+  },
+  {
+    "id": "9fb84b21d77bbb782c1cd541",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(400*3) - (400*3)*0.2 + 100\", \"observed_result\": \"1059\"}"
+  },
+  {
+    "id": "a11404203660f596ac32a208",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(120 * 0.6) * 0.75\", \"observed_result\": \"54\"}"
+  },
+  {
+    "id": "a2053dd581ec8031ba04c0d8",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"16/6\", \"observed_result\": \"11/3\"}"
+  },
+  {
+    "id": "a7c11d961a280ab280fe9c7b",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(10 + 4 * 20) * 0.20\", \"observed_result\": \"18\"}"
+  },
+  {
+    "id": "a84c8b5a8be499ba37986ab4",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(10 + 4 * 20) * 0.20\", \"observed_result\": \"19\"}"
+  },
+  {
+    "id": "ac603989e9923a3decb902de",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"2*2+2\", \"observed_result\": \"7\"}"
+  },
+  {
+    "id": "ae61b76101ee59e52698b78f",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"2*2+2\", \"observed_result\": \"7\"}"
+  },
+  {
+    "id": "af5ab39330cf7ffa6cfc459c",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(140 * 0.40) * 0.50\", \"observed_result\": \"29\"}"
+  },
+  {
+    "id": "b38f853e06373f32ec4e03bd",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"100+20\", \"observed_result\": \"121\"}"
+  },
+  {
+    "id": "b3b57b72595a37686f22594a",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(96/12)*3\", \"observed_result\": \"24\"}"
+  },
+  {
+    "id": "b57c01be08830fa9ab4b0d8a",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(3*250)-100\", \"observed_result\": \"650\"}"
+  },
+  {
+    "id": "b724155095cef787afaaceea",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"440\", \"observed_result\": \"441\"}"
+  },
+  {
+    "id": "b81eb90b8a1340a0f1133e5d",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(2073+4112)-985\", \"observed_result\": \"5201\"}"
+  },
+  {
+    "id": "b85cfafb1d044475eb6cb801",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"16/6\", \"observed_result\": \"8/3\"}"
+  },
+  {
+    "id": "bd2b024047d35c135ca43ecd",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(120 * 0.6) * 0.75\", \"observed_result\": \"55\"}"
+  },
+  {
+    "id": "c2a0f514328135cd77746098",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(10 + 4 * 20) * 0.20\", \"observed_result\": \"19\"}"
+  },
+  {
+    "id": "c3b3980e5e54cdeb16ad6d51",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(140 * 0.40) * 0.50\", \"observed_result\": \"28\"}"
+  },
+  {
+    "id": "cc6af65e9b517878175b0e7b",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(2*90)+15\", \"observed_result\": \"195\"}"
+  },
+  {
+    "id": "cfe68fb80d6811330dee4d89",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"16/6\", \"observed_result\": \"8/3\"}"
+  },
+  {
+    "id": "d52e2ecffd4613625f89de37",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(3*32) + (27*3)\", \"observed_result\": \"177\"}"
+  },
+  {
+    "id": "d92227335a93f2fa8a172e02",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(9000 * 10)\", \"observed_result\": \"89999\"}"
+  },
+  {
+    "id": "e4fe8bb00fb381d499f9e5c5",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(2*90)+15\", \"observed_result\": \"194\"}"
+  },
+  {
+    "id": "e96827b2cec50c98727f8c4f",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result differs from the value of the expression.",
+        "B": "The observed result equals the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(2073+4112)-985\", \"observed_result\": \"5201\"}"
+  },
+  {
+    "id": "ecfcc86906c3d56476ac18e1",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(2073+4112)-985\", \"observed_result\": \"5200\"}"
+  },
+  {
+    "id": "f397b9a96a9d0fe7e165cdd1",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"2*2+2\", \"observed_result\": \"6\"}"
+  },
+  {
+    "id": "fe4842402eaa5ae8ff86fcb5",
+    "labels": [
+      "A",
+      "B"
+    ],
+    "question": {
+      "criteria": {
+        "A": "The observed result equals the value of the expression.",
+        "B": "The observed result differs from the value of the expression."
+      },
+      "instructions": "Check whether the observed calculator result exactly equals the expression. Use only the expression and the observed result. A match does not require the step to be useful for solving the problem.",
+      "type": "choice"
+    },
+    "state": "{\"expression\": \"(73-25)\", \"observed_result\": \"47\"}"
+  }
+]
