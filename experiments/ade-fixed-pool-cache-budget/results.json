@@ -1,0 +1,814 @@
+{
+  "source_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+  "dataset_rows": 3840,
+  "selected_rows": 384,
+  "verified_phases": 28,
+  "baseline_code": "aeb08b0ea644d6484ce25dad6e8f6231ddd7b90a",
+  "candidate_code": "e20b80e0fb3880f857c0888e12e27d34a21b4992",
+  "tokenizer_json_sha256": "558cae8d12efd5c8dc798e5f9f5340ff67b7dc265bb878aaf20820cbce2812c6",
+  "compiler_calls": {
+    "parent": 4,
+    "candidate": 5
+  },
+  "cache_limit_checks": {
+    "byte_lru": true,
+    "entry_lru": true,
+    "oversized_bypass": true,
+    "concurrent_reinsert_accounting": true
+  },
+  "source_and_tokenizer_identity": {
+    "source_pin_rejected": true,
+    "tokenizer_update_recompiled": true,
+    "stats_copy_isolated": true
+  },
+  "routes": {
+    "parent": {
+      "source_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+      "phases": [
+        {
+          "version": 0,
+          "wall_seconds": 13.016398699997808,
+          "compiled": 1,
+          "last_artifact_bytes": 127096848,
+          "estimated_cache_bytes": null,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "ebe8a0a64b8faf8cbc901b444c35eb1fa65447a2b31ffe26d6e57caf1a9050e2",
+            "run://ade-cache-budget/final-realization/training-binding.json": "d83f444280fb6025fc54539fc1c46395da7a1ca77e3530a9619ca0e19138e87c",
+            "initial_payload": "d482a7336e4873183a878830d56c760cc128883c2ea97677b64f8186ce2c1b55",
+            "final_payload": "ac2ec5d1804ef3df7b93df4ea858090ce545849be7cead816308fd0c8d1e13ba"
+          },
+          "rss_after_return_bytes": 229249024,
+          "peak_working_set_bytes": 480124928
+        },
+        {
+          "version": 1,
+          "wall_seconds": 11.865217599995958,
+          "compiled": 2,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": null,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 363126784,
+          "peak_working_set_bytes": 608321536
+        },
+        {
+          "version": 2,
+          "wall_seconds": 11.959526499995263,
+          "compiled": 3,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": null,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 492863488,
+          "peak_working_set_bytes": 736350208
+        },
+        {
+          "version": 3,
+          "wall_seconds": 11.878327000005811,
+          "compiled": 4,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": null,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 623001600,
+          "peak_working_set_bytes": 862662656
+        },
+        {
+          "version": 3,
+          "wall_seconds": 1.526207599999907,
+          "compiled": 4,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": null,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 624340992,
+          "peak_working_set_bytes": 862900224
+        },
+        {
+          "version": 0,
+          "wall_seconds": 1.4674505000002682,
+          "compiled": 4,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": null,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "ebe8a0a64b8faf8cbc901b444c35eb1fa65447a2b31ffe26d6e57caf1a9050e2",
+            "run://ade-cache-budget/final-realization/training-binding.json": "d83f444280fb6025fc54539fc1c46395da7a1ca77e3530a9619ca0e19138e87c",
+            "initial_payload": "d482a7336e4873183a878830d56c760cc128883c2ea97677b64f8186ce2c1b55",
+            "final_payload": "ac2ec5d1804ef3df7b93df4ea858090ce545849be7cead816308fd0c8d1e13ba"
+          },
+          "rss_after_return_bytes": 623869952,
+          "peak_working_set_bytes": 863399936
+        },
+        {
+          "version": 0,
+          "wall_seconds": 1.5182181999989552,
+          "compiled": 4,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": null,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "ebe8a0a64b8faf8cbc901b444c35eb1fa65447a2b31ffe26d6e57caf1a9050e2",
+            "run://ade-cache-budget/final-realization/training-binding.json": "d83f444280fb6025fc54539fc1c46395da7a1ca77e3530a9619ca0e19138e87c",
+            "initial_payload": "d482a7336e4873183a878830d56c760cc128883c2ea97677b64f8186ce2c1b55",
+            "final_payload": "ac2ec5d1804ef3df7b93df4ea858090ce545849be7cead816308fd0c8d1e13ba"
+          },
+          "rss_after_return_bytes": 624295936,
+          "peak_working_set_bytes": 863399936
+        }
+      ],
+      "compiles": [
+        {
+          "seconds": 11.505231600000116,
+          "bytes": 127096848
+        },
+        {
+          "seconds": 10.323293499997817,
+          "bytes": 127096851
+        },
+        {
+          "seconds": 10.428076500000316,
+          "bytes": 127096851
+        },
+        {
+          "seconds": 10.272733099998732,
+          "bytes": 127096851
+        }
+      ]
+    },
+    "candidate": {
+      "source_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+      "phases": [
+        {
+          "version": 0,
+          "wall_seconds": 12.539079399997718,
+          "compiled": 1,
+          "last_artifact_bytes": 127096848,
+          "estimated_cache_bytes": 127096848,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "ebe8a0a64b8faf8cbc901b444c35eb1fa65447a2b31ffe26d6e57caf1a9050e2",
+            "run://ade-cache-budget/final-realization/training-binding.json": "d83f444280fb6025fc54539fc1c46395da7a1ca77e3530a9619ca0e19138e87c",
+            "initial_payload": "d482a7336e4873183a878830d56c760cc128883c2ea97677b64f8186ce2c1b55",
+            "final_payload": "ac2ec5d1804ef3df7b93df4ea858090ce545849be7cead816308fd0c8d1e13ba"
+          },
+          "rss_after_return_bytes": 229433344,
+          "peak_working_set_bytes": 480387072
+        },
+        {
+          "version": 1,
+          "wall_seconds": 11.742753200000152,
+          "compiled": 2,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": 254193699,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 362573824,
+          "peak_working_set_bytes": 608022528
+        },
+        {
+          "version": 2,
+          "wall_seconds": 11.97744199999579,
+          "compiled": 3,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": 254193702,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 365776896,
+          "peak_working_set_bytes": 654807040
+        },
+        {
+          "version": 3,
+          "wall_seconds": 12.297710599996208,
+          "compiled": 4,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": 254193702,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 367779840,
+          "peak_working_set_bytes": 654807040
+        },
+        {
+          "version": 3,
+          "wall_seconds": 1.5169787999984692,
+          "compiled": 4,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": 254193702,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 368398336,
+          "peak_working_set_bytes": 654807040
+        },
+        {
+          "version": 0,
+          "wall_seconds": 12.508162999998603,
+          "compiled": 5,
+          "last_artifact_bytes": 127096848,
+          "estimated_cache_bytes": 254193699,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "ebe8a0a64b8faf8cbc901b444c35eb1fa65447a2b31ffe26d6e57caf1a9050e2",
+            "run://ade-cache-budget/final-realization/training-binding.json": "d83f444280fb6025fc54539fc1c46395da7a1ca77e3530a9619ca0e19138e87c",
+            "initial_payload": "d482a7336e4873183a878830d56c760cc128883c2ea97677b64f8186ce2c1b55",
+            "final_payload": "ac2ec5d1804ef3df7b93df4ea858090ce545849be7cead816308fd0c8d1e13ba"
+          },
+          "rss_after_return_bytes": 368939008,
+          "peak_working_set_bytes": 664358912
+        },
+        {
+          "version": 0,
+          "wall_seconds": 1.5223888000036823,
+          "compiled": 5,
+          "last_artifact_bytes": 127096848,
+          "estimated_cache_bytes": 254193699,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "ebe8a0a64b8faf8cbc901b444c35eb1fa65447a2b31ffe26d6e57caf1a9050e2",
+            "run://ade-cache-budget/final-realization/training-binding.json": "d83f444280fb6025fc54539fc1c46395da7a1ca77e3530a9619ca0e19138e87c",
+            "initial_payload": "d482a7336e4873183a878830d56c760cc128883c2ea97677b64f8186ce2c1b55",
+            "final_payload": "ac2ec5d1804ef3df7b93df4ea858090ce545849be7cead816308fd0c8d1e13ba"
+          },
+          "rss_after_return_bytes": 368496640,
+          "peak_working_set_bytes": 664358912
+        }
+      ],
+      "compiles": [
+        {
+          "seconds": 11.040709000000788,
+          "bytes": 127096848
+        },
+        {
+          "seconds": 10.235879499996372,
+          "bytes": 127096851
+        },
+        {
+          "seconds": 10.458591399998113,
+          "bytes": 127096851
+        },
+        {
+          "seconds": 10.721593999995093,
+          "bytes": 127096851
+        },
+        {
+          "seconds": 10.976776100003917,
+          "bytes": 127096848
+        }
+      ]
+    },
+    "candidate-repeat": {
+      "source_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+      "phases": [
+        {
+          "version": 0,
+          "wall_seconds": 15.464416199996776,
+          "compiled": 1,
+          "last_artifact_bytes": 127096848,
+          "estimated_cache_bytes": 127096848,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "ebe8a0a64b8faf8cbc901b444c35eb1fa65447a2b31ffe26d6e57caf1a9050e2",
+            "run://ade-cache-budget/final-realization/training-binding.json": "d83f444280fb6025fc54539fc1c46395da7a1ca77e3530a9619ca0e19138e87c",
+            "initial_payload": "d482a7336e4873183a878830d56c760cc128883c2ea97677b64f8186ce2c1b55",
+            "final_payload": "ac2ec5d1804ef3df7b93df4ea858090ce545849be7cead816308fd0c8d1e13ba"
+          },
+          "rss_after_return_bytes": 228806656,
+          "peak_working_set_bytes": 480665600
+        },
+        {
+          "version": 1,
+          "wall_seconds": 16.02813270000479,
+          "compiled": 2,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": 254193699,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 362356736,
+          "peak_working_set_bytes": 607731712
+        },
+        {
+          "version": 2,
+          "wall_seconds": 15.063571099999535,
+          "compiled": 3,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": 254193702,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 363810816,
+          "peak_working_set_bytes": 657559552
+        },
+        {
+          "version": 3,
+          "wall_seconds": 14.262650500000746,
+          "compiled": 4,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": 254193702,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 368988160,
+          "peak_working_set_bytes": 657559552
+        },
+        {
+          "version": 3,
+          "wall_seconds": 1.9548874999964028,
+          "compiled": 4,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": 254193702,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 368771072,
+          "peak_working_set_bytes": 657559552
+        },
+        {
+          "version": 0,
+          "wall_seconds": 15.301969299995108,
+          "compiled": 5,
+          "last_artifact_bytes": 127096848,
+          "estimated_cache_bytes": 254193699,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "ebe8a0a64b8faf8cbc901b444c35eb1fa65447a2b31ffe26d6e57caf1a9050e2",
+            "run://ade-cache-budget/final-realization/training-binding.json": "d83f444280fb6025fc54539fc1c46395da7a1ca77e3530a9619ca0e19138e87c",
+            "initial_payload": "d482a7336e4873183a878830d56c760cc128883c2ea97677b64f8186ce2c1b55",
+            "final_payload": "ac2ec5d1804ef3df7b93df4ea858090ce545849be7cead816308fd0c8d1e13ba"
+          },
+          "rss_after_return_bytes": 370647040,
+          "peak_working_set_bytes": 661536768
+        },
+        {
+          "version": 0,
+          "wall_seconds": 1.9670255000019097,
+          "compiled": 5,
+          "last_artifact_bytes": 127096848,
+          "estimated_cache_bytes": 254193699,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "ebe8a0a64b8faf8cbc901b444c35eb1fa65447a2b31ffe26d6e57caf1a9050e2",
+            "run://ade-cache-budget/final-realization/training-binding.json": "d83f444280fb6025fc54539fc1c46395da7a1ca77e3530a9619ca0e19138e87c",
+            "initial_payload": "d482a7336e4873183a878830d56c760cc128883c2ea97677b64f8186ce2c1b55",
+            "final_payload": "ac2ec5d1804ef3df7b93df4ea858090ce545849be7cead816308fd0c8d1e13ba"
+          },
+          "rss_after_return_bytes": 368836608,
+          "peak_working_set_bytes": 661536768
+        }
+      ],
+      "compiles": [
+        {
+          "seconds": 13.796492699999362,
+          "bytes": 127096848
+        },
+        {
+          "seconds": 13.89801389999775,
+          "bytes": 127096851
+        },
+        {
+          "seconds": 13.250103899998066,
+          "bytes": 127096851
+        },
+        {
+          "seconds": 12.202110400001402,
+          "bytes": 127096851
+        },
+        {
+          "seconds": 13.194136199999775,
+          "bytes": 127096848
+        }
+      ]
+    },
+    "parent-repeat": {
+      "source_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+      "phases": [
+        {
+          "version": 0,
+          "wall_seconds": 17.422943699995812,
+          "compiled": 1,
+          "last_artifact_bytes": 127096848,
+          "estimated_cache_bytes": null,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "ebe8a0a64b8faf8cbc901b444c35eb1fa65447a2b31ffe26d6e57caf1a9050e2",
+            "run://ade-cache-budget/final-realization/training-binding.json": "d83f444280fb6025fc54539fc1c46395da7a1ca77e3530a9619ca0e19138e87c",
+            "initial_payload": "d482a7336e4873183a878830d56c760cc128883c2ea97677b64f8186ce2c1b55",
+            "final_payload": "ac2ec5d1804ef3df7b93df4ea858090ce545849be7cead816308fd0c8d1e13ba"
+          },
+          "rss_after_return_bytes": 229486592,
+          "peak_working_set_bytes": 480137216
+        },
+        {
+          "version": 1,
+          "wall_seconds": 14.960558500002662,
+          "compiled": 2,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": null,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 363794432,
+          "peak_working_set_bytes": 608243712
+        },
+        {
+          "version": 2,
+          "wall_seconds": 13.643347299999732,
+          "compiled": 3,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": null,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 491679744,
+          "peak_working_set_bytes": 735322112
+        },
+        {
+          "version": 3,
+          "wall_seconds": 12.521628399998008,
+          "compiled": 4,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": null,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 622174208,
+          "peak_working_set_bytes": 862478336
+        },
+        {
+          "version": 3,
+          "wall_seconds": 1.6302472999959718,
+          "compiled": 4,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": null,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "fc472474da9fb8c989bace04ffd53daa3c49ef8c4aac3d66354e01380ba23e2f",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "3105660f9b5116d59dd7da60470c1f9eef2f588344a9ddd91da1ad2c5b6ac98f",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "421e8ac89106d6862765792d8192dff09cd98025ac90b90b72fecf943f396275",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "24aca7ed99d4faa9f2b724d7d097e568572748af46697d61a594115961c32b14",
+            "run://ade-cache-budget/final-realization/training-binding.json": "1c821c61206d6a1406f5b9a864bb1e1e4902a6b73460fcd76eecbdef853fc3a8",
+            "initial_payload": "43b0afbebba3509e118f453eaa4ad37387ceb78a9680905a1999945ca6a12013",
+            "final_payload": "8c68805cf2d0bcbc474deb0ac9123c8f6a6f99bf98f2edeb01b432b010bf6996"
+          },
+          "rss_after_return_bytes": 622301184,
+          "peak_working_set_bytes": 862502912
+        },
+        {
+          "version": 0,
+          "wall_seconds": 1.6788861000022735,
+          "compiled": 4,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": null,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "ebe8a0a64b8faf8cbc901b444c35eb1fa65447a2b31ffe26d6e57caf1a9050e2",
+            "run://ade-cache-budget/final-realization/training-binding.json": "d83f444280fb6025fc54539fc1c46395da7a1ca77e3530a9619ca0e19138e87c",
+            "initial_payload": "d482a7336e4873183a878830d56c760cc128883c2ea97677b64f8186ce2c1b55",
+            "final_payload": "ac2ec5d1804ef3df7b93df4ea858090ce545849be7cead816308fd0c8d1e13ba"
+          },
+          "rss_after_return_bytes": 623620096,
+          "peak_working_set_bytes": 862502912
+        },
+        {
+          "version": 0,
+          "wall_seconds": 1.6391013000029488,
+          "compiled": 4,
+          "last_artifact_bytes": 127096851,
+          "estimated_cache_bytes": null,
+          "selected": 384,
+          "ordered_rows_sha256": "d012d64364acb7616833be57f6511b1b1cd8ec4912067404da410d154384226b",
+          "artifact_sha256": {
+            "run://ade-cache-budget/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+            "run://ade-cache-budget/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+            "run://ade-cache-budget/final-realization/selection.py": "607cc9845c011a01ab03ea6b31074e7cf1bcb8e77c9079982ef344f3c29c180c",
+            "run://ade-cache-budget/final-realization/selection-result.json": "84bcdfd3b3834c5211242e6513c978b9aa35554b9c728033e2c4c4521eeb4f10",
+            "run://ade-cache-budget/final-realization/selected-examples.json": "fc9f3fd1be9277ad0ec322fd0bea34e5484bd3232af1261a343ecabfc894a753",
+            "run://ade-cache-budget/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+            "run://ade-cache-budget/final-realization/realization-report.json": "ebe8a0a64b8faf8cbc901b444c35eb1fa65447a2b31ffe26d6e57caf1a9050e2",
+            "run://ade-cache-budget/final-realization/training-binding.json": "d83f444280fb6025fc54539fc1c46395da7a1ca77e3530a9619ca0e19138e87c",
+            "initial_payload": "d482a7336e4873183a878830d56c760cc128883c2ea97677b64f8186ce2c1b55",
+            "final_payload": "ac2ec5d1804ef3df7b93df4ea858090ce545849be7cead816308fd0c8d1e13ba"
+          },
+          "rss_after_return_bytes": 624439296,
+          "peak_working_set_bytes": 862502912
+        }
+      ],
+      "compiles": [
+        {
+          "seconds": 15.42583829999785,
+          "bytes": 127096848
+        },
+        {
+          "seconds": 12.991247400001157,
+          "bytes": 127096851
+        },
+        {
+          "seconds": 11.877594000005047,
+          "bytes": 127096851
+        },
+        {
+          "seconds": 10.922966799997084,
+          "bytes": 127096851
+        }
+      ]
+    }
+  },
+  "parent": {
+    "retained_artifact_mib_after_four_versions": 484.8360071182251,
+    "process_rss_mib_after_four_versions": 593.74609375,
+    "peak_working_set_mib": 822.974609375,
+    "recent_version_seconds": 1.5782274499979394,
+    "old_version_seconds": 1.5731683000012708,
+    "repeated_old_version_seconds": 1.578659750000952
+  },
+  "candidate": {
+    "retained_artifact_mib_after_four_versions": 242.41800498962402,
+    "process_rss_mib_after_four_versions": 351.318359375,
+    "peak_working_set_mib": 632.236328125,
+    "recent_version_seconds": 1.735933149997436,
+    "old_version_seconds": 13.905066149996856,
+    "repeated_old_version_seconds": 1.744707150002796
+  }
+}
