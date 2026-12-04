@@ -4,6 +4,8 @@ We staged the 16 changed-outcome pairs and eight concordant controls in Curation
 
 The [blind release](release/blind) contains only review IDs, questions, A/B responses and completion flags. Deliver this release alone to a reviewer. The [evidence release](release/evidence) contains the model-arm mapping and recorded scorer decisions. The [training releases](release/training) contain 13 shared records and 11 records exclusive to each pack. Exposure to one training pack does not attribute an individual model response to any specific training example. Independent human judgments have not been collected.
 
+The [returned-verdict replay](feedback-replay/README.md) tests partial and concurrent returns on the same 24 cases. It verifies the original and final receipt against the frozen evaluation and training evidence.
+
 One traceable case is `05a0c1b23495eba7`, corresponding to test row 558 under seed 41. The original training pack produced a correct outcome and the refill pack produced a wrong final answer. Both packs have `gsm8k-train:2723` at row 0. `gsm8k-train:1892` is row 1 in the original pack and absent from the refill pack. The trace retrieves the exact associated training records and original capture hashes.
 
 Install the [Curation Lab comparison implementation](https://github.com/apex-mochen/llm-data-curation-lab/tree/8cc598bf5b44d871523e32c7625a9c106d767116) before running these commands.

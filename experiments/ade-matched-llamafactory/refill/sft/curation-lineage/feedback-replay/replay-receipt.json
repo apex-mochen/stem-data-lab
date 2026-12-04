@@ -1,0 +1,17 @@
+{
+  "blind_sha256": "7ed8ac3de093ffd4cd39ef4a3e0d6375cbe46a66f8a446694e0b8021db868954",
+  "comparison_sha256": "8107d38b3cabe471cb7b2d31845bc5c08136e2f3fe360048abca40cf11f0ee34",
+  "format": "curation-paired-review-verdicts-v1",
+  "identical_retries": 2,
+  "independent_human_judgments": 0,
+  "input_comparison_sha256": "8107d38b3cabe471cb7b2d31845bc5c08136e2f3fe360048abca40cf11f0ee34",
+  "races": 2,
+  "receipt_sha256": "f3ba1d140932ac718281a6eeb841453557e8d184dbf5934bc9b3dc052da95669",
+  "retained_first_receipt_sha256": "39f53fe8db4c1a5ba8086c73e57f05b6a00754fa8829e462339eaf9361ad0ea0",
+  "reviewed_pairs": 24,
+  "reviewed_responses": 48,
+  "reviewer": "automated-replay",
+  "source": "simulation",
+  "stale_publications_rejected": 2,
+  "verified_historical_and_final_cases": 24
+}
