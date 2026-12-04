@@ -1,0 +1,337 @@
+{
+  "baseline_publication": {
+    "dataset_info_sha256_each": "c5b786095f655101766043e6e6ad5575b02a0bee877641b25d8b822ef987e193",
+    "parent_and_candidate": {
+      "bootstrap": {
+        "data_sha256": "f1c57cf556609b35cf41070df87afbbfd7a78188c04589d09b998d8bb3907870",
+        "native_loader": {
+          "input_tokens": 2085,
+          "ordered_token_sha256": "776423506d6c03feda4885f8a34ce5fb0694df0e9f4cb50c97fea6fd52a13845",
+          "rows": 24,
+          "supervised_tokens": 296
+        },
+        "selected_ids": [
+          "openthoughts-0000",
+          "openthoughts-0002",
+          "openthoughts-0005",
+          "openthoughts-0006",
+          "openthoughts-0013",
+          "openthoughts-0014",
+          "openthoughts-0021",
+          "openthoughts-0024",
+          "openthoughts-0025",
+          "openthoughts-0026",
+          "openthoughts-0030",
+          "openthoughts-0031",
+          "openthoughts-0036",
+          "openthoughts-0046",
+          "openthoughts-0059",
+          "openthoughts-0064",
+          "openthoughts-0067",
+          "openthoughts-0069",
+          "openthoughts-0070",
+          "openthoughts-0072",
+          "openthoughts-0075",
+          "openthoughts-0078",
+          "openthoughts-0079",
+          "openthoughts-0088"
+        ],
+        "selected_tokens": 2037,
+        "source_sha256": "0d9e9b751c107add6f3d1efd1f128cf9899c8d4110dc6ac1a2a665110806eb9a"
+      },
+      "final": {
+        "data_sha256": "f1c57cf556609b35cf41070df87afbbfd7a78188c04589d09b998d8bb3907870",
+        "native_loader": {
+          "input_tokens": 2085,
+          "ordered_token_sha256": "776423506d6c03feda4885f8a34ce5fb0694df0e9f4cb50c97fea6fd52a13845",
+          "rows": 24,
+          "supervised_tokens": 296
+        },
+        "selected_ids": [
+          "openthoughts-0000",
+          "openthoughts-0002",
+          "openthoughts-0005",
+          "openthoughts-0006",
+          "openthoughts-0013",
+          "openthoughts-0014",
+          "openthoughts-0021",
+          "openthoughts-0024",
+          "openthoughts-0025",
+          "openthoughts-0026",
+          "openthoughts-0030",
+          "openthoughts-0031",
+          "openthoughts-0036",
+          "openthoughts-0046",
+          "openthoughts-0059",
+          "openthoughts-0064",
+          "openthoughts-0067",
+          "openthoughts-0069",
+          "openthoughts-0070",
+          "openthoughts-0072",
+          "openthoughts-0075",
+          "openthoughts-0078",
+          "openthoughts-0079",
+          "openthoughts-0088"
+        ],
+        "selected_tokens": 2037,
+        "source_sha256": "0d9e9b751c107add6f3d1efd1f128cf9899c8d4110dc6ac1a2a665110806eb9a"
+      }
+    }
+  },
+  "candidate": "cb17df585874147f024f1f798e0b8f63a3017968",
+  "environment": {
+    "datasets": "4.0.0",
+    "platform": "Ubuntu 24.04 CPU",
+    "python": "3.11.15",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.56.1"
+  },
+  "packs": {
+    "clean": {
+      "candidate": {
+        "clean": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "defaults": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "descriptor_reshuffle": {
+          "rejected_before_native_loader": "SFT training dataset_info.json must omit num_samples to preserve selection order"
+        },
+        "descriptor_split": {
+          "rejected_before_native_loader": "SFT training dataset_info.json requires the full train split without ranking"
+        },
+        "descriptor_subset": {
+          "rejected_before_native_loader": "SFT training dataset_info.json must omit num_samples to preserve selection order"
+        },
+        "legacy": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "recipe_previous_pack": {
+          "rejected_before_native_loader": "SFT recipe must omit tokenized_path to consume the bound training pack"
+        },
+        "recipe_sample_limit": {
+          "rejected_before_native_loader": "SFT recipe must omit max_samples to consume the bound training pack"
+        },
+        "recipe_train_split": {
+          "rejected_before_native_loader": "SFT recipe val_size must be zero to consume the full training pack"
+        }
+      },
+      "parent": {
+        "clean": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "defaults": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "descriptor_reshuffle": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "0a361952f68a87d8aa5a873e9293f06e9217132530b36fcf9973a13c6bcb9705",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "descriptor_split": {
+          "input_tokens": 1454,
+          "ordered_token_sha256": "c0a333bb116fabbac63e31e3df07375c3e80a36c02da16de457b15d833140983",
+          "rows": 12,
+          "supervised_tokens": 314
+        },
+        "descriptor_subset": {
+          "input_tokens": 1223,
+          "ordered_token_sha256": "b3368c880c5e1e0b822d9ec24a20f4db1b93f08b828dace48af45b30379d54ff",
+          "rows": 12,
+          "supervised_tokens": 231
+        },
+        "legacy": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "recipe_previous_pack": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "94669c64c26de47e79ed50133d72b8ed1a437b97be71c671a64a5612c545f2e7",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "recipe_sample_limit": {
+          "input_tokens": 932,
+          "ordered_token_sha256": "0654362b4d5d2a9ade474f85ed84831ecaa1a133ec65bb8b17c4d3aa637d887c",
+          "rows": 7,
+          "supervised_tokens": 209
+        },
+        "recipe_train_split": {
+          "input_tokens": 2070,
+          "ordered_token_sha256": "b2e41411ebb6b76183535211b6cf926323dae82262d7d5aa622414e418827e75",
+          "rows": 18,
+          "supervised_tokens": 473
+        }
+      },
+      "selected_ids": [
+        "openthoughts-0001",
+        "openthoughts-0002",
+        "openthoughts-0005",
+        "openthoughts-0009",
+        "openthoughts-0011",
+        "openthoughts-0022",
+        "openthoughts-0025",
+        "openthoughts-0027",
+        "openthoughts-0028",
+        "openthoughts-0030",
+        "openthoughts-0033",
+        "openthoughts-0034",
+        "openthoughts-0035",
+        "openthoughts-0036",
+        "openthoughts-0043",
+        "openthoughts-0045",
+        "openthoughts-0046",
+        "openthoughts-0047",
+        "openthoughts-0050",
+        "openthoughts-0051",
+        "openthoughts-0053",
+        "openthoughts-0058",
+        "openthoughts-0061",
+        "openthoughts-0072"
+      ]
+    },
+    "refill": {
+      "candidate": {
+        "clean": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "defaults": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "descriptor_reshuffle": {
+          "rejected_before_native_loader": "SFT training dataset_info.json must omit num_samples to preserve selection order"
+        },
+        "descriptor_split": {
+          "rejected_before_native_loader": "SFT training dataset_info.json requires the full train split without ranking"
+        },
+        "descriptor_subset": {
+          "rejected_before_native_loader": "SFT training dataset_info.json must omit num_samples to preserve selection order"
+        },
+        "legacy": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "recipe_previous_pack": {
+          "rejected_before_native_loader": "SFT recipe must omit tokenized_path to consume the bound training pack"
+        },
+        "recipe_sample_limit": {
+          "rejected_before_native_loader": "SFT recipe must omit max_samples to consume the bound training pack"
+        },
+        "recipe_train_split": {
+          "rejected_before_native_loader": "SFT recipe val_size must be zero to consume the full training pack"
+        }
+      },
+      "parent": {
+        "clean": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "defaults": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "descriptor_reshuffle": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "970642c58d917a32a1f6d6efd38a0efd6ff85b79af71b7b0d77112974ef83f47",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "descriptor_split": {
+          "input_tokens": 1226,
+          "ordered_token_sha256": "689a38f319e17e87409cba27e53223d025e1974fd1bbd0a8aa6748704ce526b6",
+          "rows": 12,
+          "supervised_tokens": 195
+        },
+        "descriptor_subset": {
+          "input_tokens": 1466,
+          "ordered_token_sha256": "af472ba987a327cf7a4d7a9a4b2ac4778d9dd2c3933c79558fb3f76347d8015c",
+          "rows": 12,
+          "supervised_tokens": 398
+        },
+        "legacy": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "recipe_previous_pack": {
+          "input_tokens": 2716,
+          "ordered_token_sha256": "4f86716d120263ad4d0dcf49d261a5fc8362ed450113aebaa887daede6ed9d0d",
+          "rows": 24,
+          "supervised_tokens": 605
+        },
+        "recipe_sample_limit": {
+          "input_tokens": 750,
+          "ordered_token_sha256": "2c66ca4a20e9c32db9c3efb510a636e4860688421fbbec721ef2ac32d4308cdd",
+          "rows": 7,
+          "supervised_tokens": 112
+        },
+        "recipe_train_split": {
+          "input_tokens": 2011,
+          "ordered_token_sha256": "db1b5ce20c9fdd63a44c5133e87463c537a1f74b264bf40b75864d24129056df",
+          "rows": 18,
+          "supervised_tokens": 422
+        }
+      },
+      "selected_ids": [
+        "openthoughts-0001",
+        "openthoughts-0005",
+        "openthoughts-0009",
+        "openthoughts-0022",
+        "openthoughts-0028",
+        "openthoughts-0030",
+        "openthoughts-0033",
+        "openthoughts-0034",
+        "openthoughts-0043",
+        "openthoughts-0046",
+        "openthoughts-0047",
+        "openthoughts-0053",
+        "openthoughts-0072",
+        "openthoughts-0007",
+        "openthoughts-0015",
+        "openthoughts-0038",
+        "openthoughts-0052",
+        "openthoughts-0063",
+        "openthoughts-0075",
+        "openthoughts-0083",
+        "openthoughts-0088",
+        "openthoughts-0108",
+        "openthoughts-0133",
+        "openthoughts-0151"
+      ]
+    }
+  },
+  "parent": "c90640e825ba98587c7dea86c264a17cd75d8c5b",
+  "replay_sha256": "9a6ebea8163f9c9958a96f75f5580bb4dbe8fbc3970e4e414d10bb030a15d841"
+}
