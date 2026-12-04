@@ -1,0 +1,15 @@
+{
+  "matched": {
+    "columns": {
+      "messages": "conversations"
+    },
+    "file_name": "selected-examples.json",
+    "formatting": "sharegpt",
+    "tags": {
+      "assistant_tag": "assistant",
+      "content_tag": "value",
+      "role_tag": "from",
+      "user_tag": "user"
+    }
+  }
+}

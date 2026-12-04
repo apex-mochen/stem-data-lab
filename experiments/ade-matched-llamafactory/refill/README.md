@@ -28,8 +28,11 @@ finals and the same trace penalty. Once the full refill is available, the
 combined stress case replaces 11 examples, including six new candidates.
 The eight full-pool solutions passed ADE Engine delivery and native LlamaFactory
 preprocessing. Two independent runs reproduced the receipts byte for byte.
-This experiment measures feasibility and verified delivery. Downstream model
-quality and semantic human review remain open.
+The paired downstream trial found 32/192 correct outcomes with the original
+pack and 24/192 with the refill pack on a frozen GSM8K cohort. Both arms used
+the same training budget at all three seeds. The [training report](sft/README.md)
+includes replay commands, Trainer receipts and raw predictions. Independent
+semantic human review remains open.
 
 [Fixed ordinals](refill-source.json) · [Recorded rollouts](refill-rollouts.jsonl) ·
 [Capture receipt](refill-collection.json) · [Selection and loader receipts](refill-results.json) ·

@@ -1,0 +1,85 @@
+{
+  "arms": {
+    "clean": {
+      "case_ids": [
+        "openthoughts-0001",
+        "openthoughts-0002",
+        "openthoughts-0005",
+        "openthoughts-0009",
+        "openthoughts-0011",
+        "openthoughts-0022",
+        "openthoughts-0025",
+        "openthoughts-0027",
+        "openthoughts-0028",
+        "openthoughts-0030",
+        "openthoughts-0033",
+        "openthoughts-0034",
+        "openthoughts-0035",
+        "openthoughts-0036",
+        "openthoughts-0043",
+        "openthoughts-0045",
+        "openthoughts-0046",
+        "openthoughts-0047",
+        "openthoughts-0050",
+        "openthoughts-0051",
+        "openthoughts-0053",
+        "openthoughts-0058",
+        "openthoughts-0061",
+        "openthoughts-0072"
+      ],
+      "engine_objects": {
+        "dataset_info.json": "baa76b34bb71b80b1159f7787e5a3f6bd301b4b610359f0173c00160261cc5c5",
+        "realization-report.json": "2dbf51423150ba80f7ee2e3a50c3b4c1e4c19a19ba6c9e6edb33dafbf44b12a8",
+        "selected-examples.json": "44973c447953be03c83e0a55808882743985c32044100d9329ac97be23c68471",
+        "selection-result.json": "b747b66758de80494dc5c011fe646527e65c7219ce7c58ccc8cab112fc50481a",
+        "selection.py": "d5c963f53f7562915ab7a9d80bbb0586f3817075ce601ca16a8c82ac06e9a0bb",
+        "training-binding.json": "403097d598884af1256f16b3f148dcd46ea0d10d7764ad741945293c9ae05610"
+      }
+    },
+    "refill": {
+      "case_ids": [
+        "openthoughts-0001",
+        "openthoughts-0005",
+        "openthoughts-0007",
+        "openthoughts-0009",
+        "openthoughts-0015",
+        "openthoughts-0022",
+        "openthoughts-0028",
+        "openthoughts-0030",
+        "openthoughts-0033",
+        "openthoughts-0034",
+        "openthoughts-0038",
+        "openthoughts-0043",
+        "openthoughts-0046",
+        "openthoughts-0047",
+        "openthoughts-0052",
+        "openthoughts-0053",
+        "openthoughts-0063",
+        "openthoughts-0072",
+        "openthoughts-0075",
+        "openthoughts-0083",
+        "openthoughts-0088",
+        "openthoughts-0108",
+        "openthoughts-0133",
+        "openthoughts-0151"
+      ],
+      "engine_objects": {
+        "dataset_info.json": "baa76b34bb71b80b1159f7787e5a3f6bd301b4b610359f0173c00160261cc5c5",
+        "realization-report.json": "5e6b37865fd479cfe61bb7bb73d5e7faab206f4005cff6017465e29d01a4b2a7",
+        "selected-examples.json": "9436a118662b9de3384c2415abbc88d12af27ff81176ec48799d24573a8aca10",
+        "selection-result.json": "f0341313990c1336cc2e26bee4a4c1dd1e99e0d74a648a9063c3fb11868738bc",
+        "selection.py": "1f8a40a6b7f228d5f12e989bf55516e54ebfe607a53d88b6afa11d413cdd0f61",
+        "training-binding.json": "9ea6b31ba7231bc1f9a37dc5a17e6db286390968898c133856b0b4a75136210d"
+      }
+    }
+  },
+  "input_tokens_per_epoch": 2716,
+  "model": {
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "weight_bytes": 988097824,
+    "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+  },
+  "padded_input_tokens_per_epoch": 2776,
+  "supervised_tokens_per_epoch": 605,
+  "system": "Solve the math problem step by step. End the response with #### followed by the final number."
+}
