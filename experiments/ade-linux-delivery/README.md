@@ -80,3 +80,40 @@ the [existing preparation and replay commands](../ade-long-pool-memory#reproduce
 The long-pool worker, tokenizer, system prompt and source bytes are identical
 to the Windows benchmark. Measurements on the two operating systems are
 independent. Training throughput and downstream accuracy require an SFT run.
+
+## Streaming source verification on the draft head
+
+Three fresh-process pairs compare `b231ade51bf43c66367db7210ab6ea182b24c342`
+with the ADE #1 head `72ca47f65b3554989178188d468e1e1da97fef78`. Both arms use
+Ubuntu 24.04.5, Python 3.11.15, four vCPUs and four tokenizer threads. This
+round uses the same inputs and an environment that also contains CPU Torch.
+The [per-run receipt](streaming-head-linux-results.json) lists the installed
+dependencies, source hashes and pair order. Guest source bytes matched the
+Git blobs after converting the Windows-checkout line endings to LF.
+
+All six complete Builder-to-Engine sessions reached revision 27 with the
+same 24 ordered training samples, 3,039 selected tokens and exact payload
+digest. The Builder, pool loader and final binder rejected stale source or
+selection identities. On the 3,840-row OpenThoughts pool, all 12 cold and
+warm handoffs matched the earlier Linux and Windows fingerprints, including
+558 truncation decisions. An equal-length write during tokenization failed
+before caching. Re-pinning the edited fixture recovered all 385 rows, with
+identical cold and warm results.
+
+| Measured path | Parent median | Draft median | Median change within pairs |
+| --- | ---: | ---: | ---: |
+| 96-rollout scripted workflow | 4.808 s | 3.478 s | −6.9% |
+| OpenThoughts cold handoff (fresh process, empty pool cache) | 25.667 s | 20.100 s | −1.7% |
+| OpenThoughts warm handoff | 1.417 s | 1.183 s | +8.2% |
+| OpenThoughts peak process RSS | 767.82 MiB | 767.15 MiB | −0.09% |
+
+Cold handoff throughput computed from the run medians was 149.6 to 191.0
+rows/s. The draft was faster in two cold pairs and one warm pair. These three
+pairs support functional equivalence and source integrity. Timing varied by
+run, and peak memory was effectively unchanged on this Linux guest. The
+scripted workflow uses an SFT handler response stub, so this round measures
+data handoff.
+
+To repeat the check, use the revisions above with the replay commands in
+[Reproduce](#reproduce). Run the [source mutation probe](https://github.com/apex-mochen/stem-data-lab/blob/65e32e85fa5c73298c8723ca4551d6e329291e45/experiments/ade-long-pool-memory/check_streaming_source.py)
+with the draft checkout and the pinned tokenizer as its two arguments.
