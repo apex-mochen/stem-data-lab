@@ -1,0 +1,76 @@
+{
+  "ade_selection_receipt_sha256": "ed4e4e3a0cb087e4c95025c63a1d86d49763a960087ffdd2fdf9ee5da19a6774",
+  "arms": {
+    "strict_maximum": {
+      "native_token_sha256": "3c62f37a1041e38847201f8e63d07d2dd0444a6423dcb68762165bd92b2b6748",
+      "token_file_sha256": "b50bd6ea69bb23703984b052818ed7a395652e3c30a19f457a44357707bff0ed",
+      "training_data_sha256": "9bdb5c761d9ae898d1197fb38ee58ac9d37427890f01828e5741678a792d9213"
+    },
+    "strict_minimum": {
+      "native_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+      "token_file_sha256": "cb5faba994597a71f19339035e0dabe422d1a89cc9d42a1da3b12a2cf3345902",
+      "training_data_sha256": "44973c447953be03c83e0a55808882743985c32044100d9329ac97be23c68471"
+    }
+  },
+  "holdout_hash_rank_range": [
+    1152,
+    1216
+  ],
+  "holdout_sha256": "974068a2075e6d2334332b978721c458b2e8a91de8a812f20d8972cff4688975",
+  "model": {
+    "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+    "weight_bytes": 988097824,
+    "weight_sha256": "fdf756fa7fcbe7404d5c60e26bff1a0c8b8aa1f72ced49e7dd0210fe288fb7fe"
+  },
+  "prior_ranges_checked": [
+    [
+      0,
+      128
+    ],
+    [
+      384,
+      512
+    ],
+    [
+      640,
+      768
+    ],
+    [
+      1024,
+      1088
+    ]
+  ],
+  "protocol": {
+    "alpha": 16,
+    "dtype": "float32",
+    "epochs": 1,
+    "eval_batch_size": 16,
+    "evaluation_system": "Solve the math problem. Reply with only the final number in the form #### <number>.",
+    "gradient_accumulation": 2,
+    "last_layers": 8,
+    "learning_rate": 0.0001,
+    "max_new_tokens": 32,
+    "microbatch_size": 1,
+    "padding_multiple": 8,
+    "rank": 8,
+    "seeds": [
+      13,
+      27,
+      41
+    ],
+    "threads": 8
+  },
+  "sources": {
+    "test": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14",
+    "train": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465"
+  },
+  "train_budget": {
+    "calculator_rows": 9,
+    "incorrect_finals": 8,
+    "input_tokens": 2716,
+    "padded_tokens": 2776,
+    "rows": 24,
+    "supervised_tokens": 605,
+    "trace_penalty": 68
+  }
+}
