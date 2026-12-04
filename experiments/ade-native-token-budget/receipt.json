@@ -1,0 +1,258 @@
+{
+  "ade_parent": "cb17df585874147f024f1f798e0b8f63a3017968",
+  "ade_candidate": "d34aefe7b12d127442501cbf568ee3747e0a3107",
+  "cpu_native_runtime": {
+    "platform": "Windows",
+    "python": "3.12",
+    "transformers": "4.56.1",
+    "datasets": "4.0.0",
+    "torch": "2.8.0+cu128"
+  },
+  "long_pool_match": [
+    "counts",
+    "input_length_delta_histogram",
+    "examples",
+    "pool",
+    "tokenizer_file_sha256",
+    "ordered_native_token_sha256"
+  ],
+  "open_thoughts": {
+    "counts": {
+      "rows": 3840,
+      "advertised_input_tokens": 33112990,
+      "actual_input_tokens": 33112990,
+      "supervised_tokens": 30283347,
+      "closed_thought": 3401,
+      "ends_with_eos": 3282,
+      "expected_cutoff": 558,
+      "closed_thought_at_expected_cutoff": 119,
+      "ends_with_eos_at_expected_cutoff": 0
+    },
+    "input_length_delta_histogram": {
+      "0": 3840
+    },
+    "examples": [
+      {
+        "candidate_id": "openthoughts-0007",
+        "advertised": 16384,
+        "actual": 16384,
+        "supervised": 15596,
+        "expected_cutoff": true,
+        "closed_thought": false,
+        "ends_with_eos": false
+      },
+      {
+        "candidate_id": "openthoughts-0008",
+        "advertised": 16384,
+        "actual": 16384,
+        "supervised": 14985,
+        "expected_cutoff": true,
+        "closed_thought": true,
+        "ends_with_eos": false
+      },
+      {
+        "candidate_id": "openthoughts-0016",
+        "advertised": 16384,
+        "actual": 16384,
+        "supervised": 15679,
+        "expected_cutoff": true,
+        "closed_thought": false,
+        "ends_with_eos": false
+      },
+      {
+        "candidate_id": "openthoughts-0018",
+        "advertised": 16384,
+        "actual": 16384,
+        "supervised": 15893,
+        "expected_cutoff": true,
+        "closed_thought": true,
+        "ends_with_eos": false
+      },
+      {
+        "candidate_id": "openthoughts-0024",
+        "advertised": 16384,
+        "actual": 16384,
+        "supervised": 15547,
+        "expected_cutoff": true,
+        "closed_thought": true,
+        "ends_with_eos": false
+      },
+      {
+        "candidate_id": "openthoughts-0025",
+        "advertised": 16384,
+        "actual": 16384,
+        "supervised": 15719,
+        "expected_cutoff": true,
+        "closed_thought": false,
+        "ends_with_eos": false
+      },
+      {
+        "candidate_id": "openthoughts-0078",
+        "advertised": 16384,
+        "actual": 16384,
+        "supervised": 15566,
+        "expected_cutoff": true,
+        "closed_thought": false,
+        "ends_with_eos": false
+      },
+      {
+        "candidate_id": "openthoughts-0082",
+        "advertised": 16384,
+        "actual": 16384,
+        "supervised": 15530,
+        "expected_cutoff": true,
+        "closed_thought": true,
+        "ends_with_eos": false
+      }
+    ],
+    "pool": {
+      "fixed_training_data_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+      "source_rows": 3840,
+      "training_rows": 3840,
+      "truncated_rows": 558,
+      "cutoff_len": 16384
+    },
+    "tokenizer_file_sha256": "c0382117ea329cdf097041132f6d735924b697924d6f6fc3945713e96ce87539",
+    "ordered_native_token_sha256": "b4144de8d5535241522d0f297b0b9993cd3758445d52c08b0896591088c33e65",
+    "random_baselines": {
+      "13": {
+        "rows": 384,
+        "input_tokens": 3345303,
+        "supervised_tokens": 3068412,
+        "expected_cutoff": 61,
+        "without_closed_thought": 50,
+        "without_terminal_eos": 61
+      },
+      "27": {
+        "rows": 384,
+        "input_tokens": 3474839,
+        "supervised_tokens": 3188916,
+        "expected_cutoff": 57,
+        "without_closed_thought": 45,
+        "without_terminal_eos": 57
+      },
+      "41": {
+        "rows": 384,
+        "input_tokens": 3315162,
+        "supervised_tokens": 3011750,
+        "expected_cutoff": 60,
+        "without_closed_thought": 46,
+        "without_terminal_eos": 60
+      }
+    },
+    "seconds": {
+      "compile": 25.293861999998626,
+      "native_preprocessing": 64.27447269999902
+    }
+  },
+  "short_recipe_modes": {
+    "parent": {
+      "clean": {
+        "canonical": {
+          "sequences": 24,
+          "input_tokens": 2716,
+          "supervised_tokens": 605,
+          "token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813"
+        },
+        "disabled": {
+          "sequences": 24,
+          "input_tokens": 2716,
+          "supervised_tokens": 605,
+          "token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813"
+        },
+        "packing": {
+          "sequences": 1,
+          "input_tokens": 16384,
+          "supervised_tokens": 605,
+          "token_sha256": "6ffef8f01155fe406766ed7a6f1069d265fc2dd6f4c1136211982dd0ccb96af1"
+        },
+        "neat_packing": {
+          "sequences": 1,
+          "input_tokens": 16384,
+          "supervised_tokens": 605,
+          "token_sha256": "6ffef8f01155fe406766ed7a6f1069d265fc2dd6f4c1136211982dd0ccb96af1"
+        },
+        "streaming": {
+          "native_loader_failure": "StopIteration"
+        }
+      },
+      "refill": {
+        "canonical": {
+          "sequences": 24,
+          "input_tokens": 2716,
+          "supervised_tokens": 605,
+          "token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c"
+        },
+        "disabled": {
+          "sequences": 24,
+          "input_tokens": 2716,
+          "supervised_tokens": 605,
+          "token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c"
+        },
+        "packing": {
+          "sequences": 1,
+          "input_tokens": 16384,
+          "supervised_tokens": 605,
+          "token_sha256": "cf567310d63d00d88b1f84328172a13d120c208a2f2cfb4a8418aec0029f32ee"
+        },
+        "neat_packing": {
+          "sequences": 1,
+          "input_tokens": 16384,
+          "supervised_tokens": 605,
+          "token_sha256": "cf567310d63d00d88b1f84328172a13d120c208a2f2cfb4a8418aec0029f32ee"
+        },
+        "streaming": {
+          "native_loader_failure": "StopIteration"
+        }
+      }
+    },
+    "candidate": {
+      "clean": {
+        "canonical": {
+          "sequences": 24,
+          "input_tokens": 2716,
+          "supervised_tokens": 605,
+          "token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813"
+        },
+        "disabled": {
+          "sequences": 24,
+          "input_tokens": 2716,
+          "supervised_tokens": 605,
+          "token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813"
+        },
+        "packing": {
+          "rejected": "SFT recipe packing must be disabled to preserve the ordered unpacked training pack"
+        },
+        "neat_packing": {
+          "rejected": "SFT recipe neat_packing must be disabled to preserve the ordered unpacked training pack"
+        },
+        "streaming": {
+          "rejected": "SFT recipe streaming must be disabled to preserve the ordered unpacked training pack"
+        }
+      },
+      "refill": {
+        "canonical": {
+          "sequences": 24,
+          "input_tokens": 2716,
+          "supervised_tokens": 605,
+          "token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c"
+        },
+        "disabled": {
+          "sequences": 24,
+          "input_tokens": 2716,
+          "supervised_tokens": 605,
+          "token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c"
+        },
+        "packing": {
+          "rejected": "SFT recipe packing must be disabled to preserve the ordered unpacked training pack"
+        },
+        "neat_packing": {
+          "rejected": "SFT recipe neat_packing must be disabled to preserve the ordered unpacked training pack"
+        },
+        "streaming": {
+          "rejected": "SFT recipe streaming must be disabled to preserve the ordered unpacked training pack"
+        }
+      }
+    }
+  }
+}
