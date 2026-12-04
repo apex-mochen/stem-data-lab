@@ -117,3 +117,43 @@ data handoff.
 To repeat the check, use the revisions above with the replay commands in
 [Reproduce](#reproduce). Run the [source mutation probe](https://github.com/apex-mochen/stem-data-lab/blob/65e32e85fa5c73298c8723ca4551d6e329291e45/experiments/ade-long-pool-memory/check_streaming_source.py)
 with the draft checkout and the pinned tokenizer as its two arguments.
+
+## Bootstrap selection with blank JSONL records
+
+The ADE baseline used to generate dense IDs from the declared row count,
+while pool compilation used physical line positions and skipped blank lines.
+A count-correct source with blank records could therefore produce an invalid
+baseline selector and prevent bootstrap from reaching SFT.
+
+The [replay](bootstrap_replay.py) passes the baseline artifact through the
+Engine binder, object store, selector and SFT input localization. It uses the
+96-rollout source above for seeds 13, 37 and 73, and the 3,840-row OpenThoughts
+source for seed 13 with 384 selected samples. For each fixture it injects
+empty CRLF and whitespace-only records without editing any example.
+
+The previous draft `72ca47f` failed on all four sparse runs, with 6–12 unknown
+IDs on the short fixture and 121 on OpenThoughts. The new baseline completed
+all four and produced the same selected example order, token counts and
+training-file hashes as the dense reference. IDs continued to match physical
+source line positions. The three short dense cases and the long dense case
+preserved the previous selector's IDs and delivery bytes. The patch also
+preserved unpinned configuration support. A stale pin and an incorrect row
+count were both rejected before the baseline emitted a selector.
+
+In the single OpenThoughts dense replay, baseline selector generation took
+0.048 s before and 0.244 s after the change. The ~0.20 s cost comes from
+scanning and hashing the source once. The scan does not tokenize. Full input
+delivery took 24.423 s and 22.651 s in those two runs. This is a correctness
+and startup-cost check with one long run per arm. No model training was run.
+
+Use the [pinned inputs above](#reproduce), then run the replay in separate
+output directories for `--layout dense` and `--layout sparse`.
+
+```bash
+python experiments/ade-linux-delivery/bootstrap_replay.py \
+  --ade "$ADE_CHECKOUT" --revision "$(git -C "$ADE_CHECKOUT" rev-parse HEAD)" \
+  --source "$POOL_JSONL" --tokenizer "$QWEN_TOKENIZER" \
+  --layout sparse --selection-size 384 --seed 13 --output ./bootstrap-sparse
+```
+
+[Per-run outcomes and source digests](bootstrap-results.json)
