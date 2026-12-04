@@ -157,3 +157,43 @@ python experiments/ade-linux-delivery/bootstrap_replay.py \
 ```
 
 [Per-run outcomes and source digests](bootstrap-results.json)
+
+## Verify SFT input bytes and replay an identical bootstrap
+
+The earlier ADE draft preserved the source pool digest, but it could still
+load different Engine objects after the selection was bound. It also failed
+when bootstrap was repeated against identical output objects. The storage
+writer tried to read the selected-examples array through a mapping-only reader.
+
+New bindings carry digests of the selector, inventory and training pool at
+bootstrap. Finalized bindings carry digests of the selected data, dataset
+descriptor and selection result. The executor verifies each byte sequence
+before use. Identical JSON arrays can now be reused on retry, while conflicting
+content still fails the immutable write. Older bindings remain readable and
+can be retried.
+
+The [replay](handoff_integrity_replay.py) passes the 96-row GSM8K pool through
+both Engine paths and calls the vendored LlamaFactory dataset loader. Both
+revisions deliver the same ordered 24 rows, 2,085 input tokens and 296
+supervised tokens, with identical token and label digests. On the earlier
+draft, replacing one response after binding still reached the trainer's
+loader and changed the supervised count to 303. The candidate rejects all six
+modified objects before training localization. The binding and retry checks
+matched on a separate short replay. For the clean 3,840-row OpenThoughts
+pool, all 384 selected rows and their output digests matched across revisions.
+
+The long-pool timings come from one comparison with a warm pool. Bootstrap
+localization took 1.015 s before and 1.275 s after the change. Finalized input
+localization took 0.4 and 8.2 ms. These numbers include the checks and normal
+localization work. The native-loader test preprocesses examples and labels on
+CPU. No model weights are trained.
+
+```bash
+python experiments/ade-linux-delivery/handoff_integrity_replay.py \
+  --ade "$ADE_CHECKOUT" --revision "$(git -C "$ADE_CHECKOUT" rev-parse HEAD)" \
+  --source experiments/ade-linux-delivery/original-pool.jsonl \
+  --tokenizer "$QWEN_TOKENIZER" --native-loader --output ./handoff-check
+```
+
+The [receipt](handoff-integrity-results.json) records the environment, exact
+source digests, ordered selections, timing and loader results.
