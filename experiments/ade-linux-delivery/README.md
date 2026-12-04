@@ -246,3 +246,66 @@ python experiments/ade-linux-delivery/immutable_handoff_replay.py \
   --source "$LONG_POOL_JSONL" --pool-size 3840 --select-size 384 \
   --output "$OUTPUT_DIR/long"
 ```
+
+## NFS client races and cross-client resume
+
+The same `3770503` and `f799389` revisions were replayed on two Ubuntu 24.04.5
+guests on one host. Each guest established its own NFSv4.2 client session with
+Linux knfsd and used a synchronous ext4 export. A second mount with
+`nosharecache` on the peer guest read the completed inputs. The matrix used the
+same 96 recorded GSM8K trajectories on both revisions.
+
+For each revision and client order, three pairs published identical inputs,
+three raced different selector seeds, and three delayed the second publisher
+until the first config was durable. The two writers synchronize after staging
+and syncing the first object. Exchanging the client roles exercises both
+positions relative to the server.
+
+| Check | Parent | Candidate |
+| --- | ---: | ---: |
+| Identical pairs accepted by both writers and the native loader | 6/6 | 6/6 |
+| Conflicting pairs with a complete binding accepted by the native loader | 0/12 | 12/12 |
+| Conflicting pairs that overwrite the selector before rejecting the second config | 12/12 | 0/12 |
+
+The parent let the losing publisher replace the selector before rejecting its
+config. This left the accepted config pointing to a different selector, which
+the existing digest check rejected. The candidate rejected the losing writer at
+the selector URI and preserved the accepted config and objects. All candidate
+conflict runs reached native LlamaFactory preprocessing with 24 examples.
+
+The long fixture used 3,840 OpenThoughts trajectories. The first publisher
+exited after the selector and candidate inventory were stored. The peer observed
+both objects and no input config, then retried the same binding. The final order,
+training payload and native labels matched a complete serial publication of
+384 examples. Both loaded 3,268,760 input tokens, including 3,082,877 supervised
+tokens. These checks cover two independent client kernels and one NFS server.
+Server failover and full model training remain open.
+
+[Replay script](nfs_handoff_replay.py) · [36 pair receipts and restart evidence](nfs-handoff-results.json)
+
+Mount the same synchronous NFSv4.2 export on two Linux clients. Use local ADE
+checkouts and CPU prerequisites as above. In the examples, `ADE_SOURCE` and
+`STORE_SHA256` identify the revision for the current replay. Use a fresh
+`RACE_ROOT` for each revision and direction on the shared filesystem.
+`FIXTURE` also points into the shared export. Prepare it once per input pool.
+
+```bash
+replay=experiments/ade-linux-delivery/nfs_handoff_replay.py
+common=(--ade "$ADE_SOURCE" --store-sha256 "$STORE_SHA256" --fixture "$FIXTURE")
+python "$replay" prepare "${common[@]}" --tokenizer "$QWEN_TOKENIZER" \
+  --source experiments/ade-linux-delivery/original-pool.jsonl
+
+# Run on both clients. Set SIDE to left or right respectively.
+python "$replay" race "${common[@]}" --root "$RACE_ROOT" \
+  --side "$SIDE" --address "$LEFT_CLIENT_ADDRESS" --port "$SYNC_PORT"
+
+# Use the separate reader mount's paths for FIXTURE and RACE_ROOT here.
+python "$replay" observe "${common[@]}" --root "$RACE_ROOT" \
+  --native-loader --tokenizer "$QWEN_TOKENIZER" --output "$LOCAL_LABEL_OUTPUT"
+```
+
+For the restart check, prepare the pinned OpenThoughts source with
+`--pool-size 3840 --select-size 384`. The first client calls `publish` with
+`--root "$RESTART_ROOT/long" --stop-after 2` and exits with code 77. Verify that
+`bound-input.json` is absent, then call `publish` from the second client without
+`--stop-after`. Observe `RESTART_ROOT` with the same preprocessing command.
