@@ -1,0 +1,701 @@
+{
+  "replays": {
+    "1-baseline": {
+      "variant": "baseline",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+      "python": "3.12.3",
+      "pyarrow": "24.0.0",
+      "hold_seconds": 1.25,
+      "platform": "posix",
+      "fault": "worker_exit",
+      "object_store_mib": 160,
+      "cases": [
+        {
+          "case": "clean",
+          "metadata": "inline",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 1.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "clean",
+          "metadata": "threaded",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 1.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "retry",
+          "metadata": "inline",
+          "attempts": 2,
+          "distinct_worker_count": 2,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 1.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "retry",
+          "metadata": "threaded",
+          "attempts": 2,
+          "distinct_worker_count": 2,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 1.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "no_retry",
+          "metadata": "inline",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": "WorkerCrashedError",
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": "WorkerCrashedError",
+          "cpu_before": 1.0,
+          "cpu_at_zero": 1.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "no_retry",
+          "metadata": "threaded",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": "WorkerCrashedError",
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": "WorkerCrashedError",
+          "cpu_before": 1.0,
+          "cpu_at_zero": 1.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        }
+      ],
+      "public_parquet": {
+        "attempts": 2,
+        "distinct_workers": 2,
+        "verified_output_rows": 64
+      }
+    },
+    "1-candidate": {
+      "variant": "candidate",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+      "python": "3.12.3",
+      "pyarrow": "24.0.0",
+      "hold_seconds": 1.25,
+      "platform": "posix",
+      "fault": "worker_exit",
+      "object_store_mib": 160,
+      "cases": [
+        {
+          "case": "clean",
+          "metadata": "inline",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 0.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": 0.00014020200001141347,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "clean",
+          "metadata": "threaded",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 0.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": 0.00015240299990182393,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "retry",
+          "metadata": "inline",
+          "attempts": 2,
+          "distinct_worker_count": 2,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 0.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": 0.00014200199996139418,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "retry",
+          "metadata": "threaded",
+          "attempts": 2,
+          "distinct_worker_count": 2,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 0.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": 0.00014100199996391893,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "no_retry",
+          "metadata": "inline",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": "WorkerCrashedError",
+          "executor_error_at_zero": "WorkerCrashedError",
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 0.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "no_retry",
+          "metadata": "threaded",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": "WorkerCrashedError",
+          "executor_error_at_zero": "WorkerCrashedError",
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 0.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        }
+      ],
+      "public_parquet": {
+        "attempts": 2,
+        "distinct_workers": 2,
+        "verified_output_rows": 64
+      }
+    },
+    "2-baseline": {
+      "variant": "baseline",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+      "python": "3.12.3",
+      "pyarrow": "24.0.0",
+      "hold_seconds": 1.25,
+      "platform": "posix",
+      "fault": "worker_exit",
+      "object_store_mib": 160,
+      "cases": [
+        {
+          "case": "clean",
+          "metadata": "inline",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 1.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "clean",
+          "metadata": "threaded",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 1.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "retry",
+          "metadata": "inline",
+          "attempts": 2,
+          "distinct_worker_count": 2,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 1.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "retry",
+          "metadata": "threaded",
+          "attempts": 2,
+          "distinct_worker_count": 2,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 1.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "no_retry",
+          "metadata": "inline",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": "WorkerCrashedError",
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": "WorkerCrashedError",
+          "cpu_before": 1.0,
+          "cpu_at_zero": 1.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "no_retry",
+          "metadata": "threaded",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": "WorkerCrashedError",
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": "WorkerCrashedError",
+          "cpu_before": 1.0,
+          "cpu_at_zero": 1.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        }
+      ],
+      "public_parquet": {
+        "attempts": 2,
+        "distinct_workers": 2,
+        "verified_output_rows": 64
+      }
+    },
+    "2-candidate": {
+      "variant": "candidate",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+      "python": "3.12.3",
+      "pyarrow": "24.0.0",
+      "hold_seconds": 1.25,
+      "platform": "posix",
+      "fault": "worker_exit",
+      "object_store_mib": 160,
+      "cases": [
+        {
+          "case": "clean",
+          "metadata": "inline",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 0.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": 0.00015569999993658712,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "clean",
+          "metadata": "threaded",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 0.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": 0.00017129999991993827,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "retry",
+          "metadata": "inline",
+          "attempts": 2,
+          "distinct_worker_count": 2,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 0.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": 0.00014880000003358873,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "retry",
+          "metadata": "threaded",
+          "attempts": 2,
+          "distinct_worker_count": 2,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": null,
+          "executor_error_at_zero": null,
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 0.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": 0.0002986990000408696,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "no_retry",
+          "metadata": "inline",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": "WorkerCrashedError",
+          "executor_error_at_zero": "WorkerCrashedError",
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 0.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        },
+        {
+          "case": "no_retry",
+          "metadata": "threaded",
+          "attempts": 1,
+          "distinct_worker_count": 1,
+          "exhausted_before_zero_budget_poll": true,
+          "terminal_error": "WorkerCrashedError",
+          "executor_error_at_zero": "WorkerCrashedError",
+          "executor_error_after_reopening": null,
+          "cpu_before": 1.0,
+          "cpu_at_zero": 0.0,
+          "cpu_after_reopening": 0.0,
+          "seconds_to_callback_at_zero": null,
+          "queued_and_accounted_bytes": [
+            644,
+            644
+          ],
+          "verified_output_rows": 64,
+          "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+        }
+      ],
+      "public_parquet": {
+        "attempts": 2,
+        "distinct_workers": 2,
+        "verified_output_rows": 64
+      }
+    }
+  },
+  "application_error_control": {
+    "variant": "candidate",
+    "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+    "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+    "python": "3.12.3",
+    "pyarrow": "24.0.0",
+    "hold_seconds": 1.25,
+    "platform": "posix",
+    "fault": "application_error",
+    "object_store_mib": 160,
+    "cases": [
+      {
+        "case": "clean",
+        "metadata": "inline",
+        "attempts": 1,
+        "distinct_worker_count": 1,
+        "exhausted_before_zero_budget_poll": true,
+        "terminal_error": null,
+        "executor_error_at_zero": null,
+        "executor_error_after_reopening": null,
+        "cpu_before": 1.0,
+        "cpu_at_zero": 0.0,
+        "cpu_after_reopening": 0.0,
+        "seconds_to_callback_at_zero": 0.00013209500002631103,
+        "queued_and_accounted_bytes": [
+          644,
+          644
+        ],
+        "verified_output_rows": 64,
+        "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+      },
+      {
+        "case": "clean",
+        "metadata": "threaded",
+        "attempts": 1,
+        "distinct_worker_count": 1,
+        "exhausted_before_zero_budget_poll": true,
+        "terminal_error": null,
+        "executor_error_at_zero": null,
+        "executor_error_after_reopening": null,
+        "cpu_before": 1.0,
+        "cpu_at_zero": 0.0,
+        "cpu_after_reopening": 0.0,
+        "seconds_to_callback_at_zero": 0.00015369400000508904,
+        "queued_and_accounted_bytes": [
+          644,
+          644
+        ],
+        "verified_output_rows": 64,
+        "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+      },
+      {
+        "case": "retry",
+        "metadata": "inline",
+        "attempts": 2,
+        "distinct_worker_count": 1,
+        "exhausted_before_zero_budget_poll": true,
+        "terminal_error": null,
+        "executor_error_at_zero": null,
+        "executor_error_after_reopening": null,
+        "cpu_before": 1.0,
+        "cpu_at_zero": 0.0,
+        "cpu_after_reopening": 0.0,
+        "seconds_to_callback_at_zero": 0.00013549499999498948,
+        "queued_and_accounted_bytes": [
+          644,
+          644
+        ],
+        "verified_output_rows": 64,
+        "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+      },
+      {
+        "case": "retry",
+        "metadata": "threaded",
+        "attempts": 2,
+        "distinct_worker_count": 1,
+        "exhausted_before_zero_budget_poll": true,
+        "terminal_error": null,
+        "executor_error_at_zero": null,
+        "executor_error_after_reopening": null,
+        "cpu_before": 1.0,
+        "cpu_at_zero": 0.0,
+        "cpu_after_reopening": 0.0,
+        "seconds_to_callback_at_zero": 0.00014099500003794674,
+        "queued_and_accounted_bytes": [
+          644,
+          644
+        ],
+        "verified_output_rows": 64,
+        "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+      },
+      {
+        "case": "no_retry",
+        "metadata": "inline",
+        "attempts": 1,
+        "distinct_worker_count": 1,
+        "exhausted_before_zero_budget_poll": true,
+        "terminal_error": "RayTaskError(RuntimeError)",
+        "executor_error_at_zero": "RayTaskError(RuntimeError)",
+        "executor_error_after_reopening": null,
+        "cpu_before": 1.0,
+        "cpu_at_zero": 0.0,
+        "cpu_after_reopening": 0.0,
+        "seconds_to_callback_at_zero": null,
+        "queued_and_accounted_bytes": [
+          644,
+          644
+        ],
+        "verified_output_rows": 64,
+        "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+      },
+      {
+        "case": "no_retry",
+        "metadata": "threaded",
+        "attempts": 1,
+        "distinct_worker_count": 1,
+        "exhausted_before_zero_budget_poll": true,
+        "terminal_error": "RayTaskError(RuntimeError)",
+        "executor_error_at_zero": "RayTaskError(RuntimeError)",
+        "executor_error_after_reopening": null,
+        "cpu_before": 1.0,
+        "cpu_at_zero": 0.0,
+        "cpu_after_reopening": 0.0,
+        "seconds_to_callback_at_zero": null,
+        "queued_and_accounted_bytes": [
+          644,
+          644
+        ],
+        "verified_output_rows": 64,
+        "output_rows_sha256": "ccf91e2b960f51464b77d855d580f583fe4e1cf0472832315bad6d855cf732f6"
+      }
+    ],
+    "public_parquet": {
+      "attempts": 2,
+      "distinct_workers": 1,
+      "verified_output_rows": 64
+    }
+  },
+  "focused_review_check": {
+    "candidate_commit": "73599fff61ce8edad701ce90ef644c890d818ead",
+    "source_sha256_lf": "780845d7ee8ffa98e32adf67a8d4ac0494d717ba5ae83c9d1064765c857161e2",
+    "result": "6 passed, 3 warnings in 12.24s",
+    "verified_by": "Codex Linux replay",
+    "covers_ready_then_get_timeout": true
+  }
+}

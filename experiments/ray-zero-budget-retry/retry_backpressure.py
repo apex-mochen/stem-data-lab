@@ -23,7 +23,7 @@ from ray.data._internal.execution.util import make_ref_bundles
 from ray.data._internal.stats import Timer
 from ray.data.block import BlockAccessor
 from ray.data.context import DataContext
-from ray.exceptions import GetTimeoutError, RayError, RayTaskError
+from ray.exceptions import GetTimeoutError, RayError, RayTaskError, WorkerCrashedError
 
 IDS = list(range(64))
 HOLD_SECONDS = 1.25
@@ -82,7 +82,19 @@ def wait_until(predicate, label, timeout=20):
     raise TimeoutError(label)
 
 
-def internal_trial(mode, threaded):
+def inject_fault(fault):
+    if fault == "worker_exit":
+        os._exit(77)
+    raise RuntimeError(INJECTED_ERROR)
+
+
+def matches_fault(error, fault):
+    if fault == "worker_exit":
+        return isinstance(error, WorkerCrashedError)
+    return isinstance(error, RayTaskError) and INJECTED_ERROR in str(error)
+
+
+def internal_trial(mode, threaded, fault):
     attempts = Attempts.remote()
 
     def transform(blocks, _ctx):
@@ -91,7 +103,7 @@ def internal_trial(mode, threaded):
         if attempt == 1:
             ray.get(attempts.wait.remote())
             if mode != "clean":
-                raise RuntimeError(INJECTED_ERROR)
+                inject_fault(fault)
 
     context = DataContext.get_current()
     source = InputDataBuffer(context, [])
@@ -141,12 +153,14 @@ def internal_trial(mode, threaded):
             raise
         except RayError as error:
             terminal_error = type(error).__name__
-            if mode != "no_retry" or not isinstance(error, RayTaskError) or INJECTED_ERROR not in str(error):
+            if mode != "no_retry" or not matches_fault(error, fault):
                 raise
 
         fault_observed = ray.get(attempts.workers.remote(), timeout=10)
         expected_attempts = 2 if mode == "retry" else 1
         assert len(fault_observed) == expected_attempts
+        if fault == "worker_exit":
+            assert len(set(fault_observed)) == expected_attempts
         assert (mode == "no_retry") == (terminal_error is not None)
         exhausted_at_zero = task.get_waitable()._stream_exhausted()
         error_at_zero = None
@@ -155,8 +169,8 @@ def internal_trial(mode, threaded):
         while time.perf_counter() - start < HOLD_SECONDS:
             try:
                 step()
-            except RayTaskError as error:
-                if mode != "no_retry" or INJECTED_ERROR not in str(error):
+            except RayError as error:
+                if mode != "no_retry" or not matches_fault(error, fault):
                     raise
                 error_at_zero = type(error).__name__
                 break
@@ -178,8 +192,8 @@ def internal_trial(mode, threaded):
                         step()
                         if time.perf_counter() - start > 10:
                             raise TimeoutError("worker error did not reach the executor")
-                except RayTaskError as error:
-                    if INJECTED_ERROR not in str(error):
+                except RayError as error:
+                    if not matches_fault(error, fault):
                         raise
                     surfaced_after_open = type(error).__name__
                 assert surfaced_after_open is not None
@@ -223,7 +237,7 @@ def internal_trial(mode, threaded):
         ray.kill(attempts)
 
 
-def public_trial(directory):
+def public_trial(directory, fault):
     attempts = Attempts.remote()
     fixture = directory / "training-fixture.parquet"
     pq.write_table(pa.table({"id": IDS}), fixture)
@@ -232,7 +246,7 @@ def public_trial(directory):
         attempt = ray.get(attempts.begin.remote(os.getpid()))
         yield batch
         if attempt == 1:
-            raise RuntimeError(INJECTED_ERROR)
+            inject_fault(fault)
 
     try:
         dataset = ray.data.read_parquet(str(fixture), override_num_blocks=1)
@@ -243,7 +257,9 @@ def public_trial(directory):
         assert rows == IDS
         pids = ray.get(attempts.workers.remote())
         assert len(pids) == 2
-        return {"attempts": len(pids), "verified_output_rows": len(rows)}
+        if fault == "worker_exit":
+            assert len(set(pids)) == 2
+        return {"attempts": len(pids), "distinct_workers": len(set(pids)), "verified_output_rows": len(rows)}
     finally:
         ray.kill(attempts)
 
@@ -255,7 +271,9 @@ def run(args):
         raise ValueError("Ray wheel or physical operator source differs from the pinned variant")
     args.output = args.output.resolve()
     args.output.mkdir(parents=True, exist_ok=True)
-    ray.init(num_cpus=3, include_dashboard=False, _temp_dir=str(args.output / "ray"))
+    object_store_bytes = args.object_store_mib << 20 if args.object_store_mib is not None else None
+    ray.init(num_cpus=3, include_dashboard=False, object_store_memory=object_store_bytes,
+             _temp_dir=str(args.output / "ray"))
     try:
         report = {
             "variant": args.variant,
@@ -265,14 +283,16 @@ def run(args):
             "pyarrow": pa.__version__,
             "hold_seconds": HOLD_SECONDS,
             "platform": os.name,
+            "fault": args.fault,
+            "object_store_mib": args.object_store_mib,
             "cases": [],
         }
         for mode in ("clean", "retry", "no_retry"):
             for threaded in (False, True):
-                row = internal_trial(mode, threaded)
+                row = internal_trial(mode, threaded, args.fault)
                 report["cases"].append(row)
                 print(json.dumps(row), flush=True)
-        report["public_parquet"] = public_trial(args.output)
+        report["public_parquet"] = public_trial(args.output, args.fault)
         (args.output / "receipt.json").write_text(json.dumps(report, indent=2) + "\n", encoding="utf8", newline="\n")
     finally:
         ray.shutdown()
@@ -282,4 +302,6 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path)
     parser.add_argument("--variant", choices=("baseline", "candidate"), required=True)
+    parser.add_argument("--fault", choices=("application_error", "worker_exit"), default="application_error")
+    parser.add_argument("--object-store-mib", type=int)
     run(parser.parse_args())

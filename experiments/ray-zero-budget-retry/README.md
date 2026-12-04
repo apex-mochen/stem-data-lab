@@ -240,3 +240,61 @@ python experiments/ray-zero-budget-retry/native_budget_pipeline.py candidate $sh
 # Repeat for rounds 2 and 3. Use fast-N-* for --pause-ms 0 and ordered-N-* for --ordered.
 python experiments/ray-zero-budget-retry/native_budget_report.py runs runs/native-budget-summary.json
 ```
+
+## Ubuntu native budgets and actual worker exits
+
+An Ubuntu 24.04.5 guest with four vCPUs repeated the CC-News comparison
+using the official Linux Ray `558a8ca` wheel and the exact `73599ff` operator.
+Both variants used the same Python 3.12.3, PyArrow 24.0.0, four logical CPUs,
+8 MiB execution budget and 160 MiB object store. Ray's threaded metadata
+prefetch was enabled by default. All 18 deliveries matched the original
+Windows input and output digests, including the ordered consumer. The Linux
+Raylet logs did not contain the Windows shutdown access-violation message.
+
+| Consumer | Median rows/s, baseline → candidate | Candidate faster | Completions on zero-read steps | Submissions on zero-read steps |
+| --- | ---: | ---: | ---: | ---: |
+| Slow, unordered | 2,136 → 2,090 | 1/3 | 7 → 145 | 10 → 10 |
+| Fast, unordered | 3,715 → 3,733 | 3/3 | 1 → 12 | 0 → 8 |
+| Slow, ordered | 2,334 → 2,490 | 3/3 | 4 → 150 | 0 → 5 |
+
+Median within-pair runtime changes were +0.12%, −1.77%, and −2.12% across
+these three profiles. This is evidence of earlier completion accounting under
+the native budget, with mixed throughput across consumer profiles.
+
+The worker-exit replay ends an isolated test worker after it has queued a
+64-row output block. It covers clean completion, one allowed retry and
+disabled retries with both metadata fetchers. In two counterbalanced rounds,
+the candidate released the logical CPU under the zero-read budget in all 12
+cases. With retries disabled, it surfaced `WorkerCrashedError` in all four
+cases before the budget reopened. The baseline stayed at one logical CPU
+until reopening and surfaced all four errors after reopening. Both variants
+kept 644 bytes queued and accounted for. The public Parquet retry delivered
+the expected ordered 64 rows after two distinct worker attempts in all four
+runs.
+
+The six focused tests on the exact candidate operator also passed. They
+include the reviewer's ready-then-`GetTimeoutError` case, where the zero-budget
+poll is throttled and a later successful get drains the task.
+
+[Ubuntu native-policy receipts](native-budget-ubuntu.json) ·
+[Worker exit and retry receipts](worker-exit-ubuntu.json)
+
+Use the commit-specific [Linux wheel](https://s3-us-west-2.amazonaws.com/ray-wheels/master/558a8ca020b357c5816f291c4222ff2635f4e92e/ray-3.0.0.dev0-cp312-cp312-manylinux2014_x86_64.whl)
+and install `ray[data]`, `pyarrow==24.0.0` and `fsspec[http]==2026.9.0` in
+each interpreter environment. Retain the pristine `physical_operator.py` in
+the baseline. Replace that file with the verified PR source in the candidate
+environment. The benchmark checks the exact source and Ray commit before
+running. Alternate the order for each of the three native-budget pairs and
+the two worker-exit pairs.
+
+```bash
+export RAY_USAGE_STATS_ENABLED=0 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+EXP=experiments/ray-zero-budget-retry
+"$BASELINE_PYTHON" "$EXP/native_budget_pipeline.py" baseline "$SHARDS" runs/slow-1-baseline
+"$CANDIDATE_PYTHON" "$EXP/native_budget_pipeline.py" candidate "$SHARDS" runs/slow-1-candidate
+# Repeat with --pause-ms 0 for fast and --ordered for slow ordered runs.
+"$BASELINE_PYTHON" "$EXP/retry_backpressure.py" workers/1-baseline \
+  --variant baseline --fault worker_exit --object-store-mib 160
+"$CANDIDATE_PYTHON" "$EXP/retry_backpressure.py" workers/1-candidate \
+  --variant candidate --fault worker_exit --object-store-mib 160
+```
