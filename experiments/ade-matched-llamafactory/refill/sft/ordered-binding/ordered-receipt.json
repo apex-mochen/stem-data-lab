@@ -1,0 +1,186 @@
+{
+  "candidate_code_sha256": {
+    "ade/tasks/data_selection/engine_binding.py": "c93aebd5e22594b11620c301f6ae90c5d87b520d56758d704f7bcaa2f5d4bf0d",
+    "ade/tasks/data_selection/ordered_rows.py": "1dc584841b3381013982d85ead1ff93eead3c3354a4d2d7c085f4d3a386a88fa",
+    "ade/tasks/data_selection/realizer.py": "71000b31493811005ae31cf98eacbfb34b898162bba6a29d79727b5a0cb1d9fe",
+    "ade/tasks/data_selection/selection_runtime.py": "41c3a1d7b86c4da319876d9c7f35fd3f003fcc4a1a05b4790ab5e7ad8bc48315"
+  },
+  "cases": {
+    "clean": {
+      "candidate": {
+        "alternative_ordered_rows_sha256": "19538edd85fd46d9cd9ad4db41c241391a3d7bcfc96ac23d20c828468f1c7b2e",
+        "binding_decisions": {
+          "changed_row": {
+            "bootstrap": "rejected before publication",
+            "final": "rejected before publication"
+          },
+          "swapped_ids": {
+            "bootstrap": "rejected before publication",
+            "final": "rejected before publication"
+          },
+          "swapped_pairs": {
+            "bootstrap": "rejected before publication",
+            "final": "rejected before publication"
+          },
+          "swapped_rows": {
+            "bootstrap": "rejected before publication",
+            "final": "rejected before publication"
+          }
+        },
+        "clean": {
+          "bootstrap": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "final": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+            "rows": 24,
+            "supervised_tokens": 605
+          }
+        },
+        "clean_ordered_rows_sha256": "081ee6c2896f3f1d594ff6f7f3f7723e6626138ced120ea4d81ebeeee81df295",
+        "legacy_retry_bytes_unchanged": true,
+        "median_selection_seconds": 0.0029024499999934505,
+        "mode": "candidate",
+        "pool_sha256": "ad56694efc33e3c5fbf24e7297e00b406046d745376bfe866ce4fc35983810e6",
+        "pool_size": 74,
+        "selector_sha256": "d5c963f53f7562915ab7a9d80bbb0586f3817075ce601ca16a8c82ac06e9a0bb"
+      },
+      "parent": {
+        "alternative_ordered_rows_sha256": null,
+        "binding_decisions": {
+          "changed_row": {
+            "bootstrap": "accepted",
+            "final": "accepted"
+          },
+          "swapped_ids": {
+            "bootstrap": "accepted",
+            "final": "accepted"
+          },
+          "swapped_pairs": {
+            "bootstrap": "accepted",
+            "final": "accepted"
+          },
+          "swapped_rows": {
+            "bootstrap": "accepted",
+            "final": "accepted"
+          }
+        },
+        "clean": {
+          "bootstrap": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "final": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813",
+            "rows": 24,
+            "supervised_tokens": 605
+          }
+        },
+        "clean_ordered_rows_sha256": null,
+        "legacy_retry_bytes_unchanged": true,
+        "median_selection_seconds": 0.0026638000000218653,
+        "mode": "parent",
+        "pool_sha256": "ad56694efc33e3c5fbf24e7297e00b406046d745376bfe866ce4fc35983810e6",
+        "pool_size": 74,
+        "selector_sha256": "d5c963f53f7562915ab7a9d80bbb0586f3817075ce601ca16a8c82ac06e9a0bb"
+      }
+    },
+    "refill": {
+      "candidate": {
+        "alternative_ordered_rows_sha256": "e7e8408705c3d6fb112562814fec0ab713ea415b890052cf8546f5e4c48d4775",
+        "binding_decisions": {
+          "changed_row": {
+            "bootstrap": "rejected before publication",
+            "final": "rejected before publication"
+          },
+          "swapped_ids": {
+            "bootstrap": "rejected before publication",
+            "final": "rejected before publication"
+          },
+          "swapped_pairs": {
+            "bootstrap": "rejected before publication",
+            "final": "rejected before publication"
+          },
+          "swapped_rows": {
+            "bootstrap": "rejected before publication",
+            "final": "rejected before publication"
+          }
+        },
+        "clean": {
+          "bootstrap": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "final": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+            "rows": 24,
+            "supervised_tokens": 605
+          }
+        },
+        "clean_ordered_rows_sha256": "ba01d260ba57cfaaa31fd840c7cb0a4e6899cc165701b5d3afacb16cfd3d443e",
+        "legacy_retry_bytes_unchanged": true,
+        "median_selection_seconds": 0.00538134999999329,
+        "mode": "candidate",
+        "pool_sha256": "d163fec8b693b134aa0663d14962986f737458c58c3f258c5bec99e703ab8b6f",
+        "pool_size": 155,
+        "selector_sha256": "1f8a40a6b7f228d5f12e989bf55516e54ebfe607a53d88b6afa11d413cdd0f61"
+      },
+      "parent": {
+        "alternative_ordered_rows_sha256": null,
+        "binding_decisions": {
+          "changed_row": {
+            "bootstrap": "accepted",
+            "final": "accepted"
+          },
+          "swapped_ids": {
+            "bootstrap": "accepted",
+            "final": "accepted"
+          },
+          "swapped_pairs": {
+            "bootstrap": "accepted",
+            "final": "accepted"
+          },
+          "swapped_rows": {
+            "bootstrap": "accepted",
+            "final": "accepted"
+          }
+        },
+        "clean": {
+          "bootstrap": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+            "rows": 24,
+            "supervised_tokens": 605
+          },
+          "final": {
+            "input_tokens": 2716,
+            "ordered_token_sha256": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c",
+            "rows": 24,
+            "supervised_tokens": 605
+          }
+        },
+        "clean_ordered_rows_sha256": null,
+        "legacy_retry_bytes_unchanged": true,
+        "median_selection_seconds": 0.0050781999999856,
+        "mode": "parent",
+        "pool_sha256": "d163fec8b693b134aa0663d14962986f737458c58c3f258c5bec99e703ab8b6f",
+        "pool_size": 155,
+        "selector_sha256": "1f8a40a6b7f228d5f12e989bf55516e54ebfe607a53d88b6afa11d413cdd0f61"
+      }
+    }
+  },
+  "revisions": {
+    "candidate": "a515ba1cd28704c5c4b1b051454e0927c62b2b22",
+    "parent": "f7993898863202fd7bd700a0c0d736305842bab1"
+  }
+}
