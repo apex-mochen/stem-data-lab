@@ -1,0 +1,26 @@
+{
+  "format": "curation-jsonl-v1",
+  "shard_rows": 16,
+  "rows": 24,
+  "bytes": 39038,
+  "sha256": "d9bdde125e649e0035ef1ccc1b16cce4843a2449051883c760015493c8102325",
+  "provenance": {
+    "purpose": "blind-evaluation-review",
+    "format": "curation-evaluation-comparison-v1",
+    "bundle_sha256": "1a034dd221781979b5d90953bf23c7070b9060e2d1a3e285bbb7ef7977241ede"
+  },
+  "shards": [
+    {
+      "path": "33d0a320d5a8260c06c9bb67c512bb7b8ca31098a2946e55dda0fe4cf1fe37a8.jsonl",
+      "rows": 16,
+      "bytes": 22513,
+      "sha256": "33d0a320d5a8260c06c9bb67c512bb7b8ca31098a2946e55dda0fe4cf1fe37a8"
+    },
+    {
+      "path": "746f20c53a607a2832a8782fc210ea0d7132d1bb9b0b03f02e5a471b58894fd5.jsonl",
+      "rows": 8,
+      "bytes": 16525,
+      "sha256": "746f20c53a607a2832a8782fc210ea0d7132d1bb9b0b03f02e5a471b58894fd5"
+    }
+  ]
+}

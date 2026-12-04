@@ -4,3 +4,5 @@ runs/**/*.json -text
 diagnosis/*.json -text
 order-control/**/*.json -text
 order-control/**/selection.py -text
+curation-lineage/release/**/*.json -text
+curation-lineage/release/**/*.jsonl -text

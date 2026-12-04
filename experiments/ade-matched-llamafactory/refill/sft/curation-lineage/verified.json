@@ -1,0 +1,19 @@
+{
+  "added_training_rows": 11,
+  "blind_sha256": "7ed8ac3de093ffd4cd39ef4a3e0d6375cbe46a66f8a446694e0b8021db868954",
+  "bundle_sha256": "1a034dd221781979b5d90953bf23c7070b9060e2d1a3e285bbb7ef7977241ede",
+  "case_to_run_links_verified": 48,
+  "comparison_sha256": "8107d38b3cabe471cb7b2d31845bc5c08136e2f3fe360048abca40cf11f0ee34",
+  "concordant_controls": 8,
+  "discordant_cases": 16,
+  "evidence_sha256": "1c42be8648cf959d82ea02149600591188048657b919b9a0d0245055b1bac7a8",
+  "excluded_training_rows": 11,
+  "independent_human_judgments": 0,
+  "pairs": 24,
+  "shared_training_rows": 13,
+  "training_packs": {
+    "clean": "3d66692c5e024e42f8fb65108dba7a62018f038acdf6531010765fb53b125350",
+    "refill": "dacd5eaa46bebfc65d662bcce1874374fa70e913a3ece7f88e1dacfe0064910e"
+  },
+  "training_sources_verified": 35
+}

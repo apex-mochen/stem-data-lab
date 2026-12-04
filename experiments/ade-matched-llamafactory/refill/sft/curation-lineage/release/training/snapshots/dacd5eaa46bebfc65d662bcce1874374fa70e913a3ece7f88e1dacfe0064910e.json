@@ -1,0 +1,34 @@
+{
+  "format": "curation-jsonl-v1",
+  "shard_rows": 16,
+  "rows": 24,
+  "bytes": 21433,
+  "sha256": "e972eedaae182f230d5d810b05d8ef78d1838b93a27a8109df98e91a12950f26",
+  "provenance": {
+    "engine_binding_sha256": "9ea6b31ba7231bc1f9a37dc5a17e6db286390968898c133856b0b4a75136210d",
+    "input_tokens": 2716,
+    "padded_tokens": 2776,
+    "selected_examples_sha256": "9436a118662b9de3384c2415abbc88d12af27ff81176ec48799d24573a8aca10",
+    "selection_result_sha256": "f0341313990c1336cc2e26bee4a4c1dd1e99e0d74a648a9063c3fb11868738bc",
+    "source_pool_sha256": "d163fec8b693b134aa0663d14962986f737458c58c3f258c5bec99e703ab8b6f",
+    "supervised_tokens": 605,
+    "purpose": "training-pack",
+    "arm": "refill",
+    "format": "curation-evaluation-comparison-v1",
+    "bundle_sha256": "1a034dd221781979b5d90953bf23c7070b9060e2d1a3e285bbb7ef7977241ede"
+  },
+  "shards": [
+    {
+      "path": "c34dd2f6c471f7918acfb78f4a2975f29820823061b283a395ab98fbebb55472.jsonl",
+      "rows": 16,
+      "bytes": 14051,
+      "sha256": "c34dd2f6c471f7918acfb78f4a2975f29820823061b283a395ab98fbebb55472"
+    },
+    {
+      "path": "61770710636d4451b7215a612dd85865112864b8034cd37d04042d0d5042e14a.jsonl",
+      "rows": 8,
+      "bytes": 7382,
+      "sha256": "61770710636d4451b7215a612dd85865112864b8034cd37d04042d0d5042e14a"
+    }
+  ]
+}

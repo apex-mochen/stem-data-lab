@@ -1,0 +1,19 @@
+{
+  "format": "curation-jsonl-v1",
+  "shard_rows": 16,
+  "rows": 1,
+  "bytes": 347,
+  "sha256": "fc116f84e33bd5f351a8367b0c24ef4dac9651556c3db9300aa8182ce37128f1",
+  "provenance": {
+    "format": "curation-evaluation-comparison-v1",
+    "bundle_sha256": "1a034dd221781979b5d90953bf23c7070b9060e2d1a3e285bbb7ef7977241ede"
+  },
+  "shards": [
+    {
+      "path": "fc116f84e33bd5f351a8367b0c24ef4dac9651556c3db9300aa8182ce37128f1.jsonl",
+      "rows": 1,
+      "bytes": 347,
+      "sha256": "fc116f84e33bd5f351a8367b0c24ef4dac9651556c3db9300aa8182ce37128f1"
+    }
+  ]
+}
