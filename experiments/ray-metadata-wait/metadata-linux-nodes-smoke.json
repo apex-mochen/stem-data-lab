@@ -1,0 +1,193 @@
+{
+  "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+  "shards": {
+    "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+    "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+    "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+    "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+    "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+    "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+    "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+    "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9"
+  },
+  "patched_sources": {
+    "streaming_executor_state.py": "5ff454497d776fb30be839ef06c72bec9e7f872486ac893a2091a0a733ded617",
+    "metadata_fetcher.py": "f6cd28ec76c19e7f31abb0158157402c108f1701d00501573ff094ec1856e195"
+  },
+  "runs": [
+    {
+      "pair": 1,
+      "candidate": "stock",
+      "locality_gate_ms": 0,
+      "seconds": 11.648881099999926,
+      "rows_per_second": 1406.4870144481176,
+      "first_batch_seconds": 4.568440799999962,
+      "rows": 16384,
+      "output_sha256": "694652d94de2477124890202697931d287d6a166e0b57b0905cb3d40add751d1",
+      "metadata_p50_ms": 0.3533999999945081,
+      "metadata_p95_ms": 2.735000000029686,
+      "metrics": {
+        "fetch_passes": 205,
+        "wait_calls": 205,
+        "multi_ref_passes": 46
+      },
+      "worker_sites": {
+        "normalize": "00e44c7d1926823510622397b78f499d6f33f7272652358d77bb9843",
+        "length": "50cb50d7821e8f67f1119f38cfb4ea006b3b3a60375a482076d83a6a"
+      },
+      "verified_cross_worker_rows": 16384,
+      "pressure": {
+        "peak_accounted_bytes": 10146350.0,
+        "executor_limit_bytes": 16777216,
+        "output_blocked_steps": {
+          "ReadFilesParquetV2": 121,
+          "MapBatches(length_on_worker)": 7
+        }
+      },
+      "tracing": false
+    },
+    {
+      "pair": 1,
+      "candidate": "metadata_poll",
+      "locality_gate_ms": 0,
+      "seconds": 10.617319499999894,
+      "rows_per_second": 1543.1390192223341,
+      "first_batch_seconds": 5.130365199999915,
+      "rows": 16384,
+      "output_sha256": "694652d94de2477124890202697931d287d6a166e0b57b0905cb3d40add751d1",
+      "metadata_p50_ms": 0.6392000000232656,
+      "metadata_p95_ms": 2.250899999921785,
+      "metrics": {
+        "fetch_passes": 211,
+        "wait_calls": 211,
+        "multi_ref_passes": 45
+      },
+      "worker_sites": {
+        "normalize": "00e44c7d1926823510622397b78f499d6f33f7272652358d77bb9843",
+        "length": "50cb50d7821e8f67f1119f38cfb4ea006b3b3a60375a482076d83a6a"
+      },
+      "verified_cross_worker_rows": 16384,
+      "pressure": {
+        "peak_accounted_bytes": 8990889.0,
+        "executor_limit_bytes": 16777216,
+        "output_blocked_steps": {
+          "ReadFilesParquetV2": 206,
+          "MapBatches(length_on_worker)": 2
+        }
+      },
+      "tracing": false
+    },
+    {
+      "pair": 1,
+      "candidate": "stock",
+      "locality_gate_ms": 0,
+      "seconds": 11.883325600000035,
+      "rows_per_second": 1378.738625153884,
+      "first_batch_seconds": 4.494168899999977,
+      "rows": 16384,
+      "output_sha256": "694652d94de2477124890202697931d287d6a166e0b57b0905cb3d40add751d1",
+      "metadata_p50_ms": 0.9076999999706459,
+      "metadata_p95_ms": 4.174200000079509,
+      "metrics": {
+        "fetch_passes": 205,
+        "wait_calls": 205,
+        "multi_ref_passes": 43
+      },
+      "worker_sites": {
+        "normalize": "00e44c7d1926823510622397b78f499d6f33f7272652358d77bb9843",
+        "length": "50cb50d7821e8f67f1119f38cfb4ea006b3b3a60375a482076d83a6a"
+      },
+      "verified_cross_worker_rows": 16384,
+      "timeline": {
+        "submit_to_publish": {
+          "n": 263,
+          "median_ms": 0.9129000000029919,
+          "p95_ms": 4.236399999967944
+        },
+        "publish_to_emit": {
+          "n": 263,
+          "median_ms": 1.6984000000093147,
+          "p95_ms": 51.40500000004522
+        },
+        "scheduler_wait_overlap": {
+          "n": 263,
+          "median_ms": 0.034300000038456346,
+          "p95_ms": 47.854199999960656
+        },
+        "metadata_published_during_scheduler_wait": 9,
+        "observed_ready_tails_behind_missing_heads": 0,
+        "task_wait_calls": 265,
+        "nonblocking_task_wait_calls": 0
+      },
+      "pressure": {
+        "peak_accounted_bytes": 10418802.0,
+        "executor_limit_bytes": 16777216,
+        "output_blocked_steps": {
+          "ReadFilesParquetV2": 151,
+          "MapBatches(length_on_worker)": 14,
+          "MapBatches(normalize_on_worker)": 14
+        }
+      },
+      "tracing": true
+    },
+    {
+      "pair": 1,
+      "candidate": "metadata_poll",
+      "locality_gate_ms": 0,
+      "seconds": 15.109207399999946,
+      "rows_per_second": 1084.3719042469468,
+      "first_batch_seconds": 4.634591499999942,
+      "rows": 16384,
+      "output_sha256": "694652d94de2477124890202697931d287d6a166e0b57b0905cb3d40add751d1",
+      "metadata_p50_ms": 0.9961000000657805,
+      "metadata_p95_ms": 3.5252000000127737,
+      "metrics": {
+        "fetch_passes": 207,
+        "wait_calls": 207,
+        "multi_ref_passes": 45
+      },
+      "worker_sites": {
+        "normalize": "00e44c7d1926823510622397b78f499d6f33f7272652358d77bb9843",
+        "length": "50cb50d7821e8f67f1119f38cfb4ea006b3b3a60375a482076d83a6a"
+      },
+      "verified_cross_worker_rows": 16384,
+      "timeline": {
+        "submit_to_publish": {
+          "n": 263,
+          "median_ms": 1.0035999999900014,
+          "p95_ms": 3.544400000009773
+        },
+        "publish_to_emit": {
+          "n": 263,
+          "median_ms": 0.9360000000242508,
+          "p95_ms": 100.0774999999976
+        },
+        "scheduler_wait_overlap": {
+          "n": 263,
+          "median_ms": 0.04759999990255892,
+          "p95_ms": 99.8623000000407
+        },
+        "metadata_published_during_scheduler_wait": 34,
+        "observed_ready_tails_behind_missing_heads": 0,
+        "task_wait_calls": 429,
+        "nonblocking_task_wait_calls": 141
+      },
+      "pressure": {
+        "peak_accounted_bytes": 20112203.0,
+        "executor_limit_bytes": 16777216,
+        "output_blocked_steps": {
+          "ReadFilesParquetV2": 232,
+          "MapBatches(normalize_on_worker)": 156,
+          "MapBatches(length_on_worker)": 39
+        }
+      },
+      "tracing": true
+    }
+  ],
+  "configuration": {
+    "executor_limit_mib": 16,
+    "consumer_delay_ms": 35,
+    "preserve_order": true
+  },
+  "local_two_workers": true
+}

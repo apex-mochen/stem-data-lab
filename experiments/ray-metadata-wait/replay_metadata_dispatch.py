@@ -3,6 +3,7 @@
 import argparse
 from hashlib import file_digest, sha1
 import json
+import os
 from pathlib import Path
 import runpy
 from statistics import median
@@ -131,14 +132,15 @@ def timeline_receipt(timeline):
         "observed_ready_tails_behind_missing_heads": len(timeline["fifo_blocked"]),
         "task_wait_calls": len(waits),
         "nonblocking_task_wait_calls": sum(timeout == 0 for _, _, timeout in waits),
+        "short_task_wait_calls": sum(0 < timeout <= 0.005 for _, _, timeout in waits),
     }
 
 
-def run(paths, expected, pair, implementation, delay, *, alternate, trace, pressure=None, args=None):
+def run(paths, expected, pair, implementation, delay, *, alternates, trace, pressure=None, args=None, worker_sites=None):
     baseline_factory = workload.install_fetcher
     baseline_function = streaming_executor.process_completed_tasks
     baseline_ray = streaming_executor_state.ray
-    dispatch, patched_fetcher = alternate if implementation == "metadata_poll" else (baseline_function, None)
+    dispatch, patched_fetcher = alternates.get(implementation, (baseline_function, None))
     timeline = {"submitted": {}, "published": {}, "emitted": {}, "fifo_blocked": set(), "scheduler_waits": []}
 
     def install(mode, delay_ms, counters, patched=None):
@@ -162,6 +164,7 @@ def run(paths, expected, pair, implementation, delay, *, alternate, trace, press
             delay,
             consumer_delay_ms=args.consumer_delay_ms if args else 0,
             preserve_order=args.preserve_order if args else False,
+            worker_sites=worker_sites,
         )
     finally:
         workload.install_fetcher = baseline_factory
@@ -175,18 +178,52 @@ def run(paths, expected, pair, implementation, delay, *, alternate, trace, press
     return result
 
 
+def start_ray(args):
+    if not args.local_two_workers:
+        ray.init(num_cpus=4, include_dashboard=False, object_store_memory=128 << 20, _temp_dir=str(args.temp.resolve()))
+        return None, None
+
+    from ray.cluster_utils import Cluster
+
+    os.environ["RAY_TMPDIR"] = str(args.temp.resolve())
+    cluster = Cluster()
+    try:
+        cluster.add_node(num_cpus=0, object_store_memory=128 << 20, include_dashboard=False)
+        normalize = cluster.add_node(num_cpus=2, object_store_memory=128 << 20, resources={"normalize_site": 1})
+        length = cluster.add_node(num_cpus=2, object_store_memory=128 << 20, resources={"length_site": 1})
+        cluster.connect()
+        assert normalize.node_id != length.node_id
+        assert {node["NodeID"] for node in ray.nodes() if node["Alive"]} == {
+            cluster.head_node.node_id, normalize.node_id, length.node_id,
+        }
+        assert ray.get_runtime_context().get_node_id() == cluster.head_node.node_id
+        return cluster, (normalize.node_id, length.node_id)
+    except BaseException:
+        cluster.shutdown()
+        raise
+
+
 def main(args):
     assert ray.__commit__ == RAY_COMMIT
     assert args.pairs >= 1
     for module, blob in SOURCE_BLOBS.items():
         content = Path(module.__file__).read_bytes()
         assert sha1(f"blob {len(content)}\0".encode() + content).hexdigest() == blob
-    patched_state = args.source / "streaming_executor_state.py"
-    patched_fetch = args.source / "metadata_fetcher.py"
-    alternate = (
-        runpy.run_path(str(patched_state))["process_completed_tasks"],
-        runpy.run_path(str(patched_fetch))["ThreadedMetadataFetcher"],
+    state_file = "streaming_executor_state.py"
+    fetch_file = "metadata_fetcher.py"
+    reference_name, candidate_name = ("metadata_poll", "bounded_poll") if args.reference_source else (
+        "stock", "metadata_poll"
     )
+    sources = {candidate_name: args.source}
+    if args.reference_source:
+        sources[reference_name] = args.reference_source
+    alternates = {
+        name: (
+            runpy.run_path(str(source / state_file))["process_completed_tasks"],
+            runpy.run_path(str(source / fetch_file))["ThreadedMetadataFetcher"],
+        )
+        for name, source in sources.items()
+    }
     paths = [str(path) for path in sorted(args.shards.resolve().glob("*.parquet"))[:8]]
     expected = workload.expected_rows(paths)
     assert len(paths) == 8 and len(expected) == 16384
@@ -195,12 +232,7 @@ def main(args):
         with Path(path).open("rb") as stream:
             return file_digest(stream, "sha256").hexdigest()
 
-    ray.init(
-        num_cpus=4,
-        include_dashboard=False,
-        object_store_memory=128 << 20,
-        _temp_dir=str(args.temp.resolve()),
-    )
+    cluster, worker_sites = start_ray(args)
     context = DataContext.get_current()
     context.enable_progress_bars = False
     context.target_max_block_size = 512 << 10
@@ -217,15 +249,18 @@ def main(args):
     rows = []
     profiles = [True] if args.trace_only else [False, True]
     try:
-        run(paths, expected, 0, "stock", 0, alternate=alternate, trace=False, pressure=pressure, args=args)
+        run(paths, expected, 0, reference_name, 0, alternates=alternates, trace=False, pressure=pressure, args=args,
+            worker_sites=worker_sites)
         for tracing in profiles:
             for pair in range(1, (1 if tracing else args.pairs) + 1):
-                for delay in ((0, 80) if pair % 2 else (80, 0)):
-                    arms = ("stock", "metadata_poll") if pair % 2 else ("metadata_poll", "stock")
+                delays = args.locality_gate_ms if pair % 2 else reversed(args.locality_gate_ms)
+                for delay in delays:
+                    arms = (reference_name, candidate_name) if pair % 2 else (candidate_name, reference_name)
                     for implementation in arms:
                         report = run(
                             paths, expected, pair, implementation, delay,
-                            alternate=alternate, trace=tracing, pressure=pressure, args=args,
+                            alternates=alternates, trace=tracing, pressure=pressure, args=args,
+                            worker_sites=worker_sites,
                         )
                         report["tracing"] = tracing
                         rows.append(report)
@@ -233,10 +268,12 @@ def main(args):
     finally:
         metadata_fetcher.ThreadedMetadataFetcher = workload.BASE_FETCHER
         ray.shutdown()
+        if cluster is not None:
+            cluster.shutdown()
     receipt = {
         "ray_commit": RAY_COMMIT,
         "shards": {Path(path).name: digest(path) for path in paths},
-        "patched_sources": {path.name: digest(path) for path in (patched_state, patched_fetch)},
+        "patched_sources": {file: digest(args.source / file) for file in (state_file, fetch_file)},
         "runs": rows,
     }
     if args.executor_limit_mib:
@@ -244,6 +281,12 @@ def main(args):
             "executor_limit_mib": args.executor_limit_mib,
             "consumer_delay_ms": args.consumer_delay_ms,
             "preserve_order": args.preserve_order,
+        }
+    if worker_sites is not None:
+        receipt["local_two_workers"] = True
+    if args.reference_source:
+        receipt["reference_sources"] = {
+            file: digest(args.reference_source / file) for file in (state_file, fetch_file)
         }
     with args.output.open("x", encoding="utf8", newline="\n") as stream:
         stream.write(json.dumps(receipt, indent=2) + "\n")
@@ -258,4 +301,7 @@ if __name__ == "__main__":
     parser.add_argument("--executor-limit-mib", type=int, default=0)
     parser.add_argument("--consumer-delay-ms", type=int, default=0)
     parser.add_argument("--preserve-order", action="store_true")
+    parser.add_argument("--locality-gate-ms", type=int, nargs="+", default=[0, 80])
+    parser.add_argument("--local-two-workers", action="store_true")
+    parser.add_argument("--reference-source", type=Path)
     main(parser.parse_args())

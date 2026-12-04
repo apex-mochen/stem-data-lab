@@ -184,3 +184,58 @@ Use the same checkout, inputs and source patch as above, and add
 `--executor-limit-mib 16 --consumer-delay-ms 35 --preserve-order` to the
 replay command. The output includes the configured executor cap, the peak
 accounted bytes, and the scheduler step counts with blocked output.
+
+## Verify the handoff across Linux Ray worker nodes
+
+One Ubuntu 24.04 VM runs a head raylet with zero CPU slots and two worker
+raylets with two CPU slots each. Custom placement resources pin text
+normalization to the first worker and length calculation to the second.
+The consumer checks both distinct worker node IDs for every row. Each raylet
+has a separate object store. The loopback setup exercises a real Ray
+node-to-node handoff within one VM.
+
+Both arms read the same 16,384 CC-News rows and use a 16 MiB Ray Data executor
+budget, a 35 ms consumer pause per batch, and preserved output order. This
+replay adds zero synthetic metadata delay. The exact Ray nightly is
+`558a8ca`, with the same four source-blob assertions as the Windows replay.
+
+| Pair | Stock seconds | Ready-head poll seconds | Paired wall-time change |
+| ---: | ---: | ---: | ---: |
+| 1 | 8.223 | 8.374 | +1.83% |
+| 2 | 13.943 | 9.670 | −30.65% |
+| 3 | 9.262 | 8.114 | −12.40% |
+
+All eight matrix runs, including the separate traced pair, produced the
+expected ordered rows and fingerprints across the two workers. The patch
+improved two of three timed pairs. The median throughput was 1,769 versus
+1,957 rows/s. In the matrix traced pair, the publication-to-emission P95
+changed from 101.72 ms to 6.59 ms. In the earlier smoke trace, it went from
+51.41 ms to 100.08 ms, while the count of publications during task waits
+rose from 9 to 34. A readiness check at the beginning of one scheduling call
+can miss metadata that arrives during the subsequent blocking wait.
+[Matrix receipt](metadata-linux-nodes.json) · [Smoke receipt](metadata-linux-nodes-smoke.json)
+
+From the experiment directory, use the same patch and shard preparation as
+above. Install the Linux Ray nightly and PyArrow 24.0.0, and make the
+`aiohttp` dependency available for the filesystem module. Add
+`--local-two-workers --locality-gate-ms 0` to the ordered replay command.
+
+### Probe a shorter wait while metadata is in flight
+
+The [5 ms patch](metadata-bounded-wait.patch) keeps the zero-time poll for
+already-ready FIFO heads. When a FIFO is still waiting for metadata, it caps
+the task wait at 5 ms. Empty FIFO and inline modes keep their existing timeout.
+The focused check covers a blocked FIFO head with a ready tail, a ready head
+with an error, the empty FIFO, and timeouts already below 5 ms.
+
+One timed pair and one separately traced pair compare this experiment with
+the ready-head poll on the same two-worker setup. All four runs preserve all
+16,384 ordered results. The traced publication-to-emission P95 falls from
+21.45 to 6.01 ms, with 16 short waits taken. The timed pair slows from 8.227
+to 10.822 s, a 31.54% increase. The shorter limit improves the observed tail
+in this trace and does not show an end-to-end advantage in this pair.
+[Bounded-wait probe receipt](metadata-linux-bounded-wait.json)
+
+To reproduce the probe, use the bounded patch as `--source` and the older
+ready-head patch as `--reference-source` on the same ordered command with
+`--pairs 1`. The patch is an experimental alternative.

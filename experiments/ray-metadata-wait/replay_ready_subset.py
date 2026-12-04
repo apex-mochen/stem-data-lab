@@ -9,6 +9,7 @@ import runpy
 import threading
 from time import perf_counter, sleep
 
+import pyarrow as pa
 import pyarrow.compute as pc
 import pyarrow.parquet as pq
 import ray
@@ -17,6 +18,18 @@ from ray.data.context import DataContext
 
 from ready_subset import wait_for_ready_subset
 from replay import BASE_FETCHER, OPERATORS, RAY_COMMIT, SOURCE_BLOBS, TopologyObserver, add_length, normalize
+
+
+def normalize_on_worker(batch):
+    batch = normalize(batch)
+    node = ray.get_runtime_context().get_node_id()
+    return batch.append_column("normalize_node", pa.repeat(node, len(batch)))
+
+
+def length_on_worker(batch):
+    batch = add_length(batch)
+    node = ray.get_runtime_context().get_node_id()
+    return batch.append_column("length_node", pa.repeat(node, len(batch)))
 
 
 def install_fetcher(mode, delay_ms, metrics, patched):
@@ -115,7 +128,10 @@ def expected_rows(paths):
     return expected
 
 
-def run_once(paths, expected, pair, mode, delay_ms, *, patched=None, consumer_delay_ms=0, preserve_order=False):
+def run_once(
+    paths, expected, pair, mode, delay_ms, *, patched=None, consumer_delay_ms=0,
+    preserve_order=False, worker_sites=None,
+):
     metrics = Counter()
     metrics["available_ms"] = []
     install_fetcher(mode, delay_ms, metrics, patched)
@@ -124,13 +140,28 @@ def run_once(paths, expected, pair, mode, delay_ms, *, patched=None, consumer_de
     started = perf_counter()
     first = None
     dataset = ray.data.read_parquet(paths, columns=["row_id", "text"], override_num_blocks=96)
-    dataset = dataset.map_batches(normalize, batch_format="pyarrow", batch_size=128, num_cpus=1)
-    dataset = dataset.map_batches(add_length, batch_format="pyarrow", batch_size=128, num_cpus=0.5)
+    cross_worker_rows = 0
+    if worker_sites is None:
+        dataset = dataset.map_batches(normalize, batch_format="pyarrow", batch_size=128, num_cpus=1)
+        dataset = dataset.map_batches(add_length, batch_format="pyarrow", batch_size=128, num_cpus=0.5)
+    else:
+        dataset = dataset.map_batches(
+            normalize_on_worker, batch_format="pyarrow", batch_size=128,
+            num_cpus=1, resources={"normalize_site": 0.01},
+        )
+        dataset = dataset.map_batches(
+            length_on_worker, batch_format="pyarrow", batch_size=128,
+            num_cpus=0.5, resources={"length_site": 0.01},
+        )
     for batch in dataset.iter_batches(batch_size=None, prefetch_batches=1, batch_format="pyarrow"):
         if first is None:
             first = perf_counter() - started
         if consumer_delay_ms:
             sleep(consumer_delay_ms / 1000)
+        if worker_sites is not None:
+            assert set(batch["normalize_node"].to_pylist()) == {worker_sites[0]}
+            assert set(batch["length_node"].to_pylist()) == {worker_sites[1]}
+            cross_worker_rows += len(batch)
         for row_id, length, text in zip(
             batch["row_id"].to_pylist(),
             batch["characters"].to_pylist(),
@@ -144,7 +175,7 @@ def run_once(paths, expected, pair, mode, delay_ms, *, patched=None, consumer_de
     if preserve_order:
         assert list(observed) == list(expected), "Complete ordered output does not match Parquet input order"
     assert any("normalize" in name for name in OPERATORS)
-    assert any("add_length" in name for name in OPERATORS)
+    assert any("length" in name for name in OPERATORS)
     assert metrics["fetch_passes"]
     assert not delay_ms or metrics["gated_refs"]
     available = sorted(metrics.pop("available_ms"))
@@ -161,6 +192,10 @@ def run_once(paths, expected, pair, mode, delay_ms, *, patched=None, consumer_de
         "metadata_p95_ms": available[int(0.95 * (len(available) - 1))],
         "metrics": dict(metrics),
     }
+    if worker_sites is not None:
+        assert cross_worker_rows == len(expected)
+        report["worker_sites"] = {"normalize": worker_sites[0], "length": worker_sites[1]}
+        report["verified_cross_worker_rows"] = cross_worker_rows
     print(json.dumps(report), flush=True)
     return report
 
