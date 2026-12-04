@@ -14,6 +14,8 @@ from inspect_ai.tool import ToolResult
 from pydantic import TypeAdapter
 from typing_extensions import TypedDict
 
+from .oversight import OversightAudit, link_oversight
+
 ExecutionStatus = Literal["success", "error", "unresolved"]
 ActionKey = tuple[str | None, str | None, str, str]
 _RESULT = TypeAdapter(ToolResult)
@@ -96,6 +98,30 @@ def _scoring_spans(events: Sequence[Event]) -> set[str]:
     return spans
 
 
+def _tool_events(
+    events: Sequence[Event], scoring: set[str], tool: str | None
+) -> list[ToolEvent]:
+    return sorted(
+        (
+            event
+            for event in events
+            if isinstance(event, ToolEvent)
+            and (tool is None or event.function == tool)
+            and event.span_id not in scoring
+            and getattr(event, "origin", None) != "scorer"
+        ),
+        key=lambda event: (event.timestamp, event.uuid or "", event.id),
+    )
+
+
+def audit_execution_oversight(
+    events: Sequence[Event], tool: str | None = None
+) -> OversightAudit:
+    """Audit verified execution links and retain unlinked oversight as evidence."""
+    scoring = _scoring_spans(events)
+    return link_oversight(events, _tool_events(events, scoring, tool), scoring, tool)
+
+
 def analyze_executions(
     events: Sequence[Event], tool: str | None = None
 ) -> list[Execution]:
@@ -107,18 +133,11 @@ def analyze_executions(
     truncated results do not supply repetition evidence. Calls made by scorers
     are excluded so re-scoring cannot count grader work as model work.
     """
-    scoring = _scoring_spans(events)
-    entries = [
-        _observed(e)
-        for e in events
-        if isinstance(e, ToolEvent)
-        and (tool is None or e.function == tool)
-        and e.span_id not in scoring
-        and getattr(e, "origin", None) != "scorer"
-    ]
-    entries.sort(
-        key=lambda item: (item.event.timestamp, item.event.uuid or "", item.event.id)
-    )
+    return _classify(_tool_events(events, _scoring_spans(events), tool))
+
+
+def _classify(executions: Sequence[ToolEvent]) -> list[Execution]:
+    entries = [_observed(event) for event in executions]
     completed = sorted(
         (
             (item.event.completed, item)
@@ -175,8 +194,14 @@ def tool_execution_trajectory(tool: str | None = None) -> Scorer:
     """
 
     async def score(state: TaskState, target: Target) -> Score:
-        calls = analyze_executions(transcript().events, tool=tool)
-        metadata = {"executions": calls}
+        events = transcript().events
+        scoring = _scoring_spans(events)
+        executions = _tool_events(events, scoring, tool)
+        calls = _classify(executions)
+        metadata = {
+            "executions": calls,
+            "oversight": link_oversight(events, executions, scoring, tool),
+        }
         if not calls:
             return Score.unscored(reason="no_tool_events", metadata=metadata)
         counts = Counter(call["status"] for call in calls)

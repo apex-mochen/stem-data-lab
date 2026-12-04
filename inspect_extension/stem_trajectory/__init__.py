@@ -11,11 +11,16 @@ from inspect_ai.solver import TaskState
 from inspect_ai.tool import ToolCall
 from typing_extensions import TypedDict
 
-from .executions import analyze_executions, tool_execution_trajectory
+from .executions import (
+    analyze_executions,
+    audit_execution_oversight,
+    tool_execution_trajectory,
+)
 
 __all__ = [
     "analyze_calls",
     "analyze_executions",
+    "audit_execution_oversight",
     "tool_execution_trajectory",
     "tool_trajectory",
 ]

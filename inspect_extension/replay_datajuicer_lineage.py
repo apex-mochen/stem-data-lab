@@ -29,12 +29,20 @@ def as_message(message):
 def build_case(sample, arm):
     (score,) = sample.scores.values()
     executions = score.metadata["executions"]
+    oversight = score.metadata.get("oversight", {})
+    oversight_by_event = {
+        link["event_uuid"]: link for link in oversight.get("links", [])
+    }
     events = {event.uuid: event for event in sample.events if event.event == "tool"}
     message_ids = {message.id for message in sample.messages if message.id is not None}
     inserted = defaultdict(list)
     observed = {}
     for entry in executions:
         event = events[entry["event_uuid"]]
+        if reviewed := oversight_by_event.pop(event.uuid, None):
+            if reviewed["execution_id"] != event.execution_id:
+                raise ValueError(f"incorrect oversight execution for {sample.id}")
+            entry = {**entry, "oversight": reviewed}
         if (
             event.call_message_id not in message_ids
             or entry["proposal_message_id"] != event.call_message_id
@@ -73,7 +81,12 @@ def build_case(sample, arm):
             )
     if sum(link["event"] is not None for link in links) != len(executions):
         raise ValueError(f"unlinked recorded execution for {sample.id}")
-    return {"id": f"{arm}:{sample.id}", "messages": messages, "links": links}
+    if oversight_by_event:
+        raise ValueError(f"oversight refers to an unscored execution for {sample.id}")
+    case = {"id": f"{arm}:{sample.id}", "messages": messages, "links": links}
+    if unlinked := oversight.get("unlinked"):
+        case["unlinked_oversight"] = unlinked
+    return case
 
 
 def export_logs(logs, output):
@@ -136,6 +149,8 @@ def audit_case(case, row, sources):
                 "normalized_turn": turn,
             }
         )
+        if "oversight" in record:
+            events[-1]["oversight"] = record["oversight"]
     for event in events:
         retry_of = event["retry_of"]
         if retry_of is not None and not any(
@@ -188,6 +203,8 @@ def run_mapper(exported, output, workers):
                 "events": audited,
             }
         )
+        if "unlinked_oversight" in case:
+            details[-1]["unlinked_oversight"] = case["unlinked_oversight"]
     write_json(
         output,
         {

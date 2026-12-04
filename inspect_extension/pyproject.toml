@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "stem-trajectory"
-version = "0.2.0"
+version = "0.3.0"
 description = "Traceable tool-call scoring for Inspect AI"
 requires-python = ">=3.11"
 dependencies = ["inspect-ai>=0.3.292"]

@@ -1,10 +1,16 @@
-from datetime import datetime, timedelta, timezone
+from datetime import UTC, datetime, timedelta
 
-from inspect_ai.event import SpanBeginEvent, ToolEvent
-from inspect_ai.tool import ToolCallError
-from stem_trajectory import analyze_executions
+from inspect_ai.event import (
+    ApprovalEvent,
+    ReviewEvent,
+    SentinelEvent,
+    SpanBeginEvent,
+    ToolEvent,
+)
+from inspect_ai.tool import ToolCall, ToolCallError
+from stem_trajectory import analyze_executions, audit_execution_oversight
 
-START = datetime(2026, 1, 1, tzinfo=timezone.utc)
+START = datetime(2026, 1, 1, tzinfo=UTC)
 
 
 def call(name, start, end, *, call_id="reused", result="4", span="agent", **kwargs):
@@ -73,3 +79,117 @@ def test_scorer_spans_and_child_spans_are_excluded_from_model_call_counts():
     agent = call("agent", 2, 3)
     rows = analyze_executions([scoring, nested, grader, agent])
     assert [row["event_uuid"] for row in rows] == ["agent"]
+
+
+def approval(uuid, execution_id, decision="approve", *, span="agent"):
+    return ApprovalEvent(
+        uuid=uuid,
+        execution_id=execution_id,
+        message="",
+        approver="test",
+        decision=decision,
+        timestamp=START,
+        span_id=span,
+        call=ToolCall(
+            id="reused", function="calculator", arguments={"expression": "2+2"}
+        ),
+    )
+
+
+def test_oversight_uses_execution_identity_when_the_model_repeats_a_call_id():
+    first = call("first", 0, 4, execution_id="attempt-a")
+    second = call("second", 1, 2, execution_id="attempt-b")
+    events = [
+        second,
+        approval("approve-first", "attempt-a"),
+        approval("reject-second", "attempt-b", "reject"),
+        first,
+    ]
+    report = audit_execution_oversight(events, "calculator")
+    assert [
+        (link["event_uuid"], link["oversight"][0]["decision"])
+        for link in report["links"]
+    ] == [("first", "approve"), ("second", "reject")]
+    assert all(link["call_id"] == "reused" for link in report["links"])
+    assert report == audit_execution_oversight(events[::-1], "calculator")
+
+
+def test_oversight_keeps_rejected_missing_and_ambiguous_evidence_separate():
+    events = [
+        call("first", 0, 1, execution_id="duplicated"),
+        call("second", 0, 1, execution_id="duplicated"),
+        call("legacy", 0, 1),
+        approval("a-ambiguous", "duplicated"),
+        approval("b-legacy", None),
+        approval("c-unexecuted", "no-execution", "reject"),
+    ]
+    report = audit_execution_oversight(events)
+    assert report["links"] == [] and report["executions_without_id"] == 1
+    assert [item["reason"] for item in report["unlinked"]] == [
+        "ambiguous_execution_id",
+        "missing_execution_id",
+        "no_recorded_execution",
+    ]
+
+
+def test_oversight_keeps_the_tool_phase_and_excludes_scoring():
+    scoring = SpanBeginEvent(id="scoring", type="scorer", name="grader")
+    native = call("native", 0, 2, execution_id="native-execution")
+    score_call = call(
+        "scorer-call", 3, 4, span="scoring", execution_id="grader-execution"
+    )
+    fields = {
+        "factory": "monitor",
+        "path": "monitor",
+        "step_id": "reused",
+        "conversation": "agent",
+        "kind": "decision",
+        "status": "reported",
+        "action": "terminate",
+        "function": "check",
+        "execution_id": "native-execution",
+    }
+    tool_result = SentinelEvent(uuid="response-review", stage="tool_result", **fields)
+    model_output = SentinelEvent(
+        uuid="model-review", stage="model_output", **{**fields, "execution_id": None}
+    )
+    report = audit_execution_oversight(
+        [
+            native,
+            tool_result,
+            model_output,
+            scoring,
+            score_call,
+            approval("grader", "grader-execution", span="scoring"),
+        ]
+    )
+    assert report["unlinked"] == []
+    assert report["links"][0]["oversight"][0]["phase"] == "tool_result"
+    assert report["links"][0]["oversight"][0]["status"] == "reported"
+
+
+def test_result_review_without_execution_identity_stays_unlinked():
+    native = call("native", 0, 2, execution_id="native-execution")
+    review = ReviewEvent(
+        uuid="review",
+        reviewer="fixture",
+        decision="continue",
+        message="",
+        call=ToolCall(
+            id="reused", function="calculator", arguments={"expression": "2+2"}
+        ),
+    )
+    report = audit_execution_oversight([native, review], "calculator")
+    assert report["links"] == []
+    assert report["unlinked"] == [
+        {
+            "reason": "missing_execution_id",
+            "evidence": {
+                "event_uuid": "review",
+                "execution_id": None,
+                "phase": "result_review",
+                "decision": "continue",
+                "status": None,
+            },
+        }
+    ]

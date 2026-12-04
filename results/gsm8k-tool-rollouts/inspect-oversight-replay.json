@@ -1,0 +1,105 @@
+{
+  "rollouts_sha256": "b04f1903be5fa6384c9019596db90e3943774b6fa0e12eda0b379e657aeb6141",
+  "control": {
+    "cases": 20,
+    "executions": 21,
+    "linked_approvals": 21,
+    "message_proposals": 21,
+    "recorded_correct_answers": 2,
+    "repeat": 7,
+    "results_in_final_messages": 0,
+    "reused_call_ids": 0,
+    "samples_with_events": 5,
+    "success": 21,
+    "retry_count": 0,
+    "retries": [],
+    "save_reload_rescore_agreed": true,
+    "model_tokens": 0
+  },
+  "injected_retry": {
+    "cases": 20,
+    "executions": 26,
+    "error": 5,
+    "linked_approvals": 26,
+    "message_proposals": 26,
+    "recorded_correct_answers": 2,
+    "repeat": 7,
+    "results_in_final_messages": 0,
+    "reused_call_ids": 5,
+    "samples_with_events": 5,
+    "success": 21,
+    "retry_count": 5,
+    "retries": [
+      {
+        "case": "gsm8k-test:1081",
+        "attempt": "gsm8k-test:1081:0",
+        "retry_of": "gsm8k-test:1081:0",
+        "retry_position": 1,
+        "failed_position": 0
+      },
+      {
+        "case": "gsm8k-test:1230",
+        "attempt": "gsm8k-test:1230:0",
+        "retry_of": "gsm8k-test:1230:0",
+        "retry_position": 1,
+        "failed_position": 0
+      },
+      {
+        "case": "gsm8k-test:1265",
+        "attempt": "gsm8k-test:1265:0",
+        "retry_of": "gsm8k-test:1265:0",
+        "retry_position": 1,
+        "failed_position": 0
+      },
+      {
+        "case": "gsm8k-test:295",
+        "attempt": "gsm8k-test:295:0",
+        "retry_of": "gsm8k-test:295:0",
+        "retry_position": 1,
+        "failed_position": 0
+      },
+      {
+        "case": "gsm8k-test:866",
+        "attempt": "gsm8k-test:866:0",
+        "retry_of": "gsm8k-test:866:0",
+        "retry_position": 1,
+        "failed_position": 0
+      }
+    ],
+    "save_reload_rescore_agreed": true,
+    "model_tokens": 0
+  },
+  "inspect_replay_versions": [
+    "0.3.292",
+    "8e07f676ca5c56afe061346aa902cd3cf2e62b46"
+  ],
+  "installed_cli": {
+    "extension_version": "0.3.0",
+    "inspect_version": "0.3.292",
+    "scores_and_metadata_matched": 20
+  },
+  "datajuicer_normalization": {
+    "commit": "cddfa5750304dd1cdf8c13307e7f22408d3054c5",
+    "datasets_version": "4.7.0",
+    "workers": [
+      1,
+      2
+    ],
+    "normalized_cases": 42,
+    "approval_links": 47,
+    "retry_pairs": 5,
+    "input_log_sha256": [
+      {
+        "arm": "control",
+        "eval_sha256": "0dbf8c8d8971c6897d595979f72a75247c3c2448073e5445b7e95721f000af6d"
+      },
+      {
+        "arm": "injected-retry",
+        "eval_sha256": "400fdf95fcd75a89af109766d6f29cc4d8838fa018069743d60dc95db475aa07"
+      }
+    ],
+    "normalized_receipt_sha256": "31fd899d8448d9660819746f1721f249560a9d1d39912a8d009597b8d4a641f9",
+    "workers_agreed_byte_for_byte": true
+  },
+  "review_source": "Inspect automatic approver"
+}
