@@ -298,3 +298,60 @@ EXP=experiments/ray-zero-budget-retry
 "$CANDIDATE_PYTHON" "$EXP/retry_backpressure.py" workers/1-candidate \
   --variant candidate --fault worker_exit --object-store-mib 160
 ```
+
+## Actual Raylet loss during zero-budget output reads
+
+This replay uses the first 64 rows of the pinned CC-News `00.parquet` shard.
+A `MapOperator` appends a Unicode character count and buffers its 263,480-byte
+output before the first attempt waits on a head-node actor. The executor read
+budget then stays at zero. The test starts a second producer-capable Raylet,
+force-stops the original producer node, and verifies that Ray marks that node
+dead. The head and both producers are separate Raylets in one Ubuntu VM, each
+with a 96 MiB object store.
+
+The matrix covers inline and threaded metadata, two implementations, and three
+failure cases. For the replica cases the driver fetches the output before node
+loss and checks that the head and producer both hold it. For the producer-only
+case it checks that the producer is the sole holder. Retry placement is recorded
+by the actor. The driver observes the terminal reference before timing the
+executor callback so the callback measurement excludes failure detection and
+reconstruction. Each case uses a fresh cluster and a 1.25-second zero-budget
+observation window.
+
+| Case | Baseline while budget is zero | PR head while budget is zero | Delivery after the window |
+| --- | --- | --- | --- |
+| Retry, head replica | 1 logical CPU in both modes | 0 logical CPUs in both modes | Exact 64 rows |
+| Retry, producer-only copy | 1 logical CPU in both modes | 0 logical CPUs in both modes | Exact 64 rows from the original queued ref |
+| Retry disabled, head replica | Raises `NodeDiedError` after reopening | Raises `NodeDiedError` before reopening | Exact 64 rows remained readable from the queued ref |
+
+The queue and reference accounting held 263,480 bytes throughout the zero-budget
+window in all 12 runs. In all eight retry runs, the task restarted on the backup
+node and the output matched the Arrow reference. Time from node removal to the
+observed terminal result ranged from 12.84 to 32.05 seconds across runs and includes
+Ray Core failure detection. The no-retry check inspects
+buffered output directly after the executor error. It establishes that the stored
+block remains readable when the head holds a copy. The experiment uses an
+explicit read budget and one VM. Cross-host failures, object-owner death, and
+production throughput are outside this measurement.
+
+[All 12 receipts](node-loss-ubuntu.json) · [Replay source](node_loss_replay.py)
+
+Prepare `00.parquet` from the CC-News fixture described above. Use the same
+pinned baseline and candidate Linux installs. Run this matrix from the repo root.
+
+```bash
+mkdir -p runs/raylet-loss
+export RAY_USAGE_STATS_ENABLED=0 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for case in retry_replica retry_producer_only no_retry_replica; do
+  for reader in inline threaded; do
+    flags=()
+    if [[ $reader == threaded ]]; then flags+=(--threaded); fi
+    "$BASELINE_PYTHON" experiments/ray-zero-budget-retry/node_loss_replay.py \
+      baseline "$SHARDS/00.parquet" "runs/raylet-loss/$case-$reader-baseline.json" \
+      --case "$case" "${flags[@]}"
+    "$CANDIDATE_PYTHON" experiments/ray-zero-budget-retry/node_loss_replay.py \
+      candidate "$SHARDS/00.parquet" "runs/raylet-loss/$case-$reader-candidate.json" \
+      --case "$case" "${flags[@]}"
+  done
+done
+```

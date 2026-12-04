@@ -1,0 +1,465 @@
+{
+  "environment": "Ubuntu 24.04.5 guest, 4 vCPUs, three distinct Raylets, 96 MiB object store per node",
+  "reviewed_ray_pr_head": "73599fff61ce8edad701ce90ef644c890d818ead",
+  "matrix": "One independent cluster per case, metadata mode and implementation",
+  "replay_source_lf_sha256": "73037f7b08cd9e4f9fe4a8d68c9b07e9744bb3a4711757f9fff3c4fdf13d5cce",
+  "runs": [
+    {
+      "variant": "baseline",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+      "source_shard_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "input_rows": 64,
+      "python": "3.12.3",
+      "kernel": "6.8.0-151-generic",
+      "pyarrow": "24.0.0",
+      "case": "retry_replica",
+      "metadata": "inline",
+      "nodes_active_before_failure": 3,
+      "initial_output_locations": [
+        "head",
+        "producer"
+      ],
+      "attempt_placement": [
+        "producer",
+        "backup"
+      ],
+      "producer_marked_dead": true,
+      "terminal_error": null,
+      "terminal_seconds_from_node_removal": 31.837498693999976,
+      "stream_exhausted_before_poll": true,
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": null,
+      "seconds_to_callback_at_zero": null,
+      "cpu_at_zero": 1.0,
+      "cpu_after_reopening": 0.0,
+      "queued_and_accounted_bytes": [
+        263480,
+        263480
+      ],
+      "output_error": null,
+      "output_rows": 64,
+      "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+      "expected_output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165"
+    },
+    {
+      "variant": "candidate",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+      "source_shard_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "input_rows": 64,
+      "python": "3.12.3",
+      "kernel": "6.8.0-151-generic",
+      "pyarrow": "24.0.0",
+      "case": "retry_replica",
+      "metadata": "inline",
+      "nodes_active_before_failure": 3,
+      "initial_output_locations": [
+        "head",
+        "producer"
+      ],
+      "attempt_placement": [
+        "producer",
+        "backup"
+      ],
+      "producer_marked_dead": true,
+      "terminal_error": null,
+      "terminal_seconds_from_node_removal": 32.039658471999985,
+      "stream_exhausted_before_poll": true,
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": null,
+      "seconds_to_callback_at_zero": 0.00016673900000796493,
+      "cpu_at_zero": 0.0,
+      "cpu_after_reopening": 0.0,
+      "queued_and_accounted_bytes": [
+        263480,
+        263480
+      ],
+      "output_error": null,
+      "output_rows": 64,
+      "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+      "expected_output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165"
+    },
+    {
+      "variant": "baseline",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+      "source_shard_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "input_rows": 64,
+      "python": "3.12.3",
+      "kernel": "6.8.0-151-generic",
+      "pyarrow": "24.0.0",
+      "case": "retry_replica",
+      "metadata": "threaded",
+      "nodes_active_before_failure": 3,
+      "initial_output_locations": [
+        "head",
+        "producer"
+      ],
+      "attempt_placement": [
+        "producer",
+        "backup"
+      ],
+      "producer_marked_dead": true,
+      "terminal_error": null,
+      "terminal_seconds_from_node_removal": 32.028973225000016,
+      "stream_exhausted_before_poll": true,
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": null,
+      "seconds_to_callback_at_zero": null,
+      "cpu_at_zero": 1.0,
+      "cpu_after_reopening": 0.0,
+      "queued_and_accounted_bytes": [
+        263480,
+        263480
+      ],
+      "output_error": null,
+      "output_rows": 64,
+      "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+      "expected_output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165"
+    },
+    {
+      "variant": "candidate",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+      "source_shard_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "input_rows": 64,
+      "python": "3.12.3",
+      "kernel": "6.8.0-151-generic",
+      "pyarrow": "24.0.0",
+      "case": "retry_replica",
+      "metadata": "threaded",
+      "nodes_active_before_failure": 3,
+      "initial_output_locations": [
+        "head",
+        "producer"
+      ],
+      "attempt_placement": [
+        "producer",
+        "backup"
+      ],
+      "producer_marked_dead": true,
+      "terminal_error": null,
+      "terminal_seconds_from_node_removal": 13.803617970000005,
+      "stream_exhausted_before_poll": true,
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": null,
+      "seconds_to_callback_at_zero": 0.0006005699999604985,
+      "cpu_at_zero": 0.0,
+      "cpu_after_reopening": 0.0,
+      "queued_and_accounted_bytes": [
+        263480,
+        263480
+      ],
+      "output_error": null,
+      "output_rows": 64,
+      "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+      "expected_output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165"
+    },
+    {
+      "variant": "baseline",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+      "source_shard_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "input_rows": 64,
+      "python": "3.12.3",
+      "kernel": "6.8.0-151-generic",
+      "pyarrow": "24.0.0",
+      "case": "retry_producer_only",
+      "metadata": "inline",
+      "nodes_active_before_failure": 3,
+      "initial_output_locations": [
+        "producer"
+      ],
+      "attempt_placement": [
+        "producer",
+        "backup"
+      ],
+      "producer_marked_dead": true,
+      "terminal_error": null,
+      "terminal_seconds_from_node_removal": 13.94015553500003,
+      "stream_exhausted_before_poll": true,
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": null,
+      "seconds_to_callback_at_zero": null,
+      "cpu_at_zero": 1.0,
+      "cpu_after_reopening": 0.0,
+      "queued_and_accounted_bytes": [
+        263480,
+        263480
+      ],
+      "output_error": null,
+      "output_rows": 64,
+      "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+      "expected_output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165"
+    },
+    {
+      "variant": "candidate",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+      "source_shard_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "input_rows": 64,
+      "python": "3.12.3",
+      "kernel": "6.8.0-151-generic",
+      "pyarrow": "24.0.0",
+      "case": "retry_producer_only",
+      "metadata": "inline",
+      "nodes_active_before_failure": 3,
+      "initial_output_locations": [
+        "producer"
+      ],
+      "attempt_placement": [
+        "producer",
+        "backup"
+      ],
+      "producer_marked_dead": true,
+      "terminal_error": null,
+      "terminal_seconds_from_node_removal": 32.054465177,
+      "stream_exhausted_before_poll": true,
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": null,
+      "seconds_to_callback_at_zero": 0.0001771759999655842,
+      "cpu_at_zero": 0.0,
+      "cpu_after_reopening": 0.0,
+      "queued_and_accounted_bytes": [
+        263480,
+        263480
+      ],
+      "output_error": null,
+      "output_rows": 64,
+      "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+      "expected_output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165"
+    },
+    {
+      "variant": "baseline",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+      "source_shard_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "input_rows": 64,
+      "python": "3.12.3",
+      "kernel": "6.8.0-151-generic",
+      "pyarrow": "24.0.0",
+      "case": "retry_producer_only",
+      "metadata": "threaded",
+      "nodes_active_before_failure": 3,
+      "initial_output_locations": [
+        "producer"
+      ],
+      "attempt_placement": [
+        "producer",
+        "backup"
+      ],
+      "producer_marked_dead": true,
+      "terminal_error": null,
+      "terminal_seconds_from_node_removal": 31.96352615500001,
+      "stream_exhausted_before_poll": true,
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": null,
+      "seconds_to_callback_at_zero": null,
+      "cpu_at_zero": 1.0,
+      "cpu_after_reopening": 0.0,
+      "queued_and_accounted_bytes": [
+        263480,
+        263480
+      ],
+      "output_error": null,
+      "output_rows": 64,
+      "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+      "expected_output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165"
+    },
+    {
+      "variant": "candidate",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+      "source_shard_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "input_rows": 64,
+      "python": "3.12.3",
+      "kernel": "6.8.0-151-generic",
+      "pyarrow": "24.0.0",
+      "case": "retry_producer_only",
+      "metadata": "threaded",
+      "nodes_active_before_failure": 3,
+      "initial_output_locations": [
+        "producer"
+      ],
+      "attempt_placement": [
+        "producer",
+        "backup"
+      ],
+      "producer_marked_dead": true,
+      "terminal_error": null,
+      "terminal_seconds_from_node_removal": 13.785863225000014,
+      "stream_exhausted_before_poll": true,
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": null,
+      "seconds_to_callback_at_zero": 0.0001790720000371948,
+      "cpu_at_zero": 0.0,
+      "cpu_after_reopening": 0.0,
+      "queued_and_accounted_bytes": [
+        263480,
+        263480
+      ],
+      "output_error": null,
+      "output_rows": 64,
+      "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+      "expected_output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165"
+    },
+    {
+      "variant": "baseline",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+      "source_shard_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "input_rows": 64,
+      "python": "3.12.3",
+      "kernel": "6.8.0-151-generic",
+      "pyarrow": "24.0.0",
+      "case": "no_retry_replica",
+      "metadata": "inline",
+      "nodes_active_before_failure": 3,
+      "initial_output_locations": [
+        "head",
+        "producer"
+      ],
+      "attempt_placement": [
+        "producer"
+      ],
+      "producer_marked_dead": true,
+      "terminal_error": "NodeDiedError",
+      "terminal_seconds_from_node_removal": 13.930474667999988,
+      "stream_exhausted_before_poll": true,
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": "NodeDiedError",
+      "seconds_to_callback_at_zero": null,
+      "cpu_at_zero": 1.0,
+      "cpu_after_reopening": 0.0,
+      "queued_and_accounted_bytes": [
+        263480,
+        263480
+      ],
+      "output_error": null,
+      "output_rows": 64,
+      "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+      "expected_output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165"
+    },
+    {
+      "variant": "candidate",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+      "source_shard_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "input_rows": 64,
+      "python": "3.12.3",
+      "kernel": "6.8.0-151-generic",
+      "pyarrow": "24.0.0",
+      "case": "no_retry_replica",
+      "metadata": "inline",
+      "nodes_active_before_failure": 3,
+      "initial_output_locations": [
+        "head",
+        "producer"
+      ],
+      "attempt_placement": [
+        "producer"
+      ],
+      "producer_marked_dead": true,
+      "terminal_error": "NodeDiedError",
+      "terminal_seconds_from_node_removal": 13.9263911889999,
+      "stream_exhausted_before_poll": true,
+      "executor_error_at_zero": "NodeDiedError",
+      "executor_error_after_reopening": null,
+      "seconds_to_callback_at_zero": null,
+      "cpu_at_zero": 0.0,
+      "cpu_after_reopening": 0.0,
+      "queued_and_accounted_bytes": [
+        263480,
+        263480
+      ],
+      "output_error": null,
+      "output_rows": 64,
+      "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+      "expected_output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165"
+    },
+    {
+      "variant": "baseline",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+      "source_shard_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "input_rows": 64,
+      "python": "3.12.3",
+      "kernel": "6.8.0-151-generic",
+      "pyarrow": "24.0.0",
+      "case": "no_retry_replica",
+      "metadata": "threaded",
+      "nodes_active_before_failure": 3,
+      "initial_output_locations": [
+        "head",
+        "producer"
+      ],
+      "attempt_placement": [
+        "producer"
+      ],
+      "producer_marked_dead": true,
+      "terminal_error": "NodeDiedError",
+      "terminal_seconds_from_node_removal": 12.838063834999957,
+      "stream_exhausted_before_poll": true,
+      "executor_error_at_zero": null,
+      "executor_error_after_reopening": "NodeDiedError",
+      "seconds_to_callback_at_zero": null,
+      "cpu_at_zero": 1.0,
+      "cpu_after_reopening": 0.0,
+      "queued_and_accounted_bytes": [
+        263480,
+        263480
+      ],
+      "output_error": null,
+      "output_rows": 64,
+      "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+      "expected_output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165"
+    },
+    {
+      "variant": "candidate",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+      "source_shard_sha256": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "input_rows": 64,
+      "python": "3.12.3",
+      "kernel": "6.8.0-151-generic",
+      "pyarrow": "24.0.0",
+      "case": "no_retry_replica",
+      "metadata": "threaded",
+      "nodes_active_before_failure": 3,
+      "initial_output_locations": [
+        "head",
+        "producer"
+      ],
+      "attempt_placement": [
+        "producer"
+      ],
+      "producer_marked_dead": true,
+      "terminal_error": "NodeDiedError",
+      "terminal_seconds_from_node_removal": 13.789549912999973,
+      "stream_exhausted_before_poll": true,
+      "executor_error_at_zero": "NodeDiedError",
+      "executor_error_after_reopening": null,
+      "seconds_to_callback_at_zero": null,
+      "cpu_at_zero": 0.0,
+      "cpu_after_reopening": 0.0,
+      "queued_and_accounted_bytes": [
+        263480,
+        263480
+      ],
+      "output_error": null,
+      "output_rows": 64,
+      "output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165",
+      "expected_output_sha256": "f9f679097f09bb1012bf91d1d9b66c91d5d1ca5297dd8b2f1e9c9d15e0252165"
+    }
+  ],
+  "zero_read_budget_observation_seconds": 1.25,
+  "terminal_seconds_range": [
+    12.838063834999957,
+    32.054465177
+  ],
+  "successful_candidate_callback_seconds_range": [
+    0.00016673900000796493,
+    0.0006005699999604985
+  ]
+}
