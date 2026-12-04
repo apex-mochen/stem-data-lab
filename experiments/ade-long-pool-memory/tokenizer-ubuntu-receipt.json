@@ -1,0 +1,393 @@
+{
+  "environment": "Linux-6.8.0-151-generic-x86_64-with-glibc2.39 3.11.15 4.56.1",
+  "checkout": {
+    "baseline": "d34aefe7b12d127442501cbf568ee3747e0a3107",
+    "candidate": "aeb08b0ea644d6484ce25dad6e8f6231ddd7b90a"
+  },
+  "tokenizer_hashes": {
+    "chat_template.jinja": "eb91d33ab014acc4583c9102bbedae2652086f06e441bc7636b1ba02de7a306a",
+    "special_tokens_map.json": "197e2e8926670f577ee0960bf4f17630536123ee56eb6be55ba2a516e77394fb",
+    "tokenizer.json": "558cae8d12efd5c8dc798e5f9f5340ff67b7dc265bb878aaf20820cbce2812c6",
+    "tokenizer_config.json": "b362f648457da6ac8954adbdb9e69029743bf789208ce2041621e3f19735f6d5"
+  },
+  "source_sha256": {
+    "gsm8k": "11951add1fcd1d65c9f1c410276d7ac21219f67753959050074f272349f59ea5",
+    "openthoughts": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49"
+  },
+  "parent": {
+    "gsm8k": {
+      "initial": {
+        "inventory_sha256": "a90847ea7860c0c8d7b482aa5d756fe31407f602199fa0a7259d5b5c056bfe9b",
+        "training_sha256": "e892bd926dc60f54f20c854d00f25369c863a51982c4c388d1d0cc784757e27a",
+        "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+        "rows": 16,
+        "tokens": 1072
+      },
+      "warm": {
+        "inventory_sha256": "a90847ea7860c0c8d7b482aa5d756fe31407f602199fa0a7259d5b5c056bfe9b",
+        "training_sha256": "e892bd926dc60f54f20c854d00f25369c863a51982c4c388d1d0cc784757e27a",
+        "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+        "rows": 16,
+        "tokens": 1072
+      },
+      "cold": {
+        "inventory_sha256": "f8275bc594451e18e787681262d4d51421cab7d939ef4095f1c3a3182e57f7cd",
+        "training_sha256": "9b7b3155fc9cf41ee466e3b33128f5f33a29cf817fd9dc6e351e7c50b94758e6",
+        "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+        "rows": 16,
+        "tokens": 1248
+      },
+      "stale": true,
+      "seconds": {
+        "initial": 2.274239300000005,
+        "unchanged": 0.00021170000002257439,
+        "warm_after_update": 7.450000001085755E-05,
+        "cold_after_update": 0.0028199000000199703
+      }
+    },
+    "openthoughts": {
+      "initial": {
+        "inventory_sha256": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+        "training_sha256": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+        "conversations_sha256": "2db25dbc1ef2a7d4d4b4eef556c5b6b0844a2ba9d3cecd3641b8666ae5379727",
+        "rows": 3840,
+        "tokens": 30732847
+      },
+      "warm": {
+        "inventory_sha256": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+        "training_sha256": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+        "conversations_sha256": "2db25dbc1ef2a7d4d4b4eef556c5b6b0844a2ba9d3cecd3641b8666ae5379727",
+        "rows": 3840,
+        "tokens": 30732847
+      },
+      "cold": {
+        "inventory_sha256": "1364b03e03e9fae32188fb04b6432a09875336d36f060195d5f87c08372e7f03",
+        "training_sha256": "7470cea57932a01abbc8ebb62dcdb3e45dba217f83defa74149739b7eeb9242c",
+        "conversations_sha256": "2db25dbc1ef2a7d4d4b4eef556c5b6b0844a2ba9d3cecd3641b8666ae5379727",
+        "rows": 3840,
+        "tokens": 30770709
+      },
+      "stale": true,
+      "seconds": {
+        "initial": 11.523661900000008,
+        "unchanged": 0.07618600000000697,
+        "warm_after_update": 0.08154230000002372,
+        "cold_after_update": 10.038798100000008
+      }
+    },
+    "engine": {
+      "cold": {
+        "seconds": 13.153851900000006,
+        "compile_seconds": 12.23528379999999,
+        "source_seconds": 12.37441609999999,
+        "fingerprints": {
+          "run://ade-pool-benchmark/selection.py": "41da13023c993af20b9929aa2d1f2540a7e7d3a88038e9f579c18b703a7d1881",
+          "run://ade-pool-benchmark/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+          "run://ade-pool-benchmark/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+          "run://ade-pool-benchmark/final-realization/selection.py": "41da13023c993af20b9929aa2d1f2540a7e7d3a88038e9f579c18b703a7d1881",
+          "run://ade-pool-benchmark/final-realization/selection-result.json": "e4f71647dd94cb5e5355375006eda9f42e7b881798606a9ec2c9007b282e1c90",
+          "run://ade-pool-benchmark/final-realization/selected-examples.json": "26106f119ec408fa6c464edccd2bee4ab94577e256d2fcdbd4069217fdd37375",
+          "run://ade-pool-benchmark/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+          "run://ade-pool-benchmark/final-realization/realization-report.json": "0d19e8a840c851023612e7eb013ee92127dfd451cfa3635b11504a47c6a9e473",
+          "run://ade-pool-benchmark/final-realization/training-binding.json": "e92474f9dca0789f1458f1c23d94f57ff59ae5e4ba815778a47b722a0df2c800",
+          "input_payload": "19fb18124669e81f81a7d532ea3ae7ad4d38b7b12d9f629c3e5f8d4d63ff29ee",
+          "final_payload": "67c35be5958b2748d384f6172519c63be6cc3788cfab517e32735ed95bb9d4b1"
+        },
+        "selected_ids": [
+          "openthoughts-2381",
+          "openthoughts-3817",
+          "openthoughts-3818",
+          "openthoughts-3819",
+          "openthoughts-3820",
+          "openthoughts-3821",
+          "openthoughts-3822",
+          "openthoughts-3823",
+          "openthoughts-3824",
+          "openthoughts-3825",
+          "openthoughts-3826",
+          "openthoughts-3827",
+          "openthoughts-3828",
+          "openthoughts-3829",
+          "openthoughts-3830",
+          "openthoughts-3831",
+          "openthoughts-3832",
+          "openthoughts-3833",
+          "openthoughts-3834",
+          "openthoughts-3835",
+          "openthoughts-3836",
+          "openthoughts-3837",
+          "openthoughts-3838",
+          "openthoughts-3839"
+        ],
+        "stats": {
+          "fixed_training_data_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+          "source_rows": 3840,
+          "training_rows": 3840,
+          "truncated_rows": 397,
+          "cutoff_len": 16384
+        },
+        "selected_u2028_count": 0
+      },
+      "warm": {
+        "seconds": 1.3085152000000164,
+        "compile_seconds": 0.46183410000000436,
+        "source_seconds": 0.5984359999999924,
+        "fingerprints": {
+          "run://ade-pool-benchmark/selection.py": "41da13023c993af20b9929aa2d1f2540a7e7d3a88038e9f579c18b703a7d1881",
+          "run://ade-pool-benchmark/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+          "run://ade-pool-benchmark/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+          "run://ade-pool-benchmark/final-realization/selection.py": "41da13023c993af20b9929aa2d1f2540a7e7d3a88038e9f579c18b703a7d1881",
+          "run://ade-pool-benchmark/final-realization/selection-result.json": "e4f71647dd94cb5e5355375006eda9f42e7b881798606a9ec2c9007b282e1c90",
+          "run://ade-pool-benchmark/final-realization/selected-examples.json": "26106f119ec408fa6c464edccd2bee4ab94577e256d2fcdbd4069217fdd37375",
+          "run://ade-pool-benchmark/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+          "run://ade-pool-benchmark/final-realization/realization-report.json": "0d19e8a840c851023612e7eb013ee92127dfd451cfa3635b11504a47c6a9e473",
+          "run://ade-pool-benchmark/final-realization/training-binding.json": "e92474f9dca0789f1458f1c23d94f57ff59ae5e4ba815778a47b722a0df2c800",
+          "input_payload": "19fb18124669e81f81a7d532ea3ae7ad4d38b7b12d9f629c3e5f8d4d63ff29ee",
+          "final_payload": "67c35be5958b2748d384f6172519c63be6cc3788cfab517e32735ed95bb9d4b1"
+        },
+        "selected_ids": [
+          "openthoughts-2381",
+          "openthoughts-3817",
+          "openthoughts-3818",
+          "openthoughts-3819",
+          "openthoughts-3820",
+          "openthoughts-3821",
+          "openthoughts-3822",
+          "openthoughts-3823",
+          "openthoughts-3824",
+          "openthoughts-3825",
+          "openthoughts-3826",
+          "openthoughts-3827",
+          "openthoughts-3828",
+          "openthoughts-3829",
+          "openthoughts-3830",
+          "openthoughts-3831",
+          "openthoughts-3832",
+          "openthoughts-3833",
+          "openthoughts-3834",
+          "openthoughts-3835",
+          "openthoughts-3836",
+          "openthoughts-3837",
+          "openthoughts-3838",
+          "openthoughts-3839"
+        ],
+        "stats": {
+          "fixed_training_data_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+          "source_rows": 3840,
+          "training_rows": 3840,
+          "truncated_rows": 397,
+          "cutoff_len": 16384
+        },
+        "selected_u2028_count": 0
+      },
+      "peak_cold_working_set_mib": 756.34375,
+      "peak_working_set_mib": 756.515625,
+      "transformers": "4.56.1",
+      "tokenizers": "0.22.1"
+    }
+  },
+  "candidate": {
+    "gsm8k": {
+      "initial": {
+        "inventory_sha256": "a90847ea7860c0c8d7b482aa5d756fe31407f602199fa0a7259d5b5c056bfe9b",
+        "training_sha256": "e892bd926dc60f54f20c854d00f25369c863a51982c4c388d1d0cc784757e27a",
+        "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+        "rows": 16,
+        "tokens": 1072
+      },
+      "warm": {
+        "inventory_sha256": "f8275bc594451e18e787681262d4d51421cab7d939ef4095f1c3a3182e57f7cd",
+        "training_sha256": "9b7b3155fc9cf41ee466e3b33128f5f33a29cf817fd9dc6e351e7c50b94758e6",
+        "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+        "rows": 16,
+        "tokens": 1248
+      },
+      "cold": {
+        "inventory_sha256": "f8275bc594451e18e787681262d4d51421cab7d939ef4095f1c3a3182e57f7cd",
+        "training_sha256": "9b7b3155fc9cf41ee466e3b33128f5f33a29cf817fd9dc6e351e7c50b94758e6",
+        "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+        "rows": 16,
+        "tokens": 1248
+      },
+      "stale": false,
+      "seconds": {
+        "initial": 2.309314200000017,
+        "unchanged": 0.0002556999999967502,
+        "warm_after_update": 0.005266500000004726,
+        "cold_after_update": 0.0034174000000177784
+      }
+    },
+    "openthoughts": {
+      "initial": {
+        "inventory_sha256": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+        "training_sha256": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+        "conversations_sha256": "2db25dbc1ef2a7d4d4b4eef556c5b6b0844a2ba9d3cecd3641b8666ae5379727",
+        "rows": 3840,
+        "tokens": 30732847
+      },
+      "warm": {
+        "inventory_sha256": "1364b03e03e9fae32188fb04b6432a09875336d36f060195d5f87c08372e7f03",
+        "training_sha256": "7470cea57932a01abbc8ebb62dcdb3e45dba217f83defa74149739b7eeb9242c",
+        "conversations_sha256": "2db25dbc1ef2a7d4d4b4eef556c5b6b0844a2ba9d3cecd3641b8666ae5379727",
+        "rows": 3840,
+        "tokens": 30770709
+      },
+      "cold": {
+        "inventory_sha256": "1364b03e03e9fae32188fb04b6432a09875336d36f060195d5f87c08372e7f03",
+        "training_sha256": "7470cea57932a01abbc8ebb62dcdb3e45dba217f83defa74149739b7eeb9242c",
+        "conversations_sha256": "2db25dbc1ef2a7d4d4b4eef556c5b6b0844a2ba9d3cecd3641b8666ae5379727",
+        "rows": 3840,
+        "tokens": 30770709
+      },
+      "stale": false,
+      "seconds": {
+        "initial": 13.193088799999998,
+        "unchanged": 0.07605380000001105,
+        "warm_after_update": 12.176060700000022,
+        "cold_after_update": 12.23678369999999
+      }
+    },
+    "engine": {
+      "cold": {
+        "seconds": 14.277405499999986,
+        "compile_seconds": 13.330977399999995,
+        "source_seconds": 13.466396299999985,
+        "fingerprints": {
+          "run://ade-pool-benchmark/selection.py": "41da13023c993af20b9929aa2d1f2540a7e7d3a88038e9f579c18b703a7d1881",
+          "run://ade-pool-benchmark/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+          "run://ade-pool-benchmark/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+          "run://ade-pool-benchmark/final-realization/selection.py": "41da13023c993af20b9929aa2d1f2540a7e7d3a88038e9f579c18b703a7d1881",
+          "run://ade-pool-benchmark/final-realization/selection-result.json": "e4f71647dd94cb5e5355375006eda9f42e7b881798606a9ec2c9007b282e1c90",
+          "run://ade-pool-benchmark/final-realization/selected-examples.json": "26106f119ec408fa6c464edccd2bee4ab94577e256d2fcdbd4069217fdd37375",
+          "run://ade-pool-benchmark/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+          "run://ade-pool-benchmark/final-realization/realization-report.json": "0d19e8a840c851023612e7eb013ee92127dfd451cfa3635b11504a47c6a9e473",
+          "run://ade-pool-benchmark/final-realization/training-binding.json": "e92474f9dca0789f1458f1c23d94f57ff59ae5e4ba815778a47b722a0df2c800",
+          "input_payload": "19fb18124669e81f81a7d532ea3ae7ad4d38b7b12d9f629c3e5f8d4d63ff29ee",
+          "final_payload": "67c35be5958b2748d384f6172519c63be6cc3788cfab517e32735ed95bb9d4b1"
+        },
+        "selected_ids": [
+          "openthoughts-2381",
+          "openthoughts-3817",
+          "openthoughts-3818",
+          "openthoughts-3819",
+          "openthoughts-3820",
+          "openthoughts-3821",
+          "openthoughts-3822",
+          "openthoughts-3823",
+          "openthoughts-3824",
+          "openthoughts-3825",
+          "openthoughts-3826",
+          "openthoughts-3827",
+          "openthoughts-3828",
+          "openthoughts-3829",
+          "openthoughts-3830",
+          "openthoughts-3831",
+          "openthoughts-3832",
+          "openthoughts-3833",
+          "openthoughts-3834",
+          "openthoughts-3835",
+          "openthoughts-3836",
+          "openthoughts-3837",
+          "openthoughts-3838",
+          "openthoughts-3839"
+        ],
+        "stats": {
+          "fixed_training_data_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+          "source_rows": 3840,
+          "training_rows": 3840,
+          "truncated_rows": 397,
+          "cutoff_len": 16384
+        },
+        "selected_u2028_count": 0
+      },
+      "warm": {
+        "seconds": 1.5525732000000119,
+        "compile_seconds": 0.5882526999999982,
+        "source_seconds": 0.7334986000000185,
+        "fingerprints": {
+          "run://ade-pool-benchmark/selection.py": "41da13023c993af20b9929aa2d1f2540a7e7d3a88038e9f579c18b703a7d1881",
+          "run://ade-pool-benchmark/source/candidate_inventory.jsonl": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+          "run://ade-pool-benchmark/source/training_dataset.jsonl": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+          "run://ade-pool-benchmark/final-realization/selection.py": "41da13023c993af20b9929aa2d1f2540a7e7d3a88038e9f579c18b703a7d1881",
+          "run://ade-pool-benchmark/final-realization/selection-result.json": "e4f71647dd94cb5e5355375006eda9f42e7b881798606a9ec2c9007b282e1c90",
+          "run://ade-pool-benchmark/final-realization/selected-examples.json": "26106f119ec408fa6c464edccd2bee4ab94577e256d2fcdbd4069217fdd37375",
+          "run://ade-pool-benchmark/final-realization/dataset_info.json": "90091abff6104641025720b57e293fdc347b2e4c64c0d36c1f67a7609cba173a",
+          "run://ade-pool-benchmark/final-realization/realization-report.json": "0d19e8a840c851023612e7eb013ee92127dfd451cfa3635b11504a47c6a9e473",
+          "run://ade-pool-benchmark/final-realization/training-binding.json": "e92474f9dca0789f1458f1c23d94f57ff59ae5e4ba815778a47b722a0df2c800",
+          "input_payload": "19fb18124669e81f81a7d532ea3ae7ad4d38b7b12d9f629c3e5f8d4d63ff29ee",
+          "final_payload": "67c35be5958b2748d384f6172519c63be6cc3788cfab517e32735ed95bb9d4b1"
+        },
+        "selected_ids": [
+          "openthoughts-2381",
+          "openthoughts-3817",
+          "openthoughts-3818",
+          "openthoughts-3819",
+          "openthoughts-3820",
+          "openthoughts-3821",
+          "openthoughts-3822",
+          "openthoughts-3823",
+          "openthoughts-3824",
+          "openthoughts-3825",
+          "openthoughts-3826",
+          "openthoughts-3827",
+          "openthoughts-3828",
+          "openthoughts-3829",
+          "openthoughts-3830",
+          "openthoughts-3831",
+          "openthoughts-3832",
+          "openthoughts-3833",
+          "openthoughts-3834",
+          "openthoughts-3835",
+          "openthoughts-3836",
+          "openthoughts-3837",
+          "openthoughts-3838",
+          "openthoughts-3839"
+        ],
+        "stats": {
+          "fixed_training_data_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+          "source_rows": 3840,
+          "training_rows": 3840,
+          "truncated_rows": 397,
+          "cutoff_len": 16384
+        },
+        "selected_u2028_count": 0
+      },
+      "peak_cold_working_set_mib": 746.375,
+      "peak_working_set_mib": 746.578125,
+      "transformers": "4.56.1",
+      "tokenizers": "0.22.1"
+    },
+    "mid_compile": {
+      "initial": {
+        "inventory_sha256": "a90847ea7860c0c8d7b482aa5d756fe31407f602199fa0a7259d5b5c056bfe9b",
+        "training_sha256": "e892bd926dc60f54f20c854d00f25369c863a51982c4c388d1d0cc784757e27a",
+        "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+        "rows": 16,
+        "tokens": 1072
+      },
+      "warm": {
+        "inventory_sha256": "f8275bc594451e18e787681262d4d51421cab7d939ef4095f1c3a3182e57f7cd",
+        "training_sha256": "9b7b3155fc9cf41ee466e3b33128f5f33a29cf817fd9dc6e351e7c50b94758e6",
+        "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+        "rows": 16,
+        "tokens": 1248
+      },
+      "cold": {
+        "inventory_sha256": "f8275bc594451e18e787681262d4d51421cab7d939ef4095f1c3a3182e57f7cd",
+        "training_sha256": "9b7b3155fc9cf41ee466e3b33128f5f33a29cf817fd9dc6e351e7c50b94758e6",
+        "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+        "rows": 16,
+        "tokens": 1248
+      },
+      "stale": false,
+      "seconds": {
+        "initial": 2.270724100000024,
+        "unchanged": 0.00015309999997725754,
+        "warm_after_update": 0.004121600000019043,
+        "cold_after_update": 0.003028099999994538,
+        "restored": 0.0021285999999918204
+      },
+      "interleaved_replacement_rejected": true
+    }
+  }
+}

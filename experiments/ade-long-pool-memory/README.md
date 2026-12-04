@@ -106,6 +106,19 @@ python "$exp/compare.py" "$PARENT" "$CANDIDATE" "$FIXTURE" \
   "$QWEN_TOKENIZER" ./tokenizer-handoff --rounds 1
 ```
 
+### Ubuntu CPU replay
+
+The same two commits and fixture hashes were replayed on Ubuntu 24.04 with
+Python 3.11.15 and Transformers 4.56.1 in the project's existing CPU replay
+environment. Both sizes reproduced the stale parent cache and the candidate's
+warm/cold equality after the template changed. The mid-compile guard rejected
+the injected update, and the unchanged template produced the same ordered 24
+IDs and complete Engine fingerprints in all four cold and warm deliveries.
+One paired unchanged-input run took 1.31 s and 1.55 s for the warm handoffs.
+The replay covers preparation through Engine delivery. It uses an isolated
+CPU environment and runs no training.
+[Ubuntu receipts](tokenizer-ubuntu-receipt.json)
+
 ## Stream the verified source into compilation
 
 The follow-up compares `b231ade` against `72ca47f` on the same two fixtures.
