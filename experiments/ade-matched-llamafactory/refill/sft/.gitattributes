@@ -1,0 +1,3 @@
+frozen-cohort.json -text
+packs/** -text
+runs/**/*.json -text
