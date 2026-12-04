@@ -15,6 +15,8 @@ The refill pack scored **4.17 percentage points lower** on the terminal-answer m
 
 The expanded pool restored a valid, replayable training handoff. These results leave model quality unproven. The paired design measures the effect of the complete pack replacement on this cohort, with one base model, 24 training examples per arm and three seeds. It cannot attribute the result to any one replacement or generalize to a production training run. The automated answer checks do not constitute independent human review of the trajectories.
 
+The [paired diagnosis](diagnosis/README.md) traces all 35 distinct training examples to their source rollouts and recovers each of the 16 test pairs where correctness changed. It includes a 24-case blind review packet with eight control pairs.
+
 The versioned [Engine inputs](packs) contain the exact two packs. The [predictions and receipts](runs) contain the generated text, token IDs, per-answer reference loss, model hashes and actual Trainer budgets. `compare_refill.py` verifies the packaged inputs, row identity, EOS decisions, answer parser, and Trainer receipts before computing the metrics. The base model weights stay outside the repository. Use the [pinned model snapshot](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775) and [CUDA environment versions](../../versions-windows.txt).
 
 ```bash

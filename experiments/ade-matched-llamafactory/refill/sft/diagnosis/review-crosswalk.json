@@ -1,0 +1,314 @@
+{
+  "05a0c1b23495eba7": {
+    "labels": {
+      "A": "refill",
+      "B": "clean"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "wrong_final"
+    },
+    "reference": "3",
+    "seed": 41,
+    "source_row": 558
+  },
+  "1dcf7419451c51eb": {
+    "labels": {
+      "A": "clean",
+      "B": "refill"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "wrong_final"
+    },
+    "reference": "43",
+    "seed": 27,
+    "source_row": 751
+  },
+  "2174e948b4686b0d": {
+    "labels": {
+      "A": "refill",
+      "B": "clean"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "wrong_final"
+    },
+    "reference": "43",
+    "seed": 41,
+    "source_row": 751
+  },
+  "306ac4deaf1a99ac": {
+    "labels": {
+      "A": "refill",
+      "B": "clean"
+    },
+    "recorded_states": {
+      "clean": "wrong_final",
+      "refill": "wrong_final"
+    },
+    "reference": "79",
+    "seed": 27,
+    "source_row": 646
+  },
+  "338b990c3be58eac": {
+    "labels": {
+      "A": "refill",
+      "B": "clean"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "correct"
+    },
+    "reference": "14",
+    "seed": 13,
+    "source_row": 1257
+  },
+  "433e2873ba51b3d2": {
+    "labels": {
+      "A": "clean",
+      "B": "refill"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "wrong_final"
+    },
+    "reference": "16",
+    "seed": 13,
+    "source_row": 167
+  },
+  "48264ba70b7c0582": {
+    "labels": {
+      "A": "clean",
+      "B": "refill"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "wrong_final"
+    },
+    "reference": "6",
+    "seed": 27,
+    "source_row": 334
+  },
+  "62815198ce0b9aba": {
+    "labels": {
+      "A": "clean",
+      "B": "refill"
+    },
+    "recorded_states": {
+      "clean": "missing_final",
+      "refill": "missing_final"
+    },
+    "reference": "3",
+    "seed": 13,
+    "source_row": 410
+  },
+  "85d64ad0682da0d1": {
+    "labels": {
+      "A": "refill",
+      "B": "clean"
+    },
+    "recorded_states": {
+      "clean": "unfinished",
+      "refill": "correct"
+    },
+    "reference": "25",
+    "seed": 41,
+    "source_row": 787
+  },
+  "8d8fefb463667f8e": {
+    "labels": {
+      "A": "clean",
+      "B": "refill"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "unfinished"
+    },
+    "reference": "19",
+    "seed": 13,
+    "source_row": 367
+  },
+  "94671887ab91a0a3": {
+    "labels": {
+      "A": "clean",
+      "B": "refill"
+    },
+    "recorded_states": {
+      "clean": "wrong_final",
+      "refill": "wrong_final"
+    },
+    "reference": "79",
+    "seed": 27,
+    "source_row": 973
+  },
+  "94ac1838782c2643": {
+    "labels": {
+      "A": "refill",
+      "B": "clean"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "correct"
+    },
+    "reference": "40",
+    "seed": 13,
+    "source_row": 833
+  },
+  "ac8f75eac89e08a4": {
+    "labels": {
+      "A": "refill",
+      "B": "clean"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "correct"
+    },
+    "reference": "7",
+    "seed": 41,
+    "source_row": 981
+  },
+  "b58da9b4f2e13d40": {
+    "labels": {
+      "A": "clean",
+      "B": "refill"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "wrong_final"
+    },
+    "reference": "14",
+    "seed": 41,
+    "source_row": 685
+  },
+  "bdd98a52f52f2825": {
+    "labels": {
+      "A": "clean",
+      "B": "refill"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "wrong_final"
+    },
+    "reference": "32",
+    "seed": 41,
+    "source_row": 794
+  },
+  "bee27c7ef9bd0c32": {
+    "labels": {
+      "A": "refill",
+      "B": "clean"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "wrong_final"
+    },
+    "reference": "14",
+    "seed": 13,
+    "source_row": 685
+  },
+  "c924cbde89b70cb5": {
+    "labels": {
+      "A": "clean",
+      "B": "refill"
+    },
+    "recorded_states": {
+      "clean": "wrong_final",
+      "refill": "correct"
+    },
+    "reference": "32",
+    "seed": 13,
+    "source_row": 794
+  },
+  "ce951af3db46dbe0": {
+    "labels": {
+      "A": "refill",
+      "B": "clean"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "unfinished"
+    },
+    "reference": "82",
+    "seed": 27,
+    "source_row": 562
+  },
+  "d47ec9906745c144": {
+    "labels": {
+      "A": "refill",
+      "B": "clean"
+    },
+    "recorded_states": {
+      "clean": "wrong_final",
+      "refill": "wrong_final"
+    },
+    "reference": "12",
+    "seed": 13,
+    "source_row": 1087
+  },
+  "d951c584fa6e5af5": {
+    "labels": {
+      "A": "clean",
+      "B": "refill"
+    },
+    "recorded_states": {
+      "clean": "wrong_final",
+      "refill": "correct"
+    },
+    "reference": "82",
+    "seed": 41,
+    "source_row": 562
+  },
+  "eb41e28200460618": {
+    "labels": {
+      "A": "refill",
+      "B": "clean"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "wrong_final"
+    },
+    "reference": "6",
+    "seed": 13,
+    "source_row": 334
+  },
+  "f75c372d10713256": {
+    "labels": {
+      "A": "refill",
+      "B": "clean"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "correct"
+    },
+    "reference": "15",
+    "seed": 41,
+    "source_row": 319
+  },
+  "fcc4906833abe8d4": {
+    "labels": {
+      "A": "clean",
+      "B": "refill"
+    },
+    "recorded_states": {
+      "clean": "unfinished",
+      "refill": "correct"
+    },
+    "reference": "3",
+    "seed": 41,
+    "source_row": 242
+  },
+  "fd917dfd1a150927": {
+    "labels": {
+      "A": "clean",
+      "B": "refill"
+    },
+    "recorded_states": {
+      "clean": "correct",
+      "refill": "wrong_final"
+    },
+    "reference": "16",
+    "seed": 27,
+    "source_row": 167
+  }
+}
