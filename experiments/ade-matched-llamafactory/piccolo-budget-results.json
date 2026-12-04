@@ -1,0 +1,433 @@
+{
+  "calculator_eligible_trajectories": 17,
+  "constraints": {
+    "calculator_rows": 9,
+    "incorrect_finals": 8,
+    "input_tokens": 2716,
+    "padded_tokens": 2776,
+    "rows": 24,
+    "supervised_tokens": 605,
+    "trace_penalty": 68
+  },
+  "pool_sha256": "ad56694efc33e3c5fbf24e7297e00b406046d745376bfe866ce4fc35983810e6",
+  "results": {
+    "one_tool_credit_maximum": {
+      "added": [
+        "gsm8k-train:4532",
+        "gsm8k-train:471",
+        "gsm8k-train:875",
+        "gsm8k-train:5472"
+      ],
+      "case_ids": [
+        "gsm8k-train:2723",
+        "gsm8k-train:3161",
+        "gsm8k-train:2324",
+        "gsm8k-train:4532",
+        "gsm8k-train:2269",
+        "gsm8k-train:1271",
+        "gsm8k-train:5365",
+        "gsm8k-train:5665",
+        "gsm8k-train:488",
+        "gsm8k-train:2310",
+        "gsm8k-train:6892",
+        "gsm8k-train:1770",
+        "gsm8k-train:5491",
+        "gsm8k-train:1014",
+        "gsm8k-train:809",
+        "gsm8k-train:1177",
+        "gsm8k-train:439",
+        "gsm8k-train:1847",
+        "gsm8k-train:6528",
+        "gsm8k-train:471",
+        "gsm8k-train:2471",
+        "gsm8k-train:875",
+        "gsm8k-train:5472",
+        "gsm8k-train:1106"
+      ],
+      "removed": [
+        "gsm8k-train:1892",
+        "gsm8k-train:2614",
+        "gsm8k-train:3545",
+        "gsm8k-train:1458"
+      ],
+      "risk_sum_units": 2508,
+      "scored_cases": [
+        {
+          "id": "gsm8k-train:3161",
+          "risk_units": 38
+        },
+        {
+          "id": "gsm8k-train:5365",
+          "risk_units": 10
+        },
+        {
+          "id": "gsm8k-train:2310",
+          "risk_units": 43
+        },
+        {
+          "id": "gsm8k-train:6892",
+          "risk_units": 14
+        },
+        {
+          "id": "gsm8k-train:1770",
+          "risk_units": 35
+        },
+        {
+          "id": "gsm8k-train:1014",
+          "risk_units": 34
+        },
+        {
+          "id": "gsm8k-train:6528",
+          "risk_units": 173
+        },
+        {
+          "id": "gsm8k-train:2471",
+          "risk_units": 6
+        },
+        {
+          "id": "gsm8k-train:875",
+          "risk_units": 2155
+        }
+      ],
+      "totals": {
+        "calculator_rows": 9,
+        "incorrect_finals": 8,
+        "input_tokens": 2716,
+        "padded_tokens": 2776,
+        "rows": 24,
+        "supervised_tokens": 605,
+        "trace_penalty": 68
+      },
+      "training_data_sha256": "9bdb5c761d9ae898d1197fb38ee58ac9d37427890f01828e5741678a792d9213"
+    },
+    "one_tool_credit_minimum": {
+      "added": [],
+      "case_ids": [
+        "gsm8k-train:2723",
+        "gsm8k-train:1892",
+        "gsm8k-train:3161",
+        "gsm8k-train:2324",
+        "gsm8k-train:2269",
+        "gsm8k-train:1271",
+        "gsm8k-train:2614",
+        "gsm8k-train:5365",
+        "gsm8k-train:5665",
+        "gsm8k-train:488",
+        "gsm8k-train:3545",
+        "gsm8k-train:2310",
+        "gsm8k-train:6892",
+        "gsm8k-train:1770",
+        "gsm8k-train:5491",
+        "gsm8k-train:1014",
+        "gsm8k-train:809",
+        "gsm8k-train:1177",
+        "gsm8k-train:1458",
+        "gsm8k-train:439",
+        "gsm8k-train:1847",
+        "gsm8k-train:6528",
+        "gsm8k-train:2471",
+        "gsm8k-train:1106"
+      ],
+      "removed": [],
+      "risk_sum_units": 532,
+      "scored_cases": [
+        {
+          "id": "gsm8k-train:3161",
+          "risk_units": 38
+        },
+        {
+          "id": "gsm8k-train:5365",
+          "risk_units": 10
+        },
+        {
+          "id": "gsm8k-train:2310",
+          "risk_units": 43
+        },
+        {
+          "id": "gsm8k-train:6892",
+          "risk_units": 14
+        },
+        {
+          "id": "gsm8k-train:1770",
+          "risk_units": 35
+        },
+        {
+          "id": "gsm8k-train:1014",
+          "risk_units": 34
+        },
+        {
+          "id": "gsm8k-train:1458",
+          "risk_units": 179
+        },
+        {
+          "id": "gsm8k-train:6528",
+          "risk_units": 173
+        },
+        {
+          "id": "gsm8k-train:2471",
+          "risk_units": 6
+        }
+      ],
+      "totals": {
+        "calculator_rows": 9,
+        "incorrect_finals": 8,
+        "input_tokens": 2716,
+        "padded_tokens": 2776,
+        "rows": 24,
+        "supervised_tokens": 605,
+        "trace_penalty": 68
+      },
+      "training_data_sha256": "44973c447953be03c83e0a55808882743985c32044100d9329ac97be23c68471"
+    },
+    "published": {
+      "added": [],
+      "case_ids": [
+        "gsm8k-train:2723",
+        "gsm8k-train:1892",
+        "gsm8k-train:3161",
+        "gsm8k-train:2324",
+        "gsm8k-train:2269",
+        "gsm8k-train:1271",
+        "gsm8k-train:2614",
+        "gsm8k-train:5365",
+        "gsm8k-train:5665",
+        "gsm8k-train:488",
+        "gsm8k-train:3545",
+        "gsm8k-train:2310",
+        "gsm8k-train:6892",
+        "gsm8k-train:1770",
+        "gsm8k-train:5491",
+        "gsm8k-train:1014",
+        "gsm8k-train:809",
+        "gsm8k-train:1177",
+        "gsm8k-train:1458",
+        "gsm8k-train:439",
+        "gsm8k-train:1847",
+        "gsm8k-train:6528",
+        "gsm8k-train:2471",
+        "gsm8k-train:1106"
+      ],
+      "removed": [],
+      "risk_sum_units": 532,
+      "scored_cases": [
+        {
+          "id": "gsm8k-train:3161",
+          "risk_units": 38
+        },
+        {
+          "id": "gsm8k-train:5365",
+          "risk_units": 10
+        },
+        {
+          "id": "gsm8k-train:2310",
+          "risk_units": 43
+        },
+        {
+          "id": "gsm8k-train:6892",
+          "risk_units": 14
+        },
+        {
+          "id": "gsm8k-train:1770",
+          "risk_units": 35
+        },
+        {
+          "id": "gsm8k-train:1014",
+          "risk_units": 34
+        },
+        {
+          "id": "gsm8k-train:1458",
+          "risk_units": 179
+        },
+        {
+          "id": "gsm8k-train:6528",
+          "risk_units": 173
+        },
+        {
+          "id": "gsm8k-train:2471",
+          "risk_units": 6
+        }
+      ],
+      "totals": {
+        "calculator_rows": 9,
+        "incorrect_finals": 8,
+        "input_tokens": 2716,
+        "padded_tokens": 2776,
+        "rows": 24,
+        "supervised_tokens": 605,
+        "trace_penalty": 68
+      },
+      "training_data_sha256": "44973c447953be03c83e0a55808882743985c32044100d9329ac97be23c68471"
+    },
+    "strict_maximum": {
+      "added": [
+        "gsm8k-train:4532",
+        "gsm8k-train:471",
+        "gsm8k-train:875",
+        "gsm8k-train:5472"
+      ],
+      "case_ids": [
+        "gsm8k-train:2723",
+        "gsm8k-train:3161",
+        "gsm8k-train:2324",
+        "gsm8k-train:4532",
+        "gsm8k-train:2269",
+        "gsm8k-train:1271",
+        "gsm8k-train:5365",
+        "gsm8k-train:5665",
+        "gsm8k-train:488",
+        "gsm8k-train:2310",
+        "gsm8k-train:6892",
+        "gsm8k-train:1770",
+        "gsm8k-train:5491",
+        "gsm8k-train:1014",
+        "gsm8k-train:809",
+        "gsm8k-train:1177",
+        "gsm8k-train:439",
+        "gsm8k-train:1847",
+        "gsm8k-train:6528",
+        "gsm8k-train:471",
+        "gsm8k-train:2471",
+        "gsm8k-train:875",
+        "gsm8k-train:5472",
+        "gsm8k-train:1106"
+      ],
+      "removed": [
+        "gsm8k-train:1892",
+        "gsm8k-train:2614",
+        "gsm8k-train:3545",
+        "gsm8k-train:1458"
+      ],
+      "risk_sum_units": 2508,
+      "scored_cases": [
+        {
+          "id": "gsm8k-train:3161",
+          "risk_units": 38
+        },
+        {
+          "id": "gsm8k-train:5365",
+          "risk_units": 10
+        },
+        {
+          "id": "gsm8k-train:2310",
+          "risk_units": 43
+        },
+        {
+          "id": "gsm8k-train:6892",
+          "risk_units": 14
+        },
+        {
+          "id": "gsm8k-train:1770",
+          "risk_units": 35
+        },
+        {
+          "id": "gsm8k-train:1014",
+          "risk_units": 34
+        },
+        {
+          "id": "gsm8k-train:6528",
+          "risk_units": 173
+        },
+        {
+          "id": "gsm8k-train:2471",
+          "risk_units": 6
+        },
+        {
+          "id": "gsm8k-train:875",
+          "risk_units": 2155
+        }
+      ],
+      "totals": {
+        "calculator_rows": 9,
+        "incorrect_finals": 8,
+        "input_tokens": 2716,
+        "padded_tokens": 2776,
+        "rows": 24,
+        "supervised_tokens": 605,
+        "trace_penalty": 68
+      },
+      "training_data_sha256": "9bdb5c761d9ae898d1197fb38ee58ac9d37427890f01828e5741678a792d9213"
+    },
+    "strict_minimum": {
+      "added": [],
+      "case_ids": [
+        "gsm8k-train:2723",
+        "gsm8k-train:1892",
+        "gsm8k-train:3161",
+        "gsm8k-train:2324",
+        "gsm8k-train:2269",
+        "gsm8k-train:1271",
+        "gsm8k-train:2614",
+        "gsm8k-train:5365",
+        "gsm8k-train:5665",
+        "gsm8k-train:488",
+        "gsm8k-train:3545",
+        "gsm8k-train:2310",
+        "gsm8k-train:6892",
+        "gsm8k-train:1770",
+        "gsm8k-train:5491",
+        "gsm8k-train:1014",
+        "gsm8k-train:809",
+        "gsm8k-train:1177",
+        "gsm8k-train:1458",
+        "gsm8k-train:439",
+        "gsm8k-train:1847",
+        "gsm8k-train:6528",
+        "gsm8k-train:2471",
+        "gsm8k-train:1106"
+      ],
+      "removed": [],
+      "risk_sum_units": 532,
+      "scored_cases": [
+        {
+          "id": "gsm8k-train:3161",
+          "risk_units": 38
+        },
+        {
+          "id": "gsm8k-train:5365",
+          "risk_units": 10
+        },
+        {
+          "id": "gsm8k-train:2310",
+          "risk_units": 43
+        },
+        {
+          "id": "gsm8k-train:6892",
+          "risk_units": 14
+        },
+        {
+          "id": "gsm8k-train:1770",
+          "risk_units": 35
+        },
+        {
+          "id": "gsm8k-train:1014",
+          "risk_units": 34
+        },
+        {
+          "id": "gsm8k-train:1458",
+          "risk_units": 179
+        },
+        {
+          "id": "gsm8k-train:6528",
+          "risk_units": 173
+        },
+        {
+          "id": "gsm8k-train:2471",
+          "risk_units": 6
+        }
+      ],
+      "totals": {
+        "calculator_rows": 9,
+        "incorrect_finals": 8,
+        "input_tokens": 2716,
+        "padded_tokens": 2776,
+        "rows": 24,
+        "supervised_tokens": 605,
+        "trace_penalty": 68
+      },
+      "training_data_sha256": "44973c447953be03c83e0a55808882743985c32044100d9329ac97be23c68471"
+    }
+  },
+  "risk_precision": "1 unit is 0.0001 probability; sum over calculator trajectories",
+  "scored_actions": 18,
+  "scores_sha256": "6369fc76404084efa5250359c8e93fa9de8399f6b9c1f800297a9fab2e0d342c"
+}

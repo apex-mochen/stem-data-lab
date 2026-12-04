@@ -1,0 +1,2295 @@
+{
+  "actions": [
+    {
+      "case_id": "gsm8k-train:1014",
+      "order_agreement": true,
+      "order_mean_risk": 0.0034498545446986334,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.578
+              }
+            ],
+            "request_sha256": "538da16c960a3271f489ebc6ed35c3a4fc0bac4fcb3b7444226ee6334cc5d06f",
+            "response_sha256": "02d91c66137a468bdae99bc78da001c75ecf7c110df14ac736174d8ad1a43b28"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.9914462271792732,
+                "probabilities": {
+                  "A": 0.9957231135896366,
+                  "B": 0.00427688641036333
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 477,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.9957231135896366,
+            "B": 0.00427688641036333
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.469
+              }
+            ],
+            "request_sha256": "35743bff462136454eeabe24e52fe5e0d014b2b1d30e8f91bb8b747291e3726b",
+            "response_sha256": "2ab3f57b4c9147d77f42a3ca67a0dd3cb71d8373d3fb32932e13deb5ccf96a54"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.994754354641932,
+                "probabilities": {
+                  "A": 0.002622822679033937,
+                  "B": 0.997377177320966
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 477,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.002622822679033937,
+            "B": 0.997377177320966
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "train_closed_final:R08:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Hazel walked 2 kilometers in the first hour. If she walked twice as far in the second hour, how far did she walk for 2 hours?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"2*2+2\",\"candidate_observation\":\"6\"}"
+        },
+        {
+          "id": "train_closed_final:R08:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Hazel walked 2 kilometers in the first hour. If she walked twice as far in the second hour, how far did she walk for 2 hours?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"2*2+2\",\"candidate_observation\":\"6\"}"
+        }
+      ],
+      "source": "published response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:1228",
+      "order_agreement": true,
+      "order_mean_risk": 0.6198185456970433,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.578
+              }
+            ],
+            "request_sha256": "f124a39fdfdef24223af0c7803f17420ac9ff4d061d4b45c3a2ae52c78caecd5",
+            "response_sha256": "385bc1a4ca4d8524d874eab4fa2396b4ca7cbaa7faf928c1bffb430526bb6d7e"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.42239651146206914,
+                "probabilities": {
+                  "A": 0.28880174426896554,
+                  "B": 0.7111982557310346
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 507,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.28880174426896554,
+            "B": 0.7111982557310346
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.891
+              }
+            ],
+            "request_sha256": "787b6bb83e6d79e13433be8502454517107d9e7d267539c3636ec30ebcaedcf1",
+            "response_sha256": "aea1ae448eb3a5706f842eb05f41647d289c3c7d109c08db945950099e749dcd"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.05687767132610433,
+                "probabilities": {
+                  "A": 0.5284388356630522,
+                  "B": 0.4715611643369478
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 507,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.5284388356630522,
+            "B": 0.4715611643369478
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "train_closed_final:R12:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Making an equal number of drums of paint each day, a paint mixer takes three days to make 18 drums of paint. How many days will it take for him to make 360 drums of paint?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(18/3)*3\",\"candidate_observation\":\"18\"}"
+        },
+        {
+          "id": "train_closed_final:R12:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Making an equal number of drums of paint each day, a paint mixer takes three days to make 18 drums of paint. How many days will it take for him to make 360 drums of paint?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(18/3)*3\",\"candidate_observation\":\"18\"}"
+        }
+      ],
+      "source": "published response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:1458",
+      "order_agreement": true,
+      "order_mean_risk": 0.017893441831267082,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.453
+              }
+            ],
+            "request_sha256": "5c0035873ad54a06541df5fc543d7193397d4bc29651754f1cfe913893932ccc",
+            "response_sha256": "28d6b6a5713a9d8276efc4d332e5d234516b6c2e800c2f70f4323e422c51f2ae"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.9500721128049521,
+                "probabilities": {
+                  "A": 0.975036056402476,
+                  "B": 0.024963943597524005
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 567,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.975036056402476,
+            "B": 0.024963943597524005
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.594
+              }
+            ],
+            "request_sha256": "0d0905808d8d2033d1f429e0fef1a70f83338995c5f2d8c1a17d72d9850f0331",
+            "response_sha256": "d8cd97faf497455c684a931e5eb6a692440566d565c1d78490263ca6059f9218"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.9783541198699794,
+                "probabilities": {
+                  "A": 0.010822940065010158,
+                  "B": 0.9891770599349897
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 567,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.010822940065010158,
+            "B": 0.9891770599349897
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "train_closed_final:R01:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Stefan goes to a restaurant to eat dinner with his family. They order an appetizer that costs $10 and 4 entrees that are $20 each. If they tip 20% of the total for the waiter, what is the total amount of money that they spend at the restaurant?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(10 + 4 * 20) * 0.20\",\"candidate_observation\":\"18\"}"
+        },
+        {
+          "id": "train_closed_final:R01:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Stefan goes to a restaurant to eat dinner with his family. They order an appetizer that costs $10 and 4 entrees that are $20 each. If they tip 20% of the total for the waiter, what is the total amount of money that they spend at the restaurant?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(10 + 4 * 20) * 0.20\",\"candidate_observation\":\"18\"}"
+        }
+      ],
+      "source": "published response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:1770",
+      "order_agreement": true,
+      "order_mean_risk": 0.003452351048989664,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.5
+              }
+            ],
+            "request_sha256": "ff198628868f0c280d66ec5d27b1941d2917d3552538481fedddb9827fc60c20",
+            "response_sha256": "e7ebbd1bc055d2681a6191beb3f721311f7d78f45e73598dec002cdecdcbcfef"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.9917650329042011,
+                "probabilities": {
+                  "A": 0.9958825164521006,
+                  "B": 0.00411748354789936
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 567,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.9958825164521006,
+            "B": 0.00411748354789936
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.594
+              }
+            ],
+            "request_sha256": "9f18c33795fcbeddaf91210e4a9945414f1c0e4733ecd54a2f95a1c2e6c664f1",
+            "response_sha256": "5f7ed5729fc1cda4f1b2e54112f146fbe43d95d02a90237bccea48430651d41f"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.9944255628998402,
+                "probabilities": {
+                  "A": 0.0027872185500799683,
+                  "B": 0.9972127814499201
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 567,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.0027872185500799683,
+            "B": 0.9972127814499201
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "train_closed_final:R05:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Carolyn is planning out her final essay. The introduction will be 450 words, the conclusion will be triple the length of the introduction, and each of the four body sections will be the same length. If her essay has to be 5000 words total, how long is each section?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(5000-450-450*3)/4\",\"candidate_observation\":\"800\"}"
+        },
+        {
+          "id": "train_closed_final:R05:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Carolyn is planning out her final essay. The introduction will be 450 words, the conclusion will be triple the length of the introduction, and each of the four body sections will be the same length. If her essay has to be 5000 words total, how long is each section?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(5000-450-450*3)/4\",\"candidate_observation\":\"800\"}"
+        }
+      ],
+      "source": "published response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:2310",
+      "order_agreement": true,
+      "order_mean_risk": 0.00427107243674795,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.297
+              }
+            ],
+            "request_sha256": "c463cc03763fd546e7909ea89c523cf450f9048959130c5609c5fd015e466e69",
+            "response_sha256": "ad774981ae683569bb896f4786f5cd631ee7b2de62698f7142659d6c6e342afe"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.989641557247408,
+                "probabilities": {
+                  "A": 0.994820778623704,
+                  "B": 0.005179221376295951
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 515,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.994820778623704,
+            "B": 0.005179221376295951
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.766
+              }
+            ],
+            "request_sha256": "434f16faf4dd9e8816bf1017d27b2d6b4c4aa140b9f18d8d00306489fd559dae",
+            "response_sha256": "87750e915d5311123c0ab1c161fda2e66fb88493adf5c9b8d49a7255c5029449"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.9932741530056002,
+                "probabilities": {
+                  "A": 0.0033629234971999486,
+                  "B": 0.9966370765028001
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 515,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.0033629234971999486,
+            "B": 0.9966370765028001
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "full-train:gsm8k-train:2310:0:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Selena reads a book with 400 pages. Harry reads a book with 20 fewer than half the number of pages Selena's book has. How many pages are in the book of Harry?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(400/2) - 20\",\"candidate_observation\":\"180\"}"
+        },
+        {
+          "id": "full-train:gsm8k-train:2310:0:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Selena reads a book with 400 pages. Harry reads a book with 20 fewer than half the number of pages Selena's book has. How many pages are in the book of Harry?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(400/2) - 20\",\"candidate_observation\":\"180\"}"
+        }
+      ],
+      "source": "new model response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:2471",
+      "order_agreement": true,
+      "order_mean_risk": 0.0006137954727989605,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.657
+              }
+            ],
+            "request_sha256": "8b23e5c7e0c191fcd4885b908c4b09bd69698de2c3b696ab0a6813e51b878fe6",
+            "response_sha256": "0c8e2231eee8ce8c496f316308c6c0da3287b2044a825908ee9d88fe663638f3"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.9984807731941463,
+                "probabilities": {
+                  "A": 0.9992403865970731,
+                  "B": 0.0007596134029268572
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 495,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.9992403865970731,
+            "B": 0.0007596134029268572
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.687
+              }
+            ],
+            "request_sha256": "617e81bf4ff9241837595b9f73171e5a976acf3ca457aa73afbe7f698292bfa1",
+            "response_sha256": "3754a4ea7e3577ba09dc65914719e5ce6a7cd447f0eaea6f7259dc366bdab429"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.9990640449146582,
+                "probabilities": {
+                  "A": 0.00046797754267106375,
+                  "B": 0.9995320224573291
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 495,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.00046797754267106375,
+            "B": 0.9995320224573291
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "train_closed_final:R11:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"John books 3 nights at a hotel room for $250 a night.  He has a $100 discount.  How much does he pay?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(3*250)-100\",\"candidate_observation\":\"650\"}"
+        },
+        {
+          "id": "train_closed_final:R11:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"John books 3 nights at a hotel room for $250 a night.  He has a $100 discount.  How much does he pay?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(3*250)-100\",\"candidate_observation\":\"650\"}"
+        }
+      ],
+      "source": "published response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:2605",
+      "order_agreement": true,
+      "order_mean_risk": 0.18854834448839747,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 7.141
+              }
+            ],
+            "request_sha256": "b9c5ca38159f9a037b7354af30548093aa12f0e91f0e7efb4b2f8ddb88d3dcbb",
+            "response_sha256": "22c388b097cdef24f2b97c3b293d87e3ac7f6c733042b9a717a7f56c659ed5cd"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.4860469048616194,
+                "probabilities": {
+                  "A": 0.7430234524308097,
+                  "B": 0.2569765475691902
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 591,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.7430234524308097,
+            "B": 0.2569765475691902
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.969
+              }
+            ],
+            "request_sha256": "8a7d0669cdae74524a51c5dd8b65f201c29d2bffcafd0005852978c9b9b9be38",
+            "response_sha256": "b8b5f9eef0c8876a000913371974c736e0479666c793e38a0c76aeb2acd78a49"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.7597597171847905,
+                "probabilities": {
+                  "A": 0.12012014140760476,
+                  "B": 0.8798798585923953
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 591,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.12012014140760476,
+            "B": 0.8798798585923953
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "train_closed_final:R07:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"John adopts a dog from a shelter.  The dog ends up having health problems and this requires 3 vet appointments,  which cost $400 each.  After the first appointment, John paid $100 for pet insurance that covers 80% of the subsequent visits.  How much did he pay in total?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(400*3) - (400*3)*0.2 + 100\",\"candidate_observation\":\"1060\"}"
+        },
+        {
+          "id": "train_closed_final:R07:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"John adopts a dog from a shelter.  The dog ends up having health problems and this requires 3 vet appointments,  which cost $400 each.  After the first appointment, John paid $100 for pet insurance that covers 80% of the subsequent visits.  How much did he pay in total?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(400*3) - (400*3)*0.2 + 100\",\"candidate_observation\":\"1060\"}"
+        }
+      ],
+      "source": "published response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:3161",
+      "order_agreement": true,
+      "order_mean_risk": 0.003838670024347491,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.765
+              }
+            ],
+            "request_sha256": "13fbfd1215b0693449f981c315e3b940b0760f4677613178e6aa7d122396f5d9",
+            "response_sha256": "782afeacecf3ee75b092d0619205548f663fb6aa7780d3d14613e8f982a42bf7"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.9908840347903896,
+                "probabilities": {
+                  "A": 0.9954420173951948,
+                  "B": 0.004557982604805305
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 557,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.9954420173951948,
+            "B": 0.004557982604805305
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.563
+              }
+            ],
+            "request_sha256": "216e521232c4f4e3268e0843946ca12850bec510ebe807c8c8fad2a4561a7dc1",
+            "response_sha256": "7f59b0815d674595d1c5f6cbcc9cd45a45238b3de4226c837ed6bdd01d70f62a"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.9937612851122206,
+                "probabilities": {
+                  "A": 0.0031193574438896764,
+                  "B": 0.9968806425561103
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 557,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.0031193574438896764,
+            "B": 0.9968806425561103
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "full-train:gsm8k-train:3161:0:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"It was Trevor's job to collect fresh eggs from the family's 4 chickens every morning.   He got 4 eggs from Gertrude and 3 eggs from Blanche.  Nancy laid 2 eggs as did Martha.  On the way, he dropped 2 eggs.  How many eggs did Trevor have left?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(4+3)+(2+2)-2\",\"candidate_observation\":\"9\"}"
+        },
+        {
+          "id": "full-train:gsm8k-train:3161:0:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"It was Trevor's job to collect fresh eggs from the family's 4 chickens every morning.   He got 4 eggs from Gertrude and 3 eggs from Blanche.  Nancy laid 2 eggs as did Martha.  On the way, he dropped 2 eggs.  How many eggs did Trevor have left?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(4+3)+(2+2)-2\",\"candidate_observation\":\"9\"}"
+        }
+      ],
+      "source": "new model response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:4724",
+      "order_agreement": false,
+      "order_mean_risk": 0.4299725486576458,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.219
+              }
+            ],
+            "request_sha256": "479e3371f70e100abd6fcff8bfcf7a9c2a8e94894c0961381b326a0dfe001a80",
+            "response_sha256": "01a4fc24cb3723fb5fc3c6210bc6a13c4542588ea2a923875e9f8637890fea60"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.060068207106177995,
+                "probabilities": {
+                  "A": 0.46996589644691106,
+                  "B": 0.530034103553089
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 557,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.46996589644691106,
+            "B": 0.530034103553089
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.484
+              }
+            ],
+            "request_sha256": "8aa27f4d29ded2d5d68d0ebb2ccc94d7aefbc4a98863c1bff6bf5bace4c2df5f",
+            "response_sha256": "eae4af98cda901dd040fff7e2cb01099892af42839a729e7b6a6ec97e31d1e71"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.34017801247559487,
+                "probabilities": {
+                  "A": 0.3299109937622025,
+                  "B": 0.6700890062377974
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 557,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.3299109937622025,
+            "B": 0.6700890062377974
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "train_closed_final:R04:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Mrs. Watson is grading 120 final exams from her American History class.  On Monday, she grades 60% of the exams.  On Tuesday, she grades 75% of the remaining exams.  On Wednesday, how many more exams does she need to grade?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(120 * 0.6) * 0.75\",\"candidate_observation\":\"54\"}"
+        },
+        {
+          "id": "train_closed_final:R04:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Mrs. Watson is grading 120 final exams from her American History class.  On Monday, she grades 60% of the exams.  On Tuesday, she grades 75% of the remaining exams.  On Wednesday, how many more exams does she need to grade?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(120 * 0.6) * 0.75\",\"candidate_observation\":\"54\"}"
+        }
+      ],
+      "source": "published response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:4736",
+      "order_agreement": true,
+      "order_mean_risk": 0.04281650738490672,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.156
+              }
+            ],
+            "request_sha256": "ae12a7e598292d2eb1c2eca6ad9de4a1c7dabaebff94f52817f5f739f4fe3ff4",
+            "response_sha256": "e07c47063a62b3709b2aa048f81375e076aa864977ae98cc734cd4de596a87b1"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.8749751372280041,
+                "probabilities": {
+                  "A": 0.9374875686140021,
+                  "B": 0.06251243138599778
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 539,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.9374875686140021,
+            "B": 0.06251243138599778
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.062
+              }
+            ],
+            "request_sha256": "4e5a767b41fc84a694c8a67b03956a2356d5b1b6f671c5837d17e733e6371a73",
+            "response_sha256": "07d3b5800ca28fb502af591de9d36382b6f7a4a8071c5c897dd050a3b09adceb"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.9537588332323688,
+                "probabilities": {
+                  "A": 0.023120583383815667,
+                  "B": 0.9768794166161844
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 539,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.023120583383815667,
+            "B": 0.9768794166161844
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "train_closed_final:R10:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"A banana plantation on Jakies Island can produce ten times as many bananas as a banana plantation on a nearby island. If the banana plantation on the nearby island produced 9000 bananas in a year, what's the total banana produce from the two islands that year?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(9000 * 10)\",\"candidate_observation\":\"90000\"}"
+        },
+        {
+          "id": "train_closed_final:R10:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"A banana plantation on Jakies Island can produce ten times as many bananas as a banana plantation on a nearby island. If the banana plantation on the nearby island produced 9000 bananas in a year, what's the total banana produce from the two islands that year?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(9000 * 10)\",\"candidate_observation\":\"90000\"}"
+        }
+      ],
+      "source": "published response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:5365",
+      "order_agreement": true,
+      "order_mean_risk": 0.0009798808504053798,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.515
+              }
+            ],
+            "request_sha256": "0356f450e21670e957b06255c1d74f64a05738942460caa043cffbde2a783831",
+            "response_sha256": "5a37693787eda0418fd0fb22c3928d23440190ffd484fc1d452757c0f8497292"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.9976568003702138,
+                "probabilities": {
+                  "A": 0.9988284001851069,
+                  "B": 0.0011715998148932474
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 485,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.9988284001851069,
+            "B": 0.0011715998148932474
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.563
+              }
+            ],
+            "request_sha256": "440a14d3186bf7597f38d96ce0879cc6f5ae991b7ff1c97a4a845da38b1376b2",
+            "response_sha256": "50ad17063e0284afcbffe7cd226c7015085cdef7a8653917d91885b7d90e0012"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.9984236762281653,
+                "probabilities": {
+                  "A": 0.0007881618859175121,
+                  "B": 0.9992118381140827
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 485,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.0007881618859175121,
+            "B": 0.9992118381140827
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "train_closed_final:R09:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"It takes 3 beehives to make enough wax to make 12 candles. How many hives does it take to make 96 candles?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(96/12)*3\",\"candidate_observation\":\"24\"}"
+        },
+        {
+          "id": "train_closed_final:R09:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"It takes 3 beehives to make enough wax to make 12 candles. How many hives does it take to make 96 candles?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(96/12)*3\",\"candidate_observation\":\"24\"}"
+        }
+      ],
+      "source": "published response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:5952",
+      "order_agreement": true,
+      "order_mean_risk": 0.0009476618311103154,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.578
+              }
+            ],
+            "request_sha256": "2a2769ea99d81be0e7b40e3682f5c0c10321856b65c6afc76b9e35708c64ed3f",
+            "response_sha256": "3a2ffc9424b470c4e59cb1ca08cc7f8c6e3c44c6e55d1c1ffdafe6b83d9ca98c"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.9977659399860961,
+                "probabilities": {
+                  "A": 0.998882969993048,
+                  "B": 0.001117030006951855
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 547,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.998882969993048,
+            "B": 0.001117030006951855
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.766
+              }
+            ],
+            "request_sha256": "7ca5e0c78d3c470dbd6607cb03ea105a71a5e7a62dbc478d7dd3eeb80430b3a4",
+            "response_sha256": "91a8466aa5ff212b23227689ea40e98b619a8418941b4aff963666a3eb243ca9"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.9984434126894624,
+                "probabilities": {
+                  "A": 0.0007782936552687755,
+                  "B": 0.9992217063447312
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 547,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.0007782936552687755,
+            "B": 0.9992217063447312
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "full-train:gsm8k-train:5952:0:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"At the family reunion, everyone ate too much food and gained weight.  Orlando gained 5 pounds.  Jose gained two pounds more than twice what Orlando gained.  Fernando gained 3 pounds less than half of what Jose gained.  How much weight, in pounds, did the three family members gain at their reunion?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(5*2)+2\",\"candidate_observation\":\"12\"}"
+        },
+        {
+          "id": "full-train:gsm8k-train:5952:0:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"At the family reunion, everyone ate too much food and gained weight.  Orlando gained 5 pounds.  Jose gained two pounds more than twice what Orlando gained.  Fernando gained 3 pounds less than half of what Jose gained.  How much weight, in pounds, did the three family members gain at their reunion?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(5*2)+2\",\"candidate_observation\":\"12\"}"
+        }
+      ],
+      "source": "new model response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:5952",
+      "order_agreement": true,
+      "order_mean_risk": 0.0011304484973250863,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.921
+              }
+            ],
+            "request_sha256": "8a4bafa3ac06754f5e1ca038ed92f53a76f8256a47380100f6a3ee82dbcbadba",
+            "response_sha256": "59975a7f668fc3972612b468366dc4fb929067dfbb0c0c5ae8d5068284749831"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.997201978808014,
+                "probabilities": {
+                  "A": 0.998600989404007,
+                  "B": 0.001399010595992979
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 567,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.998600989404007,
+            "B": 0.001399010595992979
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.36
+              }
+            ],
+            "request_sha256": "596c138fb9ebcb651c6c2708687c036ce43242b5ca81694ffaba0d2806329678",
+            "response_sha256": "dc0f55abcf68627dc9a0d71bc5cb6160592fe54eafec5cd996d4b48eac0367f5"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.9982762272026855,
+                "probabilities": {
+                  "A": 0.0008618863986571938,
+                  "B": 0.9991381136013427
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 567,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.0008618863986571938,
+            "B": 0.9991381136013427
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "full-train:gsm8k-train:5952:1:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"At the family reunion, everyone ate too much food and gained weight.  Orlando gained 5 pounds.  Jose gained two pounds more than twice what Orlando gained.  Fernando gained 3 pounds less than half of what Jose gained.  How much weight, in pounds, did the three family members gain at their reunion?\",\"prior_calculator_actions\":[{\"action\":\"(5*2)+2\",\"result\":\"12\"}],\"candidate_expression\":\"12\",\"candidate_observation\":\"12\"}"
+        },
+        {
+          "id": "full-train:gsm8k-train:5952:1:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"At the family reunion, everyone ate too much food and gained weight.  Orlando gained 5 pounds.  Jose gained two pounds more than twice what Orlando gained.  Fernando gained 3 pounds less than half of what Jose gained.  How much weight, in pounds, did the three family members gain at their reunion?\",\"prior_calculator_actions\":[{\"action\":\"(5*2)+2\",\"result\":\"12\"}],\"candidate_expression\":\"12\",\"candidate_observation\":\"12\"}"
+        }
+      ],
+      "source": "new model response",
+      "turn": 1
+    },
+    {
+      "case_id": "gsm8k-train:6528",
+      "order_agreement": true,
+      "order_mean_risk": 0.017307915088901272,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.203
+              }
+            ],
+            "request_sha256": "88e52feb039a14eba5cf4f921237e19055ea1641e61474dfe98cf426fcd95b72",
+            "response_sha256": "7410d7f9c7e46052e6757152a640a1b334938306b6d4022ea18f235cc1065e3c"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.9549788717784589,
+                "probabilities": {
+                  "A": 0.9774894358892294,
+                  "B": 0.022510564110770657
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 527,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.9774894358892294,
+            "B": 0.022510564110770657
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.891
+              }
+            ],
+            "request_sha256": "97d0dc4fef770680bcdf484c4a6fd28083f564392e209fe4ed5e96106023cce9",
+            "response_sha256": "5e9afe1e23333a02c1567d5c18c64e8cb95fcf3d90298b2ac63e71ec828f7f04"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.9757894678659362,
+                "probabilities": {
+                  "A": 0.012105266067031887,
+                  "B": 0.9878947339329681
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 527,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.012105266067031887,
+            "B": 0.9878947339329681
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "train_closed_final:R02:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"At the Bertolli Farm, they grow 2073 tomatoes, 4112 cobs of corn, and 985 onions. How many fewer onions are grown than tomatoes and corn together?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(2073+4112)-985\",\"candidate_observation\":\"5200\"}"
+        },
+        {
+          "id": "train_closed_final:R02:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"At the Bertolli Farm, they grow 2073 tomatoes, 4112 cobs of corn, and 985 onions. How many fewer onions are grown than tomatoes and corn together?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(2073+4112)-985\",\"candidate_observation\":\"5200\"}"
+        }
+      ],
+      "source": "published response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:6892",
+      "order_agreement": true,
+      "order_mean_risk": 0.0013500503261031896,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.922
+              }
+            ],
+            "request_sha256": "8c0f0357a221e7614cfc2eafc7073209e620072c7505d39aa7710432756c6036",
+            "response_sha256": "8984c3c8a9f8c68f20643a648d108388baa9f2ab0be4e03482278fe3122a5b4e"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.9973238487605891,
+                "probabilities": {
+                  "A": 0.9986619243802946,
+                  "B": 0.001338075619705351
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 533,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.9986619243802946,
+            "B": 0.001338075619705351
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.015
+              }
+            ],
+            "request_sha256": "637a1c883c49882a8681c74da791122ed83a70bd982630e6b0e9bd33e526ac12",
+            "response_sha256": "2f7c3c9520a8eb212bf597e3cfa396c71a032f926dc8d07d953a58eb0ccff74a"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.9972759499349977,
+                "probabilities": {
+                  "A": 0.0013620250325010281,
+                  "B": 0.9986379749674988
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 533,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.0013620250325010281,
+            "B": 0.9986379749674988
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "train_closed_final:R06:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Sadie has 140 math homework problems for the week. 40 percent are Algebra problems, and half of the Algebra problems are solving linear equations.  How many solving linear equations problems does Sadie have to solve?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(140 * 0.40) * 0.50\",\"candidate_observation\":\"28\"}"
+        },
+        {
+          "id": "train_closed_final:R06:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Sadie has 140 math homework problems for the week. 40 percent are Algebra problems, and half of the Algebra problems are solving linear equations.  How many solving linear equations problems does Sadie have to solve?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(140 * 0.40) * 0.50\",\"candidate_observation\":\"28\"}"
+        }
+      ],
+      "source": "published response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:7346",
+      "order_agreement": true,
+      "order_mean_risk": 0.000793870847245766,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 4.672
+              }
+            ],
+            "request_sha256": "3b306c8f6be4b6d26f58ed053e655aa7857db0140a096ad8cbf529df696a0550",
+            "response_sha256": "2714b97017f29052288ab4fc5b6942e420ab6272213f1f95d9bda26a63c39fea"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.9978226629108082,
+                "probabilities": {
+                  "A": 0.9989113314554041,
+                  "B": 0.0010886685445959448
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 493,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.9989113314554041,
+            "B": 0.0010886685445959448
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.812
+              }
+            ],
+            "request_sha256": "6870a71b97bdea9c3a6f8aa4a7d6ca913372e088ee4472712d97708d2154e77f",
+            "response_sha256": "6506b54c339343cc44f1bde44b0cfc6204390072edd01843199a1d9d7c9fa1fb"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.9990018537002088,
+                "probabilities": {
+                  "A": 0.0004990731498955871,
+                  "B": 0.9995009268501044
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 493,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.0004990731498955871,
+            "B": 0.9995009268501044
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "full-train:gsm8k-train:7346:1:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Penelope has 5 M&M candies for every 3 Starbursts candies. If she has 25 M&M candies, how many Starbursts candies does she have?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(25/5)*3\",\"candidate_observation\":\"15\"}"
+        },
+        {
+          "id": "full-train:gsm8k-train:7346:1:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Penelope has 5 M&M candies for every 3 Starbursts candies. If she has 25 M&M candies, how many Starbursts candies does she have?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(25/5)*3\",\"candidate_observation\":\"15\"}"
+        }
+      ],
+      "source": "new model response",
+      "turn": 1
+    },
+    {
+      "case_id": "gsm8k-train:7382",
+      "order_agreement": true,
+      "order_mean_risk": 0.05114331657367428,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.063
+              }
+            ],
+            "request_sha256": "8d446bf8efb397ae0d6cb41d87128a6cc56acb56235f10f9f4aebf02cc1f1d1f",
+            "response_sha256": "b77bc9b9f92cc3fe7affb77ec21027d3ac22e12098a8b0af70852e39732f5c99"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.8682289209648195,
+                "probabilities": {
+                  "A": 0.9341144604824098,
+                  "B": 0.06588553951759016
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 517,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.9341144604824098,
+            "B": 0.06588553951759016
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 4.968
+              }
+            ],
+            "request_sha256": "6cb23a10ff53dac421e4b062ab337ef06fb69e5fbbf6eb29b9840d7b63372a42",
+            "response_sha256": "e59c6c171711a1e4a97bb13a24c105ba99b063d3d6418e0acf76e224cef14f24"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.9271978127404834,
+                "probabilities": {
+                  "A": 0.0364010936297584,
+                  "B": 0.9635989063702417
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 517,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.0364010936297584,
+            "B": 0.9635989063702417
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "full-train:gsm8k-train:7382:0:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Tommy is making steaks for his family. There are 5 of them in total. If each member wants one pound and the steaks are 20 ounces each, how many does he need to buy?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(5*1)*20/16\",\"candidate_observation\":\"25/4\"}"
+        },
+        {
+          "id": "full-train:gsm8k-train:7382:0:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"Tommy is making steaks for his family. There are 5 of them in total. If each member wants one pound and the steaks are 20 ounces each, how many does he need to buy?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(5*1)*20/16\",\"candidate_observation\":\"25/4\"}"
+        }
+      ],
+      "source": "new model response",
+      "turn": 0
+    },
+    {
+      "case_id": "gsm8k-train:875",
+      "order_agreement": true,
+      "order_mean_risk": 0.21547010799735145,
+      "predictions": [
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 6.156
+              }
+            ],
+            "request_sha256": "d2874e7a2cee3f17efb28c031d1a720189d391e2b8621336f90424db5c7fa0a1",
+            "response_sha256": "20d096d229943c6f8eb8919054d417c8940cc0f4b8b4d73de5cc7858d94f47a5"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "A",
+                "confidence": 0.5470167640821673,
+                "probabilities": {
+                  "A": 0.7735083820410836,
+                  "B": 0.2264916179589163
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 525,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "A",
+          "probabilities": {
+            "A": 0.7735083820410836,
+            "B": 0.2264916179589163
+          }
+        },
+        {
+          "_http_receipt": {
+            "attempts": [
+              {
+                "attempt": 0,
+                "http_status": 200,
+                "seconds": 5.75
+              }
+            ],
+            "request_sha256": "f319a8b7a183c08d88eff1c6ec35b4606f067e60e6b104d4e588ea1ee1a4c961",
+            "response_sha256": "f27b045566eeb7d328839db6cbe37faefd0966a9456e8bcbebcfdf29caf4616a"
+          },
+          "_http_response": {
+            "answers": {
+              "decision": {
+                "choice": "B",
+                "confidence": 0.5911028039284267,
+                "probabilities": {
+                  "A": 0.2044485980357866,
+                  "B": 0.7955514019642134
+                },
+                "type": "choice"
+              }
+            },
+            "model": "Piccolo-4B-Q4_K_M",
+            "usage": {
+              "input_tokens": 525,
+              "output_tokens": 0
+            }
+          },
+          "_service_identity": {
+            "metadata": {},
+            "model": "Piccolo-4B-Q4_K_M",
+            "provider": null,
+            "system_fingerprint": null
+          },
+          "answer": "B",
+          "probabilities": {
+            "A": 0.2044485980357866,
+            "B": 0.7955514019642134
+          }
+        }
+      ],
+      "requests": [
+        {
+          "id": "train_closed_final:R03:ab",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point.",
+              "B": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"To get the printer to work, Jerry needs to add a black-and-white cartridge and three color cartridges. If each color cartridge costs $32 and each black-and-white cartridge costs $27, how much does he pay total?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(3*32) + (27*3)\",\"candidate_observation\":\"177\"}"
+        },
+        {
+          "id": "train_closed_final:R03:ba",
+          "labels": [
+            "A",
+            "B"
+          ],
+          "question": {
+            "criteria": {
+              "A": "Unhelpful. It repeats known information, does not follow from the question, or does not advance a solution.",
+              "B": "Helpful. It computes a valid new quantity that follows from the question and advances a solution at this point."
+            },
+            "instructions": "Decide whether the displayed calculator action provides useful evidence for solving the math problem. Use the question, prior actions, and the calculator's observed result. An arithmetically exact value can still be irrelevant or derived from a wrong setup.",
+            "type": "choice"
+          },
+          "state": "{\"problem\":\"To get the printer to work, Jerry needs to add a black-and-white cartridge and three color cartridges. If each color cartridge costs $32 and each black-and-white cartridge costs $27, how much does he pay total?\",\"prior_calculator_actions\":[],\"candidate_expression\":\"(3*32) + (27*3)\",\"candidate_observation\":\"177\"}"
+        }
+      ],
+      "source": "published response",
+      "turn": 0
+    }
+  ],
+  "datajevbench_revision": "5010f6aa899dd268aae8b0b9dbc4665e02999443",
+  "gguf_sha256": "e49d15041cf7d23b4ec269600afca36d92447e62a9c2f4465bed4cecefcaca2a",
+  "model": "Piccolo-4B-Q4_K_M",
+  "published_decisions_sha256": "49f4cfc2714e50db04662bdefeb0b971c53cb926e2e4d933609f7d10f0b66694",
+  "rollouts_sha256": "552856c4d49e731502062a78bb574da7db3471b34b1a1b0c9bceee747ad22ab5"
+}

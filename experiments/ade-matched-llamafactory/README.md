@@ -76,6 +76,12 @@ truncation leave the generation comparison inconclusive.
 
 ## Does the Piccolo penalty change the training pack?
 
+The [full-coverage follow-up](PICCOLO-SELECTION.md) scores every eligible
+calculator action and constructs minimum- and maximum-risk packs at identical
+token, outcome and calculator-coverage budgets. The published pack already
+minimized this score. The higher-risk control replaces four examples and
+passes the native LlamaFactory input and label budget checks.
+
 We reconstructed the 74 candidates and their LLaMA Factory tokenization,
 then solved the published objective with and without the one-point
 Piccolo penalty. Both optimizations proved optimal at the same 24 rows,

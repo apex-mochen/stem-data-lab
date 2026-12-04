@@ -1,0 +1,17 @@
+{
+  "independent_runs_matched": true,
+  "arms": {
+    "strict_minimum": {
+      "rows": 24,
+      "input_tokens": 2716,
+      "supervised_tokens": 605,
+      "ordered_token_sha256": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813"
+    },
+    "strict_maximum": {
+      "rows": 24,
+      "input_tokens": 2716,
+      "supervised_tokens": 605,
+      "ordered_token_sha256": "3c62f37a1041e38847201f8e63d07d2dd0444a6423dcb68762165bd92b2b6748"
+    }
+  }
+}
