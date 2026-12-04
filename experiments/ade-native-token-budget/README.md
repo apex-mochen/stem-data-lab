@@ -167,3 +167,10 @@ python -m curation_lab.ade_selection trace releases \
 
 The [source replay receipt](https://github.com/apex-mochen/llm-data-curation-lab/blob/a08d41693dfdebffcd7402b6ad3a15045997a4d8/results/ade-source-drilldown.json)
 records both independent publications and the exact positions of the seed-27 exchanges.
+
+Use the [batch trace](https://github.com/apex-mochen/llm-data-curation-lab/blob/4d57c37c70947ad439c281e7e8f489290fca3793/README.md#trace-several-selections-from-one-parquet-shard)
+to inspect the seed-13 review case and the seed-27 repair in the same call.
+The two requests use their original snapshot digests. Curation Lab verifies
+the shared Parquet shard once and returns each case with its separate training
+positions and native label fingerprints. The full replay of 3,072 historical
+positions reproduced the individual trace reports byte for byte.
