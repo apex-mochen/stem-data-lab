@@ -65,6 +65,47 @@ python "$EXP/compare.py" "$BASELINE" "$CANDIDATE" ./long-fixture "$QWEN_TOKENIZE
 python experiments/ade-fixed-pool-batching/check_records.py "$CANDIDATE"
 ```
 
+## Rebuild the pool after a tokenizer template update
+
+The source JSONL and path stay fixed. The replay copies the local tokenizer,
+compiles the pool twice, then appends a fixed fragment to the chat template.
+The parent returns stale input lengths, inventory bytes and target metadata
+on the warm path. Clearing the cache lets it see the new template. The
+candidate keys supported local fast tokenizers by file contents and checks
+the fingerprint again after compiling on a miss. The conversations are
+identical in every arm.
+
+| Input | Parent warm tokens after update | Candidate warm tokens after update | Fresh tokens after update |
+| --- | ---: | ---: | ---: |
+| 16 completed GSM8K trajectories | 1,072 | 1,248 | 1,248 |
+| 3,840 OpenThoughts trajectories | 30,732,847 | 30,770,709 | 30,770,709 |
+
+The small replay also changes the template after compilation has started.
+The candidate rejects the result before caching it. Restoring the original
+template reproduces the original inventory and training records.
+
+With the original OpenThoughts template, a separate full ADE comparison
+compiled 3,840 rows, selected 24 IDs and built the final Engine binding. The
+cold and warm arms matched the same ordered selection and every binding
+fingerprint. On Windows CPU, warm handoff was 1.445 s and 1.484 s for the
+parent and candidate, respectively, in one pair. These measurements cover
+data preparation through the Engine binding. The ADE unified Linux
+environment and training were outside this run.
+[Template change receipts](tokenizer-change-receipt.json) · [Full ADE Engine handoff](tokenizer-handoff-receipt.json)
+
+Run each checkout in its own process with that checkout on `PYTHONPATH`.
+Use the same fixture and a tokenizer directory containing the files in the
+handoff receipt. The script edits a temporary copy of the tokenizer.
+
+```bash
+exp=experiments/ade-long-pool-memory
+PYTHONPATH="$ADE" python "$exp/tokenizer-change-replay.py" \
+  "$FIXTURE/pool.jsonl" "$QWEN_TOKENIZER" "$TMP_DIR" \
+  --prompt-config "$FIXTURE/input.json"
+python "$exp/compare.py" "$PARENT" "$CANDIDATE" "$FIXTURE" \
+  "$QWEN_TOKENIZER" ./tokenizer-handoff --rounds 1
+```
+
 ## Stream the verified source into compilation
 
 The follow-up compares `b231ade` against `72ca47f` on the same two fixtures.

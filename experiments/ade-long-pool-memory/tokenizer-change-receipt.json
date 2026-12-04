@@ -1,0 +1,136 @@
+{
+  "checkout": {
+    "baseline": "d34aefe7b12d127442501cbf568ee3747e0a3107",
+    "candidate": "aeb08b0ea644d6484ce25dad6e8f6231ddd7b90a"
+  },
+  "tokenizer_hashes": {
+    "chat_template.jinja": "eb91d33ab014acc4583c9102bbedae2652086f06e441bc7636b1ba02de7a306a",
+    "special_tokens_map.json": "197e2e8926670f577ee0960bf4f17630536123ee56eb6be55ba2a516e77394fb",
+    "tokenizer.json": "558cae8d12efd5c8dc798e5f9f5340ff67b7dc265bb878aaf20820cbce2812c6",
+    "tokenizer_config.json": "b362f648457da6ac8954adbdb9e69029743bf789208ce2041621e3f19735f6d5"
+  },
+  "fixtures": {
+    "gsm8k": {
+      "source_sha256": "11951add1fcd1d65c9f1c410276d7ac21219f67753959050074f272349f59ea5",
+      "parent": {
+        "initial": {
+          "inventory_sha256": "a90847ea7860c0c8d7b482aa5d756fe31407f602199fa0a7259d5b5c056bfe9b",
+          "training_sha256": "e892bd926dc60f54f20c854d00f25369c863a51982c4c388d1d0cc784757e27a",
+          "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+          "rows": 16,
+          "tokens": 1072
+        },
+        "warm": {
+          "inventory_sha256": "a90847ea7860c0c8d7b482aa5d756fe31407f602199fa0a7259d5b5c056bfe9b",
+          "training_sha256": "e892bd926dc60f54f20c854d00f25369c863a51982c4c388d1d0cc784757e27a",
+          "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+          "rows": 16,
+          "tokens": 1072
+        },
+        "cold": {
+          "inventory_sha256": "f8275bc594451e18e787681262d4d51421cab7d939ef4095f1c3a3182e57f7cd",
+          "training_sha256": "9b7b3155fc9cf41ee466e3b33128f5f33a29cf817fd9dc6e351e7c50b94758e6",
+          "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+          "rows": 16,
+          "tokens": 1248
+        },
+        "stale": true
+      },
+      "candidate": {
+        "initial": {
+          "inventory_sha256": "a90847ea7860c0c8d7b482aa5d756fe31407f602199fa0a7259d5b5c056bfe9b",
+          "training_sha256": "e892bd926dc60f54f20c854d00f25369c863a51982c4c388d1d0cc784757e27a",
+          "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+          "rows": 16,
+          "tokens": 1072
+        },
+        "warm": {
+          "inventory_sha256": "f8275bc594451e18e787681262d4d51421cab7d939ef4095f1c3a3182e57f7cd",
+          "training_sha256": "9b7b3155fc9cf41ee466e3b33128f5f33a29cf817fd9dc6e351e7c50b94758e6",
+          "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+          "rows": 16,
+          "tokens": 1248
+        },
+        "cold": {
+          "inventory_sha256": "f8275bc594451e18e787681262d4d51421cab7d939ef4095f1c3a3182e57f7cd",
+          "training_sha256": "9b7b3155fc9cf41ee466e3b33128f5f33a29cf817fd9dc6e351e7c50b94758e6",
+          "conversations_sha256": "767c15996a4c41c1ad5adf3f4075044ae5ee91491faf7d1e4bbe1b8b727730aa",
+          "rows": 16,
+          "tokens": 1248
+        },
+        "stale": false,
+        "seconds": {
+          "initial": 2.6115615000016987,
+          "unchanged": 0.00048099999548867345,
+          "warm_after_update": 0.0036748000056832097,
+          "cold_after_update": 0.0028835999983130023,
+          "restored": 0.002814599996781908
+        },
+        "interleaved_replacement_rejected": true
+      }
+    },
+    "openthoughts": {
+      "source_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+      "parent": {
+        "initial": {
+          "inventory_sha256": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+          "training_sha256": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+          "conversations_sha256": "2db25dbc1ef2a7d4d4b4eef556c5b6b0844a2ba9d3cecd3641b8666ae5379727",
+          "rows": 3840,
+          "tokens": 30732847
+        },
+        "warm": {
+          "inventory_sha256": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+          "training_sha256": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+          "conversations_sha256": "2db25dbc1ef2a7d4d4b4eef556c5b6b0844a2ba9d3cecd3641b8666ae5379727",
+          "rows": 3840,
+          "tokens": 30732847
+        },
+        "cold": {
+          "inventory_sha256": "1364b03e03e9fae32188fb04b6432a09875336d36f060195d5f87c08372e7f03",
+          "training_sha256": "7470cea57932a01abbc8ebb62dcdb3e45dba217f83defa74149739b7eeb9242c",
+          "conversations_sha256": "2db25dbc1ef2a7d4d4b4eef556c5b6b0844a2ba9d3cecd3641b8666ae5379727",
+          "rows": 3840,
+          "tokens": 30770709
+        },
+        "stale": true,
+        "seconds": {
+          "initial": 13.77418100000068,
+          "unchanged": 0.0779437000019243,
+          "warm_after_update": 0.0714289000025019,
+          "cold_after_update": 11.391399699998146
+        }
+      },
+      "candidate": {
+        "initial": {
+          "inventory_sha256": "b1c401a2ca04ad53e2d6b049f596fd6b04ec8f8ff24bbdc7468f4b47bc6f6a23",
+          "training_sha256": "046289fcee7288b20504b0e4d0cf5d03e19ba602eca84e66130993f28e51acf7",
+          "conversations_sha256": "2db25dbc1ef2a7d4d4b4eef556c5b6b0844a2ba9d3cecd3641b8666ae5379727",
+          "rows": 3840,
+          "tokens": 30732847
+        },
+        "warm": {
+          "inventory_sha256": "1364b03e03e9fae32188fb04b6432a09875336d36f060195d5f87c08372e7f03",
+          "training_sha256": "7470cea57932a01abbc8ebb62dcdb3e45dba217f83defa74149739b7eeb9242c",
+          "conversations_sha256": "2db25dbc1ef2a7d4d4b4eef556c5b6b0844a2ba9d3cecd3641b8666ae5379727",
+          "rows": 3840,
+          "tokens": 30770709
+        },
+        "cold": {
+          "inventory_sha256": "1364b03e03e9fae32188fb04b6432a09875336d36f060195d5f87c08372e7f03",
+          "training_sha256": "7470cea57932a01abbc8ebb62dcdb3e45dba217f83defa74149739b7eeb9242c",
+          "conversations_sha256": "2db25dbc1ef2a7d4d4b4eef556c5b6b0844a2ba9d3cecd3641b8666ae5379727",
+          "rows": 3840,
+          "tokens": 30770709
+        },
+        "stale": false,
+        "seconds": {
+          "initial": 13.630005300001358,
+          "unchanged": 0.07312970000202768,
+          "warm_after_update": 11.049656600000162,
+          "cold_after_update": 11.504718000003777
+        }
+      }
+    }
+  }
+}
