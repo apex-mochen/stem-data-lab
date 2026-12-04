@@ -1,0 +1,430 @@
+{
+  "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+  "python": "3.12.14",
+  "pyarrow": "26.0.1",
+  "platform": "Windows",
+  "master_source_reference": "7ff9fd739a65aeed30d079f6cf14660d6d767975",
+  "verified_source_blobs": {
+    "metadata_fetcher.py": "7050324502f23e1abeb9991a819ca57720315e89",
+    "streaming_executor.py": "53853dd27970c921c90a2d5fbf9d674c284ed6da",
+    "streaming_executor_state.py": "0ed391917f4ed7095f8ec87c682ce22c653e2a27",
+    "physical_operator.py": "4d760bc7876296eddbdd2bfab791d2058ecbdf60"
+  },
+  "source_sha256": {
+    "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+    "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+    "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+    "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+    "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+    "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+    "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+    "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9"
+  },
+  "rows": [
+    {
+      "pair": 1,
+      "profile": "threaded",
+      "bounded_wait": false,
+      "metadata_fetch_delay_ms": 0,
+      "rows": 16384,
+      "rows_per_second": 2403.841674688302,
+      "seconds": 6.815756700001657,
+      "first_batch_seconds": 1.4877947000022687,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 210
+      }
+    },
+    {
+      "pair": 1,
+      "profile": "threaded",
+      "bounded_wait": true,
+      "metadata_fetch_delay_ms": 0,
+      "rows": 16384,
+      "rows_per_second": 2305.4303466223305,
+      "seconds": 7.106699200001458,
+      "first_batch_seconds": 1.5516108000010718,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 210,
+        "in_step_wait_calls": 141,
+        "metadata_wait_timeouts": 0,
+        "in_step_wait_seconds": 0.01134089998959098
+      }
+    },
+    {
+      "pair": 1,
+      "profile": "threaded",
+      "bounded_wait": false,
+      "metadata_fetch_delay_ms": 8,
+      "rows": 16384,
+      "rows_per_second": 2198.5535385626295,
+      "seconds": 7.452172400000563,
+      "first_batch_seconds": 1.2029016999986197,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 223
+      }
+    },
+    {
+      "pair": 1,
+      "profile": "threaded",
+      "bounded_wait": true,
+      "metadata_fetch_delay_ms": 8,
+      "rows": 16384,
+      "rows_per_second": 2083.939861290707,
+      "seconds": 7.862031100001332,
+      "first_batch_seconds": 1.4390502000023844,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 204,
+        "in_step_wait_calls": 384,
+        "metadata_wait_timeouts": 0,
+        "in_step_wait_seconds": 1.2276371999978437
+      }
+    },
+    {
+      "pair": 1,
+      "profile": "threaded",
+      "bounded_wait": false,
+      "metadata_fetch_delay_ms": 25,
+      "rows": 16384,
+      "rows_per_second": 1693.84641951142,
+      "seconds": 9.672659700001532,
+      "first_batch_seconds": 1.5996462000002794,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 208
+      }
+    },
+    {
+      "pair": 1,
+      "profile": "threaded",
+      "bounded_wait": true,
+      "metadata_fetch_delay_ms": 25,
+      "rows": 16384,
+      "rows_per_second": 1481.9659425159662,
+      "seconds": 11.0555846999996,
+      "first_batch_seconds": 1.6514698999999382,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 206,
+        "in_step_wait_calls": 1033,
+        "metadata_wait_timeouts": 154,
+        "in_step_wait_seconds": 3.1623918999393936
+      }
+    },
+    {
+      "pair": 2,
+      "profile": "threaded",
+      "bounded_wait": true,
+      "metadata_fetch_delay_ms": 25,
+      "rows": 16384,
+      "rows_per_second": 1538.5952062318383,
+      "seconds": 10.648674799998844,
+      "first_batch_seconds": 1.6132380999988527,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 211,
+        "in_step_wait_calls": 1135,
+        "metadata_wait_timeouts": 157,
+        "in_step_wait_seconds": 3.175047200064
+      }
+    },
+    {
+      "pair": 2,
+      "profile": "threaded",
+      "bounded_wait": false,
+      "metadata_fetch_delay_ms": 25,
+      "rows": 16384,
+      "rows_per_second": 1703.2880882880477,
+      "seconds": 9.619042199999967,
+      "first_batch_seconds": 1.6458034000024782,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 211
+      }
+    },
+    {
+      "pair": 2,
+      "profile": "threaded",
+      "bounded_wait": true,
+      "metadata_fetch_delay_ms": 8,
+      "rows": 16384,
+      "rows_per_second": 2196.719061178403,
+      "seconds": 7.458395699999528,
+      "first_batch_seconds": 1.4610740999996779,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 204,
+        "in_step_wait_calls": 396,
+        "metadata_wait_timeouts": 0,
+        "in_step_wait_seconds": 1.2312957000176539
+      }
+    },
+    {
+      "pair": 2,
+      "profile": "threaded",
+      "bounded_wait": false,
+      "metadata_fetch_delay_ms": 8,
+      "rows": 16384,
+      "rows_per_second": 2257.1660475716167,
+      "seconds": 7.258659600000101,
+      "first_batch_seconds": 1.4627667999993719,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 213
+      }
+    },
+    {
+      "pair": 2,
+      "profile": "threaded",
+      "bounded_wait": true,
+      "metadata_fetch_delay_ms": 0,
+      "rows": 16384,
+      "rows_per_second": 2535.430372360158,
+      "seconds": 6.462019300000975,
+      "first_batch_seconds": 1.397533300001669,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 205,
+        "in_step_wait_calls": 135,
+        "metadata_wait_timeouts": 0,
+        "in_step_wait_seconds": 0.011880099984409753
+      }
+    },
+    {
+      "pair": 2,
+      "profile": "threaded",
+      "bounded_wait": false,
+      "metadata_fetch_delay_ms": 0,
+      "rows": 16384,
+      "rows_per_second": 2601.3992778095076,
+      "seconds": 6.298148900001252,
+      "first_batch_seconds": 0.9931313000015507,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 216
+      }
+    },
+    {
+      "pair": 3,
+      "profile": "threaded",
+      "bounded_wait": false,
+      "metadata_fetch_delay_ms": 0,
+      "rows": 16384,
+      "rows_per_second": 2544.800977351035,
+      "seconds": 6.438224499997887,
+      "first_batch_seconds": 1.4556314999972528,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 209
+      }
+    },
+    {
+      "pair": 3,
+      "profile": "threaded",
+      "bounded_wait": true,
+      "metadata_fetch_delay_ms": 0,
+      "rows": 16384,
+      "rows_per_second": 2583.188638611922,
+      "seconds": 6.342548799999349,
+      "first_batch_seconds": 1.654007699999056,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 208,
+        "in_step_wait_calls": 137,
+        "metadata_wait_timeouts": 0,
+        "in_step_wait_seconds": 0.010853000007045921
+      }
+    },
+    {
+      "pair": 3,
+      "profile": "threaded",
+      "bounded_wait": false,
+      "metadata_fetch_delay_ms": 8,
+      "rows": 16384,
+      "rows_per_second": 2072.4610243180055,
+      "seconds": 7.905576900000597,
+      "first_batch_seconds": 1.5233838999993168,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 214
+      }
+    },
+    {
+      "pair": 3,
+      "profile": "threaded",
+      "bounded_wait": true,
+      "metadata_fetch_delay_ms": 8,
+      "rows": 16384,
+      "rows_per_second": 2030.6359306257807,
+      "seconds": 8.068408399998589,
+      "first_batch_seconds": 1.457236300000659,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 206,
+        "in_step_wait_calls": 365,
+        "metadata_wait_timeouts": 0,
+        "in_step_wait_seconds": 1.2393975999511895
+      }
+    },
+    {
+      "pair": 3,
+      "profile": "threaded",
+      "bounded_wait": false,
+      "metadata_fetch_delay_ms": 25,
+      "rows": 16384,
+      "rows_per_second": 1564.4910043484388,
+      "seconds": 10.472415600001113,
+      "first_batch_seconds": 1.7454705999989528,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 209
+      }
+    },
+    {
+      "pair": 3,
+      "profile": "threaded",
+      "bounded_wait": true,
+      "metadata_fetch_delay_ms": 25,
+      "rows": 16384,
+      "rows_per_second": 1472.7689303572545,
+      "seconds": 11.124623600000632,
+      "first_batch_seconds": 1.9357268999992812,
+      "operators": [
+        "Input",
+        "ListFiles",
+        "MapBatches(add_length)",
+        "MapBatches(normalize)",
+        "ReadFilesParquetV2"
+      ],
+      "output_sha256": "40bad6411ae264e7dfa383b3901476e093476045e3c2d23ac6d1653c93946222",
+      "fetcher": {
+        "metadata_fetches": 213,
+        "in_step_wait_calls": 1021,
+        "metadata_wait_timeouts": 157,
+        "in_step_wait_seconds": 3.0372585000586696
+      }
+    }
+  ]
+}
