@@ -1,0 +1,21 @@
+{
+  "cohort_sha256": "e84e7827b5e4fde2f805836521a4a4890cdde148b1b369247791ed8b54a97fb5",
+  "evaluations": 448,
+  "inspect_version": "0.3.295.dev1+g12d8b0398",
+  "model_usage": {},
+  "native_format": ".eval",
+  "paired_seeds": [
+    13,
+    27,
+    41
+  ],
+  "prediction_input_sha256": {
+    "base:13": "e297e13ab32eb3ad4e49051b27b25da806d27e35c8a4ff58fdcc5f976e6e5358",
+    "clean:13": "4f0d05ddb62af6d9cbc8cccb0828175e0c81ace96e7bb737403f1a6f11077f1f",
+    "clean:27": "483ea668c1f868e5b6751c6cb921dcb1e240a4c25d19ee3488d871df2907e266",
+    "clean:41": "2ff1e9abdbe2cfec23594eb609f94138661eb46e8e8b71ab985d7588cc9ad257",
+    "refill:13": "8719bc5eab9c7325ecb5ed93c1ea67982d1751553376fb21d9cd996c0d748357",
+    "refill:27": "d46f11cb11e2c367c1bf01f3bb0af5a16fef34a1222912e9d8d83bd3f18ac270",
+    "refill:41": "01372126fc62c3b5cf20c8d99d266df575f57134cd31a372e1dd49dc869245bb"
+  }
+}

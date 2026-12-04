@@ -1,0 +1,143 @@
+{
+  "adapter_path": "checkpoints\\checkpoint-12",
+  "adapter_sha256": "745b3a969c72e02c57ba4bd035c1249b8ee936ff2defe002fb6ceb566a87f750",
+  "ade_revision": "b231ade51bf43c66367db7210ab6ea182b24c342",
+  "arm": "refill-sorted",
+  "data_receipt_sha256": "f0482f97c85eaa2be85d1fe232b5685299887bc90955c840b2a40c17bead347c",
+  "device": "NVIDIA GeForce RTX 5070 Laptop GPU",
+  "epochs": 1,
+  "log_history": [
+    {
+      "epoch": 0.08333333333333333,
+      "grad_norm": 14.319167137145996,
+      "learning_rate": 0.0001,
+      "loss": 4.2134,
+      "num_input_tokens_seen": 216,
+      "step": 1,
+      "train_runtime": 1.2615,
+      "train_tokens_per_second": 171.228
+    },
+    {
+      "epoch": 0.16666666666666666,
+      "grad_norm": 20.717817306518555,
+      "learning_rate": 0.0001,
+      "loss": 4.9742,
+      "num_input_tokens_seen": 400,
+      "step": 2,
+      "train_runtime": 1.7318,
+      "train_tokens_per_second": 230.97
+    },
+    {
+      "epoch": 0.25,
+      "grad_norm": 13.323709487915039,
+      "learning_rate": 0.0001,
+      "loss": 3.9388,
+      "num_input_tokens_seen": 600,
+      "step": 3,
+      "train_runtime": 2.1565,
+      "train_tokens_per_second": 278.227
+    },
+    {
+      "epoch": 0.3333333333333333,
+      "grad_norm": 14.365528106689453,
+      "learning_rate": 0.0001,
+      "loss": 4.6124,
+      "num_input_tokens_seen": 840,
+      "step": 4,
+      "train_runtime": 2.5733,
+      "train_tokens_per_second": 326.435
+    },
+    {
+      "epoch": 0.4166666666666667,
+      "grad_norm": 6.903774261474609,
+      "learning_rate": 0.0001,
+      "loss": 2.8533,
+      "num_input_tokens_seen": 1096,
+      "step": 5,
+      "train_runtime": 2.9959,
+      "train_tokens_per_second": 365.837
+    },
+    {
+      "epoch": 0.5,
+      "grad_norm": 18.39090347290039,
+      "learning_rate": 0.0001,
+      "loss": 4.7696,
+      "num_input_tokens_seen": 1312,
+      "step": 6,
+      "train_runtime": 3.4298,
+      "train_tokens_per_second": 382.531
+    },
+    {
+      "epoch": 0.5833333333333334,
+      "grad_norm": 7.554429054260254,
+      "learning_rate": 0.0001,
+      "loss": 2.8433,
+      "num_input_tokens_seen": 1608,
+      "step": 7,
+      "train_runtime": 3.9083,
+      "train_tokens_per_second": 411.431
+    },
+    {
+      "epoch": 0.6666666666666666,
+      "grad_norm": 14.08594799041748,
+      "learning_rate": 0.0001,
+      "loss": 4.1023,
+      "num_input_tokens_seen": 1784,
+      "step": 8,
+      "train_runtime": 4.3095,
+      "train_tokens_per_second": 413.97
+    },
+    {
+      "epoch": 0.75,
+      "grad_norm": 7.539336681365967,
+      "learning_rate": 0.0001,
+      "loss": 3.0932,
+      "num_input_tokens_seen": 2008,
+      "step": 9,
+      "train_runtime": 4.7428,
+      "train_tokens_per_second": 423.38
+    },
+    {
+      "epoch": 0.8333333333333334,
+      "grad_norm": 6.312739849090576,
+      "learning_rate": 0.0001,
+      "loss": 2.9284,
+      "num_input_tokens_seen": 2264,
+      "step": 10,
+      "train_runtime": 5.5289,
+      "train_tokens_per_second": 409.488
+    },
+    {
+      "epoch": 0.9166666666666666,
+      "grad_norm": 13.24609088897705,
+      "learning_rate": 0.0001,
+      "loss": 3.9622,
+      "num_input_tokens_seen": 2464,
+      "step": 11,
+      "train_runtime": 6.3854,
+      "train_tokens_per_second": 385.881
+    },
+    {
+      "epoch": 1.0,
+      "grad_norm": 3.6841907501220703,
+      "learning_rate": 0.0001,
+      "loss": 1.8204,
+      "num_input_tokens_seen": 2776,
+      "step": 12,
+      "train_runtime": 7.1957,
+      "train_tokens_per_second": 385.786
+    }
+  ],
+  "metrics": {
+    "backend": "vendored-llamafactory-cuda-workflow",
+    "elapsed_seconds": 18.809019700001954
+  },
+  "prompt_contract_sha256": "04311909558e23842f228050e275887d72fb7e7ada7bb5874af26aaf91e6e49e",
+  "seed": 41,
+  "selected_sha256": "0cdbf397deff2f24b50d0569a5d8a0e56fa140e6a955e1725f5ca875b10fccbd",
+  "steps": 12,
+  "torch": "2.8.0+cu128",
+  "trainer_padded_input_tokens": 2776,
+  "verified_preprocessed_input_tokens": 2716,
+  "verified_preprocessed_supervised_tokens": 605
+}

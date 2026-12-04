@@ -17,6 +17,8 @@ The expanded pool restored a valid, replayable training handoff. These results l
 
 The [paired diagnosis](diagnosis/README.md) traces all 35 distinct training examples to their source rollouts and recovers each of the 16 test pairs where correctness changed. It includes a 24-case blind review packet with eight control pairs.
 
+An [order-only follow-up](order-control/README.md) passed the same 24 refill records through ADE with a different order, then repeated training at the same three seeds. Accuracy changed from 24/192 to 17/192. Row order is part of the training input that must be frozen for this comparison.
+
 The versioned [Engine inputs](packs) contain the exact two packs. The [predictions and receipts](runs) contain the generated text, token IDs, per-answer reference loss, model hashes and actual Trainer budgets. `compare_refill.py` verifies the packaged inputs, row identity, EOS decisions, answer parser, and Trainer receipts before computing the metrics. The base model weights stay outside the repository. Use the [pinned model snapshot](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775) and [CUDA environment versions](../../versions-windows.txt).
 
 ```bash

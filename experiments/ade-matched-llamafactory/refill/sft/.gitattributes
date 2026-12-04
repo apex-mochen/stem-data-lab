@@ -1,3 +1,6 @@
 frozen-cohort.json -text
 packs/** -text
 runs/**/*.json -text
+diagnosis/*.json -text
+order-control/**/*.json -text
+order-control/**/selection.py -text

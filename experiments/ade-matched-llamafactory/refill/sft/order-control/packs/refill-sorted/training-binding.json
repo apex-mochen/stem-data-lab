@@ -1,0 +1,30 @@
+{
+  "candidate_pool_identity": {
+    "stats": {
+      "cutoff_len": 16384,
+      "fixed_training_data_sha256": "d163fec8b693b134aa0663d14962986f737458c58c3f258c5bec99e703ab8b6f",
+      "source_rows": 155,
+      "training_rows": 155,
+      "truncated_rows": 0
+    }
+  },
+  "data_ref": "run://lf-budget/refill-sorted/final-realization/selected-examples.json",
+  "dataset_name": "matched",
+  "info_ref": "run://lf-budget/refill-sorted/final-realization/dataset_info.json",
+  "input_sha256": {
+    "data_ref": "0cdbf397deff2f24b50d0569a5d8a0e56fa140e6a955e1725f5ca875b10fccbd",
+    "info_ref": "baa76b34bb71b80b1159f7787e5a3f6bd301b4b610359f0173c00160261cc5c5",
+    "selection_ref": "973f2b3c29d18a2024bf1b644eb8ace96be9a933aaad3868297d92116ebbe113"
+  },
+  "pool_stats": {
+    "cutoff_len": 16384,
+    "fixed_training_data_sha256": "d163fec8b693b134aa0663d14962986f737458c58c3f258c5bec99e703ab8b6f",
+    "source_rows": 155,
+    "training_rows": 155,
+    "truncated_rows": 0
+  },
+  "realization_report_ref": "run://lf-budget/refill-sorted/final-realization/realization-report.json",
+  "realization_status": "final",
+  "schema_version": "ade.sft_final_training_binding.v1",
+  "selection_ref": "run://lf-budget/refill-sorted/final-realization/selection-result.json"
+}

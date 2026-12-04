@@ -9,4 +9,7 @@ The blind review packet contains the 16 discordant pairs and eight concordant co
 ```bash
 exp=experiments/ade-matched-llamafactory/refill/sft
 python "$exp/diagnose_refill.py" --output /tmp/ade-refill-diagnosis
+python "$exp/replay_refill_inspect.py" --output /tmp/ade-refill-inspect
 ```
+
+The native Inspect replay reproduces all 448 recorded outcomes, including the 64 base-model predictions. It writes a `.eval` log, reloads it, and verifies the terminal scorer and raw text on every sample. It uses the captured completions without model calls. [Inspect replay receipt](inspect-receipt.json)
