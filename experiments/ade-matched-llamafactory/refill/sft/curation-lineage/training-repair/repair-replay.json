@@ -1,0 +1,129 @@
+{
+  "arms": {
+    "clean": {
+      "arm": "clean",
+      "candidate_sha256": "c388d2782afadd67d7056356a569c17e1b166ec3e4f86e6880ca7856c3708b44",
+      "corrected_target_ids": [
+        "gsm8k-train:1892",
+        "gsm8k-train:1271",
+        "gsm8k-train:2614",
+        "gsm8k-train:488",
+        "gsm8k-train:3545",
+        "gsm8k-train:439"
+      ],
+      "format": "curation-training-repair-v1",
+      "modified": 6,
+      "moved": 0,
+      "ordered_ids": [
+        "gsm8k-train:2723",
+        "gsm8k-train:1892",
+        "gsm8k-train:3161",
+        "gsm8k-train:2324",
+        "gsm8k-train:2269",
+        "gsm8k-train:1271",
+        "gsm8k-train:2614",
+        "gsm8k-train:5365",
+        "gsm8k-train:5665",
+        "gsm8k-train:488",
+        "gsm8k-train:3545",
+        "gsm8k-train:2310",
+        "gsm8k-train:6892",
+        "gsm8k-train:1770",
+        "gsm8k-train:5491",
+        "gsm8k-train:1014",
+        "gsm8k-train:809",
+        "gsm8k-train:1177",
+        "gsm8k-train:1458",
+        "gsm8k-train:439",
+        "gsm8k-train:1847",
+        "gsm8k-train:6528",
+        "gsm8k-train:2471",
+        "gsm8k-train:1106"
+      ],
+      "parent_sha256": "3d66692c5e024e42f8fb65108dba7a62018f038acdf6531010765fb53b125350",
+      "purpose": "training-repair-candidate",
+      "repaired_ids": [
+        "gsm8k-train:1271",
+        "gsm8k-train:1892",
+        "gsm8k-train:2614",
+        "gsm8k-train:3545",
+        "gsm8k-train:439",
+        "gsm8k-train:488"
+      ],
+      "review_context": {
+        "comparison_sha256": "8107d38b3cabe471cb7b2d31845bc5c08136e2f3fe360048abca40cf11f0ee34",
+        "id": "fd917dfd1a150927",
+        "receipt_sha256": "f3ba1d140932ac718281a6eeb841453557e8d184dbf5934bc9b3dc052da95669",
+        "reviewer": "automated-replay",
+        "source": "simulation"
+      },
+      "rows": 24,
+      "teacher_sha256": "1466ca3e2cab98cf76f819ac5483ffb7c8fc2906e31fdd14d5bf1f0ad4a9f52c",
+      "unchanged": 18
+    },
+    "refill": {
+      "arm": "refill",
+      "candidate_sha256": "08060da771baec7138fde07218eef0058c252a44dcd754f329052d690b1fe395",
+      "corrected_target_ids": [
+        "gsm8k-train:1271",
+        "gsm8k-train:488",
+        "gsm8k-train:3545"
+      ],
+      "format": "curation-training-repair-v1",
+      "modified": 3,
+      "moved": 0,
+      "ordered_ids": [
+        "gsm8k-train:2723",
+        "gsm8k-train:3161",
+        "gsm8k-train:2324",
+        "gsm8k-train:1271",
+        "gsm8k-train:5665",
+        "gsm8k-train:488",
+        "gsm8k-train:3545",
+        "gsm8k-train:2310",
+        "gsm8k-train:5491",
+        "gsm8k-train:809",
+        "gsm8k-train:1177",
+        "gsm8k-train:1847",
+        "gsm8k-train:1106",
+        "gsm8k-train:7346",
+        "gsm8k-train:4724",
+        "gsm8k-train:5952",
+        "gsm8k-train:2605",
+        "gsm8k-train:875",
+        "gsm8k-train:1938",
+        "gsm8k-train:4641",
+        "gsm8k-train:3020",
+        "gsm8k-train:1761",
+        "gsm8k-train:827",
+        "gsm8k-train:7221"
+      ],
+      "parent_sha256": "dacd5eaa46bebfc65d662bcce1874374fa70e913a3ece7f88e1dacfe0064910e",
+      "purpose": "training-repair-candidate",
+      "repaired_ids": [
+        "gsm8k-train:1271",
+        "gsm8k-train:3545",
+        "gsm8k-train:488"
+      ],
+      "review_context": {
+        "comparison_sha256": "8107d38b3cabe471cb7b2d31845bc5c08136e2f3fe360048abca40cf11f0ee34",
+        "id": "fd917dfd1a150927",
+        "receipt_sha256": "f3ba1d140932ac718281a6eeb841453557e8d184dbf5934bc9b3dc052da95669",
+        "reviewer": "automated-replay",
+        "source": "simulation"
+      },
+      "rows": 24,
+      "teacher_sha256": "1466ca3e2cab98cf76f819ac5483ffb7c8fc2906e31fdd14d5bf1f0ad4a9f52c",
+      "unchanged": 21
+    }
+  },
+  "feedback": {
+    "comparison_sha256": "8107d38b3cabe471cb7b2d31845bc5c08136e2f3fe360048abca40cf11f0ee34",
+    "receipt_sha256": "f3ba1d140932ac718281a6eeb841453557e8d184dbf5934bc9b3dc052da95669",
+    "reviewer": "automated-replay",
+    "source": "simulation"
+  },
+  "independent_human_judgments": 0,
+  "review_case": "fd917dfd1a150927",
+  "teacher_sha256": "1466ca3e2cab98cf76f819ac5483ffb7c8fc2906e31fdd14d5bf1f0ad4a9f52c"
+}

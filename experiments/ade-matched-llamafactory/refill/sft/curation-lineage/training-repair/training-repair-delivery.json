@@ -1,0 +1,58 @@
+{
+  "arms": {
+    "clean": {
+      "changed_label_ids": [
+        "gsm8k-train:1892",
+        "gsm8k-train:1271",
+        "gsm8k-train:2614",
+        "gsm8k-train:488",
+        "gsm8k-train:3545",
+        "gsm8k-train:439"
+      ],
+      "materialized": {
+        "after": {
+          "input_tokens": 3040,
+          "ordered_training_sha256": "3e2fcde0dd65c71e78d3b122034436f7f1d64e2f0695157a8f628b4e055e13d0",
+          "rows": 24,
+          "source_rows_sha256": "aaeb2ad743f69e91e52d9947abe3fdf94ebedbc3870fcb17184ccea62292bdb0",
+          "supervised_tokens": 601,
+          "training_data_sha256": "d555c04dcb9cbc93f8baa11779fe3bf3c1ea39e2f1f99644900328f81bbba58f"
+        },
+        "before": {
+          "input_tokens": 2716,
+          "ordered_training_sha256": "081ee6c2896f3f1d594ff6f7f3f7723e6626138ced120ea4d81ebeeee81df295",
+          "rows": 24,
+          "source_rows_sha256": "448dd8dfb0eeac05a7e378957422a4ed321a0c4b5f28dbebee3c9c2db9e8bfde",
+          "supervised_tokens": 605,
+          "training_data_sha256": "44973c447953be03c83e0a55808882743985c32044100d9329ac97be23c68471"
+        }
+      }
+    },
+    "refill": {
+      "changed_label_ids": [
+        "gsm8k-train:1271",
+        "gsm8k-train:488",
+        "gsm8k-train:3545"
+      ],
+      "materialized": {
+        "after": {
+          "input_tokens": 2878,
+          "ordered_training_sha256": "2253c2ba4ee12a9fb97661fc1a00d355536a12b5b5f80e6db577e70a89d1d765",
+          "rows": 24,
+          "source_rows_sha256": "8fb04997c7c0f99136869798ab56971fb6bd662e555a318cafef657a9e1894a3",
+          "supervised_tokens": 602,
+          "training_data_sha256": "401535fa041fc0eb43b39844f97e2246c931a4a57e876df00c6e63295fc4bafa"
+        },
+        "before": {
+          "input_tokens": 2716,
+          "ordered_training_sha256": "ba01d260ba57cfaaa31fd840c7cb0a4e6899cc165701b5d3afacb16cfd3d443e",
+          "rows": 24,
+          "source_rows_sha256": "c68549f162ccc9e41264cf942778d70ad6eb5309f6fd46ba0726b01ba68eb504",
+          "supervised_tokens": 605,
+          "training_data_sha256": "9436a118662b9de3384c2415abbc88d12af27ff81176ec48799d24573a8aca10"
+        }
+      }
+    }
+  },
+  "repair_replay_sha256": "da49a3195c42528ccc38538ce5a3a693e272ddcc28e2b37c8af9ab293d8a077e"
+}
