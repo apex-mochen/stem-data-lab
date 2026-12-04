@@ -197,3 +197,52 @@ python experiments/ade-linux-delivery/handoff_integrity_replay.py \
 
 The [receipt](handoff-integrity-results.json) records the environment, exact
 source digests, ordered selections, timing and loader results.
+
+## Concurrent Engine publication and bounded retries
+
+This replay compares `3770503` and `f799389` in [ADE #1](https://github.com/datajuicer/agentic-data-engineering/pull/1).
+It builds the same Engine binding used by Control, publishes its objects and
+input config, and calls the SFT handler's localization path. Two independent
+publishers synchronize after their first staged write reaches `fsync`, before
+it becomes visible. The short 96-trajectory GSM8K fixture is tested with three
+pairs of identical inputs and three pairs of conflicting selector seeds.
+
+The parent reported both conflicting writers successful in all three runs.
+One run left an input config and selector with different fingerprints, which
+SFT localization rejected. The candidate accepted one writer and returned an
+immutable-content conflict for the other in all three runs. All three winning
+bindings produced valid native LlamaFactory input. Both versions accepted the
+identical Linux retries and the serial labels matched across versions at
+24 examples, 2,085 input tokens and 296 supervised tokens. The focused Windows
+NTFS cases also checked binary and JSON-array writes with concurrent publishers.
+
+For the 3,840-row OpenThoughts fixture, one binding contains 127,105,404 bytes
+of Engine objects. In three counterbalanced Linux pairs with five warm
+publications per process, the median of per-process retry medians went from
+51.33 ms to 20.92 ms. The largest RSS increase sampled at 2 ms during a retry
+went from 120.36 MiB to 0.027 MiB. These figures measure repeated publication of
+an already-built binding. First publication had medians of 172.06 and 136.83 ms,
+and subsequent SFT localization took 1.103 and 1.102 s. All 384 ordered selected
+IDs and the training payload matched in each long pair.
+
+Each immutable input is atomically published on a filesystem that supports hard
+links. This check covers one local ext4 host, Windows NTFS storage semantics and
+CPU training-data preprocessing. It leaves clustered storage behavior and a
+full model-training run open.
+
+[Paired receipts](immutable-handoff-results.json) · [Replay](immutable_handoff_replay.py)
+
+For each tested ADE checkout, set `ADE_SOURCE`, `STORE_SHA256` and `OUTPUT_DIR`.
+Use the local CPU prerequisites and pinned files in the earlier sections.
+
+```bash
+python experiments/ade-linux-delivery/immutable_handoff_replay.py \
+  --ade "$ADE_SOURCE" --store-sha256 "$STORE_SHA256" --tokenizer "$QWEN_TOKENIZER" \
+  --source experiments/ade-linux-delivery/original-pool.jsonl \
+  --native-loader --concurrent 3 --output "$OUTPUT_DIR/short"
+
+python experiments/ade-linux-delivery/immutable_handoff_replay.py \
+  --ade "$ADE_SOURCE" --store-sha256 "$STORE_SHA256" --tokenizer "$QWEN_TOKENIZER" \
+  --source "$LONG_POOL_JSONL" --pool-size 3840 --select-size 384 \
+  --output "$OUTPUT_DIR/long"
+```
