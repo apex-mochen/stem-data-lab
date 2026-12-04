@@ -145,3 +145,25 @@ python "$exp/verify_selection.py" --source "$FIXTURE/pool.jsonl" \
   --meta "$FIXTURE/input.json" --tokenizer "$TOKENIZER" --rows ./native-rows.jsonl \
   --selection ./syntax-repair.json --output ./syntax-handoff --check-python-targets
 ~~~
+
+## Trace a decoded label to its source
+
+Stage the original comparison and repair using the pinned
+[Curation Lab workflow](https://github.com/apex-mochen/llm-data-curation-lab/blob/a08d41693dfdebffcd7402b6ad3a15045997a4d8/README.md#stage-a-syntax-repair-against-the-verified-selection).
+The trace command verifies the source Parquet digest and reconstructs the
+exact candidate record from that source before exposing its conversations.
+
+| Case | Position | Source and outcome |
+| --- | ---: | --- |
+| Seed 27 repair | 111 | `openthoughts-1174` was replaced by `openthoughts-3646`. Both records resolve to their original Parquet rows. |
+| Seed 27 companion exchange | 15 | `openthoughts-0162` was replaced by `openthoughts-2742` while preserving the training budgets. |
+| Seed 13 ambiguous label | 225 | `openthoughts-2424` retains its position and native row fingerprint. Its two code blocks remain a review case. |
+
+~~~bash
+python -m curation_lab.ade_selection trace releases \
+  --snapshot 5b3d25ca67bea2d616d975efb8ef27a5d35c7cf06083a577800f8d96bdda1652 \
+  --seed 13 --id openthoughts-2424 --source-shard "$SHARD"
+~~~
+
+The [source replay receipt](https://github.com/apex-mochen/llm-data-curation-lab/blob/a08d41693dfdebffcd7402b6ad3a15045997a4d8/results/ade-source-drilldown.json)
+records both independent publications and the exact positions of the seed-27 exchanges.
