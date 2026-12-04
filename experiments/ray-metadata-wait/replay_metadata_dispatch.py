@@ -10,10 +10,27 @@ from time import perf_counter
 
 import ray
 from ray.data._internal.execution import metadata_fetcher, streaming_executor, streaming_executor_state
+from ray.data._internal.execution.execution_callback import ExecutionCallback
+from ray.data._internal.execution.interfaces.execution_options import ExecutionResources
 from ray.data.context import DataContext
 
 import replay_ready_subset as workload
 from replay import RAY_COMMIT, SOURCE_BLOBS, TopologyObserver
+
+
+def pressure_observer(measurements):
+    class PressureObserver(ExecutionCallback):
+        def on_execution_step(self, executor):
+            resources = executor._resource_manager
+            usage = resources.get_global_usage().object_store_memory
+            measurements["peak_accounted_bytes"] = max(measurements.get("peak_accounted_bytes", 0), usage)
+            measurements["executor_limit_bytes"] = resources.get_global_limits().object_store_memory
+            for op in executor._topology:
+                if op.in_task_output_backpressure:
+                    steps = measurements.setdefault("output_blocked_steps", {})
+                    steps[op.name] = steps.get(op.name, 0) + 1
+
+    return PressureObserver
 
 
 def distribution(samples):
@@ -117,7 +134,7 @@ def timeline_receipt(timeline):
     }
 
 
-def run(paths, expected, pair, implementation, delay, *, alternate, trace):
+def run(paths, expected, pair, implementation, delay, *, alternate, trace, pressure=None, args=None):
     baseline_factory = workload.install_fetcher
     baseline_function = streaming_executor.process_completed_tasks
     baseline_ray = streaming_executor_state.ray
@@ -135,7 +152,17 @@ def run(paths, expected, pair, implementation, delay, *, alternate, trace):
     if trace:
         dispatch.__globals__["ray"] = RayWaitObserver(timeline)
     try:
-        result = workload.run_once(paths, expected, pair, "stock", delay)
+        if pressure is not None:
+            pressure.clear()
+        result = workload.run_once(
+            paths,
+            expected,
+            pair,
+            "stock",
+            delay,
+            consumer_delay_ms=args.consumer_delay_ms if args else 0,
+            preserve_order=args.preserve_order if args else False,
+        )
     finally:
         workload.install_fetcher = baseline_factory
         streaming_executor.process_completed_tasks = baseline_function
@@ -143,6 +170,8 @@ def run(paths, expected, pair, implementation, delay, *, alternate, trace):
     result["candidate"] = implementation
     if trace:
         result["timeline"] = timeline_receipt(timeline)
+    if pressure is not None:
+        result["pressure"] = dict(pressure)
     return result
 
 
@@ -176,17 +205,28 @@ def main(args):
     context.enable_progress_bars = False
     context.target_max_block_size = 512 << 10
     context.custom_execution_callback_classes = [*context.custom_execution_callback_classes, TopologyObserver]
+    pressure = None
+    if args.executor_limit_mib:
+        pressure = {}
+        context.execution_options.resource_limits = ExecutionResources(
+            object_store_memory=args.executor_limit_mib << 20
+        )
+        context.custom_execution_callback_classes.append(pressure_observer(pressure))
+    context.execution_options.preserve_order = args.preserve_order
     metadata_fetcher._PREFETCH_ON_THREAD = True
     rows = []
     profiles = [True] if args.trace_only else [False, True]
     try:
-        run(paths, expected, 0, "stock", 0, alternate=alternate, trace=False)
+        run(paths, expected, 0, "stock", 0, alternate=alternate, trace=False, pressure=pressure, args=args)
         for tracing in profiles:
             for pair in range(1, (1 if tracing else args.pairs) + 1):
                 for delay in ((0, 80) if pair % 2 else (80, 0)):
                     arms = ("stock", "metadata_poll") if pair % 2 else ("metadata_poll", "stock")
                     for implementation in arms:
-                        report = run(paths, expected, pair, implementation, delay, alternate=alternate, trace=tracing)
+                        report = run(
+                            paths, expected, pair, implementation, delay,
+                            alternate=alternate, trace=tracing, pressure=pressure, args=args,
+                        )
                         report["tracing"] = tracing
                         rows.append(report)
                         print(json.dumps(report), flush=True)
@@ -199,6 +239,12 @@ def main(args):
         "patched_sources": {path.name: digest(path) for path in (patched_state, patched_fetch)},
         "runs": rows,
     }
+    if args.executor_limit_mib:
+        receipt["configuration"] = {
+            "executor_limit_mib": args.executor_limit_mib,
+            "consumer_delay_ms": args.consumer_delay_ms,
+            "preserve_order": args.preserve_order,
+        }
     with args.output.open("x", encoding="utf8", newline="\n") as stream:
         stream.write(json.dumps(receipt, indent=2) + "\n")
 
@@ -209,4 +255,7 @@ if __name__ == "__main__":
         parser.add_argument(f"--{field}", type=Path, required=True)
     parser.add_argument("--pairs", type=int, default=3)
     parser.add_argument("--trace-only", action="store_true")
+    parser.add_argument("--executor-limit-mib", type=int, default=0)
+    parser.add_argument("--consumer-delay-ms", type=int, default=0)
+    parser.add_argument("--preserve-order", action="store_true")
     main(parser.parse_args())

@@ -159,3 +159,28 @@ PYTHONPATH="$PWD/$exp${PYTHONPATH:+:$PYTHONPATH}" \
   --source "$source" --pairs 3
 python "$exp/check_metadata_dispatch_patch.py" "$source/metadata_fetcher.py"
 ~~~
+
+## Ordered output under object-store backpressure
+
+This replay uses a 16 MiB Ray Data executor budget inside the same 128 MiB
+Ray object store. The consumer waits 35 ms per output batch, and both arms
+enable `preserve_order`. The scheduler's per-operator flag confirms output
+backpressure in all 16 runs. The peak Ray Data accounted for across runs
+was 10.36 MiB. This is executor accounting on one host.
+
+| Locality gate | Stock median rows/s | Patch median rows/s | Paired wall-time changes | Median paired wall-time change |
+| ---: | ---: | ---: | --- | ---: |
+| 0 ms | 2,236 | 2,429 | −16.56%, −18.94%, +3.19% | −16.56% |
+| 80 ms | 1,924 | 2,096 | −8.21%, −2.94%, +0.13% | −2.94% |
+
+In the separate traced pairs, publication-to-emission P95 moved from
+33.90 to 4.13 ms for 0 ms and from 33.36 to 3.86 ms for 80 ms. The patch
+improved two of three throughput pairs in both profiles. Every run emitted
+the 16,384 expected IDs in source order with the exact normalized text
+fingerprints and lengths. No cross-node claim follows from the local run.
+[Per-run timing and pressure receipt](metadata-pressure-receipt.json)
+
+Use the same checkout, inputs and source patch as above, and add
+`--executor-limit-mib 16 --consumer-delay-ms 35 --preserve-order` to the
+replay command. The output includes the configured executor cap, the peak
+accounted bytes, and the scheduler step counts with blocked output.

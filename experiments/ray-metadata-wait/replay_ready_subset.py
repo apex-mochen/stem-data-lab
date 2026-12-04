@@ -115,7 +115,7 @@ def expected_rows(paths):
     return expected
 
 
-def run_once(paths, expected, pair, mode, delay_ms, *, patched=None):
+def run_once(paths, expected, pair, mode, delay_ms, *, patched=None, consumer_delay_ms=0, preserve_order=False):
     metrics = Counter()
     metrics["available_ms"] = []
     install_fetcher(mode, delay_ms, metrics, patched)
@@ -129,6 +129,8 @@ def run_once(paths, expected, pair, mode, delay_ms, *, patched=None):
     for batch in dataset.iter_batches(batch_size=None, prefetch_batches=1, batch_format="pyarrow"):
         if first is None:
             first = perf_counter() - started
+        if consumer_delay_ms:
+            sleep(consumer_delay_ms / 1000)
         for row_id, length, text in zip(
             batch["row_id"].to_pylist(),
             batch["characters"].to_pylist(),
@@ -139,6 +141,8 @@ def run_once(paths, expected, pair, mode, delay_ms, *, patched=None):
             observed[row_id] = (length, sha256(text.encode("utf8")).hexdigest())
     duration = perf_counter() - started
     assert observed == expected
+    if preserve_order:
+        assert list(observed) == list(expected), "Complete ordered output does not match Parquet input order"
     assert any("normalize" in name for name in OPERATORS)
     assert any("add_length" in name for name in OPERATORS)
     assert metrics["fetch_passes"]
