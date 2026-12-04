@@ -1,0 +1,37 @@
+diff --git a/python/ray/data/_internal/execution/metadata_fetcher.py b/python/ray/data/_internal/execution/metadata_fetcher.py
+index 7050324..ebd1d2d 100644
+--- a/python/ray/data/_internal/execution/metadata_fetcher.py
++++ b/python/ray/data/_internal/execution/metadata_fetcher.py
+@@ -92,2 +92,6 @@ class MetadataFetcher(ABC):
+
++    def has_emittable_metadata(self) -> bool:
++        """Whether the executor has a deferred pair it can already emit."""
++        return False
++
+     def fire_done_callbacks(self) -> List[Tuple[DataOpTask, BaseException]]:
+@@ -332,2 +336,8 @@ class ThreadedMetadataFetcher(MetadataFetcher):
+
++    def has_emittable_metadata(self) -> bool:
++        # Only FIFO heads can advance. A ready tail behind a missing head
++        # cannot provide progress for this scheduling step.
++        with self._results_lock:
++            return any(fifo and fifo[0].meta_ref in self._results for fifo in self._fifos.values())
++
+     def emit_ready(self) -> List[Tuple[DataOpTask, BaseException]]:
+diff --git a/python/ray/data/_internal/execution/streaming_executor_state.py b/python/ray/data/_internal/execution/streaming_executor_state.py
+index 0ed3919..68adb75 100644
+--- a/python/ray/data/_internal/execution/streaming_executor_state.py
++++ b/python/ray/data/_internal/execution/streaming_executor_state.py
+@@ -1146,2 +1146,7 @@ def process_completed_tasks(
+         if waitables:
++            # The deferred-output phase below can already make progress.
++            # Poll task readiness without delaying that phase on another task.
++            wait_timeout = (
++                0 if metadata_fetcher.has_emittable_metadata() else WAIT_FOR_TASK_COMPLETION_TIMEOUT_S
++            )
+             ready, _ = ray.wait(
+@@ -1150,3 +1155,3 @@ def process_completed_tasks(
+                 fetch_local=False,
+-                timeout=WAIT_FOR_TASK_COMPLETION_TIMEOUT_S,
++                timeout=wait_timeout,
+             )

@@ -108,3 +108,54 @@ python "$exp/check_ready_subset_patch.py" \
   "$PATCHED_RAY/python/ray/data/_internal/execution/metadata_fetcher.py" \
   --real-ref-temp ./ready-ref-probe
 ~~~
+
+## Poll tasks without delaying metadata that is ready to emit
+
+The [experimental patch](metadata-dispatch.patch) checks whether a threaded
+fetcher's FIFO head is already present in the results map before waiting on
+task readiness. A ready head lets the current scheduling step immediately
+poll task readiness and proceed to the existing output phase. A ready tail
+behind an unavailable head keeps the normal wait. Both arms use the stock
+fetch implementation and the same output ordering and backpressure rules.
+
+The four-CPU Windows Ray nightly `558a8ca` reads the same 16,384 CC-News
+records, runs the same two map stages, and consumes all output batches. Three
+counterbalanced pairs per profile measure throughput. The second profile
+gates every sixth metadata reference for 80 ms on a single node. All 16
+timed and traced runs match the independent Arrow reference for every ID,
+normalized-text SHA-256, and character length.
+
+| Locality gate | Stock median rows/s | Patch median rows/s | Paired wall-time changes | Median paired wall-time change |
+| ---: | ---: | ---: | --- | ---: |
+| 0 ms | 2,252 | 2,473 | +11.09%, −9.78%, −8.48% | −8.48% |
+| 80 ms | 1,758 | 1,799 | −2.23%, −2.28%, −1.19% | −2.23% |
+
+One separate traced pair per profile breaks down where latency accumulated.
+Values are milliseconds. Scheduler overlap is the time between publication
+and removal that falls within an executor call to `ray.wait`.
+
+| Locality gate | Submit to publication P95, stock → patch | Publication to removal P95, stock → patch | Scheduler wait overlap P95, stock → patch | Nonblocking task polls |
+| ---: | ---: | ---: | ---: | ---: |
+| 0 ms | 2.21 → 2.33 | 46.07 → 3.91 | 43.59 → 0.07 | 124 |
+| 80 ms | 81.19 → 81.90 | 41.03 → 3.90 | 36.91 → 0.12 | 122 |
+
+The traces support the hypothesis that a task-readiness wait delays the
+emission of already fetched metadata. The 80 ms profile improved all three
+pairs. The no-gate profile had a regression in one pair. Multi-node reads
+and the effects under object-store backpressure remain unmeasured.
+[Per-run receipt with input and patch hashes](metadata-dispatch-receipt.json)
+
+Apply the patch to a separate Ray checkout at `7ff9fd7`; the replay verifies
+the baseline package's source blobs. With the same stock nightly and data
+preparation as above, run the following. On Windows use
+`git -c core.autocrlf=false apply` for the tested source digests.
+
+~~~bash
+exp=experiments/ray-metadata-wait
+source="$PATCHED_RAY/python/ray/data/_internal/execution"
+PYTHONPATH="$PWD/$exp${PYTHONPATH:+:$PYTHONPATH}" \
+  python "$exp/replay_metadata_dispatch.py" --shards "$CC_NEWS_SHARDS" \
+  --temp ./metadata-dispatch-run --output ./metadata-dispatch.json \
+  --source "$source" --pairs 3
+python "$exp/check_metadata_dispatch_patch.py" "$source/metadata_fetcher.py"
+~~~
