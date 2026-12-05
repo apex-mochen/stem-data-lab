@@ -6,8 +6,7 @@ from pathlib import Path
 
 from curation_lab.comparison_feedback import export_packet, trace_feedback
 from curation_lab.release import ReleaseReader
-from curation_lab.release_diff import compare_release_samples
-from curation_lab.training_repair import stage_repair, trace_repair
+from curation_lab.training_repair import stage_repair, trace_repair, verify_repair
 
 from compare_refill import EXPERIMENTS, HERE, file_digest, restore
 from prepare import as_json
@@ -43,6 +42,7 @@ def replay(output):
     teacher_sha = restore(teacher / "receipt.json")["snapshot_sha256"]
     teacher_rows = {row["id"]: row for row in read_release(teacher / "repairs", teacher_sha)}
     results = {}
+    verification = {}
     for arm, parent in published["training_packs"].items():
         rows = read_release(root / "training", parent)
         ids = [row["id"] for row in rows]
@@ -51,9 +51,11 @@ def replay(output):
         staged = stage_repair(root, teacher / "repairs", sample_ids=eligible, **kwargs)
         assert stage_repair(root, teacher / "repairs", sample_ids=reversed(eligible), **kwargs) == staged
         snapshot = staged["candidate_sha256"]
+        verified = verify_repair(root, teacher / "repairs", candidate_sha256=snapshot)
+        assert verified["repaired_ids"] == eligible and verified["rows"] == len(ids)
+        assert verified["corrected_target_ids"] == staged["corrected_target_ids"]
+        verification[arm] = verified
         candidate = read_release(root / "training", snapshot)
-        diff = compare_release_samples(root / "training", ids, before_sha256=parent, after_sha256=snapshot)
-        assert not diff["moved"] and diff["counts"] == {"modified": len(eligible), "unchanged": len(ids) - len(eligible)}
         assert [row["id"] for row in candidate] == ids
         assert [row["candidate_id"] for row in candidate] == [row["candidate_id"] for row in rows]
         assert staged["corrected_target_ids"] == eligible
@@ -73,13 +75,14 @@ def replay(output):
         assert read_release(root / "training", parent) == rows
         for stage, records in (("before", rows), ("after", candidate)):
             (output / f"{arm}-{stage}.json").write_bytes(as_json(records))
-        results[arm] = {**staged, "moved": diff["moved"], "modified": diff["counts"]["modified"],
-                        "unchanged": diff["counts"]["unchanged"], "ordered_ids": ids}
+        results[arm] = {**staged, "moved": 0, "modified": len(verified["repaired_ids"]),
+                        "unchanged": verified["unchanged_rows"], "ordered_ids": ids}
     assert file_digest(root / "comparison" / "manifest.json") == comparison_manifest
     assert not (root / "training" / "manifest.json").exists()
     report = {"review_case": case_id, "feedback": feedback, "teacher_sha256": teacher_sha,
               "arms": results, "independent_human_judgments": 0}
     (output / "repair-replay.json").write_bytes(as_json(report))
+    (output / "training-pack-verification.json").write_bytes(as_json(verification))
 
 
 if __name__ == "__main__":

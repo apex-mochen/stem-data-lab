@@ -1,0 +1,42 @@
+{
+  "clean": {
+    "candidate_sha256": "c388d2782afadd67d7056356a569c17e1b166ec3e4f86e6880ca7856c3708b44",
+    "corrected_target_ids": [
+      "gsm8k-train:1892",
+      "gsm8k-train:1271",
+      "gsm8k-train:2614",
+      "gsm8k-train:488",
+      "gsm8k-train:3545",
+      "gsm8k-train:439"
+    ],
+    "parent_sha256": "3d66692c5e024e42f8fb65108dba7a62018f038acdf6531010765fb53b125350",
+    "repaired_ids": [
+      "gsm8k-train:1892",
+      "gsm8k-train:1271",
+      "gsm8k-train:2614",
+      "gsm8k-train:488",
+      "gsm8k-train:3545",
+      "gsm8k-train:439"
+    ],
+    "rows": 24,
+    "teacher_sha256": "1466ca3e2cab98cf76f819ac5483ffb7c8fc2906e31fdd14d5bf1f0ad4a9f52c",
+    "unchanged_rows": 18
+  },
+  "refill": {
+    "candidate_sha256": "08060da771baec7138fde07218eef0058c252a44dcd754f329052d690b1fe395",
+    "corrected_target_ids": [
+      "gsm8k-train:1271",
+      "gsm8k-train:488",
+      "gsm8k-train:3545"
+    ],
+    "parent_sha256": "dacd5eaa46bebfc65d662bcce1874374fa70e913a3ece7f88e1dacfe0064910e",
+    "repaired_ids": [
+      "gsm8k-train:1271",
+      "gsm8k-train:488",
+      "gsm8k-train:3545"
+    ],
+    "rows": 24,
+    "teacher_sha256": "1466ca3e2cab98cf76f819ac5483ffb7c8fc2906e31fdd14d5bf1f0ad4a9f52c",
+    "unchanged_rows": 21
+  }
+}

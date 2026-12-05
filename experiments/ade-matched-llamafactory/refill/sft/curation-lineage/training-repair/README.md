@@ -21,10 +21,12 @@ This exercise measures data delivery and does not evaluate model quality after
 training. The receipt contains no independent human judgments.
 
 - [Curation replay receipt](repair-replay.json)
+- [Whole-pack verification receipt](training-pack-verification.json)
 - [ADE and LlamaFactory delivery receipt](training-repair-delivery.json)
 
 ```bash
 exp=experiments/ade-matched-llamafactory/refill/sft
+# Use Curation Lab at 68b7e00 or later.
 PYTHONPATH="$CURATION_CHECKOUT" python "$exp/replay_training_repair.py" \
   --output "$NEW_REPAIR_REPLAY"
 python "$exp/check_training_repair_delivery.py" \
