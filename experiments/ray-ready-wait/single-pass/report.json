@@ -1,0 +1,455 @@
+{
+  "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+  "workloads": {
+    "short4": {
+      "rows": 240,
+      "output_sha256": "4fdd7985d01899c071810cc6b0c4edd059f1a741c95961cd248bb8652ca8f0fc",
+      "policies": {
+        "all": {
+          "median_wall_seconds": 6.025162800000004,
+          "median_scheduler_cpu_seconds": 0.4413276999999992,
+          "median_scheduler_steps": 329,
+          "paired_wall_change_percent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ],
+          "tracked_operators": [
+            [],
+            [],
+            []
+          ]
+        },
+        "lazy": {
+          "median_wall_seconds": 6.164535955000019,
+          "median_scheduler_cpu_seconds": 0.4869496000000003,
+          "median_scheduler_steps": 273,
+          "paired_wall_change_percent": [
+            6.373231939890256,
+            -0.022663673338596535,
+            4.020573554927465
+          ],
+          "wait_counts": [
+            {
+              "eligible": 216,
+              "early": 0,
+              "total": 259
+            },
+            {
+              "eligible": 192,
+              "early": 0,
+              "total": 241
+            },
+            {
+              "eligible": 204,
+              "early": 0,
+              "total": 243
+            }
+          ],
+          "tracked_operators": [
+            [
+              {
+                "operator": "ReadRange->MapBatches(short_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(short_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(short_map)",
+                "retained_samples": 16
+              }
+            ]
+          ]
+        },
+        "gate": {
+          "median_wall_seconds": 6.177603199999993,
+          "median_scheduler_cpu_seconds": 0.4582898999999999,
+          "median_scheduler_steps": 300,
+          "paired_wall_change_percent": [
+            2.530062756146423,
+            0.9190196112952354,
+            -0.9645512888549423
+          ],
+          "wait_counts": [
+            {
+              "eligible": 229,
+              "early": 0,
+              "total": 273
+            },
+            {
+              "eligible": 232,
+              "early": 0,
+              "total": 276
+            },
+            {
+              "eligible": 215,
+              "early": 0,
+              "total": 258
+            }
+          ],
+          "tracked_operators": [
+            [
+              {
+                "operator": "ReadRange->MapBatches(short_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(short_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(short_map)",
+                "retained_samples": 16
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "skew4": {
+      "rows": 240,
+      "output_sha256": "4fdd7985d01899c071810cc6b0c4edd059f1a741c95961cd248bb8652ca8f0fc",
+      "policies": {
+        "all": {
+          "median_wall_seconds": 12.302676130000009,
+          "median_scheduler_cpu_seconds": 0.5497153000000008,
+          "median_scheduler_steps": 241,
+          "paired_wall_change_percent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ],
+          "tracked_operators": [
+            [],
+            [],
+            []
+          ]
+        },
+        "lazy": {
+          "median_wall_seconds": 6.262075100000004,
+          "median_scheduler_cpu_seconds": 0.6842951999999997,
+          "median_scheduler_steps": 435,
+          "paired_wall_change_percent": [
+            -49.19775190984789,
+            -46.400217600461225,
+            -49.303650434152225
+          ],
+          "wait_counts": [
+            {
+              "eligible": 479,
+              "early": 474,
+              "total": 601
+            },
+            {
+              "eligible": 369,
+              "early": 364,
+              "total": 408
+            },
+            {
+              "eligible": 364,
+              "early": 359,
+              "total": 408
+            }
+          ],
+          "tracked_operators": [
+            [
+              {
+                "operator": "ReadRange->MapBatches(skew_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(skew_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(skew_map)",
+                "retained_samples": 16
+              }
+            ]
+          ]
+        },
+        "gate": {
+          "median_wall_seconds": 6.311146839000003,
+          "median_scheduler_cpu_seconds": 0.6249032000000005,
+          "median_scheduler_steps": 531,
+          "paired_wall_change_percent": [
+            -49.61178071507493,
+            -47.72697261112104,
+            -47.15066933464828
+          ],
+          "wait_counts": [
+            {
+              "eligible": 451,
+              "early": 446,
+              "total": 502
+            },
+            {
+              "eligible": 563,
+              "early": 558,
+              "total": 615
+            },
+            {
+              "eligible": 343,
+              "early": 338,
+              "total": 389
+            }
+          ],
+          "tracked_operators": [
+            [
+              {
+                "operator": "ReadRange->MapBatches(skew_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(skew_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(skew_map)",
+                "retained_samples": 16
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "wide": {
+      "rows": 16384,
+      "output_sha256": "17232e77a39405c92fb5f2caf5b2d019a2b2eb4e870109d3a570a01ff5e56808",
+      "policies": {
+        "all": {
+          "median_wall_seconds": 8.1140987,
+          "median_scheduler_cpu_seconds": 0.6161614000000001,
+          "median_scheduler_steps": 195,
+          "paired_wall_change_percent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ],
+          "tracked_operators": [
+            [],
+            [],
+            []
+          ]
+        },
+        "lazy": {
+          "median_wall_seconds": 8.89509264100002,
+          "median_scheduler_cpu_seconds": 0.7495666000000004,
+          "median_scheduler_steps": 202,
+          "paired_wall_change_percent": [
+            -3.9725866287528167,
+            56.765508306203486,
+            -24.039277986849996
+          ],
+          "wait_counts": [
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 201
+            },
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 210
+            },
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 193
+            }
+          ],
+          "tracked_operators": [
+            [],
+            [],
+            []
+          ]
+        },
+        "gate": {
+          "median_wall_seconds": 8.46811202500001,
+          "median_scheduler_cpu_seconds": 0.6633653999999991,
+          "median_scheduler_steps": 189,
+          "paired_wall_change_percent": [
+            4.3629408279198145,
+            58.45029767088272,
+            -29.871273319091742
+          ],
+          "wait_counts": [
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 188
+            },
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 204
+            },
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 187
+            }
+          ],
+          "tracked_operators": [
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    "phase4": {
+      "rows": 240,
+      "output_sha256": "4fdd7985d01899c071810cc6b0c4edd059f1a741c95961cd248bb8652ca8f0fc",
+      "policies": {
+        "all": {
+          "median_wall_seconds": 9.263607535000006,
+          "median_scheduler_cpu_seconds": 0.4969213999999999,
+          "median_scheduler_steps": 273,
+          "paired_wall_change_percent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ],
+          "tracked_operators": [
+            [],
+            [],
+            []
+          ]
+        },
+        "lazy": {
+          "median_wall_seconds": 6.441497416000061,
+          "median_scheduler_cpu_seconds": 0.5162187000000008,
+          "median_scheduler_steps": 359,
+          "paired_wall_change_percent": [
+            -34.30916880227591,
+            -26.376057992371994,
+            -30.46448274430209
+          ],
+          "wait_counts": [
+            {
+              "eligible": 243,
+              "early": 151,
+              "total": 287
+            },
+            {
+              "eligible": 284,
+              "early": 188,
+              "total": 333
+            },
+            {
+              "eligible": 359,
+              "early": 215,
+              "total": 395
+            }
+          ],
+          "tracked_operators": [
+            [
+              {
+                "operator": "ReadRange->MapBatches(phase_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(phase_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(phase_map)",
+                "retained_samples": 16
+              }
+            ]
+          ]
+        },
+        "gate": {
+          "median_wall_seconds": 6.204104215000001,
+          "median_scheduler_cpu_seconds": 0.5661244999999997,
+          "median_scheduler_steps": 369,
+          "paired_wall_change_percent": [
+            -33.60372542553716,
+            -29.449079099880816,
+            -35.0803003551465
+          ],
+          "wait_counts": [
+            {
+              "eligible": 350,
+              "early": 238,
+              "total": 407
+            },
+            {
+              "eligible": 285,
+              "early": 191,
+              "total": 334
+            },
+            {
+              "eligible": 296,
+              "early": 183,
+              "total": 342
+            }
+          ],
+          "tracked_operators": [
+            [
+              {
+                "operator": "ReadRange->MapBatches(phase_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(phase_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(phase_map)",
+                "retained_samples": 16
+              }
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

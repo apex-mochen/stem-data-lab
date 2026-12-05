@@ -1,0 +1,36 @@
+--- lazy.py
++++ gate.py
+@@ -1146,8 +1146,12 @@
+         # tracking their backpressure time and drained tasks still reach the
+         # fetcher.
+         output_backpressured: List[Waitable] = []
++        wait_state = next(iter(active_tasks.values()))[0] if len(active_tasks) >= 3 else None
+         for waitable, (state, task) in active_tasks.items():
+-            if isinstance(task, DataOpTask) and remaining_output_budget.get(state) == 0:
++            is_data_task = isinstance(task, DataOpTask)
++            if wait_state is not None and (state is not wait_state or not is_data_task):
++                wait_state = None
++            if is_data_task and remaining_output_budget.get(state) == 0:
+                 output_backpressured.append(waitable)
+             else:
+                 waitables.append(waitable)
+@@ -1156,15 +1160,10 @@
+         if waitables:
+             # Only shorten waits while one streaming data operator has queued
+             # input and the recent worker times point to a straggler.
+-            wait_state = None
+-            if len(waitables) >= 3 and not output_backpressured:
+-                state, _ = active_tasks[waitables[0]]
+-                if state.has_pending_input_bundles() and all(
+-                    active_tasks[ref][0] is state
+-                    and isinstance(active_tasks[ref][1], DataOpTask)
+-                    for ref in waitables
+-                ):
+-                    wait_state = state
++            if wait_state is not None and (
++                output_backpressured or not wait_state.has_pending_input_bundles()
++            ):
++                wait_state = None
+             ready, _ = ray.wait(
+                 waitables,
+                 num_returns=_next_wait_size(wait_state, len(waitables)),

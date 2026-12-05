@@ -28,3 +28,5 @@ The table uses three independently started, warmed clusters per policy. Policy a
 [Adaptive waiting with recent worker timings](adaptive/)
 
 [Follow-up with lazy timing windows](lazy/)
+
+[One-pass eligibility check and comparison](single-pass/)
