@@ -1,0 +1,52 @@
+--- all.py
++++ any.py
+@@ -1044,6 +1044,33 @@
+     return num_errored_blocks
+ 
+ 
++def _wait_for_ready_tasks(waitables: List[Waitable]) -> List[Waitable]:
++    if not waitables:
++        return []
++
++    # A ready task can release resources needed to dispatch more work. Wait
++    # for one task, then collect the rest of the ready tasks without blocking.
++    ready, pending = ray.wait(
++        waitables,
++        num_returns=1,
++        fetch_local=False,
++        timeout=WAIT_FOR_TASK_COMPLETION_TIMEOUT_S,
++    )
++    if not ready or not pending:
++        return ready
++
++    also_ready, _ = ray.wait(
++        pending, num_returns=len(pending), fetch_local=False, timeout=0
++    )
++    if not also_ready:
++        return ready
++
++    # Preserve input order when the second wait picks up an earlier task.
++    ready_set = set(ready)
++    ready_set.update(also_ready)
++    return [waitable for waitable in waitables if waitable in ready_set]
++
++
+ def process_completed_tasks(
+     topology: Topology,
+     backpressure_policies: List[BackpressurePolicy],
+@@ -1142,14 +1169,7 @@
+             else:
+                 waitables.append(waitable)
+ 
+-        ready = []
+-        if waitables:
+-            ready, _ = ray.wait(
+-                waitables,
+-                num_returns=len(waitables),
+-                fetch_local=False,
+-                timeout=WAIT_FOR_TASK_COMPLETION_TIMEOUT_S,
+-            )
++        ready = _wait_for_ready_tasks(waitables)
+         ready += output_backpressured
+ 
+         # Organize tasks by the operator they belong to, and sort them by task index.

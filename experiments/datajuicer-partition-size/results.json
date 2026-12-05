@@ -1,0 +1,24 @@
+{
+  "target": {
+    "partition": {
+      "size": 7000
+    },
+    "input_rows_by_partition": [
+      8192
+    ],
+    "export_rows": 7217,
+    "ordered_export_sha256": "f8c7c78b390a41da8cece3cc1b879ce7feea9d25f1f9de8d1bb2bb22862b19f8"
+  },
+  "bounded": {
+    "partition": {
+      "num_of_partitions": 2
+    },
+    "input_rows_by_partition": [
+      4096,
+      4096
+    ],
+    "export_rows": 7217,
+    "ordered_export_sha256": "f8c7c78b390a41da8cece3cc1b879ce7feea9d25f1f9de8d1bb2bb22862b19f8"
+  },
+  "input_sha256": "311cfe28ff040bd8ef5ae9e0052f0f9b6f44fdf4a1999a718076e1142e7f7563"
+}

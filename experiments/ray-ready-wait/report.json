@@ -1,0 +1,119 @@
+{
+  "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+  "profiles": {
+    "short": {
+      "rows": 240,
+      "output_sha256": "4fdd7985d01899c071810cc6b0c4edd059f1a741c95961cd248bb8652ca8f0fc",
+      "modes": {
+        "all": {
+          "seconds_by_round": [
+            9.999226383999996,
+            8.51919314199995,
+            8.679388251999967
+          ],
+          "median_seconds": 8.679388251999967,
+          "first_batch_median_seconds": 0.35560607799993704,
+          "median_steps": 218,
+          "median_scheduler_cpu_seconds": 0.4255749999999998,
+          "terminal_lag_over_10ms": 215,
+          "observed_task_completions": 720
+        },
+        "any": {
+          "seconds_by_round": [
+            5.650236436,
+            4.928008949000002,
+            4.965818798999976
+          ],
+          "median_seconds": 4.965818798999976,
+          "first_batch_median_seconds": 0.33495770900003663,
+          "median_steps": 463,
+          "median_scheduler_cpu_seconds": 0.6099833000000007,
+          "terminal_lag_over_10ms": 11,
+          "observed_task_completions": 720,
+          "paired_wall_change_pct": [
+            -43.49326418850682,
+            -42.154041270590184,
+            -42.786073686060575
+          ],
+          "median_paired_wall_change_pct": -42.786073686060575
+        },
+        "collect": {
+          "seconds_by_round": [
+            5.38536226399998,
+            5.090607025000054,
+            5.250889702999984
+          ],
+          "median_seconds": 5.250889702999984,
+          "first_batch_median_seconds": 0.35377900800006046,
+          "median_steps": 393,
+          "median_scheduler_cpu_seconds": 0.6327882999999993,
+          "terminal_lag_over_10ms": 9,
+          "observed_task_completions": 720,
+          "paired_wall_change_pct": [
+            -46.142210835257934,
+            -40.24543240012759,
+            -39.5016151997805
+          ],
+          "median_paired_wall_change_pct": -40.24543240012759
+        }
+      }
+    },
+    "wide": {
+      "rows": 16384,
+      "output_sha256": "17232e77a39405c92fb5f2caf5b2d019a2b2eb4e870109d3a570a01ff5e56808",
+      "modes": {
+        "all": {
+          "seconds_by_round": [
+            14.821548461999953,
+            9.928947960999949,
+            10.836578234000058
+          ],
+          "median_seconds": 10.836578234000058,
+          "first_batch_median_seconds": 5.447452064000004,
+          "median_steps": 297,
+          "median_scheduler_cpu_seconds": 0.8419284,
+          "terminal_lag_over_10ms": 118,
+          "observed_task_completions": 654
+        },
+        "any": {
+          "seconds_by_round": [
+            13.642145329000016,
+            11.91376316200001,
+            8.994856013000003
+          ],
+          "median_seconds": 11.91376316200001,
+          "first_batch_median_seconds": 5.358732654999983,
+          "median_steps": 767,
+          "median_scheduler_cpu_seconds": 2.006111600000002,
+          "terminal_lag_over_10ms": 119,
+          "observed_task_completions": 654,
+          "paired_wall_change_pct": [
+            -7.957354361615698,
+            19.990186360088135,
+            -16.9954221824524
+          ],
+          "median_paired_wall_change_pct": -7.957354361615698
+        },
+        "collect": {
+          "seconds_by_round": [
+            13.881317096000032,
+            10.068492106999997,
+            10.88639806399999
+          ],
+          "median_seconds": 10.88639806399999,
+          "first_batch_median_seconds": 5.7473587399999815,
+          "median_steps": 599,
+          "median_scheduler_cpu_seconds": 1.4575515999999973,
+          "terminal_lag_over_10ms": 122,
+          "observed_task_completions": 654,
+          "paired_wall_change_pct": [
+            -6.3436783842830025,
+            1.4054273075875257,
+            0.4597376489528848
+          ],
+          "median_paired_wall_change_pct": 0.4597376489528848
+        }
+      }
+    }
+  }
+}
