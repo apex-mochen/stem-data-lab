@@ -190,7 +190,7 @@ clock includes the sampling thread and excludes cluster launch. [Raylet statisti
 The execution order was candidate, original, original, candidate. All four
 runs exported the same records by ID and reported zero spilled, restored,
 and fallback bytes. Median wall time went from 76.869 to 8.814 seconds and
-median sampled cluster peak from 91.08 to 74.29 MiB. Peak usage on an
+median sampled cluster peak from 91.07 to 74.29 MiB. Peak usage on an
 individual worker varied with placement. The largest sampled worker peak
 across the four regular runs was 53.16 MiB on the original estimate.
 
