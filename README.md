@@ -2,6 +2,21 @@
 
 STEM Data Lab measures how training-data decisions affect small causal language models at a fixed token budget. It includes worked-solution ablations on real GSM8K data, controlled arithmetic experiments, and reproducible contamination audits.
 
+## Replay a model error and training-data repair
+
+Start with **one disputed GSM8K evaluation case**. The replay loads the original question and both archived model responses, follows the simulated review receipt to the two versioned training packs, and verifies four before-and-after exports. It traces six corrected training examples to their original rollouts and teacher evidence, including three shared by the two packs. A changed prompt with the same sample ID is rejected by the training-export check.
+
+With Git and Python 3.10+, install NumPy and run from this checkout. The script fetches the two pinned source commits and the public GSM8K test split. It uses archived predictions and CPU-only data validation.
+
+```sh
+python -m pip install "numpy>=1.26"
+python demos/replay_training_repair.py runs/repair-demo
+```
+
+Open `runs/repair-demo/summary.json` for the model verdicts, source rows, repair diffs and export digests. `review-case.json` contains the original responses and version links. The review uses simulated annotations. The replay measures data integrity and lineage. [Example verification result](demos/repair-demo-summary.json) · [Published experiment and native training input checks](https://github.com/apex-mochen/stem-data-lab/blob/3a7d6927b9c2e21fbf46b990dc129489be8d31be/experiments/ade-matched-llamafactory/refill/sft/curation-lineage/training-repair/README.md)
+
+For the first-error experiment, see the [ProcessBench replay](https://github.com/apex-mochen/stem-data-lab/tree/c880393a14d257e99766fffa53a8fd5a5d029022/experiments/processbench-decode-control). Constrained decoding eliminated invalid indices. In the case where both answers were correct, all 12 valid holdout solutions were still flagged, so this score is used for review triage.
+
 ## Do calculator annotations earn their training tokens?
 
 GSM8K solutions often write an equation twice. In `<<20+3=23>>23`, the marked calculation is followed by the answer in ordinary prose. We compared keeping the original markup with removing only the double-angle-bracket spans. Both models saw the same seeded document order and exactly **1,048,576 next-token targets**. The shorter format reached 2,057–2,095 distinct documents across three seeds, compared with 1,903–1,939 for the original. This experiment measures the whole recipe, including that extra document exposure.

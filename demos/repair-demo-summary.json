@@ -1,0 +1,160 @@
+{
+  "evaluation_case": {
+    "id": "fd917dfd1a150927",
+    "pack_links": {
+      "clean": {
+        "adapter_sha256": "4804d73df001ba18fcdc35972c4e4e1c2d25f02e48ee24bed8a71c3112af2d1f",
+        "evaluation_sha256": "483ea668c1f868e5b6751c6cb921dcb1e240a4c25d19ee3488d871df2907e266",
+        "input_sha256": "483ea668c1f868e5b6751c6cb921dcb1e240a4c25d19ee3488d871df2907e266",
+        "prediction_row_sha256": "37eb4277959c35d8876eedc272685ed52c7b9e454f98e9d495c908c06cbb9db6",
+        "recorded_state": "correct",
+        "training_receipt_sha256": "ee57e8e9f3f90a6362a58c6ee556b195aa686a163177d29a52f06d0df6da05dc",
+        "training_snapshot_sha256": "3d66692c5e024e42f8fb65108dba7a62018f038acdf6531010765fb53b125350"
+      },
+      "refill": {
+        "adapter_sha256": "b517b52663b08d9cefe9da94cdeabca88011f016b1eef26ed0a7ae868f6f42b1",
+        "evaluation_sha256": "d46f11cb11e2c367c1bf01f3bb0af5a16fef34a1222912e9d8d83bd3f18ac270",
+        "input_sha256": "d46f11cb11e2c367c1bf01f3bb0af5a16fef34a1222912e9d8d83bd3f18ac270",
+        "prediction_row_sha256": "990018068942623bb9b0aa0d84a9964378453079fb0e39b93598a1a0ca795207",
+        "recorded_state": "wrong_final",
+        "training_receipt_sha256": "3e03ee2c905705fa5fc8fc1a2cf803efdd6797cde86a8f99d47419c13d548bb9",
+        "training_snapshot_sha256": "dacd5eaa46bebfc65d662bcce1874374fa70e913a3ece7f88e1dacfe0064910e"
+      }
+    },
+    "question": "Seth is twice as old as Brooke. In 2 years, the sum of their ages will be 28. How old is Seth?",
+    "reference_final": "16",
+    "source": {
+      "cohort_sha256": "e84e7827b5e4fde2f805836521a4a4890cdde148b1b369247791ed8b54a97fb5",
+      "row": 167,
+      "split": "test",
+      "split_sha256": "3730d312f6e3440559ace48831e51066acaca737f6eabec99bccb9e4b3c39d14"
+    },
+    "verdict_by_pack": {
+      "clean": "correct",
+      "refill": "wrong_final"
+    }
+  },
+  "independent_human_judgments": 0,
+  "negative_control": {
+    "case": "changed prompt with the same sample ID",
+    "rejected": true
+  },
+  "review": {
+    "comparison_sha256": "8107d38b3cabe471cb7b2d31845bc5c08136e2f3fe360048abca40cf11f0ee34",
+    "receipt_sha256": "f3ba1d140932ac718281a6eeb841453557e8d184dbf5934bc9b3dc052da95669",
+    "reviewer": "automated-replay",
+    "source": "simulation"
+  },
+  "revisions": {
+    "llm_data_curation_lab": "68b7e0055856977b27a6f5df99d6e9acca925537",
+    "stem_data_lab": "3a7d6927b9c2e21fbf46b990dc129489be8d31be"
+  },
+  "training_packs": {
+    "clean": {
+      "changes": [
+        {
+          "id": "gsm8k-train:1892",
+          "original_final": "180",
+          "position": 1,
+          "repaired_final": "85",
+          "source_row": 1892,
+          "teacher_evidence_sha256": "50915633d2dd554085c4830d9da96e31f457628e7f527911f7489720a1f09602"
+        },
+        {
+          "id": "gsm8k-train:1271",
+          "original_final": "45",
+          "position": 5,
+          "repaired_final": "26",
+          "source_row": 1271,
+          "teacher_evidence_sha256": "0120da12b06395f4ff2c15d51979cc2e98833494d21d110d134c3799ae1bbabe"
+        },
+        {
+          "id": "gsm8k-train:2614",
+          "original_final": "1",
+          "position": 6,
+          "repaired_final": "3",
+          "source_row": 2614,
+          "teacher_evidence_sha256": "eb1f689e0005b63f12a8b1d1b2e54769a1b1986b176aa77b01594cc1a278e3db"
+        },
+        {
+          "id": "gsm8k-train:488",
+          "original_final": "100",
+          "position": 9,
+          "repaired_final": "95",
+          "source_row": 488,
+          "teacher_evidence_sha256": "99a5919a10d988a1d50bae53870e6fc338542bb5c8c9cf141354a429331497c8"
+        },
+        {
+          "id": "gsm8k-train:3545",
+          "original_final": "43/2",
+          "position": 10,
+          "repaired_final": "21",
+          "source_row": 3545,
+          "teacher_evidence_sha256": "724442290b96efce9eee56215ebc2d9196a2d7b323250eec509771aa038f35ec"
+        },
+        {
+          "id": "gsm8k-train:439",
+          "original_final": "12",
+          "position": 19,
+          "repaired_final": "21",
+          "source_row": 439,
+          "teacher_evidence_sha256": "acddffa8f99f77a031a7d07af38a9fe2a0b9e570840cf1d9048d084f7ed84570"
+        }
+      ],
+      "parent_sha256": "3d66692c5e024e42f8fb65108dba7a62018f038acdf6531010765fb53b125350",
+      "repair_sha256": "c388d2782afadd67d7056356a569c17e1b166ec3e4f86e6880ca7856c3708b44",
+      "rows": 24,
+      "unchanged": 18
+    },
+    "refill": {
+      "changes": [
+        {
+          "id": "gsm8k-train:1271",
+          "original_final": "45",
+          "position": 3,
+          "repaired_final": "26",
+          "source_row": 1271,
+          "teacher_evidence_sha256": "0120da12b06395f4ff2c15d51979cc2e98833494d21d110d134c3799ae1bbabe"
+        },
+        {
+          "id": "gsm8k-train:488",
+          "original_final": "100",
+          "position": 5,
+          "repaired_final": "95",
+          "source_row": 488,
+          "teacher_evidence_sha256": "99a5919a10d988a1d50bae53870e6fc338542bb5c8c9cf141354a429331497c8"
+        },
+        {
+          "id": "gsm8k-train:3545",
+          "original_final": "43/2",
+          "position": 6,
+          "repaired_final": "21",
+          "source_row": 3545,
+          "teacher_evidence_sha256": "724442290b96efce9eee56215ebc2d9196a2d7b323250eec509771aa038f35ec"
+        }
+      ],
+      "parent_sha256": "dacd5eaa46bebfc65d662bcce1874374fa70e913a3ece7f88e1dacfe0064910e",
+      "repair_sha256": "08060da771baec7138fde07218eef0058c252a44dcd754f329052d690b1fe395",
+      "rows": 24,
+      "unchanged": 21
+    }
+  },
+  "verified_exports": {
+    "clean-after": {
+      "rows": 24,
+      "sha256": "aaeb2ad743f69e91e52d9947abe3fdf94ebedbc3870fcb17184ccea62292bdb0"
+    },
+    "clean-before": {
+      "rows": 24,
+      "sha256": "448dd8dfb0eeac05a7e378957422a4ed321a0c4b5f28dbebee3c9c2db9e8bfde"
+    },
+    "refill-after": {
+      "rows": 24,
+      "sha256": "8fb04997c7c0f99136869798ab56971fb6bd662e555a318cafef657a9e1894a3"
+    },
+    "refill-before": {
+      "rows": 24,
+      "sha256": "c68549f162ccc9e41264cf942778d70ad6eb5309f6fd46ba0726b01ba68eb504"
+    }
+  }
+}
