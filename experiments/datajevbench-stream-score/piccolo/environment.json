@@ -1,0 +1,27 @@
+{
+  "dataset_sha256": "c70fdb38df9fd5329ddb226942823977cd477241678f6bb58093efe827bf3588",
+  "identity": {
+    "adapter_sources_sha256": {
+      "D:\\AI\\CodexScratch\\datajevbench-deferred-predict-proof-dec06\\replay.py": "f57b9f06cf869a2d482a948c3c76c4608c14622211b410aec936b92ce476d07c"
+    },
+    "backend": "python",
+    "backend_revision": "1",
+    "engine": "datajevbench.predict:create_predict",
+    "engine_options": {
+      "factory": "replay:model_factory"
+    },
+    "engine_source_sha256": "40ea0288a7710b69213887afe76676c183f911d0be4169b8ced8e2686781331f",
+    "model_id": "replay-probe",
+    "model_revision": "1",
+    "settings": {
+      "hardware": "offline replay probe",
+      "inference_method": "offline replay probe",
+      "input_format": "offline replay probe",
+      "retry_policy": "offline replay probe"
+    }
+  },
+  "inputs_sha256": "5360d9f2992558fb30729c81ecbeb9e4f55bc1b0b21b3787ad96ae98631b4c0f",
+  "release": "0.5",
+  "schema": "datajevbench.run.v1",
+  "scorer_sha256": "4286dd5aae0c01949b2dc75052733cf5ee0bb70c5df4142be2817fc5f8070181"
+}

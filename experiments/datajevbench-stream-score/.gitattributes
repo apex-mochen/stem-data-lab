@@ -1,0 +1,2 @@
+results.jsonl -text whitespace=cr-at-eol
+environment.json -text whitespace=cr-at-eol

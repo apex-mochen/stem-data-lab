@@ -1,0 +1,822 @@
+{
+  "long-read-only": {
+    "journal_bytes": 85926496,
+    "median": {
+      "baseline": {
+        "peak_working_set_bytes": 688111616,
+        "seconds": 0.583048400003463
+      },
+      "candidate": {
+        "peak_working_set_bytes": 57790464,
+        "seconds": 0.41204690001904964
+      }
+    },
+    "pairs": [
+      {
+        "baseline": {
+          "peak_working_set_bytes": 688328704,
+          "seconds": 0.583048400003463
+        },
+        "candidate": {
+          "peak_working_set_bytes": 57438208,
+          "seconds": 0.4218410000030417
+        }
+      },
+      {
+        "baseline": {
+          "peak_working_set_bytes": 688111616,
+          "seconds": 0.5572328999987803
+        },
+        "candidate": {
+          "peak_working_set_bytes": 59400192,
+          "seconds": 0.4058909000013955
+        }
+      },
+      {
+        "baseline": {
+          "peak_working_set_bytes": 688041984,
+          "seconds": 0.6079472999845166
+        },
+        "candidate": {
+          "peak_working_set_bytes": 57790464,
+          "seconds": 0.41204690001904964
+        }
+      }
+    ],
+    "report": {
+      "attempted": 500,
+      "by_subset": {
+        "D1": {
+          "accuracy": 0.5,
+          "brier": null,
+          "correct": 45,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 90,
+          "valid": 90
+        },
+        "D2": {
+          "accuracy": 0.011111111111111112,
+          "brier": null,
+          "correct": 1,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 90,
+          "valid": 90
+        },
+        "D3": {
+          "accuracy": 0.425,
+          "brier": null,
+          "correct": 34,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 80,
+          "valid": 80
+        },
+        "D4": {
+          "accuracy": 0.51,
+          "brier": null,
+          "correct": 51,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 100,
+          "valid": 100
+        },
+        "D5": {
+          "accuracy": 0.3125,
+          "brier": null,
+          "correct": 25,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 80,
+          "valid": 80
+        },
+        "D6": {
+          "accuracy": 0.18333333333333332,
+          "brier": null,
+          "correct": 11,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 60,
+          "valid": 60
+        }
+      },
+      "complete": true,
+      "dataset_sha256": "c70fdb38df9fd5329ddb226942823977cd477241678f6bb58093efe827bf3588",
+      "environment_sha256": "d5e36eaf63718b5faf4209c1c44fb371e97e8ca0398f61d5aa5cb0c4dd405384",
+      "errors": 0,
+      "fatal_errors": 0,
+      "identity": {
+        "adapter_sources_sha256": {
+          "D:\\AI\\CodexScratch\\datajevbench-deferred-predict-proof-dec06\\replay.py": "f57b9f06cf869a2d482a948c3c76c4608c14622211b410aec936b92ce476d07c"
+        },
+        "backend": "python",
+        "backend_revision": "1",
+        "engine": "datajevbench.predict:create_predict",
+        "engine_options": {
+          "factory": "replay:model_factory"
+        },
+        "engine_source_sha256": "40ea0288a7710b69213887afe76676c183f911d0be4169b8ced8e2686781331f",
+        "model_id": "replay-probe",
+        "model_revision": "1",
+        "settings": {
+          "hardware": "offline replay probe",
+          "inference_method": "offline replay probe",
+          "input_format": "offline replay probe",
+          "retry_policy": "offline replay probe"
+        }
+      },
+      "inputs_sha256": "5360d9f2992558fb30729c81ecbeb9e4f55bc1b0b21b3787ad96ae98631b4c0f",
+      "overall": {
+        "accuracy": 0.334,
+        "brier": null,
+        "correct": 167,
+        "ece": null,
+        "missing": 0,
+        "probabilistic": 0,
+        "total": 500,
+        "valid": 500
+      },
+      "release": "0.5",
+      "results_sha256": "4578b83d7cf14a3a6f942fc6ae3e3ca67833e523f64042c2ffd526c483f8204e",
+      "schema": "datajevbench.scores.v1",
+      "scorer_sha256": "4286dd5aae0c01949b2dc75052733cf5ee0bb70c5df4142be2817fc5f8070181"
+    }
+  },
+  "long-write": {
+    "journal_bytes": 85926496,
+    "median": {
+      "baseline": {
+        "peak_working_set_bytes": 170160128,
+        "seconds": 0.45021640000049956
+      },
+      "candidate": {
+        "peak_working_set_bytes": 58077184,
+        "seconds": 0.40737679999438114
+      }
+    },
+    "pairs": [
+      {
+        "baseline": {
+          "peak_working_set_bytes": 168984576,
+          "seconds": 0.5394451000029221
+        },
+        "candidate": {
+          "peak_working_set_bytes": 57901056,
+          "seconds": 0.40737679999438114
+        }
+      },
+      {
+        "baseline": {
+          "peak_working_set_bytes": 170545152,
+          "seconds": 0.45021640000049956
+        },
+        "candidate": {
+          "peak_working_set_bytes": 58077184,
+          "seconds": 0.42493360000662506
+        }
+      },
+      {
+        "baseline": {
+          "peak_working_set_bytes": 170160128,
+          "seconds": 0.445094099995913
+        },
+        "candidate": {
+          "peak_working_set_bytes": 58355712,
+          "seconds": 0.4067802999925334
+        }
+      }
+    ],
+    "report": {
+      "attempted": 500,
+      "by_subset": {
+        "D1": {
+          "accuracy": 0.5,
+          "brier": null,
+          "correct": 45,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 90,
+          "valid": 90
+        },
+        "D2": {
+          "accuracy": 0.011111111111111112,
+          "brier": null,
+          "correct": 1,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 90,
+          "valid": 90
+        },
+        "D3": {
+          "accuracy": 0.425,
+          "brier": null,
+          "correct": 34,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 80,
+          "valid": 80
+        },
+        "D4": {
+          "accuracy": 0.51,
+          "brier": null,
+          "correct": 51,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 100,
+          "valid": 100
+        },
+        "D5": {
+          "accuracy": 0.3125,
+          "brier": null,
+          "correct": 25,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 80,
+          "valid": 80
+        },
+        "D6": {
+          "accuracy": 0.18333333333333332,
+          "brier": null,
+          "correct": 11,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 60,
+          "valid": 60
+        }
+      },
+      "complete": true,
+      "dataset_sha256": "c70fdb38df9fd5329ddb226942823977cd477241678f6bb58093efe827bf3588",
+      "environment_sha256": "d5e36eaf63718b5faf4209c1c44fb371e97e8ca0398f61d5aa5cb0c4dd405384",
+      "errors": 0,
+      "fatal_errors": 0,
+      "identity": {
+        "adapter_sources_sha256": {
+          "D:\\AI\\CodexScratch\\datajevbench-deferred-predict-proof-dec06\\replay.py": "f57b9f06cf869a2d482a948c3c76c4608c14622211b410aec936b92ce476d07c"
+        },
+        "backend": "python",
+        "backend_revision": "1",
+        "engine": "datajevbench.predict:create_predict",
+        "engine_options": {
+          "factory": "replay:model_factory"
+        },
+        "engine_source_sha256": "40ea0288a7710b69213887afe76676c183f911d0be4169b8ced8e2686781331f",
+        "model_id": "replay-probe",
+        "model_revision": "1",
+        "settings": {
+          "hardware": "offline replay probe",
+          "inference_method": "offline replay probe",
+          "input_format": "offline replay probe",
+          "retry_policy": "offline replay probe"
+        }
+      },
+      "inputs_sha256": "5360d9f2992558fb30729c81ecbeb9e4f55bc1b0b21b3787ad96ae98631b4c0f",
+      "overall": {
+        "accuracy": 0.334,
+        "brier": null,
+        "correct": 167,
+        "ece": null,
+        "missing": 0,
+        "probabilistic": 0,
+        "total": 500,
+        "valid": 500
+      },
+      "release": "0.5",
+      "results_sha256": "4578b83d7cf14a3a6f942fc6ae3e3ca67833e523f64042c2ffd526c483f8204e",
+      "schema": "datajevbench.scores.v1",
+      "scorer_sha256": "4286dd5aae0c01949b2dc75052733cf5ee0bb70c5df4142be2817fc5f8070181"
+    }
+  },
+  "official-read-only": {
+    "journal_bytes": 219440,
+    "median": {
+      "baseline": {
+        "peak_working_set_bytes": 57872384,
+        "seconds": 0.16246500000124797
+      },
+      "candidate": {
+        "peak_working_set_bytes": 57610240,
+        "seconds": 0.16682509999372996
+      }
+    },
+    "pairs": [
+      {
+        "baseline": {
+          "peak_working_set_bytes": 57872384,
+          "seconds": 0.16246500000124797
+        },
+        "candidate": {
+          "peak_working_set_bytes": 57610240,
+          "seconds": 0.16682509999372996
+        }
+      }
+    ],
+    "report": {
+      "attempted": 500,
+      "by_subset": {
+        "D1": {
+          "accuracy": 0.5,
+          "brier": null,
+          "correct": 45,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 90,
+          "valid": 90
+        },
+        "D2": {
+          "accuracy": 0.011111111111111112,
+          "brier": null,
+          "correct": 1,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 90,
+          "valid": 90
+        },
+        "D3": {
+          "accuracy": 0.425,
+          "brier": null,
+          "correct": 34,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 80,
+          "valid": 80
+        },
+        "D4": {
+          "accuracy": 0.51,
+          "brier": null,
+          "correct": 51,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 100,
+          "valid": 100
+        },
+        "D5": {
+          "accuracy": 0.3125,
+          "brier": null,
+          "correct": 25,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 80,
+          "valid": 80
+        },
+        "D6": {
+          "accuracy": 0.18333333333333332,
+          "brier": null,
+          "correct": 11,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 60,
+          "valid": 60
+        }
+      },
+      "complete": true,
+      "dataset_sha256": "c70fdb38df9fd5329ddb226942823977cd477241678f6bb58093efe827bf3588",
+      "environment_sha256": "d5e36eaf63718b5faf4209c1c44fb371e97e8ca0398f61d5aa5cb0c4dd405384",
+      "errors": 0,
+      "fatal_errors": 0,
+      "identity": {
+        "adapter_sources_sha256": {
+          "D:\\AI\\CodexScratch\\datajevbench-deferred-predict-proof-dec06\\replay.py": "f57b9f06cf869a2d482a948c3c76c4608c14622211b410aec936b92ce476d07c"
+        },
+        "backend": "python",
+        "backend_revision": "1",
+        "engine": "datajevbench.predict:create_predict",
+        "engine_options": {
+          "factory": "replay:model_factory"
+        },
+        "engine_source_sha256": "40ea0288a7710b69213887afe76676c183f911d0be4169b8ced8e2686781331f",
+        "model_id": "replay-probe",
+        "model_revision": "1",
+        "settings": {
+          "hardware": "offline replay probe",
+          "inference_method": "offline replay probe",
+          "input_format": "offline replay probe",
+          "retry_policy": "offline replay probe"
+        }
+      },
+      "inputs_sha256": "5360d9f2992558fb30729c81ecbeb9e4f55bc1b0b21b3787ad96ae98631b4c0f",
+      "overall": {
+        "accuracy": 0.334,
+        "brier": null,
+        "correct": 167,
+        "ece": null,
+        "missing": 0,
+        "probabilistic": 0,
+        "total": 500,
+        "valid": 500
+      },
+      "release": "0.5",
+      "results_sha256": "4437dadc07d880088c935d0b93134376975dff9b99774ac8e3ce4f2497ece993",
+      "schema": "datajevbench.scores.v1",
+      "scorer_sha256": "4286dd5aae0c01949b2dc75052733cf5ee0bb70c5df4142be2817fc5f8070181"
+    }
+  },
+  "official-write": {
+    "journal_bytes": 219440,
+    "median": {
+      "baseline": {
+        "peak_working_set_bytes": 58036224,
+        "seconds": 0.16305189998820424
+      },
+      "candidate": {
+        "peak_working_set_bytes": 57794560,
+        "seconds": 0.16443190001882613
+      }
+    },
+    "pairs": [
+      {
+        "baseline": {
+          "peak_working_set_bytes": 58036224,
+          "seconds": 0.16305189998820424
+        },
+        "candidate": {
+          "peak_working_set_bytes": 57794560,
+          "seconds": 0.16443190001882613
+        }
+      }
+    ],
+    "report": {
+      "attempted": 500,
+      "by_subset": {
+        "D1": {
+          "accuracy": 0.5,
+          "brier": null,
+          "correct": 45,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 90,
+          "valid": 90
+        },
+        "D2": {
+          "accuracy": 0.011111111111111112,
+          "brier": null,
+          "correct": 1,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 90,
+          "valid": 90
+        },
+        "D3": {
+          "accuracy": 0.425,
+          "brier": null,
+          "correct": 34,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 80,
+          "valid": 80
+        },
+        "D4": {
+          "accuracy": 0.51,
+          "brier": null,
+          "correct": 51,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 100,
+          "valid": 100
+        },
+        "D5": {
+          "accuracy": 0.3125,
+          "brier": null,
+          "correct": 25,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 80,
+          "valid": 80
+        },
+        "D6": {
+          "accuracy": 0.18333333333333332,
+          "brier": null,
+          "correct": 11,
+          "ece": null,
+          "missing": 0,
+          "probabilistic": 0,
+          "total": 60,
+          "valid": 60
+        }
+      },
+      "complete": true,
+      "dataset_sha256": "c70fdb38df9fd5329ddb226942823977cd477241678f6bb58093efe827bf3588",
+      "environment_sha256": "d5e36eaf63718b5faf4209c1c44fb371e97e8ca0398f61d5aa5cb0c4dd405384",
+      "errors": 0,
+      "fatal_errors": 0,
+      "identity": {
+        "adapter_sources_sha256": {
+          "D:\\AI\\CodexScratch\\datajevbench-deferred-predict-proof-dec06\\replay.py": "f57b9f06cf869a2d482a948c3c76c4608c14622211b410aec936b92ce476d07c"
+        },
+        "backend": "python",
+        "backend_revision": "1",
+        "engine": "datajevbench.predict:create_predict",
+        "engine_options": {
+          "factory": "replay:model_factory"
+        },
+        "engine_source_sha256": "40ea0288a7710b69213887afe76676c183f911d0be4169b8ced8e2686781331f",
+        "model_id": "replay-probe",
+        "model_revision": "1",
+        "settings": {
+          "hardware": "offline replay probe",
+          "inference_method": "offline replay probe",
+          "input_format": "offline replay probe",
+          "retry_policy": "offline replay probe"
+        }
+      },
+      "inputs_sha256": "5360d9f2992558fb30729c81ecbeb9e4f55bc1b0b21b3787ad96ae98631b4c0f",
+      "overall": {
+        "accuracy": 0.334,
+        "brier": null,
+        "correct": 167,
+        "ece": null,
+        "missing": 0,
+        "probabilistic": 0,
+        "total": 500,
+        "valid": 500
+      },
+      "release": "0.5",
+      "results_sha256": "4437dadc07d880088c935d0b93134376975dff9b99774ac8e3ce4f2497ece993",
+      "schema": "datajevbench.scores.v1",
+      "scorer_sha256": "4286dd5aae0c01949b2dc75052733cf5ee0bb70c5df4142be2817fc5f8070181"
+    }
+  },
+  "piccolo-read-only": {
+    "journal_bytes": 16550,
+    "median": {
+      "baseline": {
+        "peak_working_set_bytes": 59326464,
+        "seconds": 0.15218560001812875
+      },
+      "candidate": {
+        "peak_working_set_bytes": 58978304,
+        "seconds": 0.15378829999826849
+      }
+    },
+    "pairs": [
+      {
+        "baseline": {
+          "peak_working_set_bytes": 59326464,
+          "seconds": 0.15218560001812875
+        },
+        "candidate": {
+          "peak_working_set_bytes": 58978304,
+          "seconds": 0.15378829999826849
+        }
+      }
+    ],
+    "report": {
+      "attempted": 18,
+      "by_subset": {
+        "D1": {
+          "accuracy": 0.06666666666666667,
+          "brier": null,
+          "correct": 6,
+          "ece": null,
+          "missing": 84,
+          "probabilistic": 6,
+          "total": 90,
+          "valid": 6
+        },
+        "D2": {
+          "accuracy": 0.0,
+          "brier": null,
+          "correct": 0,
+          "ece": null,
+          "missing": 90,
+          "probabilistic": 0,
+          "total": 90,
+          "valid": 0
+        },
+        "D3": {
+          "accuracy": 0.0375,
+          "brier": null,
+          "correct": 3,
+          "ece": null,
+          "missing": 74,
+          "probabilistic": 6,
+          "total": 80,
+          "valid": 6
+        },
+        "D4": {
+          "accuracy": 0.03,
+          "brier": null,
+          "correct": 3,
+          "ece": null,
+          "missing": 94,
+          "probabilistic": 6,
+          "total": 100,
+          "valid": 6
+        },
+        "D5": {
+          "accuracy": 0.0,
+          "brier": null,
+          "correct": 0,
+          "ece": null,
+          "missing": 80,
+          "probabilistic": 0,
+          "total": 80,
+          "valid": 0
+        },
+        "D6": {
+          "accuracy": 0.0,
+          "brier": null,
+          "correct": 0,
+          "ece": null,
+          "missing": 60,
+          "probabilistic": 0,
+          "total": 60,
+          "valid": 0
+        }
+      },
+      "complete": false,
+      "dataset_sha256": "c70fdb38df9fd5329ddb226942823977cd477241678f6bb58093efe827bf3588",
+      "environment_sha256": "d5e36eaf63718b5faf4209c1c44fb371e97e8ca0398f61d5aa5cb0c4dd405384",
+      "errors": 0,
+      "fatal_errors": 0,
+      "identity": {
+        "adapter_sources_sha256": {
+          "D:\\AI\\CodexScratch\\datajevbench-deferred-predict-proof-dec06\\replay.py": "f57b9f06cf869a2d482a948c3c76c4608c14622211b410aec936b92ce476d07c"
+        },
+        "backend": "python",
+        "backend_revision": "1",
+        "engine": "datajevbench.predict:create_predict",
+        "engine_options": {
+          "factory": "replay:model_factory"
+        },
+        "engine_source_sha256": "40ea0288a7710b69213887afe76676c183f911d0be4169b8ced8e2686781331f",
+        "model_id": "replay-probe",
+        "model_revision": "1",
+        "settings": {
+          "hardware": "offline replay probe",
+          "inference_method": "offline replay probe",
+          "input_format": "offline replay probe",
+          "retry_policy": "offline replay probe"
+        }
+      },
+      "inputs_sha256": "5360d9f2992558fb30729c81ecbeb9e4f55bc1b0b21b3787ad96ae98631b4c0f",
+      "overall": {
+        "accuracy": 0.024,
+        "brier": null,
+        "correct": 12,
+        "ece": null,
+        "missing": 482,
+        "probabilistic": 18,
+        "total": 500,
+        "valid": 18
+      },
+      "release": "0.5",
+      "results_sha256": "ca08346ff92ddcccf5f7111407b810c1eeef47d08515702397e9b11f0ad36079",
+      "schema": "datajevbench.scores.v1",
+      "scorer_sha256": "4286dd5aae0c01949b2dc75052733cf5ee0bb70c5df4142be2817fc5f8070181"
+    }
+  },
+  "piccolo-write": {
+    "journal_bytes": 16550,
+    "median": {
+      "baseline": {
+        "peak_working_set_bytes": 59015168,
+        "seconds": 0.16121459999703802
+      },
+      "candidate": {
+        "peak_working_set_bytes": 58519552,
+        "seconds": 0.1627143000077922
+      }
+    },
+    "pairs": [
+      {
+        "baseline": {
+          "peak_working_set_bytes": 59015168,
+          "seconds": 0.16121459999703802
+        },
+        "candidate": {
+          "peak_working_set_bytes": 58519552,
+          "seconds": 0.1627143000077922
+        }
+      }
+    ],
+    "report": {
+      "attempted": 18,
+      "by_subset": {
+        "D1": {
+          "accuracy": 0.06666666666666667,
+          "brier": null,
+          "correct": 6,
+          "ece": null,
+          "missing": 84,
+          "probabilistic": 6,
+          "total": 90,
+          "valid": 6
+        },
+        "D2": {
+          "accuracy": 0.0,
+          "brier": null,
+          "correct": 0,
+          "ece": null,
+          "missing": 90,
+          "probabilistic": 0,
+          "total": 90,
+          "valid": 0
+        },
+        "D3": {
+          "accuracy": 0.0375,
+          "brier": null,
+          "correct": 3,
+          "ece": null,
+          "missing": 74,
+          "probabilistic": 6,
+          "total": 80,
+          "valid": 6
+        },
+        "D4": {
+          "accuracy": 0.03,
+          "brier": null,
+          "correct": 3,
+          "ece": null,
+          "missing": 94,
+          "probabilistic": 6,
+          "total": 100,
+          "valid": 6
+        },
+        "D5": {
+          "accuracy": 0.0,
+          "brier": null,
+          "correct": 0,
+          "ece": null,
+          "missing": 80,
+          "probabilistic": 0,
+          "total": 80,
+          "valid": 0
+        },
+        "D6": {
+          "accuracy": 0.0,
+          "brier": null,
+          "correct": 0,
+          "ece": null,
+          "missing": 60,
+          "probabilistic": 0,
+          "total": 60,
+          "valid": 0
+        }
+      },
+      "complete": false,
+      "dataset_sha256": "c70fdb38df9fd5329ddb226942823977cd477241678f6bb58093efe827bf3588",
+      "environment_sha256": "d5e36eaf63718b5faf4209c1c44fb371e97e8ca0398f61d5aa5cb0c4dd405384",
+      "errors": 0,
+      "fatal_errors": 0,
+      "identity": {
+        "adapter_sources_sha256": {
+          "D:\\AI\\CodexScratch\\datajevbench-deferred-predict-proof-dec06\\replay.py": "f57b9f06cf869a2d482a948c3c76c4608c14622211b410aec936b92ce476d07c"
+        },
+        "backend": "python",
+        "backend_revision": "1",
+        "engine": "datajevbench.predict:create_predict",
+        "engine_options": {
+          "factory": "replay:model_factory"
+        },
+        "engine_source_sha256": "40ea0288a7710b69213887afe76676c183f911d0be4169b8ced8e2686781331f",
+        "model_id": "replay-probe",
+        "model_revision": "1",
+        "settings": {
+          "hardware": "offline replay probe",
+          "inference_method": "offline replay probe",
+          "input_format": "offline replay probe",
+          "retry_policy": "offline replay probe"
+        }
+      },
+      "inputs_sha256": "5360d9f2992558fb30729c81ecbeb9e4f55bc1b0b21b3787ad96ae98631b4c0f",
+      "overall": {
+        "accuracy": 0.024,
+        "brier": null,
+        "correct": 12,
+        "ece": null,
+        "missing": 482,
+        "probabilistic": 18,
+        "total": 500,
+        "valid": 18
+      },
+      "release": "0.5",
+      "results_sha256": "ca08346ff92ddcccf5f7111407b810c1eeef47d08515702397e9b11f0ad36079",
+      "schema": "datajevbench.scores.v1",
+      "scorer_sha256": "4286dd5aae0c01949b2dc75052733cf5ee0bb70c5df4142be2817fc5f8070181"
+    }
+  }
+}
