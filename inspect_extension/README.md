@@ -270,3 +270,45 @@ Repeated publication produced the same version digests and a deliberately
 altered approval was rejected before publication. This is a repair of
 automatically derived retry metadata. The receipt records zero independent
 human annotations.
+
+## Trace native evaluation retries after moving the final log
+
+The retry-origin helper captures each native `.eval` before discarding the attempt archives. It binds the archive by SHA-256 and indexes samples by ID and epoch. Unchanged samples preserve the previous observation of their origin. A changed or missing completed sample rejects the chain. The `retry_and_capture` Python helper verifies the specified parent archive before calling Inspect`s native `eval_retry()`, then writes the next manifest. The command-line capture can also index an explicitly supplied sequence. The first captured attempt sets the boundary of the available history.
+
+In the replay, 20 frozen Qwen2.5 GSM8K trajectories are evaluated for two epochs. The solver replays their arithmetic actions and records native tool results. It injects 10 sample failures on the initial attempt and four on the first retry. The final archive contains 30 samples executed in attempt 1, six in attempt 2, and four in attempt 3. An independent run gives the same counts and tool events. The solver`s execution marker verifies every assigned origin. No provider was called.
+
+Use Inspect source revision `aad07db91e1edfe5e636ab91ee9b6a2a235dc990` for the native retry and Curation Lab `7640bed52a4469da699d562fbe1b6ce05bad0f63` for releases. Put the STEM checkout, extension, and Curation Lab on the Python path. From this directory, run the replay with the tracked GSM8K fixture:
+
+```bash
+python replay_sample_origin.py \
+  --data ../results/gsm8k-tool-rollouts/rollouts.jsonl --output ./native-retry
+
+python -m stem_trajectory.retry_origin verify \
+  --log ./native-retry/relocated/handoff.eval \
+  --manifest ./native-retry/relocated/lineage.json \
+  --manifest-sha256 "$FINAL_MANIFEST_SHA"
+```
+
+Use the final manifest SHA-256 reported by the replay. The `relocated` directory holds only the final archive and its manifest. The older archive, an altered completed sample, a duplicate attempt and an incorrect manifest pin are rejected.
+
+### Preserve attempt provenance through dialog normalization
+
+Prepare the relocated archive for Data-Juicer using the same final manifest pin:
+
+```bash
+python normalize_retry_origin.py prepare \
+  --log ./native-retry/relocated/handoff.eval \
+  --manifest ./native-retry/relocated/lineage.json \
+  --manifest-sha256 "$FINAL_MANIFEST_SHA" --output ./normalization
+```
+
+Use the printed plan SHA-256. Feed `normalization/mapper-input.jsonl` to the ordinary Data-Juicer `tools/process_data.py` with pinned revision `cddfa5750304dd1cdf8c13307e7f22408d3054c5`. Use the Ray executor and a Parquet export, enable `emit_turn_source_indices` on `agent_dialog_normalize_mapper`, and keep operator fusion disabled. See the [example configuration](retry-origin-recipe.json). Fill in the local source, work and export paths.
+
+```bash
+python normalize_retry_origin.py parquet-digest --normalized ./normalized.parquet
+python normalize_retry_origin.py seal --plan ./normalization/normalization-plan.json \
+  --plan-sha256 "$PLAN_SHA" --normalized ./normalized.parquet \
+  --normalized-sha256 "$NORMALIZED_SHA" --output ./sealed
+```
+
+Use the exact Parquet input SHA-256 from the completed job. The digest helper supports either a file or an ordered set of Ray Parquet shards. The audit rejoins each native tool execution to the normalized turn and the verified origin of its sample. Two local Ray CLI runs with parallelism 1 and 2 verified 42 normalized rows, including two empty controls, and published the same immutable Curation Lab snapshot for 40 review records. See the [replay receipts](../results/gsm8k-tool-rollouts/retry-origin-replay.json).

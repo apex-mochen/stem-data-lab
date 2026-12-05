@@ -1,0 +1,15 @@
+{
+  "project_name": "inspect-retry-origin",
+  "executor_type": "ray",
+  "ray_address": "local",
+  "dataset": {"configs": [{"type": "local", "path": "normalization/mapper-input.jsonl"}]},
+  "export_path": "normalized.parquet",
+  "export_type": "parquet",
+  "export_shard_size": 0,
+  "work_dir": "datajuicer-work",
+  "op_fusion": false,
+  "skip_op_error": false,
+  "auto_op_parallelism": false,
+  "np": 2,
+  "process": [{"agent_dialog_normalize_mapper": {"num_proc": 2, "emit_turn_source_indices": true}}]
+}
