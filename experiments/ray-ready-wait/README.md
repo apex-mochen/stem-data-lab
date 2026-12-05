@@ -26,3 +26,5 @@ The table uses three independently started, warmed clusters per policy. Policy a
 [Follow-up on ready batch size and uneven task lengths](quorum/)
 
 [Adaptive waiting with recent worker timings](adaptive/)
+
+[Follow-up with lazy timing windows](lazy/)

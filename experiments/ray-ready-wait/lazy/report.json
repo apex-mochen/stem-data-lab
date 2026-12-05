@@ -1,0 +1,542 @@
+{
+  "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+  "workloads": {
+    "short4": {
+      "rows": 240,
+      "output_sha256": "4fdd7985d01899c071810cc6b0c4edd059f1a741c95961cd248bb8652ca8f0fc",
+      "policies": {
+        "all": {
+          "median_wall_seconds": 5.7645543900000575,
+          "median_scheduler_cpu_seconds": 0.42878640000000023,
+          "median_scheduler_steps": 285,
+          "paired_wall_change_percent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ],
+          "tracked_operators": [
+            [],
+            [],
+            []
+          ]
+        },
+        "duration": {
+          "median_wall_seconds": 6.4064471500000195,
+          "median_scheduler_cpu_seconds": 0.4151291000000001,
+          "median_scheduler_steps": 245,
+          "paired_wall_change_percent": [
+            13.843378816401074,
+            6.949599574157594,
+            0.49748677971728217
+          ],
+          "wait_counts": [
+            {
+              "eligible": 172,
+              "early": 0,
+              "total": 212
+            },
+            {
+              "eligible": 170,
+              "early": 0,
+              "total": 216
+            },
+            {
+              "eligible": 243,
+              "early": 0,
+              "total": 301
+            }
+          ],
+          "tracked_operators": [
+            [
+              {
+                "operator": "Input",
+                "retained_samples": 0
+              },
+              {
+                "operator": "ReadRange->MapBatches(short_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "Input",
+                "retained_samples": 0
+              },
+              {
+                "operator": "ReadRange->MapBatches(short_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "Input",
+                "retained_samples": 0
+              },
+              {
+                "operator": "ReadRange->MapBatches(short_map)",
+                "retained_samples": 16
+              }
+            ]
+          ]
+        },
+        "lazy": {
+          "median_wall_seconds": 5.935453110999987,
+          "median_scheduler_cpu_seconds": 0.48918649999999975,
+          "median_scheduler_steps": 292,
+          "paired_wall_change_percent": [
+            4.637157900488265,
+            10.013828673096747,
+            0.7555437949463562
+          ],
+          "wait_counts": [
+            {
+              "eligible": 215,
+              "early": 0,
+              "total": 263
+            },
+            {
+              "eligible": 164,
+              "early": 0,
+              "total": 206
+            },
+            {
+              "eligible": 240,
+              "early": 0,
+              "total": 293
+            }
+          ],
+          "tracked_operators": [
+            [
+              {
+                "operator": "ReadRange->MapBatches(short_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(short_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(short_map)",
+                "retained_samples": 16
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "skew4": {
+      "rows": 240,
+      "output_sha256": "4fdd7985d01899c071810cc6b0c4edd059f1a741c95961cd248bb8652ca8f0fc",
+      "policies": {
+        "all": {
+          "median_wall_seconds": 12.135118007000003,
+          "median_scheduler_cpu_seconds": 0.46508670000000024,
+          "median_scheduler_steps": 230,
+          "paired_wall_change_percent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ],
+          "tracked_operators": [
+            [],
+            [],
+            []
+          ]
+        },
+        "duration": {
+          "median_wall_seconds": 5.732950460999973,
+          "median_scheduler_cpu_seconds": 0.5515824999999998,
+          "median_scheduler_steps": 474,
+          "paired_wall_change_percent": [
+            -53.20138051624974,
+            -52.01177094080893,
+            -52.22611581891521
+          ],
+          "wait_counts": [
+            {
+              "eligible": 430,
+              "early": 430,
+              "total": 475
+            },
+            {
+              "eligible": 386,
+              "early": 386,
+              "total": 447
+            },
+            {
+              "eligible": 382,
+              "early": 382,
+              "total": 422
+            }
+          ],
+          "tracked_operators": [
+            [
+              {
+                "operator": "Input",
+                "retained_samples": 0
+              },
+              {
+                "operator": "ReadRange->MapBatches(skew_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "Input",
+                "retained_samples": 0
+              },
+              {
+                "operator": "ReadRange->MapBatches(skew_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "Input",
+                "retained_samples": 0
+              },
+              {
+                "operator": "ReadRange->MapBatches(skew_map)",
+                "retained_samples": 16
+              }
+            ]
+          ]
+        },
+        "lazy": {
+          "median_wall_seconds": 6.262322490000031,
+          "median_scheduler_cpu_seconds": 0.5578579000000004,
+          "median_scheduler_steps": 489,
+          "paired_wall_change_percent": [
+            -50.01332833763181,
+            -46.88919644686701,
+            -48.490458920646816
+          ],
+          "wait_counts": [
+            {
+              "eligible": 420,
+              "early": 415,
+              "total": 462
+            },
+            {
+              "eligible": 380,
+              "early": 375,
+              "total": 429
+            },
+            {
+              "eligible": 411,
+              "early": 406,
+              "total": 463
+            }
+          ],
+          "tracked_operators": [
+            [
+              {
+                "operator": "ReadRange->MapBatches(skew_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(skew_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(skew_map)",
+                "retained_samples": 16
+              }
+            ]
+          ]
+        }
+      }
+    },
+    "wide": {
+      "rows": 16384,
+      "output_sha256": "17232e77a39405c92fb5f2caf5b2d019a2b2eb4e870109d3a570a01ff5e56808",
+      "policies": {
+        "all": {
+          "median_wall_seconds": 9.410087307000026,
+          "median_scheduler_cpu_seconds": 0.7758707999999992,
+          "median_scheduler_steps": 201,
+          "paired_wall_change_percent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ],
+          "tracked_operators": [
+            [],
+            [],
+            []
+          ]
+        },
+        "duration": {
+          "median_wall_seconds": 8.747254400000003,
+          "median_scheduler_cpu_seconds": 0.7014776000000003,
+          "median_scheduler_steps": 196,
+          "paired_wall_change_percent": [
+            6.599238014564279,
+            -14.168246434673183,
+            -2.2509225694697044
+          ],
+          "wait_counts": [
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 187
+            },
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 195
+            },
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 195
+            }
+          ],
+          "tracked_operators": [
+            [
+              {
+                "operator": "Input",
+                "retained_samples": 0
+              },
+              {
+                "operator": "ListFiles",
+                "retained_samples": 1
+              },
+              {
+                "operator": "ReadFilesParquetV2",
+                "retained_samples": 1
+              },
+              {
+                "operator": "MapBatches(wide_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "Input",
+                "retained_samples": 0
+              },
+              {
+                "operator": "ListFiles",
+                "retained_samples": 1
+              },
+              {
+                "operator": "ReadFilesParquetV2",
+                "retained_samples": 1
+              },
+              {
+                "operator": "MapBatches(wide_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "Input",
+                "retained_samples": 0
+              },
+              {
+                "operator": "ListFiles",
+                "retained_samples": 1
+              },
+              {
+                "operator": "ReadFilesParquetV2",
+                "retained_samples": 1
+              },
+              {
+                "operator": "MapBatches(wide_map)",
+                "retained_samples": 16
+              }
+            ]
+          ]
+        },
+        "lazy": {
+          "median_wall_seconds": 9.96609693900001,
+          "median_scheduler_cpu_seconds": 0.7959159000000008,
+          "median_scheduler_steps": 205,
+          "paired_wall_change_percent": [
+            3.0238063998775377,
+            1.3163506735315522,
+            5.908655402021368
+          ],
+          "wait_counts": [
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 198
+            },
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 204
+            },
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 237
+            }
+          ],
+          "tracked_operators": [
+            [],
+            [],
+            []
+          ]
+        }
+      }
+    },
+    "phase4": {
+      "rows": 240,
+      "output_sha256": "4fdd7985d01899c071810cc6b0c4edd059f1a741c95961cd248bb8652ca8f0fc",
+      "policies": {
+        "all": {
+          "median_wall_seconds": 9.157170585000017,
+          "median_scheduler_cpu_seconds": 0.45020350000000003,
+          "median_scheduler_steps": 231,
+          "paired_wall_change_percent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ],
+          "tracked_operators": [
+            [],
+            [],
+            []
+          ]
+        },
+        "duration": {
+          "median_wall_seconds": 6.6460156859999415,
+          "median_scheduler_cpu_seconds": 0.4562177999999994,
+          "median_scheduler_steps": 322,
+          "paired_wall_change_percent": [
+            -28.899338134135032,
+            -31.188823103048346,
+            -26.899922193455595
+          ],
+          "wait_counts": [
+            {
+              "eligible": 241,
+              "early": 149,
+              "total": 304
+            },
+            {
+              "eligible": 246,
+              "early": 138,
+              "total": 286
+            },
+            {
+              "eligible": 250,
+              "early": 157,
+              "total": 291
+            }
+          ],
+          "tracked_operators": [
+            [
+              {
+                "operator": "Input",
+                "retained_samples": 0
+              },
+              {
+                "operator": "ReadRange->MapBatches(phase_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "Input",
+                "retained_samples": 0
+              },
+              {
+                "operator": "ReadRange->MapBatches(phase_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "Input",
+                "retained_samples": 0
+              },
+              {
+                "operator": "ReadRange->MapBatches(phase_map)",
+                "retained_samples": 16
+              }
+            ]
+          ]
+        },
+        "lazy": {
+          "median_wall_seconds": 6.223156271999983,
+          "median_scheduler_cpu_seconds": 0.5676454000000004,
+          "median_scheduler_steps": 455,
+          "paired_wall_change_percent": [
+            -34.17499067702974,
+            -28.896191115347968,
+            -31.550987963544273
+          ],
+          "wait_counts": [
+            {
+              "eligible": 270,
+              "early": 185,
+              "total": 317
+            },
+            {
+              "eligible": 388,
+              "early": 239,
+              "total": 427
+            },
+            {
+              "eligible": 400,
+              "early": 278,
+              "total": 458
+            }
+          ],
+          "tracked_operators": [
+            [
+              {
+                "operator": "ReadRange->MapBatches(phase_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(phase_map)",
+                "retained_samples": 16
+              }
+            ],
+            [
+              {
+                "operator": "ReadRange->MapBatches(phase_map)",
+                "retained_samples": 16
+              }
+            ]
+          ]
+        }
+      }
+    }
+  }
+}

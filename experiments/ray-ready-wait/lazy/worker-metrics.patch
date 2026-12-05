@@ -1,0 +1,38 @@
+--- duration-metrics.py
++++ lazy-metrics.py
+@@ -627,7 +627,7 @@
+         self.block_size_bytes = RuntimeMetricsHistogram(histogram_buckets_bytes)
+         self.block_size_rows = RuntimeMetricsHistogram(histogram_bucket_rows)
+         self._op_task_duration_stats = DistributionTracker()
+-        self._recent_worker_durations = deque(maxlen=16)
++        self._recent_worker_durations = None
+         self._has_task_duration_skew = False
+         self._max_uss_bytes = DistributionTracker()
+         # Number of failed tasks whose error was caused by a lost object (e.g.
+@@ -1192,6 +1192,10 @@
+         since the task that replaces it is counted instead."""
+         self._release_task_inputs(task_index)
+ 
++    def enable_worker_duration_tracking(self) -> None:
++        if self._recent_worker_durations is None:
++            self._recent_worker_durations = deque(maxlen=16)
++
+     def on_task_finished(
+         self,
+         task_index: int,
+@@ -1237,10 +1241,11 @@
+         if task_exec_stats is not None:
+             self.task_worker_completion_time_s += task_exec_stats.task_wall_time_s
+             duration = task_exec_stats.task_wall_time_s
+-            if exception is None and 0 < duration < float("inf"):
+-                self._recent_worker_durations.append(duration)
+-                if len(self._recent_worker_durations) >= 8:
+-                    durations = sorted(self._recent_worker_durations)
++            recent = self._recent_worker_durations
++            if recent is not None and exception is None and 0 < duration < float("inf"):
++                recent.append(duration)
++                if len(recent) >= 8:
++                    durations = sorted(recent)
+                     middle = durations[len(durations) // 2]
+                     upper = durations[-2]
+                     self._has_task_duration_skew = (

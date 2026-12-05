@@ -1,0 +1,15 @@
+--- duration.py
++++ lazy.py
+@@ -1045,7 +1045,11 @@
+ 
+ 
+ def _next_wait_size(state: Optional[OpState], waitable_count: int) -> int:
+-    if state is not None and state.op.metrics._has_task_duration_skew:
++    if state is None:
++        return waitable_count
++    metrics = state.op.metrics
++    metrics.enable_worker_duration_tracking()
++    if metrics._has_task_duration_skew:
+         return (waitable_count + 1) // 2
+     return waitable_count
+ 
