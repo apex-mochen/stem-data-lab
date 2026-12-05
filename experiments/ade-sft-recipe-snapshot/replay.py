@@ -6,6 +6,7 @@ from hashlib import file_digest, sha256
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 from types import ModuleType
@@ -26,6 +27,11 @@ from ade.tasks.data_selection.llamafactory_prompt_protocol import (
 VARIANTS = {
     "normal": {},
     "crlf": {},
+    "quoted-keys": {},
+    "indented": {},
+    "flow": {},
+    "quoted-deepspeed": {},
+    "inline-deepspeed": {},
     "before-check": {"packing": True},
     "after-check-packing": {"packing": True},
     "after-check-limit": {"max_samples": 18},
@@ -34,6 +40,27 @@ VARIANTS = {
 
 class LaunchCaptured(Exception):
     pass
+
+
+def recipe_variant(data, variant):
+    text = data.decode("utf-8")
+    if variant == "quoted-keys":
+        fields = re.sub(r"^([a-z_]\w*):", r'"\1":', text, flags=re.MULTILINE)
+        return (fields + '"resume_from_checkpoint": obsolete\n"eval_dataset": obsolete\n').encode()
+    if variant == "indented":
+        return "".join(f"  {line}" for line in text.splitlines(keepends=True)).encode()
+    if variant == "flow":
+        return (json.dumps(yaml.safe_load(text)) + "\n").encode()
+    if variant == "quoted-deepspeed":
+        return text.replace(
+            "deepspeed: configs/train/deepspeed-zero3.json",
+            'deepspeed: "configs/train/deepspeed-zero3.json" # keep the configured file',
+        ).encode()
+    if variant == "inline-deepspeed":
+        config = yaml.safe_load(text)
+        config["deepspeed"] = {"zero_optimization": {"stage": 3}}
+        return yaml.safe_dump(config, sort_keys=False).encode()
+    return data
 
 
 def native_fingerprint(config, output):
@@ -82,6 +109,7 @@ def run(args):
                 "chat_template": {"digest": sha256(template.encode()).hexdigest()}}
     original = (args.checkout / "configs/train/sft-llamafactory-full.yaml").read_bytes()
     original = original.replace(b"\r\n", b"\n")
+    original = recipe_variant(original, args.variant)
     if args.variant == "crlf":
         original = original.replace(b"\n", b"\r\n")
     recipe = root / "recipe.yaml"
@@ -121,8 +149,24 @@ def run(args):
                "checkout_revision": subprocess.check_output(["git", "-C", str(args.checkout), "rev-parse", "HEAD"],
                                                            text=True).strip()}
 
-    def inspect_launch(path, _project):
-        config = yaml.safe_load(Path(path).read_text(encoding="utf-8"))
+    def inspect_launch(path, project):
+        from omegaconf import OmegaConf
+
+        try:
+            config = OmegaConf.to_container(OmegaConf.load(path), resolve=False)
+        except yaml.YAMLError as exc:
+            receipt["backend_parse_error"] = type(exc).__name__
+            raise LaunchCaptured from exc
+        deepspeed = config["deepspeed"]
+        if isinstance(deepspeed, str):
+            recipe_path = Path(deepspeed)
+            backend_path = Path(project) / "third_party/llamafactory" / recipe_path
+            deepspeed = {"absolute": recipe_path.is_absolute(), "exists_from_backend": backend_path.is_file()}
+        receipt.update({
+            "retained_resume": "resume_from_checkpoint" in config,
+            "retained_eval_dataset": "eval_dataset" in config,
+            "deepspeed": deepspeed,
+        })
         data = Path(config["dataset_dir"], "training-data.json")
         with data.open("rb") as stream:
             fingerprint = file_digest(stream, "sha256").hexdigest()
