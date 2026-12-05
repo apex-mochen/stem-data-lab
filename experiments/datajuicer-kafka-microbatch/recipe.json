@@ -1,0 +1,9 @@
+{
+  "np": 1,
+  "use_cache": false,
+  "export_shard_size": 0,
+  "process": [
+    {"whitespace_normalization_mapper": {}},
+    {"text_length_filter": {"min_len": 300, "max_len": 10000}}
+  ]
+}

@@ -1,0 +1,15 @@
+[
+  {
+    "version": "main",
+    "exit_code": 1,
+    "written_output": false,
+    "data_juicer_revision": "66797faf55b76a1e1ac7531a303fbd65883c98c2"
+  },
+  {
+    "version": "candidate",
+    "exit_code": 0,
+    "written_output": true,
+    "data_juicer_revision": "49f2c826ff46ec08dad049ddf0214ebc4ae52cf2",
+    "output_sha256": "60f7e62b8beb063dc76ec46eee0bb1bc51ce3b4c6b78efbb8d7799f95e2889d8"
+  }
+]
