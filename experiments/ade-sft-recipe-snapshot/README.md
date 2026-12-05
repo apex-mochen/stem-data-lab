@@ -403,3 +403,34 @@ export PYTHONPATH="ADE:ADE/third_party/llamafactory/src"
 python checkpoint_handoff.py --ade ADE --tokenizer TOKENIZER --pack PACK_STORE \
   --output FRESH_OUTPUT --case complete
 ```
+
+## Verify the epoch and step delivered to the evaluation queue
+
+The probe uses the same native CPU Trainer and 384-row frozen selection.
+After training, it changes only the saved position in `checkpoint-16`, then
+uses the real Engine dispatcher, file queue and immutable request store.
+The evaluation callback hashes the weights and records the persisted
+`artifact_position`; it uses a fixed probe score.
+
+| State in the step-16 directory after training | Earlier Engine | Updated Engine |
+| --- | --- | --- |
+| Epoch changed from 2 to 1 | Enqueues epoch 1 at step 16 | Rejects before writing a request |
+| Step changed from 16 to 15 | Enqueues epoch 2 at step 15 | Rejects before writing a request |
+| Native metadata | — | Enqueues epochs 2 and 3 at steps 16 and 24 |
+| Missing native step, numbered directory intact | — | Same two queue requests and weight digests |
+
+In the two rejected cases the native checkpoint remains available with its
+state and weights. All cases run 24 native updates with 3,124,348 supervised
+tokens per epoch. The same clean and wrong-epoch controls also exercise the
+backend's train-only route. The earlier revision is
+`be028dd78c2b2e5ca895e6f8aa00557ae72484be` and the updated revision is
+`f5234d8bab713a3328ad131f4e8aa05d2664093f`. On Windows the probe supplies a
+compatibility stub for the file lock for its isolated queue. It does not
+evaluate a base model or launch a GPU job. See the
+[saved queue and checkpoint evidence](checkpoint-position-results.json).
+
+```sh
+export PYTHONPATH="ADE:ADE/third_party/llamafactory/src"
+python checkpoint_position.py --ade ADE --tokenizer TOKENIZER --pack PACK_STORE \
+  --output FRESH_OUTPUT --case epoch
+```
