@@ -51,9 +51,10 @@ def main():
             start = time.perf_counter()
             baseline = run_baseline(data, quota, seed)
             elapsed = time.perf_counter() - start
+            peak = getattr(proc.memory_info(), "peak_wset", None)
             cases.append({
                 "select_size": quota, "seed": seed, "seconds": elapsed, "sha256": sha(baseline.content),
-                "peak_working_set_mib": proc.memory_info().peak_wset / 2**20,
+                "peak_working_set_mib": peak / 2**20 if peak is not None else None,
             })
             (out / f"selection-{quota}-{seed}.py").write_bytes(baseline.content)
     if args.compile:
