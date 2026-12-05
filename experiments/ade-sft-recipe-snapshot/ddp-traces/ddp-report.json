@@ -1,0 +1,271 @@
+{
+  "exact": {
+    "data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "global_step": 45,
+    "epochs": [
+      {
+        "rows": 384,
+        "distinct_rows": 384,
+        "supervised_tokens": 3125002,
+        "last_batch_sizes": [
+          13,
+          7
+        ],
+        "last_step_rank_tokens": [
+          92330,
+          34548
+        ]
+      },
+      {
+        "rows": 384,
+        "distinct_rows": 384,
+        "supervised_tokens": 3125002,
+        "last_batch_sizes": [
+          13,
+          7
+        ],
+        "last_step_rank_tokens": [
+          88506,
+          71077
+        ]
+      },
+      {
+        "rows": 384,
+        "distinct_rows": 384,
+        "supervised_tokens": 3125002,
+        "last_batch_sizes": [
+          13,
+          7
+        ],
+        "last_step_rank_tokens": [
+          104022,
+          47386
+        ]
+      }
+    ],
+    "checkpoint_steps": [
+      30,
+      45
+    ],
+    "ddp_weight": [
+      0.3423948820360571,
+      0.33140036934318895
+    ],
+    "reference_weight": [
+      0.34239488203605706,
+      0.331400369343189
+    ],
+    "max_abs_error": 5.551115123125783e-17,
+    "rank_receipt_sha256": [
+      "543d50a28390b8d6a983df37a2b60c4eef7d69119f313c62d6fea49ece85a03e",
+      "c5bb2d5496a8a012a2e95eca47541d53c2107b8c18704862f2664a9c478cbc61"
+    ]
+  },
+  "aligned": {
+    "data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "global_step": 72,
+    "epochs": [
+      {
+        "rows": 384,
+        "distinct_rows": 384,
+        "supervised_tokens": 3125002,
+        "last_batch_sizes": [
+          8,
+          8
+        ],
+        "last_step_rank_tokens": [
+          59230,
+          43697
+        ]
+      },
+      {
+        "rows": 384,
+        "distinct_rows": 384,
+        "supervised_tokens": 3125002,
+        "last_batch_sizes": [
+          8,
+          8
+        ],
+        "last_step_rank_tokens": [
+          65690,
+          76271
+        ]
+      },
+      {
+        "rows": 384,
+        "distinct_rows": 384,
+        "supervised_tokens": 3125002,
+        "last_batch_sizes": [
+          8,
+          8
+        ],
+        "last_step_rank_tokens": [
+          83695,
+          49291
+        ]
+      }
+    ],
+    "checkpoint_steps": [
+      48,
+      72
+    ],
+    "ddp_weight": [
+      0.3266887085131484,
+      0.37380975588895676
+    ],
+    "reference_weight": [
+      0.3266887085131484,
+      0.3738097558889567
+    ],
+    "max_abs_error": 5.551115123125783e-17,
+    "rank_receipt_sha256": [
+      "b77671f6965f2c8c3db71ea92b204c3b0f1bdb08721ce6cdbb50af9c3d2d4085",
+      "7f5180384bab9cb5a5db15e2d1a7e9d29df07a9c6d9ba84f131025d0d340ffd3"
+    ]
+  },
+  "padded": {
+    "data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "global_step": 84,
+    "epochs": [
+      {
+        "rows": 392,
+        "distinct_rows": 384,
+        "supervised_tokens": 3201221,
+        "last_batch_sizes": [
+          7,
+          7
+        ],
+        "last_step_rank_tokens": [
+          47885,
+          60689
+        ]
+      },
+      {
+        "rows": 392,
+        "distinct_rows": 384,
+        "supervised_tokens": 3182712,
+        "last_batch_sizes": [
+          7,
+          7
+        ],
+        "last_step_rank_tokens": [
+          75099,
+          45965
+        ]
+      },
+      {
+        "rows": 392,
+        "distinct_rows": 384,
+        "supervised_tokens": 3206385,
+        "last_batch_sizes": [
+          7,
+          7
+        ],
+        "last_step_rank_tokens": [
+          46290,
+          67483
+        ]
+      }
+    ],
+    "checkpoint_steps": [
+      56,
+      84
+    ],
+    "ddp_weight": [
+      0.3159720468212296,
+      0.38348815010509424
+    ],
+    "reference_weight": [
+      0.3159720468212296,
+      0.38348815010509424
+    ],
+    "max_abs_error": 0.0,
+    "rank_receipt_sha256": [
+      "7a436d9c6d118ca0ad076b7462766c7fc73f60b83a39b17cecd64efee7e1ae9d",
+      "002c53c504756feb772d976176b8ee8018daf69495b7ac6278a4230f0a5dc2f2"
+    ]
+  },
+  "unequal": {
+    "data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "global_step": 84,
+    "batches_per_epoch_per_rank": [
+      [
+        28,
+        28,
+        28
+      ],
+      [
+        27,
+        27,
+        27,
+        3
+      ]
+    ],
+    "cross_epoch_updates": [
+      {
+        "step": 27,
+        "epochs": [
+          1,
+          2
+        ]
+      },
+      {
+        "step": 54,
+        "epochs": [
+          2,
+          3
+        ]
+      },
+      {
+        "step": 55,
+        "epochs": [
+          2,
+          3
+        ]
+      },
+      {
+        "step": 81,
+        "epochs": [
+          3,
+          4
+        ]
+      },
+      {
+        "step": 82,
+        "epochs": [
+          3,
+          4
+        ]
+      },
+      {
+        "step": 83,
+        "epochs": [
+          3,
+          4
+        ]
+      }
+    ],
+    "rank_zero_epoch_windows": [
+      {
+        "rows": 391,
+        "missing": 0,
+        "repeats": 7
+      },
+      {
+        "rows": 391,
+        "missing": 6,
+        "repeats": 13
+      },
+      {
+        "rows": 391,
+        "missing": 14,
+        "repeats": 21
+      }
+    ],
+    "checkpoint_epoch": 3.0,
+    "rank_receipt_sha256": [
+      "f8b65d9d24d3a987f917e0e1692b8a751e6c95d9ab89d4a181764d6e8cb8ed62",
+      "4441b95462fe039b96bbe6b9b2efa22f446f0799f35a99cb0e38d9b2048c6126"
+    ]
+  }
+}

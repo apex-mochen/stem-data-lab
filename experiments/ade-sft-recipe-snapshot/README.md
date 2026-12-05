@@ -143,3 +143,50 @@ Use `rank_layout.py --help` to see all cases and use a different output
 directory for each run. The ADE checkout and its vendored LlamaFactory
 `src` directory must be on the Python path.
 [Compiler, launcher and native-loader comparison](rank-layout-results.json)
+
+## Verify the epoch boundary with two live Gloo ranks
+
+This replay verifies the bound OpenThoughts data and descriptor, renders the
+actual LlamaFactory training inputs and labels, and runs two live
+PyTorch DistributedDataParallel ranks on Ubuntu. A two-parameter causal
+token-loss probe keeps the real batch and supervision shapes and runs backward,
+Gloo gradient reduction, SGD, and Trainer checkpointing. It uses the Qwen
+tokenizer and a small probe model. [PyTorch DDP documentation](https://docs.pytorch.org/tutorials/intermediate/ddp_tutorial.html)
+
+| Layout | Rows in each epoch | Observed global updates | Saved steps |
+| --- | --- | ---: | --- |
+| Batch 13, partial tail, padding disabled | 384, 384, 384 | 45 | 30, 45 |
+| Batch 8, aligned | 384, 384, 384 | 72 | 48, 72 |
+| Batch 7, padding enabled, pre-fix | 392, 392, 392 | 84 | 56, 84 |
+
+The partial-tail run consumes exactly 3,125,002 supervised tokens per epoch.
+The two ranks' last batches have 13 and 7 rows. Both ranks use the actual
+combined token count as the loss denominator at every update. Independent
+SGD replay from their token moments matches the trained parameters within
+`5.6e-17`. The repeat matches the original rank receipts byte for byte.
+
+A separate pre-fix run used batch 7 with padding disabled. It reached step 84
+and exited successfully. Rank 0 ran three epochs of 28 steps. Rank 1 ran three
+epochs of 27 steps and then three updates in a fourth epoch. Six updates
+combined batches from different epochs. In rank 0's third epoch window, the
+combined batches missed 14 source IDs and repeated 21 appearances. The saved
+step-84 trainer state reports epoch 3. This verifies why equal per-rank steps
+matter even when the process exits successfully.
+
+The local VM used Ubuntu 24.04.5, Python 3.11.15, Torch 2.10.0 CPU,
+Transformers 4.56.1 and Accelerate 1.11.0. The test covers the native
+distributed Trainer path and checkpoint schedule. GPU, DeepSpeed and base
+model convergence remain separate experiments.
+
+```sh
+export PYTHONPATH="ADE:ADE/third_party/llamafactory/src"
+python -m torch.distributed.run --standalone --nnodes=1 --nproc-per-node=2 -- ddp_epoch.py \
+  --tokenizer TOKENIZER --dataset PACK_STORE/pack-384 --manifest PACK_STORE/manifest.json \
+  --output run/exact --batch 13 --validate
+python verify_ddp_epoch.py --root ddp-traces --out reproduced-ddp-report.json
+```
+
+For the aligned control, use `--batch 8 --even --validate`. For the two
+pre-fix controls, use ADE `d6f9cba` with `--batch 7 --even` for the padded run
+and `--batch 7` for the unequal run. Each launch needs a separate output directory.
+[Rank traces and checkpoint receipts](ddp-traces/ddp-report.json)
