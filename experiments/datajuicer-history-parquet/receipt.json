@@ -1,0 +1,248 @@
+{
+  "empty_controls": 4,
+  "input_rows": 24,
+  "message_count": 330,
+  "revisions": {
+    "dj-1338-review-dec06": "fc033d027d89eccbf7ddd30005fefef9e45c0835",
+    "dj-char-base-dec06": "66797faf55b76a1e1ac7531a303fbd65883c98c2",
+    "dj-dialog-buffer-dec06": "06a0687e1e39c43dc9ea7dbecb821527b7d31635",
+    "dj-history-integration-dec06": "0ff800632b431f8219adea44bc6c55cb59f9e70a"
+  },
+  "runs": {
+    "dj-1338-review-dec06-default": {
+      "__dj__meta___types": [
+        "struct<source: struct<position: int64>, agent_dialog_history_compressed: bool, agent_turn_count: int64, agent_last_user_msg_idx: int64, agent_last_assistant_msg_idx: int64, agent_tool_types: list<element: string>, agent_skill_types: list<element: string>, agent_request_id: string, agent_request_model: string>"
+      ],
+      "dialog_history_types": [
+        "list<element: list<element: string>>"
+      ],
+      "exit_code": 0,
+      "expected_history_presence_rows": 24,
+      "full_payload_parity_by_id": true,
+      "id_aligned_sha256": "d35eab4a704b4016f3e2ff2cb9bd3b082e60bc72e66f4d5c4fc7dad29706a708",
+      "messages_types": [
+        "list<element: struct<role: string, content: string>>"
+      ],
+      "moved_positions": 0,
+      "output_exists": true,
+      "parquet_files": 1,
+      "preserved_source_and_request_rows": 24,
+      "rows": 24,
+      "same_readback_order": true,
+      "schema_variants": 1,
+      "seconds": 4.403312200010987,
+      "sha256": "d35eab4a704b4016f3e2ff2cb9bd3b082e60bc72e66f4d5c4fc7dad29706a708"
+    },
+    "dj-1338-review-dec06-ray": {
+      "__dj__meta___types": [
+        "struct<source: struct<position: int64>, agent_dialog_history_compressed: bool, agent_turn_count: int64, agent_last_user_msg_idx: int64, agent_last_assistant_msg_idx: int64, agent_tool_types: list<element: string>, agent_skill_types: list<element: string>, agent_request_id: string, agent_request_model: string>"
+      ],
+      "dialog_history_types": [
+        "list<element: list<element: string>>"
+      ],
+      "exit_code": 0,
+      "expected_history_presence_rows": 24,
+      "full_payload_parity_by_id": true,
+      "id_aligned_sha256": "d35eab4a704b4016f3e2ff2cb9bd3b082e60bc72e66f4d5c4fc7dad29706a708",
+      "messages_types": [
+        "list<element: struct<role: string, content: string>>"
+      ],
+      "moved_positions": 0,
+      "output_exists": true,
+      "parquet_files": 24,
+      "preserved_source_and_request_rows": 24,
+      "rows": 24,
+      "same_readback_order": true,
+      "schema_variants": 1,
+      "seconds": 11.003238999983296,
+      "sha256": "d35eab4a704b4016f3e2ff2cb9bd3b082e60bc72e66f4d5c4fc7dad29706a708"
+    },
+    "dj-1338-review-dec06-ray_partitioned": {
+      "__dj__meta___types": [
+        "struct<source: struct<position: int64>, agent_dialog_history_compressed: bool, agent_turn_count: int64, agent_last_user_msg_idx: int64, agent_last_assistant_msg_idx: int64, agent_tool_types: list<element: string>, agent_skill_types: list<element: string>, agent_request_id: string, agent_request_model: string>"
+      ],
+      "dialog_history_types": [
+        "list<element: list<element: string>>"
+      ],
+      "exit_code": 0,
+      "expected_history_presence_rows": 24,
+      "full_payload_parity_by_id": true,
+      "id_aligned_sha256": "d35eab4a704b4016f3e2ff2cb9bd3b082e60bc72e66f4d5c4fc7dad29706a708",
+      "messages_types": [
+        "list<element: struct<role: string, content: string>>"
+      ],
+      "moved_positions": 0,
+      "output_exists": true,
+      "parquet_files": 24,
+      "preserved_source_and_request_rows": 24,
+      "rows": 24,
+      "same_readback_order": true,
+      "schema_variants": 1,
+      "seconds": 9.990114000014728,
+      "sha256": "d35eab4a704b4016f3e2ff2cb9bd3b082e60bc72e66f4d5c4fc7dad29706a708"
+    },
+    "dj-char-base-dec06-default": {
+      "exit_code": 1,
+      "output_exists": false,
+      "seconds": 4.331498099985765
+    },
+    "dj-char-base-dec06-ray": {
+      "__dj__meta___types": [
+        "struct<source: struct<position: int64>, agent_dialog_history_compressed: bool, agent_turn_count: int64, agent_tool_types: list<element: string>, agent_skill_types: list<element: string>, agent_last_user_msg_idx: int64, agent_last_assistant_msg_idx: int64, agent_request_id: string, agent_request_model: string>",
+        "struct<source: struct<position: int64>, agent_dialog_history_compressed: bool, agent_turn_count: int64, agent_tool_types: list<element: string>, agent_skill_types: list<element: string>, agent_request_id: string>"
+      ],
+      "dialog_history_types": [
+        "list<element: list<element: string>>",
+        "list<element: null>"
+      ],
+      "exit_code": 0,
+      "messages_types": [
+        "list<element: null>",
+        "list<element: struct<role: string, content: string>>"
+      ],
+      "output_exists": true,
+      "parquet_files": 24,
+      "readback_error": "ArrowNotImplementedError: Unsupported cast from struct<role: string, content: string> to null using function cast_null",
+      "schema_variants": 2,
+      "seconds": 12.682724300015252
+    },
+    "dj-char-base-dec06-ray_partitioned": {
+      "__dj__meta___types": [
+        "struct<source: struct<position: int64>, agent_dialog_history_compressed: bool, agent_turn_count: int64, agent_tool_types: list<element: string>, agent_skill_types: list<element: string>, agent_last_user_msg_idx: int64, agent_last_assistant_msg_idx: int64, agent_request_id: string, agent_request_model: string>",
+        "struct<source: struct<position: int64>, agent_dialog_history_compressed: bool, agent_turn_count: int64, agent_tool_types: list<element: string>, agent_skill_types: list<element: string>, agent_request_id: string>"
+      ],
+      "dialog_history_types": [
+        "list<element: list<element: string>>",
+        "list<element: null>"
+      ],
+      "exit_code": 0,
+      "messages_types": [
+        "list<element: null>",
+        "list<element: struct<role: string, content: string>>"
+      ],
+      "output_exists": true,
+      "parquet_files": 24,
+      "readback_error": "ArrowNotImplementedError: Unsupported cast from struct<role: string, content: string> to null using function cast_null",
+      "schema_variants": 2,
+      "seconds": 9.182913700002246
+    },
+    "dj-dialog-buffer-dec06-default": {
+      "exit_code": 1,
+      "output_exists": false,
+      "seconds": 4.429572399996687
+    },
+    "dj-dialog-buffer-dec06-ray": {
+      "__dj__meta___types": [
+        "struct<source: struct<position: int64>, agent_dialog_history_compressed: bool, agent_turn_count: int64, agent_tool_types: list<element: string>, agent_skill_types: list<element: string>, agent_last_user_msg_idx: int64, agent_last_assistant_msg_idx: int64, agent_request_id: string, agent_request_model: string>",
+        "struct<source: struct<position: int64>, agent_dialog_history_compressed: bool, agent_turn_count: int64, agent_tool_types: list<element: string>, agent_skill_types: list<element: string>, agent_request_id: string>"
+      ],
+      "dialog_history_types": [
+        "list<element: list<element: string>>",
+        "list<element: null>"
+      ],
+      "exit_code": 0,
+      "messages_types": [
+        "list<element: null>",
+        "list<element: struct<role: string, content: string>>"
+      ],
+      "output_exists": true,
+      "parquet_files": 24,
+      "readback_error": "ArrowNotImplementedError: Unsupported cast from struct<role: string, content: string> to null using function cast_null",
+      "schema_variants": 2,
+      "seconds": 11.258133300027112
+    },
+    "dj-dialog-buffer-dec06-ray_partitioned": {
+      "__dj__meta___types": [
+        "struct<source: struct<position: int64>, agent_dialog_history_compressed: bool, agent_turn_count: int64, agent_tool_types: list<element: string>, agent_skill_types: list<element: string>, agent_last_user_msg_idx: int64, agent_last_assistant_msg_idx: int64, agent_request_id: string, agent_request_model: string>",
+        "struct<source: struct<position: int64>, agent_dialog_history_compressed: bool, agent_turn_count: int64, agent_tool_types: list<element: string>, agent_skill_types: list<element: string>, agent_request_id: string>"
+      ],
+      "dialog_history_types": [
+        "list<element: list<element: string>>",
+        "list<element: null>"
+      ],
+      "exit_code": 0,
+      "messages_types": [
+        "list<element: null>",
+        "list<element: struct<role: string, content: string>>"
+      ],
+      "output_exists": true,
+      "parquet_files": 24,
+      "readback_error": "ArrowNotImplementedError: Unsupported cast from struct<role: string, content: string> to null using function cast_null",
+      "schema_variants": 2,
+      "seconds": 8.959014300024137
+    },
+    "dj-history-integration-dec06-default": {
+      "__dj__meta___types": [
+        "struct<source: struct<position: int64>, agent_dialog_history_compressed: bool, agent_turn_count: int64, agent_last_user_msg_idx: int64, agent_last_assistant_msg_idx: int64, agent_tool_types: list<element: string>, agent_skill_types: list<element: string>, agent_request_id: string, agent_request_model: string>"
+      ],
+      "dialog_history_types": [
+        "list<element: list<element: string>>"
+      ],
+      "exit_code": 0,
+      "expected_history_presence_rows": 24,
+      "full_payload_parity_by_id": true,
+      "id_aligned_sha256": "d35eab4a704b4016f3e2ff2cb9bd3b082e60bc72e66f4d5c4fc7dad29706a708",
+      "messages_types": [
+        "list<element: struct<role: string, content: string>>"
+      ],
+      "moved_positions": 0,
+      "output_exists": true,
+      "parquet_files": 1,
+      "preserved_source_and_request_rows": 24,
+      "rows": 24,
+      "same_readback_order": true,
+      "schema_variants": 1,
+      "seconds": 4.603479300014442,
+      "sha256": "d35eab4a704b4016f3e2ff2cb9bd3b082e60bc72e66f4d5c4fc7dad29706a708"
+    },
+    "dj-history-integration-dec06-ray": {
+      "__dj__meta___types": [
+        "struct<source: struct<position: int64>, agent_dialog_history_compressed: bool, agent_turn_count: int64, agent_last_user_msg_idx: int64, agent_last_assistant_msg_idx: int64, agent_tool_types: list<element: string>, agent_skill_types: list<element: string>, agent_request_id: string, agent_request_model: string>"
+      ],
+      "dialog_history_types": [
+        "list<element: list<element: string>>"
+      ],
+      "exit_code": 0,
+      "expected_history_presence_rows": 24,
+      "full_payload_parity_by_id": true,
+      "id_aligned_sha256": "d35eab4a704b4016f3e2ff2cb9bd3b082e60bc72e66f4d5c4fc7dad29706a708",
+      "messages_types": [
+        "list<element: struct<role: string, content: string>>"
+      ],
+      "moved_positions": 0,
+      "output_exists": true,
+      "parquet_files": 24,
+      "preserved_source_and_request_rows": 24,
+      "rows": 24,
+      "same_readback_order": true,
+      "schema_variants": 1,
+      "seconds": 11.239518799993675,
+      "sha256": "d35eab4a704b4016f3e2ff2cb9bd3b082e60bc72e66f4d5c4fc7dad29706a708"
+    },
+    "dj-history-integration-dec06-ray_partitioned": {
+      "__dj__meta___types": [
+        "struct<source: struct<position: int64>, agent_dialog_history_compressed: bool, agent_turn_count: int64, agent_last_user_msg_idx: int64, agent_last_assistant_msg_idx: int64, agent_tool_types: list<element: string>, agent_skill_types: list<element: string>, agent_request_id: string, agent_request_model: string>"
+      ],
+      "dialog_history_types": [
+        "list<element: list<element: string>>"
+      ],
+      "exit_code": 0,
+      "expected_history_presence_rows": 24,
+      "full_payload_parity_by_id": true,
+      "id_aligned_sha256": "d35eab4a704b4016f3e2ff2cb9bd3b082e60bc72e66f4d5c4fc7dad29706a708",
+      "messages_types": [
+        "list<element: struct<role: string, content: string>>"
+      ],
+      "moved_positions": 0,
+      "output_exists": true,
+      "parquet_files": 24,
+      "preserved_source_and_request_rows": 24,
+      "rows": 24,
+      "same_readback_order": true,
+      "schema_variants": 1,
+      "seconds": 8.932323200016981,
+      "sha256": "d35eab4a704b4016f3e2ff2cb9bd3b082e60bc72e66f4d5c4fc7dad29706a708"
+    }
+  },
+  "source_sha256": "25a8423348a37120e52e3f933e0eedcb1a4946b1ba41bce539b42e1182685d1c"
+}
