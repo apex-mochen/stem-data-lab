@@ -238,3 +238,47 @@ Use distinct output directories for 23, 24 and 25. Add `--legacy` to omit only
 the optional input digests. Use `--workers 2 --capture-only` with 12 or 24 for
 the two-worker configuration checks. The [paired receipts](epoch-budget-results.json)
 include both verified and older bindings.
+
+## Preserve the supervised-token budget after collation
+
+This paired replay uses ADE `f6c264ae71484e0024718085bf56f2ad2c53d03e` and
+`aaf1a812a9509dabf0ca24c679e4d7135b5a7b31`, the same frozen 384 OpenThoughts
+rows, and the same local Qwen tokenizer. It stages the training input and
+intercepts the Engine subprocess command, then feeds the emitted data arguments
+to LlamaFactory's SFT workflow. The replay stops after the native Trainer
+collects one epoch of collated batches. The recorded loss denominator is
+the sum of the Trainer's target counts across the eight accumulation windows.
+
+| Earlier launch | Loaded rows | Supervised tokens before collation | Added supervised padding | Loss denominator |
+| --- | ---: | ---: | ---: | ---: |
+| Canonical 16,384 cutoff, default padding mask | 384 | 3,125,002 | 0 | 3,125,002 |
+| Same cutoff, `ignore_pad_token_for_loss: false` | 384 | 3,125,002 | 2,819,758 | 5,944,760 |
+| Persisted 4,096 cutoff, default padding mask | 384 | 1,211,225 | 0 | 1,211,225 |
+
+Every earlier run receives the same training file bytes, batch size 13,
+gradient accumulation 4, 24 total steps and a 16-step save interval. With
+padding supervision enabled, even the ordered pre-collation label digest is
+identical. An input/label receipt taken before collation would miss the changed
+loss targets. The updated compiler rejects padding supervision and the updated
+Engine rejects it before staging, including when replaying an older compiled
+recipe. The shorter cutoff is also rejected before staging on requests with and
+without the optional input digests. The omitted and explicit `true` padding
+options keep 384 rows, 3,414,114 input tokens, 30 microbatches, identical ordered
+labels and 3,125,002 supervised tokens. Canonical legacy requests also match.
+
+The CPU replay runs the native LlamaFactory loader and collator and calls the
+native Trainer batch-collection method. It substitutes a model probe to inspect
+the targets without running a model forward or optimizer step. The environment
+is Windows, Python 3.12.14, Torch 2.11.0 CPU, Transformers 4.56.1, Accelerate
+1.11.0 and `datasets` 4.0.0. It does not measure training quality or GPU throughput.
+
+```sh
+export PYTHONPATH="ADE:ADE/third_party/llamafactory/src"
+python supervision_budget.py --ade ADE --tokenizer TOKENIZER --pack PACK_STORE \
+  --output FRESH_OUTPUT --case supervise-padding
+```
+
+Use a fresh output directory for each case. Other cases are `default`,
+`explicit-true` and `short-cutoff`. Add `--legacy` to cover older requests
+without the optional digests. [Paired receipts](supervision-budget-results.json)
+include the actual collated counts and both rejection stages.
