@@ -1,0 +1,271 @@
+[
+  {
+    "video": "variable-fps.mp4",
+    "fps": 0.25,
+    "matches": true,
+    "baseline": {
+      "calls": {
+        "read": 5,
+        "seek": 3
+      },
+      "score": 2.1029978593190513,
+      "flow_count": 3,
+      "flows_sha256": "c2a042f23bbd4a0dcd5712bc3e56e849ea548dd9608c74352ded16082a193710"
+    },
+    "baseline_bounded": {
+      "calls": {
+        "read": 5,
+        "seek": 3
+      },
+      "score": 2.1029978593190513,
+      "flow_count": 3,
+      "flows_sha256": "c2a042f23bbd4a0dcd5712bc3e56e849ea548dd9608c74352ded16082a193710"
+    },
+    "default": {
+      "calls": {
+        "read": 4,
+        "seek": 3
+      },
+      "score": 2.1029978593190513,
+      "flow_count": 3,
+      "flows_sha256": "c2a042f23bbd4a0dcd5712bc3e56e849ea548dd9608c74352ded16082a193710"
+    },
+    "candidate": {
+      "calls": {
+        "read": 4,
+        "seek": 3
+      },
+      "score": 2.1029978593190513,
+      "flow_count": 3,
+      "flows_sha256": "c2a042f23bbd4a0dcd5712bc3e56e849ea548dd9608c74352ded16082a193710"
+    }
+  },
+  {
+    "video": "variable-fps.mp4",
+    "fps": 2,
+    "matches": true,
+    "baseline": {
+      "calls": {
+        "read": 27,
+        "seek": 25
+      },
+      "score": 0.6166417256370187,
+      "flow_count": 25,
+      "flows_sha256": "a8e4a4096c07db3b017ee13ad4ecc47ddcf39b222ad83b6adc9ae59037237dc5"
+    },
+    "baseline_bounded": {
+      "calls": {
+        "read": 27,
+        "seek": 25
+      },
+      "score": 0.6166417256370187,
+      "flow_count": 25,
+      "flows_sha256": "a8e4a4096c07db3b017ee13ad4ecc47ddcf39b222ad83b6adc9ae59037237dc5"
+    },
+    "default": {
+      "calls": {
+        "read": 26,
+        "seek": 25
+      },
+      "score": 0.6166417256370187,
+      "flow_count": 25,
+      "flows_sha256": "a8e4a4096c07db3b017ee13ad4ecc47ddcf39b222ad83b6adc9ae59037237dc5"
+    },
+    "candidate": {
+      "calls": {
+        "read": 26,
+        "grab": 144,
+        "seek": 1
+      },
+      "score": 0.6166417256370187,
+      "flow_count": 25,
+      "flows_sha256": "a8e4a4096c07db3b017ee13ad4ecc47ddcf39b222ad83b6adc9ae59037237dc5"
+    }
+  },
+  {
+    "video": "variable-fps.mp4",
+    "fps": 30,
+    "matches": true,
+    "baseline": {
+      "calls": {
+        "read": 171,
+        "seek": 169
+      },
+      "score": 0.2119968352693315,
+      "flow_count": 169,
+      "flows_sha256": "35bf4e68fbc10e7acfe359fdf1139b652d6844f21a2d44d06687da61bdc4a6f2"
+    },
+    "baseline_bounded": {
+      "calls": {
+        "read": 171,
+        "seek": 169
+      },
+      "score": 0.2119968352693315,
+      "flow_count": 169,
+      "flows_sha256": "35bf4e68fbc10e7acfe359fdf1139b652d6844f21a2d44d06687da61bdc4a6f2"
+    },
+    "default": {
+      "calls": {
+        "read": 171,
+        "seek": 169
+      },
+      "score": 0.2119968352693315,
+      "flow_count": 169,
+      "flows_sha256": "35bf4e68fbc10e7acfe359fdf1139b652d6844f21a2d44d06687da61bdc4a6f2"
+    },
+    "candidate": {
+      "calls": {
+        "read": 171,
+        "seek": 1
+      },
+      "score": 0.2119968352693315,
+      "flow_count": 169,
+      "flows_sha256": "35bf4e68fbc10e7acfe359fdf1139b652d6844f21a2d44d06687da61bdc4a6f2"
+    }
+  },
+  {
+    "video": "variable-gap.mp4",
+    "fps": 0.25,
+    "matches": true,
+    "baseline": {
+      "calls": {
+        "read": 11,
+        "seek": 10
+      },
+      "repeated_clamp": [
+        {
+          "target": 585,
+          "position": 556.0
+        },
+        {
+          "target": 650,
+          "position": 556.0
+        }
+      ]
+    },
+    "baseline_bounded": {
+      "calls": {
+        "read": 10,
+        "seek": 9
+      },
+      "score": 0.6458544208305992,
+      "flow_count": 9,
+      "flows_sha256": "f44e36d787e203895799f5e040cd77f4d6b53744d2748ee9269d926211da639e"
+    },
+    "default": {
+      "calls": {
+        "read": 10,
+        "seek": 9
+      },
+      "score": 0.6458544208305992,
+      "flow_count": 9,
+      "flows_sha256": "f44e36d787e203895799f5e040cd77f4d6b53744d2748ee9269d926211da639e"
+    },
+    "candidate": {
+      "calls": {
+        "read": 10,
+        "seek": 9
+      },
+      "score": 0.6458544208305992,
+      "flow_count": 9,
+      "flows_sha256": "f44e36d787e203895799f5e040cd77f4d6b53744d2748ee9269d926211da639e"
+    }
+  },
+  {
+    "video": "variable-gap.mp4",
+    "fps": 2,
+    "matches": false,
+    "baseline": {
+      "calls": {
+        "read": 72,
+        "seek": 71
+      },
+      "repeated_clamp": [
+        {
+          "target": 560,
+          "position": 556.0
+        },
+        {
+          "target": 568,
+          "position": 556.0
+        }
+      ]
+    },
+    "baseline_bounded": {
+      "calls": {
+        "read": 71,
+        "seek": 70
+      },
+      "score": 0.37694296324293,
+      "flow_count": 70,
+      "flows_sha256": "9c631fa7734e206cf10113a2e75dcf33a6ceaec56c107210dc26932fc5fe4fef"
+    },
+    "default": {
+      "calls": {
+        "read": 71,
+        "seek": 70
+      },
+      "score": 0.37694296324293,
+      "flow_count": 70,
+      "flows_sha256": "9c631fa7734e206cf10113a2e75dcf33a6ceaec56c107210dc26932fc5fe4fef"
+    },
+    "candidate": {
+      "calls": {
+        "read": 71,
+        "grab": 486,
+        "seek": 1
+      },
+      "score": 0.3822546214763341,
+      "flow_count": 70,
+      "flows_sha256": "5042256533941395d732fe82a4076e1cdef4dc59cfb177b9a584d3f44f65999a"
+    }
+  },
+  {
+    "video": "variable-gap.mp4",
+    "fps": 30,
+    "matches": false,
+    "baseline": {
+      "calls": {
+        "read": 559,
+        "seek": 558
+      },
+      "repeated_clamp": [
+        {
+          "target": 557,
+          "position": 556.0
+        },
+        {
+          "target": 558,
+          "position": 556.0
+        }
+      ]
+    },
+    "baseline_bounded": {
+      "calls": {
+        "read": 558,
+        "seek": 557
+      },
+      "score": 0.2524736048710153,
+      "flow_count": 557,
+      "flows_sha256": "14b0ac6a540ca1896364dd64578d96c2758676e2735a6efa1417a2d53e4a7033"
+    },
+    "default": {
+      "calls": {
+        "read": 558,
+        "seek": 557
+      },
+      "score": 0.2524736048710153,
+      "flow_count": 557,
+      "flows_sha256": "14b0ac6a540ca1896364dd64578d96c2758676e2735a6efa1417a2d53e4a7033"
+    },
+    "candidate": {
+      "calls": {
+        "read": 558,
+        "seek": 1
+      },
+      "score": 0.25356634410478013,
+      "flow_count": 556,
+      "flows_sha256": "f21d3b600554d2a8c5aa46c019a7b86d07fe4e07703e3b8f841ca2dc7d438de2"
+    }
+  }
+]

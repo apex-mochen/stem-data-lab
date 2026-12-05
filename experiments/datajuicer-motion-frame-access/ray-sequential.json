@@ -1,0 +1,23 @@
+{
+  "mode": "task",
+  "prefer_sequential_decode": true,
+  "seconds_with_ray_start_stop": 11.886576299992157,
+  "input_rows": 18,
+  "input_video_sha256": {
+    "video1.mp4": "113f71463801448d327a4f07652c76d4033898db14cba60436065b2b19e91118",
+    "video2.mp4": "b55d9e66811a919d43d72d06dbce4c4e2b3aeff2155bea826e825c0d372d4a78",
+    "video3.mp4": "90a248e839add0e4d99eb4980e24505eef07ae457c2dcd13a6c49d52901206ba",
+    "video11.mp4": "26b14bdb2b7c412fc88dc3dabcfbb9c755668d0ea9560ea2951fe3e9ddfcd05b",
+    "video12.mp4": "36c75c982bb48b4b66b97850309057805a93b84281f75d6240a0f85bef3d1c74",
+    "video13.mp4": "60fe22d189b5e4c7ce731c8d2683796de65e42766cc61aa7609ef90cdcd1cf12"
+  },
+  "output_ids": [
+    4,
+    5,
+    10,
+    11,
+    16,
+    17
+  ],
+  "sha256_by_id": "cce37b745957815fccd9e6c907a52f65c52481f98811571cc24fb19d698762cd"
+}

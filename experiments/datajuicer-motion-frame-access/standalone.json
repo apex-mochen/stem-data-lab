@@ -1,0 +1,154 @@
+{
+  "sampling_fps": 2.0,
+  "video_sha256": {
+    "video1.mp4": "113f71463801448d327a4f07652c76d4033898db14cba60436065b2b19e91118",
+    "video2.mp4": "b55d9e66811a919d43d72d06dbce4c4e2b3aeff2155bea826e825c0d372d4a78",
+    "video3.mp4": "90a248e839add0e4d99eb4980e24505eef07ae457c2dcd13a6c49d52901206ba",
+    "video11.mp4": "26b14bdb2b7c412fc88dc3dabcfbb9c755668d0ea9560ea2951fe3e9ddfcd05b",
+    "video12.mp4": "36c75c982bb48b4b66b97850309057805a93b84281f75d6240a0f85bef3d1c74",
+    "video13.mp4": "60fe22d189b5e4c7ce731c8d2683796de65e42766cc61aa7609ef90cdcd1cf12"
+  },
+  "inputs": 7,
+  "runs": {
+    "96x128-2": {
+      "raw": {
+        "baseline": [
+          {
+            "seconds": 11.3033918000001,
+            "peak_bytes": 412708864,
+            "rows": 2,
+            "ordered_scores": [
+              [
+                "video12.mp4",
+                [
+                  3.3430113681
+                ]
+              ],
+              [
+                "video13.mp4",
+                [
+                  3.7569740878
+                ]
+              ]
+            ],
+            "output_sha256": "b78fb6c7f241a79187d0e7431a3f90c12b6e6b7786fc95889a2f5e2f342b8294"
+          },
+          {
+            "seconds": 11.228309400001308,
+            "peak_bytes": 411897856,
+            "rows": 2,
+            "ordered_scores": [
+              [
+                "video12.mp4",
+                [
+                  3.3430113681
+                ]
+              ],
+              [
+                "video13.mp4",
+                [
+                  3.7569740878
+                ]
+              ]
+            ],
+            "output_sha256": "b78fb6c7f241a79187d0e7431a3f90c12b6e6b7786fc95889a2f5e2f342b8294"
+          },
+          {
+            "seconds": 11.202470199990785,
+            "peak_bytes": 412532736,
+            "rows": 2,
+            "ordered_scores": [
+              [
+                "video12.mp4",
+                [
+                  3.3430113681
+                ]
+              ],
+              [
+                "video13.mp4",
+                [
+                  3.7569740878
+                ]
+              ]
+            ],
+            "output_sha256": "b78fb6c7f241a79187d0e7431a3f90c12b6e6b7786fc95889a2f5e2f342b8294"
+          }
+        ],
+        "candidate": [
+          {
+            "seconds": 8.428094399976544,
+            "peak_bytes": 410296320,
+            "rows": 2,
+            "ordered_scores": [
+              [
+                "video12.mp4",
+                [
+                  3.3430113681
+                ]
+              ],
+              [
+                "video13.mp4",
+                [
+                  3.7569740878
+                ]
+              ]
+            ],
+            "output_sha256": "b78fb6c7f241a79187d0e7431a3f90c12b6e6b7786fc95889a2f5e2f342b8294"
+          },
+          {
+            "seconds": 8.681656500004465,
+            "peak_bytes": 410558464,
+            "rows": 2,
+            "ordered_scores": [
+              [
+                "video12.mp4",
+                [
+                  3.3430113681
+                ]
+              ],
+              [
+                "video13.mp4",
+                [
+                  3.7569740878
+                ]
+              ]
+            ],
+            "output_sha256": "b78fb6c7f241a79187d0e7431a3f90c12b6e6b7786fc95889a2f5e2f342b8294"
+          },
+          {
+            "seconds": 8.41394230001606,
+            "peak_bytes": 410910720,
+            "rows": 2,
+            "ordered_scores": [
+              [
+                "video12.mp4",
+                [
+                  3.3430113681
+                ]
+              ],
+              [
+                "video13.mp4",
+                [
+                  3.7569740878
+                ]
+              ]
+            ],
+            "output_sha256": "b78fb6c7f241a79187d0e7431a3f90c12b6e6b7786fc95889a2f5e2f342b8294"
+          }
+        ]
+      },
+      "median": {
+        "baseline": {
+          "seconds": 11.228309400001308,
+          "rows_per_second": 0.6234242173625163,
+          "peak_bytes": 412532736
+        },
+        "candidate": {
+          "seconds": 8.428094399976544,
+          "rows_per_second": 0.8305554812033763,
+          "peak_bytes": 410558464
+        }
+      }
+    }
+  }
+}

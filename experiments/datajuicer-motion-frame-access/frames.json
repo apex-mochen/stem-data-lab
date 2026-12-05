@@ -1,0 +1,252 @@
+[
+  {
+    "video": "video1.mp4",
+    "fps": 2.0,
+    "matches": true,
+    "baseline": {
+      "calls": {
+        "read": 26,
+        "seek": 24
+      },
+      "score": 0.7031266787089407,
+      "flow_count": 24,
+      "flows_sha256": "bdb94f46c4183c4680c3d70ec0e2911917a90e654c24c85dcc3811d306462917"
+    },
+    "baseline_bounded": {
+      "calls": {
+        "read": 26,
+        "seek": 24
+      },
+      "score": 0.7031266787089407,
+      "flow_count": 24,
+      "flows_sha256": "bdb94f46c4183c4680c3d70ec0e2911917a90e654c24c85dcc3811d306462917"
+    },
+    "default": {
+      "calls": {
+        "read": 25,
+        "seek": 24
+      },
+      "score": 0.7031266787089407,
+      "flow_count": 24,
+      "flows_sha256": "bdb94f46c4183c4680c3d70ec0e2911917a90e654c24c85dcc3811d306462917"
+    },
+    "candidate": {
+      "calls": {
+        "read": 25,
+        "grab": 258,
+        "seek": 1
+      },
+      "score": 0.7031266787089407,
+      "flow_count": 24,
+      "flows_sha256": "bdb94f46c4183c4680c3d70ec0e2911917a90e654c24c85dcc3811d306462917"
+    }
+  },
+  {
+    "video": "video2.mp4",
+    "fps": 2.0,
+    "matches": true,
+    "baseline": {
+      "calls": {
+        "read": 49,
+        "seek": 47
+      },
+      "score": 0.4084895011632049,
+      "flow_count": 47,
+      "flows_sha256": "be2b484561ffeaedf923c685ee3057c352a3b628dc8553d83f986578047d1fe5"
+    },
+    "baseline_bounded": {
+      "calls": {
+        "read": 49,
+        "seek": 47
+      },
+      "score": 0.4084895011632049,
+      "flow_count": 47,
+      "flows_sha256": "be2b484561ffeaedf923c685ee3057c352a3b628dc8553d83f986578047d1fe5"
+    },
+    "default": {
+      "calls": {
+        "read": 48,
+        "seek": 47
+      },
+      "score": 0.4084895011632049,
+      "flow_count": 47,
+      "flows_sha256": "be2b484561ffeaedf923c685ee3057c352a3b628dc8553d83f986578047d1fe5"
+    },
+    "candidate": {
+      "calls": {
+        "read": 48,
+        "grab": 509,
+        "seek": 1
+      },
+      "score": 0.4084895011632049,
+      "flow_count": 47,
+      "flows_sha256": "be2b484561ffeaedf923c685ee3057c352a3b628dc8553d83f986578047d1fe5"
+    }
+  },
+  {
+    "video": "video3.mp4",
+    "fps": 2.0,
+    "matches": true,
+    "baseline": {
+      "calls": {
+        "read": 102,
+        "seek": 100
+      },
+      "score": 0.13118803713470698,
+      "flow_count": 100,
+      "flows_sha256": "d8503629dbcf51ac1d62cf8bcf99b467da529411df2d050cc3ef2a9569e08269"
+    },
+    "baseline_bounded": {
+      "calls": {
+        "read": 102,
+        "seek": 100
+      },
+      "score": 0.13118803713470698,
+      "flow_count": 100,
+      "flows_sha256": "d8503629dbcf51ac1d62cf8bcf99b467da529411df2d050cc3ef2a9569e08269"
+    },
+    "default": {
+      "calls": {
+        "read": 101,
+        "seek": 100
+      },
+      "score": 0.13118803713470698,
+      "flow_count": 100,
+      "flows_sha256": "d8503629dbcf51ac1d62cf8bcf99b467da529411df2d050cc3ef2a9569e08269"
+    },
+    "candidate": {
+      "calls": {
+        "read": 101,
+        "grab": 1090,
+        "seek": 1
+      },
+      "score": 0.13118803713470698,
+      "flow_count": 100,
+      "flows_sha256": "d8503629dbcf51ac1d62cf8bcf99b467da529411df2d050cc3ef2a9569e08269"
+    }
+  },
+  {
+    "video": "video11.mp4",
+    "fps": 2.0,
+    "matches": true,
+    "baseline": {
+      "calls": {
+        "read": 26,
+        "seek": 24
+      },
+      "score": 0.10094829400380452,
+      "flow_count": 24,
+      "flows_sha256": "b4372db72e93a6c6d32e911569f019a9bdc469cfba5c13681ee32d1b5c2b1130"
+    },
+    "baseline_bounded": {
+      "calls": {
+        "read": 26,
+        "seek": 24
+      },
+      "score": 0.10094829400380452,
+      "flow_count": 24,
+      "flows_sha256": "b4372db72e93a6c6d32e911569f019a9bdc469cfba5c13681ee32d1b5c2b1130"
+    },
+    "default": {
+      "calls": {
+        "read": 26,
+        "seek": 24
+      },
+      "score": 0.10094829400380452,
+      "flow_count": 24,
+      "flows_sha256": "b4372db72e93a6c6d32e911569f019a9bdc469cfba5c13681ee32d1b5c2b1130"
+    },
+    "candidate": {
+      "calls": {
+        "read": 26,
+        "grab": 263
+      },
+      "score": 0.10094829400380452,
+      "flow_count": 24,
+      "flows_sha256": "b4372db72e93a6c6d32e911569f019a9bdc469cfba5c13681ee32d1b5c2b1130"
+    }
+  },
+  {
+    "video": "video12.mp4",
+    "fps": 2.0,
+    "matches": true,
+    "baseline": {
+      "calls": {
+        "read": 10,
+        "seek": 8
+      },
+      "score": 1.1799587905406952,
+      "flow_count": 8,
+      "flows_sha256": "2eb61121915b65949c191fe690f810632546593e573229c249cbfe18f588c775"
+    },
+    "baseline_bounded": {
+      "calls": {
+        "read": 10,
+        "seek": 8
+      },
+      "score": 1.1799587905406952,
+      "flow_count": 8,
+      "flows_sha256": "2eb61121915b65949c191fe690f810632546593e573229c249cbfe18f588c775"
+    },
+    "default": {
+      "calls": {
+        "read": 10,
+        "seek": 8
+      },
+      "score": 1.1799587905406952,
+      "flow_count": 8,
+      "flows_sha256": "2eb61121915b65949c191fe690f810632546593e573229c249cbfe18f588c775"
+    },
+    "candidate": {
+      "calls": {
+        "read": 10,
+        "grab": 111
+      },
+      "score": 1.1799587905406952,
+      "flow_count": 8,
+      "flows_sha256": "2eb61121915b65949c191fe690f810632546593e573229c249cbfe18f588c775"
+    }
+  },
+  {
+    "video": "video13.mp4",
+    "fps": 2.0,
+    "matches": true,
+    "baseline": {
+      "calls": {
+        "read": 11,
+        "seek": 9
+      },
+      "score": 0.9912397712469101,
+      "flow_count": 9,
+      "flows_sha256": "cabbac1b410aadcf57517280f02e93eb07b21e895d14877deac51e7541e93453"
+    },
+    "baseline_bounded": {
+      "calls": {
+        "read": 11,
+        "seek": 9
+      },
+      "score": 0.9912397712469101,
+      "flow_count": 9,
+      "flows_sha256": "cabbac1b410aadcf57517280f02e93eb07b21e895d14877deac51e7541e93453"
+    },
+    "default": {
+      "calls": {
+        "read": 10,
+        "seek": 9
+      },
+      "score": 0.9912397712469101,
+      "flow_count": 9,
+      "flows_sha256": "cabbac1b410aadcf57517280f02e93eb07b21e895d14877deac51e7541e93453"
+    },
+    "candidate": {
+      "calls": {
+        "read": 10,
+        "grab": 92,
+        "seek": 1
+      },
+      "score": 0.9912397712469101,
+      "flow_count": 9,
+      "flows_sha256": "cabbac1b410aadcf57517280f02e93eb07b21e895d14877deac51e7541e93453"
+    }
+  }
+]

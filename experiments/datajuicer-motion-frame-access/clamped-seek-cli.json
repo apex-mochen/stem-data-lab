@@ -1,0 +1,15 @@
+{
+  "seconds": 6.96904870000435,
+  "peak_bytes": 227962880,
+  "rows": 1,
+  "ordered_scores": [
+    [
+      "gap",
+      [
+        0.6458544208
+      ]
+    ]
+  ],
+  "output_sha256": "eabc25c9b61720ce8bc551ca9f9cf7a5a7ee9e6bb5e0298172012c985694d6ed",
+  "input_sha256": "6e7b58629a4b11b5b278576bcd0cece9558dbc3606ff9779edc4cdbaa884247a"
+}
