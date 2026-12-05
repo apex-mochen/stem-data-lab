@@ -373,3 +373,33 @@ export PYTHONPATH="ADE:ADE/third_party/llamafactory/src"
 python final_state.py --ade ADE --tokenizer TOKENIZER --pack PACK_STORE \
   --output FRESH_OUTPUT --case backend-early
 ```
+
+## Replay online checkpoint handoff at training completion
+
+The native Trainer probe above runs through LlamaFactory's online-checkpoint
+backend. The replay pauses the Engine just after its first negative lookup for
+`epoch-003` and lets the online loop try to rename `checkpoint-24`. The
+evaluation callback opens the real weights and reads the epoch/step position of
+each published checkpoint. The fixture uses 384 rows and 3,124,348 supervised
+tokens per epoch for three epochs and 24 updates.
+
+| Checkpoint source | Earlier Engine | Serialized handoff |
+| --- | --- | --- |
+| Final numbered checkpoint and root state | Completes, leaves both `epoch-003` and a recreated `checkpoint-24` | Completes with one final `epoch-003` |
+| Final numbered checkpoint, root state moved aside | Rejects completion after the online loop renames the state-bearing directory | Completes with one final `epoch-003` |
+| Root weights and root state, final numbered directory moved aside | — | Materializes and publishes one final `epoch-003` |
+
+The earlier ADE head is `7592c3c7aafd7782f9665c86f7cae41135099b13`, and the
+updated head is `be028dd78c2b2e5ca895e6f8aa00557ae72484be`. All five replay
+cases give identical weight digests at epochs 2 and 3. Each case delivers
+those two checkpoints once to the verification callback, with steps 16 and
+24. A separate Engine stop-file control still ends at step 16 with status
+`stopped`. The probe uses Windows CPU, the native tokenizer and data path,
+two trainable parameters, and a verification callback. It does not launch
+GPU training or model inference. See the [handoff receipts](checkpoint-handoff-results.json).
+
+```sh
+export PYTHONPATH="ADE:ADE/third_party/llamafactory/src"
+python checkpoint_handoff.py --ade ADE --tokenizer TOKENIZER --pack PACK_STORE \
+  --output FRESH_OUTPUT --case complete
+```
