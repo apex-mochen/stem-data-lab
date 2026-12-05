@@ -39,3 +39,39 @@ PYTHONPATH="$CANDIDATE" python replay.py shards automatic-1 --mode automatic
 For the previous automatic configuration run `replay.py` on the baseline
 checkout with `--mode automatic` and a 40-second timeout on the isolated job.
 [Timing and digest results](results.json)
+
+
+## Linux replay with two worker Raylets
+
+The same 16 Parquet shards and 32,768 CC-News records were replayed on
+Ubuntu 24.04. Each run started a fresh Ray cluster with a zero-CPU head,
+two 2-CPU worker Raylets, and 96 MiB of object storage per Raylet. Before
+launching Data-Juicer, the script pinned a probe task to each worker and
+checked that both reported distinct IDs. All Raylets ran in one VM.
+
+| 32,768 inputs, 4 CPUs | Completion | Seconds per run | Median input rows/s |
+| --- | ---: | --- | ---: |
+| Baseline, automatic | 0 of 1 within 40 s | Timeout, no Parquet export | — |
+| Baseline, explicit elastic pools | 2 of 2 | 9.706, 9.164 | 3,473 |
+| Candidate, automatic | 2 of 2 | 8.352, 8.971 | 3,783 |
+
+The two baseline automatic actor pools started with minima of 2 and 2.
+With the fix the mapper and filter minima were 1 and 2. Each completed
+run exported 31,772 distinct source IDs. Sorting by that ID produced the
+same full-record digest, including statistics, in all four Linux runs
+and the earlier Windows replay. The timer covers recipe parsing through
+Parquet export and excludes Ray startup, the worker probes, and result
+validation. The two-run throughput figures describe this fixture.
+
+Python 3.12.3, Ray 2.52.0, Datasets 4.8.4 and PyArrow 26.0.1.
+The replay uses Ray's test cluster helper and a Linux alarm for the
+deadline. Run it on an isolated machine, with a new output directory for
+each invocation. For example, after creating the shards with prepare.py:
+
+```bash
+PYTHONPATH="$BASE" python linux_replay.py shards linux-elastic --mode elastic --deadline 55
+PYTHONPATH="$CANDIDATE" python linux_replay.py shards linux-candidate --mode automatic --deadline 55
+PYTHONPATH="$BASE" python linux_replay.py shards linux-baseline --mode automatic --deadline 40
+```
+
+[Linux raw timings, input hashes, and output digests](linux-results.json)
