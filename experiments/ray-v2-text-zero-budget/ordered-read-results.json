@@ -1,0 +1,113 @@
+{
+  "candidate": {
+    "modes": {
+      "late": {
+        "expected_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "first_mismatch": null,
+        "first_read_mismatched_positions": null,
+        "mismatched_positions": 0,
+        "ordered_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "rows": 156
+      },
+      "preconfigured": {
+        "expected_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "first_mismatch": null,
+        "first_read_mismatched_positions": null,
+        "mismatched_positions": 0,
+        "ordered_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "rows": 156
+      },
+      "reused": {
+        "expected_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "first_mismatch": null,
+        "first_read_mismatched_positions": 92,
+        "mismatched_positions": 0,
+        "ordered_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "rows": 156
+      },
+      "zip": {
+        "expected_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "first_mismatch": null,
+        "first_read_mismatched_positions": null,
+        "mismatched_positions": 0,
+        "ordered_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "rows": 156
+      }
+    },
+    "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919"
+  },
+  "main": {
+    "modes": {
+      "late": {
+        "expected_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "first_mismatch": null,
+        "first_read_mismatched_positions": null,
+        "mismatched_positions": 0,
+        "ordered_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "rows": 156
+      },
+      "preconfigured": {
+        "expected_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "first_mismatch": null,
+        "first_read_mismatched_positions": null,
+        "mismatched_positions": 0,
+        "ordered_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "rows": 156
+      },
+      "reused": {
+        "expected_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "first_mismatch": null,
+        "first_read_mismatched_positions": 156,
+        "mismatched_positions": 0,
+        "ordered_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "rows": 156
+      },
+      "zip": {
+        "expected_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "first_mismatch": null,
+        "first_read_mismatched_positions": null,
+        "mismatched_positions": 0,
+        "ordered_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "rows": 156
+      }
+    },
+    "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919"
+  },
+  "parent": {
+    "modes": {
+      "late": {
+        "expected_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "first_mismatch": 64,
+        "first_read_mismatched_positions": null,
+        "mismatched_positions": 88,
+        "ordered_sha256": "069874a8fc76c38423e3bf99ca0eb8b0e6f8180323ba2cb52448cc60c38ce820",
+        "rows": 156
+      },
+      "preconfigured": {
+        "expected_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "first_mismatch": null,
+        "first_read_mismatched_positions": null,
+        "mismatched_positions": 0,
+        "ordered_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "rows": 156
+      },
+      "reused": {
+        "expected_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "first_mismatch": 64,
+        "first_read_mismatched_positions": 156,
+        "mismatched_positions": 88,
+        "ordered_sha256": "069874a8fc76c38423e3bf99ca0eb8b0e6f8180323ba2cb52448cc60c38ce820",
+        "rows": 156
+      },
+      "zip": {
+        "expected_sha256": "9f66618cc06295b9376842fb0d3fec9bad4b6f18d937cbc4ac4cbdb5057d376a",
+        "first_mismatch": 64,
+        "first_read_mismatched_positions": null,
+        "mismatched_positions": 88,
+        "ordered_sha256": "f8357e8d0581c790d10dc691c583a54964a3f75a73cea62e5adfaf99e17c794a",
+        "rows": 156
+      }
+    },
+    "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520"
+  }
+}

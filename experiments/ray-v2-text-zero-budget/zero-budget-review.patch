@@ -1,0 +1,51 @@
+--- a/ray/data/_internal/execution/interfaces/physical_operator.py
++++ b/ray/data/_internal/execution/interfaces/physical_operator.py
+@@ -49 +49,6 @@
+-from ray.exceptions import ActorUnavailableError, ObjectLostError, RayActorError
++from ray.exceptions import (
++    ActorUnavailableError,
++    GetTimeoutError,
++    ObjectLostError,
++    RayActorError,
++)
+@@ -325,0 +331 @@
++        self._next_zero_budget_terminal_poll_s: float = 0.0
+@@ -389,0 +396,6 @@
++            return response
++
++        if not response.all_fields_lt(max_to_read):
++            self._poll_terminal_without_output_budget()
++            if self.is_drained():
++                metadata_fetcher.in_data_ready_done(self)
+@@ -494,0 +507,31 @@
++    def _poll_terminal_without_output_budget(self) -> None:
++        """Confirm completion without consuming a block or metadata reference."""
++        if (
++            not self._pending_block_ref.is_nil()
++            or not self._pending_meta_ref.is_nil()
++            or not self._streaming_gen._stream_exhausted()
++        ):
++            return
++
++        now = time.monotonic()
++        if now < self._next_zero_budget_terminal_poll_s:
++            return
++        self._next_zero_budget_terminal_poll_s = now + METADATA_WAIT_TIMEOUT_S
++        terminal_ref = self._streaming_gen.completed()
++        # Start a persistent local fetch without blocking the scheduling loop.
++        ready, _ = ray.wait([terminal_ref], timeout=0, fetch_local=True)
++        if not ready:
++            return
++        try:
++            ray.get(terminal_ref, timeout=0)
++        except GetTimeoutError:
++            return
++        except Exception as ex:
++            # Match terminal error accounting in the normal block/metadata loop.
++            self._pending_block_ref = terminal_ref
++            self._block_ready_callback(terminal_ref)
++            if self.is_lineage_tracked and is_data_lineage_recoverable_error(ex):
++                raise
++            self._task_error = ex
++        self._state = TaskGeneratorState.DRAINED
++
