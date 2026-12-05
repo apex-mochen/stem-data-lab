@@ -1,0 +1,20 @@
+{
+  "cohort_sha256": "ab91e0c2050f80f6eaff6e599b77f4ea917a4d3832c19a918571c52af36dca45",
+  "baseline_snapshot_sha256": "63b2407fa89d618c9837c8be6d959a4564546d8a32885c75d8423aa54b798ae6",
+  "reviewed_snapshot_sha256": "72d6607626f55bf52c928453c2188a9521b4ee1e2107306d9cddf32ecda8fe71",
+  "review_budget": 12,
+  "decisions": 12,
+  "decision_source": "published-benchmark-replay",
+  "queue_sha256": "d7beaa7673519ae46ced3cb0b303fffa1e1b2ab0ee7ec81d0434d88a4eac3bb1",
+  "changes": [
+    "olympiadbench-688",
+    "olympiadbench-881",
+    "olympiadbench-723",
+    "olympiadbench-939",
+    "olympiadbench-687",
+    "olympiadbench-592",
+    "olympiadbench-864"
+  ],
+  "flagged_group_gold_errors": 4,
+  "unflagged_group_gold_errors": 3
+}

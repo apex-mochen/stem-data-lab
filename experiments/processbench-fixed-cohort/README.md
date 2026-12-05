@@ -104,6 +104,51 @@ python index_ablation.py heldout --official OFFICIAL --data DATA --manifest mani
 
 ## Reproduce the live evaluation and the offline scores
 
+### Correct-final-answer control
+
+The original cohort included no gold-error solutions with a correct final
+answer. The [control cohort](answer-control/manifest.json) screens questions
+against the original 40 and the same four training inputs. It takes all
+eligible same-question pairs in which both final answers are correct and one
+solution has a marked reasoning error. After screening and the 4,000-token
+prompt limit, 36 such pairs remained, all from OlympiadBench. A separate
+unpaired sample takes up to eight eligible examples per class per split,
+with no shared questions between the samples. The earlier development lock
+fixes the prompt, index grammar, model and 24-token generation limit.
+
+| Slice | Reasoning errors flagged | Gold-correct solutions flagged | Exact first error |
+| --- | ---: | ---: | ---: |
+| Same-question pairs, 72 trajectories | 31/36 | 33/36 | 3/36 |
+| Unpaired controls, 62 trajectories | 30/30 | 27/32 | 5/30 |
+
+A flag is a valid non-negative step index. All 134 outputs have valid indices.
+Among the 31 flagged errors in the matched slice, 28 use the wrong step.
+The judge gets both decisions right for zero of the 36 pairs. A rule that
+flags only an incorrect final answer flags zero cases in this control.
+These figures are benchmark diagnostics for the frozen local model.
+
+The blind queue assigns six flagged and six unflagged paired cases. The
+[version receipt](answer-control/review-receipt.json) replays their public
+benchmark labels as test inputs. Two independent Curation Lab publications
+read back the same ordered 134 records and identical digests for both
+versions. Seven predicted indices changed in the replay. The receipt cites
+the original model decisions, cohort, exact queue and parent version.
+Independent judgments are still pending. The versions are for evaluation.
+
+Offline scoring and queue preparation use the matching
+[Curation Lab commit](https://github.com/apex-mochen/llm-data-curation-lab/tree/b367e1c77ddca4b1da1b16d516c58a602164fc0f).
+Keep the generated answer key separate when distributing blind cases.
+
+```sh
+python answer_control.py run --official OFFICIAL --data DATA \
+  --manifest answer-control/manifest.json --lock index-ablation/lock.json \
+  --raw answer-control/responses.json --scores reproduced-control.json --replay-only
+python answer_review.py --data DATA --manifest answer-control/manifest.json \
+  --scores reproduced-control.json --out control-review
+```
+
+### Original cohort
+
 Clone the official evaluator at the manifest's revision. In `DATA`, place
 the four JSON files from the pinned benchmark release. In `TOKENIZER`, place
 `config.json`, `tokenizer.json` and `tokenizer_config.json` from the pinned
