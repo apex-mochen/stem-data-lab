@@ -1,0 +1,347 @@
+{
+  "baseline": {
+    "default-missing": {
+      "status": "failed",
+      "error_type": "KeyError",
+      "export_created": false
+    },
+    "task-missing": {
+      "status": "failed",
+      "error_type": "RayTaskError(UserCodeException)",
+      "export_created": false
+    },
+    "actor-missing": {
+      "status": "failed",
+      "error_type": "RayTaskError(UserCodeException)",
+      "export_created": false
+    }
+  },
+  "candidate": {
+    "default-missing": {
+      "status": "completed",
+      "seconds": 9.460947799991118,
+      "rows": [
+        {
+          "id": 0,
+          "source": null,
+          "scores": [
+            0.732764307
+          ],
+          "flow_hash": "0d9b9e579fe25da01672f759babf00448b795971cff3be85aeb18019d50784f0",
+          "frame_pairs": [
+            24
+          ]
+        },
+        {
+          "id": 1,
+          "source": null,
+          "scores": [
+            0.14479891,
+            0.14479891
+          ],
+          "flow_hash": "b8c653e8968855b41b2ad11f812caada4ad2666b367d7b14fe1833e455edd64a",
+          "frame_pairs": [
+            100,
+            100
+          ]
+        }
+      ]
+    },
+    "default-mixed": {
+      "status": "completed",
+      "seconds": 8.56944449999719,
+      "rows": [
+        {
+          "id": 0,
+          "source": null,
+          "scores": [],
+          "flow_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "frame_pairs": []
+        },
+        {
+          "id": 1,
+          "source": "fixture",
+          "scores": [
+            0.732764307
+          ],
+          "flow_hash": "0d9b9e579fe25da01672f759babf00448b795971cff3be85aeb18019d50784f0",
+          "frame_pairs": [
+            24
+          ]
+        },
+        {
+          "id": 2,
+          "source": null,
+          "scores": [
+            0.14479891
+          ],
+          "flow_hash": "7e88fcb654615306be859cf31e339b5eb0323a61698cb4064919691a3695a2f4",
+          "frame_pairs": [
+            100
+          ]
+        }
+      ]
+    },
+    "default-frames": {
+      "status": "completed",
+      "seconds": 6.917356599995401,
+      "rows": [
+        {
+          "id": 0,
+          "source": null,
+          "scores": [],
+          "flow_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "frame_pairs": []
+        },
+        {
+          "id": 1,
+          "source": null,
+          "scores": [
+            0.005169623
+          ],
+          "flow_hash": "8b258f4ba3019183a21887f61164265a16d663740eeff3d5be422241cb21e7a7",
+          "frame_pairs": [
+            1
+          ]
+        },
+        {
+          "id": 2,
+          "source": "fixture",
+          "scores": [
+            -1.0
+          ],
+          "flow_hash": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "frame_pairs": [
+            0
+          ]
+        }
+      ]
+    },
+    "task-missing": {
+      "status": "completed",
+      "seconds": 4.346931300009601,
+      "rows": [
+        {
+          "id": 0,
+          "source": null,
+          "scores": [
+            0.732764307
+          ],
+          "flow_hash": "0d9b9e579fe25da01672f759babf00448b795971cff3be85aeb18019d50784f0",
+          "frame_pairs": [
+            24
+          ]
+        },
+        {
+          "id": 1,
+          "source": null,
+          "scores": [
+            0.14479891,
+            0.14479891
+          ],
+          "flow_hash": "b8c653e8968855b41b2ad11f812caada4ad2666b367d7b14fe1833e455edd64a",
+          "frame_pairs": [
+            100,
+            100
+          ]
+        }
+      ]
+    },
+    "task-mixed": {
+      "status": "completed",
+      "seconds": 2.385090700001456,
+      "rows": [
+        {
+          "id": 0,
+          "source": null,
+          "scores": [],
+          "flow_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "frame_pairs": []
+        },
+        {
+          "id": 1,
+          "source": "fixture",
+          "scores": [
+            0.732764307
+          ],
+          "flow_hash": "0d9b9e579fe25da01672f759babf00448b795971cff3be85aeb18019d50784f0",
+          "frame_pairs": [
+            24
+          ]
+        },
+        {
+          "id": 2,
+          "source": null,
+          "scores": [
+            0.14479891
+          ],
+          "flow_hash": "7e88fcb654615306be859cf31e339b5eb0323a61698cb4064919691a3695a2f4",
+          "frame_pairs": [
+            100
+          ]
+        }
+      ]
+    },
+    "task-frames": {
+      "status": "completed",
+      "seconds": 0.941772200007108,
+      "rows": [
+        {
+          "id": 0,
+          "source": null,
+          "scores": [],
+          "flow_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "frame_pairs": []
+        },
+        {
+          "id": 1,
+          "source": null,
+          "scores": [
+            0.005169623
+          ],
+          "flow_hash": "8b258f4ba3019183a21887f61164265a16d663740eeff3d5be422241cb21e7a7",
+          "frame_pairs": [
+            1
+          ]
+        },
+        {
+          "id": 2,
+          "source": "fixture",
+          "scores": [
+            -1.0
+          ],
+          "flow_hash": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "frame_pairs": [
+            0
+          ]
+        }
+      ]
+    },
+    "actor-missing": {
+      "status": "completed",
+      "seconds": 3.9784762999915984,
+      "rows": [
+        {
+          "id": 0,
+          "source": null,
+          "scores": [
+            0.732764307
+          ],
+          "flow_hash": "0d9b9e579fe25da01672f759babf00448b795971cff3be85aeb18019d50784f0",
+          "frame_pairs": [
+            24
+          ]
+        },
+        {
+          "id": 1,
+          "source": null,
+          "scores": [
+            0.14479891,
+            0.14479891
+          ],
+          "flow_hash": "b8c653e8968855b41b2ad11f812caada4ad2666b367d7b14fe1833e455edd64a",
+          "frame_pairs": [
+            100,
+            100
+          ]
+        }
+      ]
+    },
+    "actor-mixed": {
+      "status": "completed",
+      "seconds": 3.7512764999992214,
+      "rows": [
+        {
+          "id": 0,
+          "source": null,
+          "scores": [],
+          "flow_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "frame_pairs": []
+        },
+        {
+          "id": 1,
+          "source": "fixture",
+          "scores": [
+            0.732764307
+          ],
+          "flow_hash": "0d9b9e579fe25da01672f759babf00448b795971cff3be85aeb18019d50784f0",
+          "frame_pairs": [
+            24
+          ]
+        },
+        {
+          "id": 2,
+          "source": null,
+          "scores": [
+            0.14479891
+          ],
+          "flow_hash": "7e88fcb654615306be859cf31e339b5eb0323a61698cb4064919691a3695a2f4",
+          "frame_pairs": [
+            100
+          ]
+        }
+      ]
+    },
+    "actor-frames": {
+      "status": "completed",
+      "seconds": 2.3830664999986766,
+      "rows": [
+        {
+          "id": 0,
+          "source": null,
+          "scores": [],
+          "flow_hash": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+          "frame_pairs": []
+        },
+        {
+          "id": 1,
+          "source": null,
+          "scores": [
+            0.005169623
+          ],
+          "flow_hash": "8b258f4ba3019183a21887f61164265a16d663740eeff3d5be422241cb21e7a7",
+          "frame_pairs": [
+            1
+          ]
+        },
+        {
+          "id": 2,
+          "source": "fixture",
+          "scores": [
+            -1.0
+          ],
+          "flow_hash": "cf1cbb66a638b4860a516671fb74850e6ccf787fe6c4c8d29e9c04efe880bd05",
+          "frame_pairs": [
+            0
+          ]
+        }
+      ]
+    }
+  },
+  "comparison": {
+    "missing": {
+      "rows_per_mode": 2,
+      "mode_digests_equal": true,
+      "control_rows": 2,
+      "max_absolute_flow_difference": 0.0,
+      "control_metadata_type": "struct<fixture_marker: string, video_optical_flow: list<element: list<element: list<element: list<element: list<element: double>>>>>>",
+      "candidate_metadata_type": "struct<video_optical_flow: list<element: list<element: list<element: list<element: list<element: double>>>>>>"
+    },
+    "mixed": {
+      "rows_per_mode": 3,
+      "mode_digests_equal": true,
+      "control_rows": 2,
+      "max_absolute_flow_difference": 5.000000413701855e-11,
+      "control_metadata_type": "extension<arrow.json>",
+      "candidate_metadata_type": "struct<source: string, video_optical_flow: list<element: list<element: list<element: list<element: list<element: double>>>>>>"
+    },
+    "frames": {
+      "rows_per_mode": 3,
+      "mode_digests_equal": true,
+      "control_rows": 2,
+      "max_absolute_flow_difference": 4.9970102589878525e-11,
+      "control_metadata_type": "extension<arrow.json>",
+      "candidate_metadata_type": "struct<source: string, video_optical_flow: list<element: list<element: list<element: list<element: list<element: double>>>>>>"
+    }
+  }
+}
