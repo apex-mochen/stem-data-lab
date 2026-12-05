@@ -1,0 +1,416 @@
+{
+  "baseline_revision": "48bbf14693d38f6e9ae5611a0f72a1d294272059",
+  "candidate_revision": "279cfae205d957100a96b6737edcbb8af1e5304b",
+  "engine_realization": {
+    "after": [
+      {
+        "object_sha256": {
+          "data_ref": "d2a6e5e8c0f3bbb59e65b0fdb482ef99974f20e27236b72129fdf554506e5ab1",
+          "info_ref": "529cccbece4ca304fbfd65d5dc94835444cd586145ffb77ab8c6ad908a7ad6cd",
+          "selection_ref": "277451f866d80f61714e01921c01c8bf3e73fce2ff4faa97054bf6279357d2f1"
+        },
+        "ordered_rows_sha256": "d7512008b369030c2403a594af17536d89bb21ee3fdecfc266f1c09d4af860b1",
+        "rows": 384,
+        "seconds": 0.8974807999911718,
+        "seed": 13,
+        "tokens": 3345303
+      },
+      {
+        "object_sha256": {
+          "data_ref": "2b8b8df2ac294de44cb6bbc75f8926a17a80920919a44627c3852530dd2f0b4a",
+          "info_ref": "529cccbece4ca304fbfd65d5dc94835444cd586145ffb77ab8c6ad908a7ad6cd",
+          "selection_ref": "83d58a86a59a48e77a85b92f789a419460bd231827fe3a336ac48a40fac335fd"
+        },
+        "ordered_rows_sha256": "cad9625d1cb1907ad8bc9536f6581309593ac95eb468f932dda459ebf13e8f44",
+        "rows": 384,
+        "seconds": 0.8909590000112075,
+        "seed": 27,
+        "tokens": 3474839
+      },
+      {
+        "object_sha256": {
+          "data_ref": "a6e9f694d7b771f3fa40b671ec7fcd0b9902073260672400b02c823cbecfbcd6",
+          "info_ref": "529cccbece4ca304fbfd65d5dc94835444cd586145ffb77ab8c6ad908a7ad6cd",
+          "selection_ref": "b8039c71437803ed1dbe957d55de6ae2dc1e37c958e43194def9b026c9dd0515"
+        },
+        "ordered_rows_sha256": "5fc598fd0eaedaf2ad1220bec7c4ae97833480b941a875cae8abebccacfb499e",
+        "rows": 384,
+        "seconds": 0.9224289999983739,
+        "seed": 41,
+        "tokens": 3315162
+      }
+    ],
+    "before": [
+      {
+        "object_sha256": {
+          "data_ref": "d2a6e5e8c0f3bbb59e65b0fdb482ef99974f20e27236b72129fdf554506e5ab1",
+          "info_ref": "529cccbece4ca304fbfd65d5dc94835444cd586145ffb77ab8c6ad908a7ad6cd",
+          "selection_ref": "277451f866d80f61714e01921c01c8bf3e73fce2ff4faa97054bf6279357d2f1"
+        },
+        "ordered_rows_sha256": "d7512008b369030c2403a594af17536d89bb21ee3fdecfc266f1c09d4af860b1",
+        "rows": 384,
+        "seconds": 0.8429844999918714,
+        "seed": 13,
+        "tokens": 3345303
+      },
+      {
+        "object_sha256": {
+          "data_ref": "2b8b8df2ac294de44cb6bbc75f8926a17a80920919a44627c3852530dd2f0b4a",
+          "info_ref": "529cccbece4ca304fbfd65d5dc94835444cd586145ffb77ab8c6ad908a7ad6cd",
+          "selection_ref": "83d58a86a59a48e77a85b92f789a419460bd231827fe3a336ac48a40fac335fd"
+        },
+        "ordered_rows_sha256": "cad9625d1cb1907ad8bc9536f6581309593ac95eb468f932dda459ebf13e8f44",
+        "rows": 384,
+        "seconds": 0.8058708000171464,
+        "seed": 27,
+        "tokens": 3474839
+      },
+      {
+        "object_sha256": {
+          "data_ref": "a6e9f694d7b771f3fa40b671ec7fcd0b9902073260672400b02c823cbecfbcd6",
+          "info_ref": "529cccbece4ca304fbfd65d5dc94835444cd586145ffb77ab8c6ad908a7ad6cd",
+          "selection_ref": "b8039c71437803ed1dbe957d55de6ae2dc1e37c958e43194def9b026c9dd0515"
+        },
+        "ordered_rows_sha256": "5fc598fd0eaedaf2ad1220bec7c4ae97833480b941a875cae8abebccacfb499e",
+        "rows": 384,
+        "seconds": 0.8481871999974828,
+        "seed": 41,
+        "tokens": 3315162
+      }
+    ]
+  },
+  "median_seconds": {
+    "after": {
+      "384": 0.2018949000048451,
+      "1920": 0.2000611999828834
+    },
+    "before": {
+      "384": 0.2546122999920044,
+      "1920": 0.4709257000067737
+    }
+  },
+  "parity_case_count": 1044,
+  "pool": {
+    "sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+    "source_bytes": 125355676,
+    "source_rows": 3840
+  },
+  "timing_runs": {
+    "after": [
+      {
+        "cases": [
+          {
+            "peak_working_set_mib": 36.875,
+            "seconds": 0.19674590000067838,
+            "seed": 13,
+            "select_size": 384,
+            "sha256": "7b0fb19f5e21a8b97668a1f1235fe4782b986b750854149927bb300881f90b74"
+          },
+          {
+            "peak_working_set_mib": 37.265625,
+            "seconds": 0.20434269998804666,
+            "seed": 27,
+            "select_size": 384,
+            "sha256": "d1f5acfe47a6af13e1bade5a40e73dd3a2cb75127519a36a057ca8504d228fce"
+          },
+          {
+            "peak_working_set_mib": 37.26953125,
+            "seconds": 0.1977556000056211,
+            "seed": 41,
+            "select_size": 384,
+            "sha256": "fbd3880f0e777dec323f6a5c4d4f29637f627df7dbc56feb87944c19535b7cda"
+          },
+          {
+            "peak_working_set_mib": 37.38671875,
+            "seconds": 0.21019820001674816,
+            "seed": 13,
+            "select_size": 1920,
+            "sha256": "130c31a2fa1107399470e828824e35b38c379537fae8835ba79f2c18ceca988d"
+          },
+          {
+            "peak_working_set_mib": 37.74609375,
+            "seconds": 0.2019977000018116,
+            "seed": 27,
+            "select_size": 1920,
+            "sha256": "d5956b1704748bf593620a486bc5ff7f013f2d6cd053975b9bfcd289c89bbbc6"
+          },
+          {
+            "peak_working_set_mib": 37.74609375,
+            "seconds": 0.20443089999025688,
+            "seed": 41,
+            "select_size": 1920,
+            "sha256": "5e950244e4f7d355f3333ea4f99b41dbcf22d16e486e362906cabd13854a1773"
+          }
+        ],
+        "median_seconds": {
+          "1920": 0.20443089999025688,
+          "384": 0.1977556000056211
+        },
+        "pool_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+        "realization": []
+      },
+      {
+        "cases": [
+          {
+            "peak_working_set_mib": 37.01171875,
+            "seconds": 0.2018949000048451,
+            "seed": 13,
+            "select_size": 384,
+            "sha256": "7b0fb19f5e21a8b97668a1f1235fe4782b986b750854149927bb300881f90b74"
+          },
+          {
+            "peak_working_set_mib": 37.2578125,
+            "seconds": 0.20452890000888146,
+            "seed": 27,
+            "select_size": 384,
+            "sha256": "d1f5acfe47a6af13e1bade5a40e73dd3a2cb75127519a36a057ca8504d228fce"
+          },
+          {
+            "peak_working_set_mib": 37.796875,
+            "seconds": 0.1963232000125572,
+            "seed": 41,
+            "select_size": 384,
+            "sha256": "fbd3880f0e777dec323f6a5c4d4f29637f627df7dbc56feb87944c19535b7cda"
+          },
+          {
+            "peak_working_set_mib": 37.796875,
+            "seconds": 0.19842940001399256,
+            "seed": 13,
+            "select_size": 1920,
+            "sha256": "130c31a2fa1107399470e828824e35b38c379537fae8835ba79f2c18ceca988d"
+          },
+          {
+            "peak_working_set_mib": 37.88671875,
+            "seconds": 0.1971709999779705,
+            "seed": 27,
+            "select_size": 1920,
+            "sha256": "d5956b1704748bf593620a486bc5ff7f013f2d6cd053975b9bfcd289c89bbbc6"
+          },
+          {
+            "peak_working_set_mib": 38.0078125,
+            "seconds": 0.2000611999828834,
+            "seed": 41,
+            "select_size": 1920,
+            "sha256": "5e950244e4f7d355f3333ea4f99b41dbcf22d16e486e362906cabd13854a1773"
+          }
+        ],
+        "median_seconds": {
+          "1920": 0.19842940001399256,
+          "384": 0.2018949000048451
+        },
+        "pool_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+        "realization": []
+      },
+      {
+        "cases": [
+          {
+            "peak_working_set_mib": 36.734375,
+            "seconds": 0.20309940000879578,
+            "seed": 13,
+            "select_size": 384,
+            "sha256": "7b0fb19f5e21a8b97668a1f1235fe4782b986b750854149927bb300881f90b74"
+          },
+          {
+            "peak_working_set_mib": 37.09765625,
+            "seconds": 0.21722689998568967,
+            "seed": 27,
+            "select_size": 384,
+            "sha256": "d1f5acfe47a6af13e1bade5a40e73dd3a2cb75127519a36a057ca8504d228fce"
+          },
+          {
+            "peak_working_set_mib": 37.3828125,
+            "seconds": 0.19684580000466667,
+            "seed": 41,
+            "select_size": 384,
+            "sha256": "fbd3880f0e777dec323f6a5c4d4f29637f627df7dbc56feb87944c19535b7cda"
+          },
+          {
+            "peak_working_set_mib": 37.44921875,
+            "seconds": 0.20118259999435395,
+            "seed": 13,
+            "select_size": 1920,
+            "sha256": "130c31a2fa1107399470e828824e35b38c379537fae8835ba79f2c18ceca988d"
+          },
+          {
+            "peak_working_set_mib": 37.51953125,
+            "seconds": 0.19946069997968152,
+            "seed": 27,
+            "select_size": 1920,
+            "sha256": "d5956b1704748bf593620a486bc5ff7f013f2d6cd053975b9bfcd289c89bbbc6"
+          },
+          {
+            "peak_working_set_mib": 37.69921875,
+            "seconds": 0.1974272000079509,
+            "seed": 41,
+            "select_size": 1920,
+            "sha256": "5e950244e4f7d355f3333ea4f99b41dbcf22d16e486e362906cabd13854a1773"
+          }
+        ],
+        "median_seconds": {
+          "1920": 0.19946069997968152,
+          "384": 0.20309940000879578
+        },
+        "pool_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+        "realization": []
+      }
+    ],
+    "before": [
+      {
+        "cases": [
+          {
+            "peak_working_set_mib": 37.703125,
+            "seconds": 0.25126709998585284,
+            "seed": 13,
+            "select_size": 384,
+            "sha256": "7b0fb19f5e21a8b97668a1f1235fe4782b986b750854149927bb300881f90b74"
+          },
+          {
+            "peak_working_set_mib": 38.62109375,
+            "seconds": 0.25714619999052957,
+            "seed": 27,
+            "select_size": 384,
+            "sha256": "d1f5acfe47a6af13e1bade5a40e73dd3a2cb75127519a36a057ca8504d228fce"
+          },
+          {
+            "peak_working_set_mib": 39.0703125,
+            "seconds": 0.2624919999798294,
+            "seed": 41,
+            "select_size": 384,
+            "sha256": "fbd3880f0e777dec323f6a5c4d4f29637f627df7dbc56feb87944c19535b7cda"
+          },
+          {
+            "peak_working_set_mib": 56.62109375,
+            "seconds": 0.47003729999414645,
+            "seed": 13,
+            "select_size": 1920,
+            "sha256": "130c31a2fa1107399470e828824e35b38c379537fae8835ba79f2c18ceca988d"
+          },
+          {
+            "peak_working_set_mib": 56.9453125,
+            "seconds": 0.4800925999879837,
+            "seed": 27,
+            "select_size": 1920,
+            "sha256": "d5956b1704748bf593620a486bc5ff7f013f2d6cd053975b9bfcd289c89bbbc6"
+          },
+          {
+            "peak_working_set_mib": 56.9453125,
+            "seconds": 0.4869055000017397,
+            "seed": 41,
+            "select_size": 1920,
+            "sha256": "5e950244e4f7d355f3333ea4f99b41dbcf22d16e486e362906cabd13854a1773"
+          }
+        ],
+        "median_seconds": {
+          "1920": 0.4800925999879837,
+          "384": 0.25714619999052957
+        },
+        "pool_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+        "realization": []
+      },
+      {
+        "cases": [
+          {
+            "peak_working_set_mib": 37.6171875,
+            "seconds": 0.2546122999920044,
+            "seed": 13,
+            "select_size": 384,
+            "sha256": "7b0fb19f5e21a8b97668a1f1235fe4782b986b750854149927bb300881f90b74"
+          },
+          {
+            "peak_working_set_mib": 38.59375,
+            "seconds": 0.2535319000016898,
+            "seed": 27,
+            "select_size": 384,
+            "sha256": "d1f5acfe47a6af13e1bade5a40e73dd3a2cb75127519a36a057ca8504d228fce"
+          },
+          {
+            "peak_working_set_mib": 38.875,
+            "seconds": 0.2582795999769587,
+            "seed": 41,
+            "select_size": 384,
+            "sha256": "fbd3880f0e777dec323f6a5c4d4f29637f627df7dbc56feb87944c19535b7cda"
+          },
+          {
+            "peak_working_set_mib": 56.5546875,
+            "seconds": 0.4683662000170443,
+            "seed": 13,
+            "select_size": 1920,
+            "sha256": "130c31a2fa1107399470e828824e35b38c379537fae8835ba79f2c18ceca988d"
+          },
+          {
+            "peak_working_set_mib": 56.80078125,
+            "seconds": 0.4817578000074718,
+            "seed": 27,
+            "select_size": 1920,
+            "sha256": "d5956b1704748bf593620a486bc5ff7f013f2d6cd053975b9bfcd289c89bbbc6"
+          },
+          {
+            "peak_working_set_mib": 56.80078125,
+            "seconds": 0.46772950000013225,
+            "seed": 41,
+            "select_size": 1920,
+            "sha256": "5e950244e4f7d355f3333ea4f99b41dbcf22d16e486e362906cabd13854a1773"
+          }
+        ],
+        "median_seconds": {
+          "1920": 0.4683662000170443,
+          "384": 0.2546122999920044
+        },
+        "pool_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+        "realization": []
+      },
+      {
+        "cases": [
+          {
+            "peak_working_set_mib": 37.98828125,
+            "seconds": 0.25645769998664036,
+            "seed": 13,
+            "select_size": 384,
+            "sha256": "7b0fb19f5e21a8b97668a1f1235fe4782b986b750854149927bb300881f90b74"
+          },
+          {
+            "peak_working_set_mib": 38.12890625,
+            "seconds": 0.25290550000499934,
+            "seed": 27,
+            "select_size": 384,
+            "sha256": "d1f5acfe47a6af13e1bade5a40e73dd3a2cb75127519a36a057ca8504d228fce"
+          },
+          {
+            "peak_working_set_mib": 38.77734375,
+            "seconds": 0.254423999984283,
+            "seed": 41,
+            "select_size": 384,
+            "sha256": "fbd3880f0e777dec323f6a5c4d4f29637f627df7dbc56feb87944c19535b7cda"
+          },
+          {
+            "peak_working_set_mib": 56.28125,
+            "seconds": 0.47039430000586435,
+            "seed": 13,
+            "select_size": 1920,
+            "sha256": "130c31a2fa1107399470e828824e35b38c379537fae8835ba79f2c18ceca988d"
+          },
+          {
+            "peak_working_set_mib": 57.03125,
+            "seconds": 0.47515249997377396,
+            "seed": 27,
+            "select_size": 1920,
+            "sha256": "d5956b1704748bf593620a486bc5ff7f013f2d6cd053975b9bfcd289c89bbbc6"
+          },
+          {
+            "peak_working_set_mib": 57.03125,
+            "seconds": 0.4709257000067737,
+            "seed": 41,
+            "select_size": 1920,
+            "sha256": "5e950244e4f7d355f3333ea4f99b41dbcf22d16e486e362906cabd13854a1773"
+          }
+        ],
+        "median_seconds": {
+          "1920": 0.4709257000067737,
+          "384": 0.254423999984283
+        },
+        "pool_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49",
+        "realization": []
+      }
+    ]
+  }
+}
