@@ -1,0 +1,118 @@
+{
+  "base": "66797faf55b76a1e1ac7531a303fbd65883c98c2",
+  "baseline_status": {
+    "ray_parquet": "Exit 1, before export",
+    "default_jsonl": "Exit 1, before export",
+    "error": "TypeError: argument of type 'NoneType' is not iterable"
+  },
+  "verified_runs": [
+    {
+      "executor": "default",
+      "export": "jsonl",
+      "workers": 1,
+      "threshold": 1E+30,
+      "rows": [
+        [
+          "cached",
+          225308.5,
+          4
+        ],
+        [
+          "missing",
+          2760.8,
+          4
+        ],
+        [
+          "null",
+          2760.8,
+          4
+        ],
+        [
+          "empty-stats",
+          2760.8,
+          null
+        ]
+      ]
+    },
+    {
+      "executor": "default",
+      "export": "jsonl",
+      "workers": 4,
+      "threshold": 1E+30,
+      "rows": [
+        [
+          "cached",
+          225308.5,
+          4
+        ],
+        [
+          "missing",
+          2760.8,
+          4
+        ],
+        [
+          "null",
+          2760.8,
+          4
+        ],
+        [
+          "empty-stats",
+          2760.8,
+          null
+        ]
+      ]
+    },
+    {
+      "executor": "default",
+      "export": "jsonl",
+      "workers": 4,
+      "threshold": 3000.0,
+      "rows": [
+        [
+          "missing",
+          2760.8,
+          4
+        ],
+        [
+          "null",
+          2760.8,
+          4
+        ],
+        [
+          "empty-stats",
+          2760.8,
+          null
+        ]
+      ]
+    },
+    {
+      "executor": "ray",
+      "export": "parquet",
+      "workers": 2,
+      "threshold": 1E+30,
+      "rows": [
+        [
+          "cached",
+          225308.5,
+          4
+        ],
+        [
+          "missing",
+          2760.8,
+          4
+        ],
+        [
+          "null",
+          2760.8,
+          4
+        ],
+        [
+          "empty-stats",
+          2760.8,
+          null
+        ]
+      ]
+    }
+  ],
+  "revision": "f83a143"
+}

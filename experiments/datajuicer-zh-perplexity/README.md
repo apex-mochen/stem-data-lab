@@ -32,3 +32,22 @@ python replay.py "$DJ_CHECKOUT" models zh-rows.json results-2000 --thresholds 20
 ```
 
 The expected hashes, direct reference scores, and per-run export digests are in [initial-results.json](initial-results.json) and [threshold-2000-results.json](threshold-2000-results.json). The latter also records the scoring worker counts and the start methods reported by the CLI. The CLI invocation includes the same local models for every process. Published artifacts contain checksums and controlled examples. Wikipedia excerpts and model weights are fetched from their public sources at replay time.
+
+## Reprocessing partially scored inputs
+
+A separate four-row fixture exercises reuse of a previously scored dataset. One row supplies a numeric perplexity, one has no perplexity field, one has an explicit null score, and one has a null stats object. All rows have the same text. The existing score is deliberately set to a distinguishable 225308.5. It represents a supplied value in this fixture.
+
+Current main failed before export with `TypeError: argument of type 'NoneType' is not iterable` in standalone and Ray task execution. Patch `f83a143` recomputes the three missing scores as 2760.8 and preserves the existing numeric score and unrelated statistics. At a 3,000 cutoff, both executors export the same three recomputed rows. Standalone exported JSONL at one and four workers. Ray 2.52.0 exported Parquet with two task workers. Ray JSONL export in this guest also hit a separate pandas 3.1.2 compatibility error.
+
+On the 74-row input with no existing stats, the patched standalone executor exported the same 57 rows in the same order with the same values as main at a cutoff of 2,000. The new regression fails on main and passes with the patch on Ubuntu with Datasets 4.8.4. It also passes on Windows with Datasets 4.8.4 and 5.2.0.
+
+After creating `results-2000` above, point `DJ_FIXED` at the patched checkout and run from this directory.
+
+```sh
+export DATA_JUICER_EXTERNAL_MODELS_HOME="$PWD/models"
+python prefilled_probe.py "$DJ_FIXED" results-2000/fork-1-2000/recipe.json prefilled-default --workers 4
+python prefilled_probe.py "$DJ_FIXED" results-2000/fork-1-2000/recipe.json prefilled-ray --executor ray --workers 2 --export-type parquet
+python prefilled_probe.py "$DJ_FIXED" results-2000/fork-1-2000/recipe.json prefilled-filtered --executor ray --workers 2 --export-type parquet --threshold 3000
+```
+
+The [output checks](prefilled-results.json) record retained IDs, scores, and the original text-length statistic. The [clean-input check](candidate-clean-results.json) records the full export digests at the issue threshold.
