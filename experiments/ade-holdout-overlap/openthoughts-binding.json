@@ -1,0 +1,14 @@
+{
+  "packs": {
+    "384": {
+      "binding": {
+        "input_sha256": {
+          "selection_ref": "fd413af22ff4fc91c28bad084d8b8a681e79b27e0598f2da335a53e5c7552b6e",
+          "data_ref": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+          "info_ref": "baa76b34bb71b80b1159f7787e5a3f6bd301b4b610359f0173c00160261cc5c5"
+        }
+      }
+    }
+  },
+  "pool_sha256": "7722f999138b540af8562e2a5d89d56c2ae842e30d5458aae1799ccb29823e49"
+}

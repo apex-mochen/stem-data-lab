@@ -1,0 +1,3099 @@
+{
+  "ordered_rows_sha256": "c41c37d44cf93603cc9d9215b4c8cd20a5fd54ed6c2450e5eecfc29323fbabc3",
+  "schema_version": "1",
+  "selected_groups": [
+    {
+      "candidate_id": "openthoughts-0000",
+      "problem_id": "openthoughts-0000",
+      "trajectory_ids": [
+        "openthoughts-0000"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0001",
+      "problem_id": "openthoughts-0001",
+      "trajectory_ids": [
+        "openthoughts-0001"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0002",
+      "problem_id": "openthoughts-0002",
+      "trajectory_ids": [
+        "openthoughts-0002"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0003",
+      "problem_id": "openthoughts-0003",
+      "trajectory_ids": [
+        "openthoughts-0003"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0004",
+      "problem_id": "openthoughts-0004",
+      "trajectory_ids": [
+        "openthoughts-0004"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0005",
+      "problem_id": "openthoughts-0005",
+      "trajectory_ids": [
+        "openthoughts-0005"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0006",
+      "problem_id": "openthoughts-0006",
+      "trajectory_ids": [
+        "openthoughts-0006"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0007",
+      "problem_id": "openthoughts-0007",
+      "trajectory_ids": [
+        "openthoughts-0007"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0008",
+      "problem_id": "openthoughts-0008",
+      "trajectory_ids": [
+        "openthoughts-0008"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0009",
+      "problem_id": "openthoughts-0009",
+      "trajectory_ids": [
+        "openthoughts-0009"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0010",
+      "problem_id": "openthoughts-0010",
+      "trajectory_ids": [
+        "openthoughts-0010"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0011",
+      "problem_id": "openthoughts-0011",
+      "trajectory_ids": [
+        "openthoughts-0011"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0012",
+      "problem_id": "openthoughts-0012",
+      "trajectory_ids": [
+        "openthoughts-0012"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0013",
+      "problem_id": "openthoughts-0013",
+      "trajectory_ids": [
+        "openthoughts-0013"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0014",
+      "problem_id": "openthoughts-0014",
+      "trajectory_ids": [
+        "openthoughts-0014"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0015",
+      "problem_id": "openthoughts-0015",
+      "trajectory_ids": [
+        "openthoughts-0015"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0016",
+      "problem_id": "openthoughts-0016",
+      "trajectory_ids": [
+        "openthoughts-0016"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0017",
+      "problem_id": "openthoughts-0017",
+      "trajectory_ids": [
+        "openthoughts-0017"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0018",
+      "problem_id": "openthoughts-0018",
+      "trajectory_ids": [
+        "openthoughts-0018"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0019",
+      "problem_id": "openthoughts-0019",
+      "trajectory_ids": [
+        "openthoughts-0019"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0020",
+      "problem_id": "openthoughts-0020",
+      "trajectory_ids": [
+        "openthoughts-0020"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0021",
+      "problem_id": "openthoughts-0021",
+      "trajectory_ids": [
+        "openthoughts-0021"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0022",
+      "problem_id": "openthoughts-0022",
+      "trajectory_ids": [
+        "openthoughts-0022"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0023",
+      "problem_id": "openthoughts-0023",
+      "trajectory_ids": [
+        "openthoughts-0023"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0024",
+      "problem_id": "openthoughts-0024",
+      "trajectory_ids": [
+        "openthoughts-0024"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0025",
+      "problem_id": "openthoughts-0025",
+      "trajectory_ids": [
+        "openthoughts-0025"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0026",
+      "problem_id": "openthoughts-0026",
+      "trajectory_ids": [
+        "openthoughts-0026"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0027",
+      "problem_id": "openthoughts-0027",
+      "trajectory_ids": [
+        "openthoughts-0027"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0028",
+      "problem_id": "openthoughts-0028",
+      "trajectory_ids": [
+        "openthoughts-0028"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0029",
+      "problem_id": "openthoughts-0029",
+      "trajectory_ids": [
+        "openthoughts-0029"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0030",
+      "problem_id": "openthoughts-0030",
+      "trajectory_ids": [
+        "openthoughts-0030"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0031",
+      "problem_id": "openthoughts-0031",
+      "trajectory_ids": [
+        "openthoughts-0031"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0032",
+      "problem_id": "openthoughts-0032",
+      "trajectory_ids": [
+        "openthoughts-0032"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0033",
+      "problem_id": "openthoughts-0033",
+      "trajectory_ids": [
+        "openthoughts-0033"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0034",
+      "problem_id": "openthoughts-0034",
+      "trajectory_ids": [
+        "openthoughts-0034"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0035",
+      "problem_id": "openthoughts-0035",
+      "trajectory_ids": [
+        "openthoughts-0035"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0036",
+      "problem_id": "openthoughts-0036",
+      "trajectory_ids": [
+        "openthoughts-0036"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0037",
+      "problem_id": "openthoughts-0037",
+      "trajectory_ids": [
+        "openthoughts-0037"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0038",
+      "problem_id": "openthoughts-0038",
+      "trajectory_ids": [
+        "openthoughts-0038"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0039",
+      "problem_id": "openthoughts-0039",
+      "trajectory_ids": [
+        "openthoughts-0039"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0040",
+      "problem_id": "openthoughts-0040",
+      "trajectory_ids": [
+        "openthoughts-0040"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0041",
+      "problem_id": "openthoughts-0041",
+      "trajectory_ids": [
+        "openthoughts-0041"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0042",
+      "problem_id": "openthoughts-0042",
+      "trajectory_ids": [
+        "openthoughts-0042"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0043",
+      "problem_id": "openthoughts-0043",
+      "trajectory_ids": [
+        "openthoughts-0043"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0044",
+      "problem_id": "openthoughts-0044",
+      "trajectory_ids": [
+        "openthoughts-0044"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0045",
+      "problem_id": "openthoughts-0045",
+      "trajectory_ids": [
+        "openthoughts-0045"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0046",
+      "problem_id": "openthoughts-0046",
+      "trajectory_ids": [
+        "openthoughts-0046"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0047",
+      "problem_id": "openthoughts-0047",
+      "trajectory_ids": [
+        "openthoughts-0047"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0048",
+      "problem_id": "openthoughts-0048",
+      "trajectory_ids": [
+        "openthoughts-0048"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0049",
+      "problem_id": "openthoughts-0049",
+      "trajectory_ids": [
+        "openthoughts-0049"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0050",
+      "problem_id": "openthoughts-0050",
+      "trajectory_ids": [
+        "openthoughts-0050"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0051",
+      "problem_id": "openthoughts-0051",
+      "trajectory_ids": [
+        "openthoughts-0051"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0052",
+      "problem_id": "openthoughts-0052",
+      "trajectory_ids": [
+        "openthoughts-0052"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0053",
+      "problem_id": "openthoughts-0053",
+      "trajectory_ids": [
+        "openthoughts-0053"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0054",
+      "problem_id": "openthoughts-0054",
+      "trajectory_ids": [
+        "openthoughts-0054"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0055",
+      "problem_id": "openthoughts-0055",
+      "trajectory_ids": [
+        "openthoughts-0055"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0056",
+      "problem_id": "openthoughts-0056",
+      "trajectory_ids": [
+        "openthoughts-0056"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0057",
+      "problem_id": "openthoughts-0057",
+      "trajectory_ids": [
+        "openthoughts-0057"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0058",
+      "problem_id": "openthoughts-0058",
+      "trajectory_ids": [
+        "openthoughts-0058"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0059",
+      "problem_id": "openthoughts-0059",
+      "trajectory_ids": [
+        "openthoughts-0059"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0060",
+      "problem_id": "openthoughts-0060",
+      "trajectory_ids": [
+        "openthoughts-0060"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0061",
+      "problem_id": "openthoughts-0061",
+      "trajectory_ids": [
+        "openthoughts-0061"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0062",
+      "problem_id": "openthoughts-0062",
+      "trajectory_ids": [
+        "openthoughts-0062"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0063",
+      "problem_id": "openthoughts-0063",
+      "trajectory_ids": [
+        "openthoughts-0063"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0064",
+      "problem_id": "openthoughts-0064",
+      "trajectory_ids": [
+        "openthoughts-0064"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0065",
+      "problem_id": "openthoughts-0065",
+      "trajectory_ids": [
+        "openthoughts-0065"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0066",
+      "problem_id": "openthoughts-0066",
+      "trajectory_ids": [
+        "openthoughts-0066"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0067",
+      "problem_id": "openthoughts-0067",
+      "trajectory_ids": [
+        "openthoughts-0067"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0068",
+      "problem_id": "openthoughts-0068",
+      "trajectory_ids": [
+        "openthoughts-0068"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0069",
+      "problem_id": "openthoughts-0069",
+      "trajectory_ids": [
+        "openthoughts-0069"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0070",
+      "problem_id": "openthoughts-0070",
+      "trajectory_ids": [
+        "openthoughts-0070"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0071",
+      "problem_id": "openthoughts-0071",
+      "trajectory_ids": [
+        "openthoughts-0071"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0072",
+      "problem_id": "openthoughts-0072",
+      "trajectory_ids": [
+        "openthoughts-0072"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0073",
+      "problem_id": "openthoughts-0073",
+      "trajectory_ids": [
+        "openthoughts-0073"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0074",
+      "problem_id": "openthoughts-0074",
+      "trajectory_ids": [
+        "openthoughts-0074"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0075",
+      "problem_id": "openthoughts-0075",
+      "trajectory_ids": [
+        "openthoughts-0075"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0076",
+      "problem_id": "openthoughts-0076",
+      "trajectory_ids": [
+        "openthoughts-0076"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0077",
+      "problem_id": "openthoughts-0077",
+      "trajectory_ids": [
+        "openthoughts-0077"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0078",
+      "problem_id": "openthoughts-0078",
+      "trajectory_ids": [
+        "openthoughts-0078"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0079",
+      "problem_id": "openthoughts-0079",
+      "trajectory_ids": [
+        "openthoughts-0079"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0080",
+      "problem_id": "openthoughts-0080",
+      "trajectory_ids": [
+        "openthoughts-0080"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0081",
+      "problem_id": "openthoughts-0081",
+      "trajectory_ids": [
+        "openthoughts-0081"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0082",
+      "problem_id": "openthoughts-0082",
+      "trajectory_ids": [
+        "openthoughts-0082"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0083",
+      "problem_id": "openthoughts-0083",
+      "trajectory_ids": [
+        "openthoughts-0083"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0084",
+      "problem_id": "openthoughts-0084",
+      "trajectory_ids": [
+        "openthoughts-0084"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0085",
+      "problem_id": "openthoughts-0085",
+      "trajectory_ids": [
+        "openthoughts-0085"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0086",
+      "problem_id": "openthoughts-0086",
+      "trajectory_ids": [
+        "openthoughts-0086"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0087",
+      "problem_id": "openthoughts-0087",
+      "trajectory_ids": [
+        "openthoughts-0087"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0088",
+      "problem_id": "openthoughts-0088",
+      "trajectory_ids": [
+        "openthoughts-0088"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0089",
+      "problem_id": "openthoughts-0089",
+      "trajectory_ids": [
+        "openthoughts-0089"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0090",
+      "problem_id": "openthoughts-0090",
+      "trajectory_ids": [
+        "openthoughts-0090"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0091",
+      "problem_id": "openthoughts-0091",
+      "trajectory_ids": [
+        "openthoughts-0091"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0092",
+      "problem_id": "openthoughts-0092",
+      "trajectory_ids": [
+        "openthoughts-0092"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0093",
+      "problem_id": "openthoughts-0093",
+      "trajectory_ids": [
+        "openthoughts-0093"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0094",
+      "problem_id": "openthoughts-0094",
+      "trajectory_ids": [
+        "openthoughts-0094"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0095",
+      "problem_id": "openthoughts-0095",
+      "trajectory_ids": [
+        "openthoughts-0095"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0096",
+      "problem_id": "openthoughts-0096",
+      "trajectory_ids": [
+        "openthoughts-0096"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0097",
+      "problem_id": "openthoughts-0097",
+      "trajectory_ids": [
+        "openthoughts-0097"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0098",
+      "problem_id": "openthoughts-0098",
+      "trajectory_ids": [
+        "openthoughts-0098"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0099",
+      "problem_id": "openthoughts-0099",
+      "trajectory_ids": [
+        "openthoughts-0099"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0100",
+      "problem_id": "openthoughts-0100",
+      "trajectory_ids": [
+        "openthoughts-0100"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0101",
+      "problem_id": "openthoughts-0101",
+      "trajectory_ids": [
+        "openthoughts-0101"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0102",
+      "problem_id": "openthoughts-0102",
+      "trajectory_ids": [
+        "openthoughts-0102"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0103",
+      "problem_id": "openthoughts-0103",
+      "trajectory_ids": [
+        "openthoughts-0103"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0104",
+      "problem_id": "openthoughts-0104",
+      "trajectory_ids": [
+        "openthoughts-0104"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0105",
+      "problem_id": "openthoughts-0105",
+      "trajectory_ids": [
+        "openthoughts-0105"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0106",
+      "problem_id": "openthoughts-0106",
+      "trajectory_ids": [
+        "openthoughts-0106"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0107",
+      "problem_id": "openthoughts-0107",
+      "trajectory_ids": [
+        "openthoughts-0107"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0108",
+      "problem_id": "openthoughts-0108",
+      "trajectory_ids": [
+        "openthoughts-0108"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0109",
+      "problem_id": "openthoughts-0109",
+      "trajectory_ids": [
+        "openthoughts-0109"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0110",
+      "problem_id": "openthoughts-0110",
+      "trajectory_ids": [
+        "openthoughts-0110"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0111",
+      "problem_id": "openthoughts-0111",
+      "trajectory_ids": [
+        "openthoughts-0111"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0112",
+      "problem_id": "openthoughts-0112",
+      "trajectory_ids": [
+        "openthoughts-0112"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0113",
+      "problem_id": "openthoughts-0113",
+      "trajectory_ids": [
+        "openthoughts-0113"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0114",
+      "problem_id": "openthoughts-0114",
+      "trajectory_ids": [
+        "openthoughts-0114"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0115",
+      "problem_id": "openthoughts-0115",
+      "trajectory_ids": [
+        "openthoughts-0115"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0116",
+      "problem_id": "openthoughts-0116",
+      "trajectory_ids": [
+        "openthoughts-0116"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0117",
+      "problem_id": "openthoughts-0117",
+      "trajectory_ids": [
+        "openthoughts-0117"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0118",
+      "problem_id": "openthoughts-0118",
+      "trajectory_ids": [
+        "openthoughts-0118"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0119",
+      "problem_id": "openthoughts-0119",
+      "trajectory_ids": [
+        "openthoughts-0119"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0120",
+      "problem_id": "openthoughts-0120",
+      "trajectory_ids": [
+        "openthoughts-0120"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0121",
+      "problem_id": "openthoughts-0121",
+      "trajectory_ids": [
+        "openthoughts-0121"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0122",
+      "problem_id": "openthoughts-0122",
+      "trajectory_ids": [
+        "openthoughts-0122"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0123",
+      "problem_id": "openthoughts-0123",
+      "trajectory_ids": [
+        "openthoughts-0123"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0124",
+      "problem_id": "openthoughts-0124",
+      "trajectory_ids": [
+        "openthoughts-0124"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0125",
+      "problem_id": "openthoughts-0125",
+      "trajectory_ids": [
+        "openthoughts-0125"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0126",
+      "problem_id": "openthoughts-0126",
+      "trajectory_ids": [
+        "openthoughts-0126"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0127",
+      "problem_id": "openthoughts-0127",
+      "trajectory_ids": [
+        "openthoughts-0127"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0128",
+      "problem_id": "openthoughts-0128",
+      "trajectory_ids": [
+        "openthoughts-0128"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0129",
+      "problem_id": "openthoughts-0129",
+      "trajectory_ids": [
+        "openthoughts-0129"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0130",
+      "problem_id": "openthoughts-0130",
+      "trajectory_ids": [
+        "openthoughts-0130"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0131",
+      "problem_id": "openthoughts-0131",
+      "trajectory_ids": [
+        "openthoughts-0131"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0132",
+      "problem_id": "openthoughts-0132",
+      "trajectory_ids": [
+        "openthoughts-0132"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0133",
+      "problem_id": "openthoughts-0133",
+      "trajectory_ids": [
+        "openthoughts-0133"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0134",
+      "problem_id": "openthoughts-0134",
+      "trajectory_ids": [
+        "openthoughts-0134"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0135",
+      "problem_id": "openthoughts-0135",
+      "trajectory_ids": [
+        "openthoughts-0135"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0136",
+      "problem_id": "openthoughts-0136",
+      "trajectory_ids": [
+        "openthoughts-0136"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0137",
+      "problem_id": "openthoughts-0137",
+      "trajectory_ids": [
+        "openthoughts-0137"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0138",
+      "problem_id": "openthoughts-0138",
+      "trajectory_ids": [
+        "openthoughts-0138"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0139",
+      "problem_id": "openthoughts-0139",
+      "trajectory_ids": [
+        "openthoughts-0139"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0140",
+      "problem_id": "openthoughts-0140",
+      "trajectory_ids": [
+        "openthoughts-0140"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0141",
+      "problem_id": "openthoughts-0141",
+      "trajectory_ids": [
+        "openthoughts-0141"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0142",
+      "problem_id": "openthoughts-0142",
+      "trajectory_ids": [
+        "openthoughts-0142"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0143",
+      "problem_id": "openthoughts-0143",
+      "trajectory_ids": [
+        "openthoughts-0143"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0144",
+      "problem_id": "openthoughts-0144",
+      "trajectory_ids": [
+        "openthoughts-0144"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0145",
+      "problem_id": "openthoughts-0145",
+      "trajectory_ids": [
+        "openthoughts-0145"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0146",
+      "problem_id": "openthoughts-0146",
+      "trajectory_ids": [
+        "openthoughts-0146"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0147",
+      "problem_id": "openthoughts-0147",
+      "trajectory_ids": [
+        "openthoughts-0147"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0148",
+      "problem_id": "openthoughts-0148",
+      "trajectory_ids": [
+        "openthoughts-0148"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0149",
+      "problem_id": "openthoughts-0149",
+      "trajectory_ids": [
+        "openthoughts-0149"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0150",
+      "problem_id": "openthoughts-0150",
+      "trajectory_ids": [
+        "openthoughts-0150"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0151",
+      "problem_id": "openthoughts-0151",
+      "trajectory_ids": [
+        "openthoughts-0151"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0152",
+      "problem_id": "openthoughts-0152",
+      "trajectory_ids": [
+        "openthoughts-0152"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0153",
+      "problem_id": "openthoughts-0153",
+      "trajectory_ids": [
+        "openthoughts-0153"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0154",
+      "problem_id": "openthoughts-0154",
+      "trajectory_ids": [
+        "openthoughts-0154"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0155",
+      "problem_id": "openthoughts-0155",
+      "trajectory_ids": [
+        "openthoughts-0155"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0156",
+      "problem_id": "openthoughts-0156",
+      "trajectory_ids": [
+        "openthoughts-0156"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0157",
+      "problem_id": "openthoughts-0157",
+      "trajectory_ids": [
+        "openthoughts-0157"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0158",
+      "problem_id": "openthoughts-0158",
+      "trajectory_ids": [
+        "openthoughts-0158"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0159",
+      "problem_id": "openthoughts-0159",
+      "trajectory_ids": [
+        "openthoughts-0159"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0160",
+      "problem_id": "openthoughts-0160",
+      "trajectory_ids": [
+        "openthoughts-0160"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0161",
+      "problem_id": "openthoughts-0161",
+      "trajectory_ids": [
+        "openthoughts-0161"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0162",
+      "problem_id": "openthoughts-0162",
+      "trajectory_ids": [
+        "openthoughts-0162"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0163",
+      "problem_id": "openthoughts-0163",
+      "trajectory_ids": [
+        "openthoughts-0163"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0164",
+      "problem_id": "openthoughts-0164",
+      "trajectory_ids": [
+        "openthoughts-0164"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0165",
+      "problem_id": "openthoughts-0165",
+      "trajectory_ids": [
+        "openthoughts-0165"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0166",
+      "problem_id": "openthoughts-0166",
+      "trajectory_ids": [
+        "openthoughts-0166"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0167",
+      "problem_id": "openthoughts-0167",
+      "trajectory_ids": [
+        "openthoughts-0167"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0168",
+      "problem_id": "openthoughts-0168",
+      "trajectory_ids": [
+        "openthoughts-0168"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0169",
+      "problem_id": "openthoughts-0169",
+      "trajectory_ids": [
+        "openthoughts-0169"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0170",
+      "problem_id": "openthoughts-0170",
+      "trajectory_ids": [
+        "openthoughts-0170"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0171",
+      "problem_id": "openthoughts-0171",
+      "trajectory_ids": [
+        "openthoughts-0171"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0172",
+      "problem_id": "openthoughts-0172",
+      "trajectory_ids": [
+        "openthoughts-0172"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0173",
+      "problem_id": "openthoughts-0173",
+      "trajectory_ids": [
+        "openthoughts-0173"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0174",
+      "problem_id": "openthoughts-0174",
+      "trajectory_ids": [
+        "openthoughts-0174"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0175",
+      "problem_id": "openthoughts-0175",
+      "trajectory_ids": [
+        "openthoughts-0175"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0176",
+      "problem_id": "openthoughts-0176",
+      "trajectory_ids": [
+        "openthoughts-0176"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0177",
+      "problem_id": "openthoughts-0177",
+      "trajectory_ids": [
+        "openthoughts-0177"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0178",
+      "problem_id": "openthoughts-0178",
+      "trajectory_ids": [
+        "openthoughts-0178"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0179",
+      "problem_id": "openthoughts-0179",
+      "trajectory_ids": [
+        "openthoughts-0179"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0180",
+      "problem_id": "openthoughts-0180",
+      "trajectory_ids": [
+        "openthoughts-0180"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0181",
+      "problem_id": "openthoughts-0181",
+      "trajectory_ids": [
+        "openthoughts-0181"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0182",
+      "problem_id": "openthoughts-0182",
+      "trajectory_ids": [
+        "openthoughts-0182"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0183",
+      "problem_id": "openthoughts-0183",
+      "trajectory_ids": [
+        "openthoughts-0183"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0184",
+      "problem_id": "openthoughts-0184",
+      "trajectory_ids": [
+        "openthoughts-0184"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0185",
+      "problem_id": "openthoughts-0185",
+      "trajectory_ids": [
+        "openthoughts-0185"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0186",
+      "problem_id": "openthoughts-0186",
+      "trajectory_ids": [
+        "openthoughts-0186"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0187",
+      "problem_id": "openthoughts-0187",
+      "trajectory_ids": [
+        "openthoughts-0187"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0188",
+      "problem_id": "openthoughts-0188",
+      "trajectory_ids": [
+        "openthoughts-0188"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0189",
+      "problem_id": "openthoughts-0189",
+      "trajectory_ids": [
+        "openthoughts-0189"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0190",
+      "problem_id": "openthoughts-0190",
+      "trajectory_ids": [
+        "openthoughts-0190"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0191",
+      "problem_id": "openthoughts-0191",
+      "trajectory_ids": [
+        "openthoughts-0191"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0192",
+      "problem_id": "openthoughts-0192",
+      "trajectory_ids": [
+        "openthoughts-0192"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0193",
+      "problem_id": "openthoughts-0193",
+      "trajectory_ids": [
+        "openthoughts-0193"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0194",
+      "problem_id": "openthoughts-0194",
+      "trajectory_ids": [
+        "openthoughts-0194"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0195",
+      "problem_id": "openthoughts-0195",
+      "trajectory_ids": [
+        "openthoughts-0195"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0196",
+      "problem_id": "openthoughts-0196",
+      "trajectory_ids": [
+        "openthoughts-0196"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0197",
+      "problem_id": "openthoughts-0197",
+      "trajectory_ids": [
+        "openthoughts-0197"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0198",
+      "problem_id": "openthoughts-0198",
+      "trajectory_ids": [
+        "openthoughts-0198"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0199",
+      "problem_id": "openthoughts-0199",
+      "trajectory_ids": [
+        "openthoughts-0199"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0200",
+      "problem_id": "openthoughts-0200",
+      "trajectory_ids": [
+        "openthoughts-0200"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0201",
+      "problem_id": "openthoughts-0201",
+      "trajectory_ids": [
+        "openthoughts-0201"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0202",
+      "problem_id": "openthoughts-0202",
+      "trajectory_ids": [
+        "openthoughts-0202"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0203",
+      "problem_id": "openthoughts-0203",
+      "trajectory_ids": [
+        "openthoughts-0203"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0204",
+      "problem_id": "openthoughts-0204",
+      "trajectory_ids": [
+        "openthoughts-0204"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0205",
+      "problem_id": "openthoughts-0205",
+      "trajectory_ids": [
+        "openthoughts-0205"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0206",
+      "problem_id": "openthoughts-0206",
+      "trajectory_ids": [
+        "openthoughts-0206"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0207",
+      "problem_id": "openthoughts-0207",
+      "trajectory_ids": [
+        "openthoughts-0207"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0208",
+      "problem_id": "openthoughts-0208",
+      "trajectory_ids": [
+        "openthoughts-0208"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0209",
+      "problem_id": "openthoughts-0209",
+      "trajectory_ids": [
+        "openthoughts-0209"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0210",
+      "problem_id": "openthoughts-0210",
+      "trajectory_ids": [
+        "openthoughts-0210"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0211",
+      "problem_id": "openthoughts-0211",
+      "trajectory_ids": [
+        "openthoughts-0211"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0212",
+      "problem_id": "openthoughts-0212",
+      "trajectory_ids": [
+        "openthoughts-0212"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0213",
+      "problem_id": "openthoughts-0213",
+      "trajectory_ids": [
+        "openthoughts-0213"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0214",
+      "problem_id": "openthoughts-0214",
+      "trajectory_ids": [
+        "openthoughts-0214"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0215",
+      "problem_id": "openthoughts-0215",
+      "trajectory_ids": [
+        "openthoughts-0215"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0216",
+      "problem_id": "openthoughts-0216",
+      "trajectory_ids": [
+        "openthoughts-0216"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0217",
+      "problem_id": "openthoughts-0217",
+      "trajectory_ids": [
+        "openthoughts-0217"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0218",
+      "problem_id": "openthoughts-0218",
+      "trajectory_ids": [
+        "openthoughts-0218"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0219",
+      "problem_id": "openthoughts-0219",
+      "trajectory_ids": [
+        "openthoughts-0219"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0220",
+      "problem_id": "openthoughts-0220",
+      "trajectory_ids": [
+        "openthoughts-0220"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0221",
+      "problem_id": "openthoughts-0221",
+      "trajectory_ids": [
+        "openthoughts-0221"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0222",
+      "problem_id": "openthoughts-0222",
+      "trajectory_ids": [
+        "openthoughts-0222"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0223",
+      "problem_id": "openthoughts-0223",
+      "trajectory_ids": [
+        "openthoughts-0223"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0224",
+      "problem_id": "openthoughts-0224",
+      "trajectory_ids": [
+        "openthoughts-0224"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0225",
+      "problem_id": "openthoughts-0225",
+      "trajectory_ids": [
+        "openthoughts-0225"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0226",
+      "problem_id": "openthoughts-0226",
+      "trajectory_ids": [
+        "openthoughts-0226"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0227",
+      "problem_id": "openthoughts-0227",
+      "trajectory_ids": [
+        "openthoughts-0227"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0228",
+      "problem_id": "openthoughts-0228",
+      "trajectory_ids": [
+        "openthoughts-0228"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0229",
+      "problem_id": "openthoughts-0229",
+      "trajectory_ids": [
+        "openthoughts-0229"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0230",
+      "problem_id": "openthoughts-0230",
+      "trajectory_ids": [
+        "openthoughts-0230"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0231",
+      "problem_id": "openthoughts-0231",
+      "trajectory_ids": [
+        "openthoughts-0231"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0232",
+      "problem_id": "openthoughts-0232",
+      "trajectory_ids": [
+        "openthoughts-0232"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0233",
+      "problem_id": "openthoughts-0233",
+      "trajectory_ids": [
+        "openthoughts-0233"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0234",
+      "problem_id": "openthoughts-0234",
+      "trajectory_ids": [
+        "openthoughts-0234"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0235",
+      "problem_id": "openthoughts-0235",
+      "trajectory_ids": [
+        "openthoughts-0235"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0236",
+      "problem_id": "openthoughts-0236",
+      "trajectory_ids": [
+        "openthoughts-0236"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0237",
+      "problem_id": "openthoughts-0237",
+      "trajectory_ids": [
+        "openthoughts-0237"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0238",
+      "problem_id": "openthoughts-0238",
+      "trajectory_ids": [
+        "openthoughts-0238"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0239",
+      "problem_id": "openthoughts-0239",
+      "trajectory_ids": [
+        "openthoughts-0239"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0240",
+      "problem_id": "openthoughts-0240",
+      "trajectory_ids": [
+        "openthoughts-0240"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0241",
+      "problem_id": "openthoughts-0241",
+      "trajectory_ids": [
+        "openthoughts-0241"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0242",
+      "problem_id": "openthoughts-0242",
+      "trajectory_ids": [
+        "openthoughts-0242"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0243",
+      "problem_id": "openthoughts-0243",
+      "trajectory_ids": [
+        "openthoughts-0243"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0244",
+      "problem_id": "openthoughts-0244",
+      "trajectory_ids": [
+        "openthoughts-0244"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0245",
+      "problem_id": "openthoughts-0245",
+      "trajectory_ids": [
+        "openthoughts-0245"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0246",
+      "problem_id": "openthoughts-0246",
+      "trajectory_ids": [
+        "openthoughts-0246"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0247",
+      "problem_id": "openthoughts-0247",
+      "trajectory_ids": [
+        "openthoughts-0247"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0248",
+      "problem_id": "openthoughts-0248",
+      "trajectory_ids": [
+        "openthoughts-0248"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0249",
+      "problem_id": "openthoughts-0249",
+      "trajectory_ids": [
+        "openthoughts-0249"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0250",
+      "problem_id": "openthoughts-0250",
+      "trajectory_ids": [
+        "openthoughts-0250"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0251",
+      "problem_id": "openthoughts-0251",
+      "trajectory_ids": [
+        "openthoughts-0251"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0252",
+      "problem_id": "openthoughts-0252",
+      "trajectory_ids": [
+        "openthoughts-0252"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0253",
+      "problem_id": "openthoughts-0253",
+      "trajectory_ids": [
+        "openthoughts-0253"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0254",
+      "problem_id": "openthoughts-0254",
+      "trajectory_ids": [
+        "openthoughts-0254"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0255",
+      "problem_id": "openthoughts-0255",
+      "trajectory_ids": [
+        "openthoughts-0255"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0256",
+      "problem_id": "openthoughts-0256",
+      "trajectory_ids": [
+        "openthoughts-0256"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0257",
+      "problem_id": "openthoughts-0257",
+      "trajectory_ids": [
+        "openthoughts-0257"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0258",
+      "problem_id": "openthoughts-0258",
+      "trajectory_ids": [
+        "openthoughts-0258"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0259",
+      "problem_id": "openthoughts-0259",
+      "trajectory_ids": [
+        "openthoughts-0259"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0260",
+      "problem_id": "openthoughts-0260",
+      "trajectory_ids": [
+        "openthoughts-0260"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0261",
+      "problem_id": "openthoughts-0261",
+      "trajectory_ids": [
+        "openthoughts-0261"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0262",
+      "problem_id": "openthoughts-0262",
+      "trajectory_ids": [
+        "openthoughts-0262"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0263",
+      "problem_id": "openthoughts-0263",
+      "trajectory_ids": [
+        "openthoughts-0263"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0264",
+      "problem_id": "openthoughts-0264",
+      "trajectory_ids": [
+        "openthoughts-0264"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0265",
+      "problem_id": "openthoughts-0265",
+      "trajectory_ids": [
+        "openthoughts-0265"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0266",
+      "problem_id": "openthoughts-0266",
+      "trajectory_ids": [
+        "openthoughts-0266"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0267",
+      "problem_id": "openthoughts-0267",
+      "trajectory_ids": [
+        "openthoughts-0267"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0268",
+      "problem_id": "openthoughts-0268",
+      "trajectory_ids": [
+        "openthoughts-0268"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0269",
+      "problem_id": "openthoughts-0269",
+      "trajectory_ids": [
+        "openthoughts-0269"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0270",
+      "problem_id": "openthoughts-0270",
+      "trajectory_ids": [
+        "openthoughts-0270"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0271",
+      "problem_id": "openthoughts-0271",
+      "trajectory_ids": [
+        "openthoughts-0271"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0272",
+      "problem_id": "openthoughts-0272",
+      "trajectory_ids": [
+        "openthoughts-0272"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0273",
+      "problem_id": "openthoughts-0273",
+      "trajectory_ids": [
+        "openthoughts-0273"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0274",
+      "problem_id": "openthoughts-0274",
+      "trajectory_ids": [
+        "openthoughts-0274"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0275",
+      "problem_id": "openthoughts-0275",
+      "trajectory_ids": [
+        "openthoughts-0275"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0276",
+      "problem_id": "openthoughts-0276",
+      "trajectory_ids": [
+        "openthoughts-0276"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0277",
+      "problem_id": "openthoughts-0277",
+      "trajectory_ids": [
+        "openthoughts-0277"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0278",
+      "problem_id": "openthoughts-0278",
+      "trajectory_ids": [
+        "openthoughts-0278"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0279",
+      "problem_id": "openthoughts-0279",
+      "trajectory_ids": [
+        "openthoughts-0279"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0280",
+      "problem_id": "openthoughts-0280",
+      "trajectory_ids": [
+        "openthoughts-0280"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0281",
+      "problem_id": "openthoughts-0281",
+      "trajectory_ids": [
+        "openthoughts-0281"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0282",
+      "problem_id": "openthoughts-0282",
+      "trajectory_ids": [
+        "openthoughts-0282"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0283",
+      "problem_id": "openthoughts-0283",
+      "trajectory_ids": [
+        "openthoughts-0283"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0284",
+      "problem_id": "openthoughts-0284",
+      "trajectory_ids": [
+        "openthoughts-0284"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0285",
+      "problem_id": "openthoughts-0285",
+      "trajectory_ids": [
+        "openthoughts-0285"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0286",
+      "problem_id": "openthoughts-0286",
+      "trajectory_ids": [
+        "openthoughts-0286"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0287",
+      "problem_id": "openthoughts-0287",
+      "trajectory_ids": [
+        "openthoughts-0287"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0288",
+      "problem_id": "openthoughts-0288",
+      "trajectory_ids": [
+        "openthoughts-0288"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0289",
+      "problem_id": "openthoughts-0289",
+      "trajectory_ids": [
+        "openthoughts-0289"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0290",
+      "problem_id": "openthoughts-0290",
+      "trajectory_ids": [
+        "openthoughts-0290"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0291",
+      "problem_id": "openthoughts-0291",
+      "trajectory_ids": [
+        "openthoughts-0291"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0292",
+      "problem_id": "openthoughts-0292",
+      "trajectory_ids": [
+        "openthoughts-0292"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0293",
+      "problem_id": "openthoughts-0293",
+      "trajectory_ids": [
+        "openthoughts-0293"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0294",
+      "problem_id": "openthoughts-0294",
+      "trajectory_ids": [
+        "openthoughts-0294"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0295",
+      "problem_id": "openthoughts-0295",
+      "trajectory_ids": [
+        "openthoughts-0295"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0296",
+      "problem_id": "openthoughts-0296",
+      "trajectory_ids": [
+        "openthoughts-0296"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0297",
+      "problem_id": "openthoughts-0297",
+      "trajectory_ids": [
+        "openthoughts-0297"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0298",
+      "problem_id": "openthoughts-0298",
+      "trajectory_ids": [
+        "openthoughts-0298"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0299",
+      "problem_id": "openthoughts-0299",
+      "trajectory_ids": [
+        "openthoughts-0299"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0300",
+      "problem_id": "openthoughts-0300",
+      "trajectory_ids": [
+        "openthoughts-0300"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0301",
+      "problem_id": "openthoughts-0301",
+      "trajectory_ids": [
+        "openthoughts-0301"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0302",
+      "problem_id": "openthoughts-0302",
+      "trajectory_ids": [
+        "openthoughts-0302"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0303",
+      "problem_id": "openthoughts-0303",
+      "trajectory_ids": [
+        "openthoughts-0303"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0304",
+      "problem_id": "openthoughts-0304",
+      "trajectory_ids": [
+        "openthoughts-0304"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0305",
+      "problem_id": "openthoughts-0305",
+      "trajectory_ids": [
+        "openthoughts-0305"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0306",
+      "problem_id": "openthoughts-0306",
+      "trajectory_ids": [
+        "openthoughts-0306"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0307",
+      "problem_id": "openthoughts-0307",
+      "trajectory_ids": [
+        "openthoughts-0307"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0308",
+      "problem_id": "openthoughts-0308",
+      "trajectory_ids": [
+        "openthoughts-0308"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0309",
+      "problem_id": "openthoughts-0309",
+      "trajectory_ids": [
+        "openthoughts-0309"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0310",
+      "problem_id": "openthoughts-0310",
+      "trajectory_ids": [
+        "openthoughts-0310"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0311",
+      "problem_id": "openthoughts-0311",
+      "trajectory_ids": [
+        "openthoughts-0311"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0312",
+      "problem_id": "openthoughts-0312",
+      "trajectory_ids": [
+        "openthoughts-0312"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0313",
+      "problem_id": "openthoughts-0313",
+      "trajectory_ids": [
+        "openthoughts-0313"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0314",
+      "problem_id": "openthoughts-0314",
+      "trajectory_ids": [
+        "openthoughts-0314"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0315",
+      "problem_id": "openthoughts-0315",
+      "trajectory_ids": [
+        "openthoughts-0315"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0316",
+      "problem_id": "openthoughts-0316",
+      "trajectory_ids": [
+        "openthoughts-0316"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0317",
+      "problem_id": "openthoughts-0317",
+      "trajectory_ids": [
+        "openthoughts-0317"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0318",
+      "problem_id": "openthoughts-0318",
+      "trajectory_ids": [
+        "openthoughts-0318"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0319",
+      "problem_id": "openthoughts-0319",
+      "trajectory_ids": [
+        "openthoughts-0319"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0320",
+      "problem_id": "openthoughts-0320",
+      "trajectory_ids": [
+        "openthoughts-0320"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0321",
+      "problem_id": "openthoughts-0321",
+      "trajectory_ids": [
+        "openthoughts-0321"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0322",
+      "problem_id": "openthoughts-0322",
+      "trajectory_ids": [
+        "openthoughts-0322"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0323",
+      "problem_id": "openthoughts-0323",
+      "trajectory_ids": [
+        "openthoughts-0323"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0324",
+      "problem_id": "openthoughts-0324",
+      "trajectory_ids": [
+        "openthoughts-0324"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0325",
+      "problem_id": "openthoughts-0325",
+      "trajectory_ids": [
+        "openthoughts-0325"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0326",
+      "problem_id": "openthoughts-0326",
+      "trajectory_ids": [
+        "openthoughts-0326"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0327",
+      "problem_id": "openthoughts-0327",
+      "trajectory_ids": [
+        "openthoughts-0327"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0328",
+      "problem_id": "openthoughts-0328",
+      "trajectory_ids": [
+        "openthoughts-0328"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0329",
+      "problem_id": "openthoughts-0329",
+      "trajectory_ids": [
+        "openthoughts-0329"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0330",
+      "problem_id": "openthoughts-0330",
+      "trajectory_ids": [
+        "openthoughts-0330"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0331",
+      "problem_id": "openthoughts-0331",
+      "trajectory_ids": [
+        "openthoughts-0331"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0332",
+      "problem_id": "openthoughts-0332",
+      "trajectory_ids": [
+        "openthoughts-0332"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0333",
+      "problem_id": "openthoughts-0333",
+      "trajectory_ids": [
+        "openthoughts-0333"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0334",
+      "problem_id": "openthoughts-0334",
+      "trajectory_ids": [
+        "openthoughts-0334"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0335",
+      "problem_id": "openthoughts-0335",
+      "trajectory_ids": [
+        "openthoughts-0335"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0336",
+      "problem_id": "openthoughts-0336",
+      "trajectory_ids": [
+        "openthoughts-0336"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0337",
+      "problem_id": "openthoughts-0337",
+      "trajectory_ids": [
+        "openthoughts-0337"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0338",
+      "problem_id": "openthoughts-0338",
+      "trajectory_ids": [
+        "openthoughts-0338"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0339",
+      "problem_id": "openthoughts-0339",
+      "trajectory_ids": [
+        "openthoughts-0339"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0340",
+      "problem_id": "openthoughts-0340",
+      "trajectory_ids": [
+        "openthoughts-0340"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0341",
+      "problem_id": "openthoughts-0341",
+      "trajectory_ids": [
+        "openthoughts-0341"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0342",
+      "problem_id": "openthoughts-0342",
+      "trajectory_ids": [
+        "openthoughts-0342"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0343",
+      "problem_id": "openthoughts-0343",
+      "trajectory_ids": [
+        "openthoughts-0343"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0344",
+      "problem_id": "openthoughts-0344",
+      "trajectory_ids": [
+        "openthoughts-0344"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0345",
+      "problem_id": "openthoughts-0345",
+      "trajectory_ids": [
+        "openthoughts-0345"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0346",
+      "problem_id": "openthoughts-0346",
+      "trajectory_ids": [
+        "openthoughts-0346"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0347",
+      "problem_id": "openthoughts-0347",
+      "trajectory_ids": [
+        "openthoughts-0347"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0348",
+      "problem_id": "openthoughts-0348",
+      "trajectory_ids": [
+        "openthoughts-0348"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0349",
+      "problem_id": "openthoughts-0349",
+      "trajectory_ids": [
+        "openthoughts-0349"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0350",
+      "problem_id": "openthoughts-0350",
+      "trajectory_ids": [
+        "openthoughts-0350"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0351",
+      "problem_id": "openthoughts-0351",
+      "trajectory_ids": [
+        "openthoughts-0351"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0352",
+      "problem_id": "openthoughts-0352",
+      "trajectory_ids": [
+        "openthoughts-0352"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0353",
+      "problem_id": "openthoughts-0353",
+      "trajectory_ids": [
+        "openthoughts-0353"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0354",
+      "problem_id": "openthoughts-0354",
+      "trajectory_ids": [
+        "openthoughts-0354"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0355",
+      "problem_id": "openthoughts-0355",
+      "trajectory_ids": [
+        "openthoughts-0355"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0356",
+      "problem_id": "openthoughts-0356",
+      "trajectory_ids": [
+        "openthoughts-0356"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0357",
+      "problem_id": "openthoughts-0357",
+      "trajectory_ids": [
+        "openthoughts-0357"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0358",
+      "problem_id": "openthoughts-0358",
+      "trajectory_ids": [
+        "openthoughts-0358"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0359",
+      "problem_id": "openthoughts-0359",
+      "trajectory_ids": [
+        "openthoughts-0359"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0360",
+      "problem_id": "openthoughts-0360",
+      "trajectory_ids": [
+        "openthoughts-0360"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0361",
+      "problem_id": "openthoughts-0361",
+      "trajectory_ids": [
+        "openthoughts-0361"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0362",
+      "problem_id": "openthoughts-0362",
+      "trajectory_ids": [
+        "openthoughts-0362"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0363",
+      "problem_id": "openthoughts-0363",
+      "trajectory_ids": [
+        "openthoughts-0363"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0364",
+      "problem_id": "openthoughts-0364",
+      "trajectory_ids": [
+        "openthoughts-0364"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0365",
+      "problem_id": "openthoughts-0365",
+      "trajectory_ids": [
+        "openthoughts-0365"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0366",
+      "problem_id": "openthoughts-0366",
+      "trajectory_ids": [
+        "openthoughts-0366"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0367",
+      "problem_id": "openthoughts-0367",
+      "trajectory_ids": [
+        "openthoughts-0367"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0368",
+      "problem_id": "openthoughts-0368",
+      "trajectory_ids": [
+        "openthoughts-0368"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0369",
+      "problem_id": "openthoughts-0369",
+      "trajectory_ids": [
+        "openthoughts-0369"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0370",
+      "problem_id": "openthoughts-0370",
+      "trajectory_ids": [
+        "openthoughts-0370"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0371",
+      "problem_id": "openthoughts-0371",
+      "trajectory_ids": [
+        "openthoughts-0371"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0372",
+      "problem_id": "openthoughts-0372",
+      "trajectory_ids": [
+        "openthoughts-0372"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0373",
+      "problem_id": "openthoughts-0373",
+      "trajectory_ids": [
+        "openthoughts-0373"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0374",
+      "problem_id": "openthoughts-0374",
+      "trajectory_ids": [
+        "openthoughts-0374"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0375",
+      "problem_id": "openthoughts-0375",
+      "trajectory_ids": [
+        "openthoughts-0375"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0376",
+      "problem_id": "openthoughts-0376",
+      "trajectory_ids": [
+        "openthoughts-0376"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0377",
+      "problem_id": "openthoughts-0377",
+      "trajectory_ids": [
+        "openthoughts-0377"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0378",
+      "problem_id": "openthoughts-0378",
+      "trajectory_ids": [
+        "openthoughts-0378"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0379",
+      "problem_id": "openthoughts-0379",
+      "trajectory_ids": [
+        "openthoughts-0379"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0380",
+      "problem_id": "openthoughts-0380",
+      "trajectory_ids": [
+        "openthoughts-0380"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0381",
+      "problem_id": "openthoughts-0381",
+      "trajectory_ids": [
+        "openthoughts-0381"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0382",
+      "problem_id": "openthoughts-0382",
+      "trajectory_ids": [
+        "openthoughts-0382"
+      ]
+    },
+    {
+      "candidate_id": "openthoughts-0383",
+      "problem_id": "openthoughts-0383",
+      "trajectory_ids": [
+        "openthoughts-0383"
+      ]
+    }
+  ],
+  "selected_ids": [
+    "openthoughts-0000",
+    "openthoughts-0001",
+    "openthoughts-0002",
+    "openthoughts-0003",
+    "openthoughts-0004",
+    "openthoughts-0005",
+    "openthoughts-0006",
+    "openthoughts-0007",
+    "openthoughts-0008",
+    "openthoughts-0009",
+    "openthoughts-0010",
+    "openthoughts-0011",
+    "openthoughts-0012",
+    "openthoughts-0013",
+    "openthoughts-0014",
+    "openthoughts-0015",
+    "openthoughts-0016",
+    "openthoughts-0017",
+    "openthoughts-0018",
+    "openthoughts-0019",
+    "openthoughts-0020",
+    "openthoughts-0021",
+    "openthoughts-0022",
+    "openthoughts-0023",
+    "openthoughts-0024",
+    "openthoughts-0025",
+    "openthoughts-0026",
+    "openthoughts-0027",
+    "openthoughts-0028",
+    "openthoughts-0029",
+    "openthoughts-0030",
+    "openthoughts-0031",
+    "openthoughts-0032",
+    "openthoughts-0033",
+    "openthoughts-0034",
+    "openthoughts-0035",
+    "openthoughts-0036",
+    "openthoughts-0037",
+    "openthoughts-0038",
+    "openthoughts-0039",
+    "openthoughts-0040",
+    "openthoughts-0041",
+    "openthoughts-0042",
+    "openthoughts-0043",
+    "openthoughts-0044",
+    "openthoughts-0045",
+    "openthoughts-0046",
+    "openthoughts-0047",
+    "openthoughts-0048",
+    "openthoughts-0049",
+    "openthoughts-0050",
+    "openthoughts-0051",
+    "openthoughts-0052",
+    "openthoughts-0053",
+    "openthoughts-0054",
+    "openthoughts-0055",
+    "openthoughts-0056",
+    "openthoughts-0057",
+    "openthoughts-0058",
+    "openthoughts-0059",
+    "openthoughts-0060",
+    "openthoughts-0061",
+    "openthoughts-0062",
+    "openthoughts-0063",
+    "openthoughts-0064",
+    "openthoughts-0065",
+    "openthoughts-0066",
+    "openthoughts-0067",
+    "openthoughts-0068",
+    "openthoughts-0069",
+    "openthoughts-0070",
+    "openthoughts-0071",
+    "openthoughts-0072",
+    "openthoughts-0073",
+    "openthoughts-0074",
+    "openthoughts-0075",
+    "openthoughts-0076",
+    "openthoughts-0077",
+    "openthoughts-0078",
+    "openthoughts-0079",
+    "openthoughts-0080",
+    "openthoughts-0081",
+    "openthoughts-0082",
+    "openthoughts-0083",
+    "openthoughts-0084",
+    "openthoughts-0085",
+    "openthoughts-0086",
+    "openthoughts-0087",
+    "openthoughts-0088",
+    "openthoughts-0089",
+    "openthoughts-0090",
+    "openthoughts-0091",
+    "openthoughts-0092",
+    "openthoughts-0093",
+    "openthoughts-0094",
+    "openthoughts-0095",
+    "openthoughts-0096",
+    "openthoughts-0097",
+    "openthoughts-0098",
+    "openthoughts-0099",
+    "openthoughts-0100",
+    "openthoughts-0101",
+    "openthoughts-0102",
+    "openthoughts-0103",
+    "openthoughts-0104",
+    "openthoughts-0105",
+    "openthoughts-0106",
+    "openthoughts-0107",
+    "openthoughts-0108",
+    "openthoughts-0109",
+    "openthoughts-0110",
+    "openthoughts-0111",
+    "openthoughts-0112",
+    "openthoughts-0113",
+    "openthoughts-0114",
+    "openthoughts-0115",
+    "openthoughts-0116",
+    "openthoughts-0117",
+    "openthoughts-0118",
+    "openthoughts-0119",
+    "openthoughts-0120",
+    "openthoughts-0121",
+    "openthoughts-0122",
+    "openthoughts-0123",
+    "openthoughts-0124",
+    "openthoughts-0125",
+    "openthoughts-0126",
+    "openthoughts-0127",
+    "openthoughts-0128",
+    "openthoughts-0129",
+    "openthoughts-0130",
+    "openthoughts-0131",
+    "openthoughts-0132",
+    "openthoughts-0133",
+    "openthoughts-0134",
+    "openthoughts-0135",
+    "openthoughts-0136",
+    "openthoughts-0137",
+    "openthoughts-0138",
+    "openthoughts-0139",
+    "openthoughts-0140",
+    "openthoughts-0141",
+    "openthoughts-0142",
+    "openthoughts-0143",
+    "openthoughts-0144",
+    "openthoughts-0145",
+    "openthoughts-0146",
+    "openthoughts-0147",
+    "openthoughts-0148",
+    "openthoughts-0149",
+    "openthoughts-0150",
+    "openthoughts-0151",
+    "openthoughts-0152",
+    "openthoughts-0153",
+    "openthoughts-0154",
+    "openthoughts-0155",
+    "openthoughts-0156",
+    "openthoughts-0157",
+    "openthoughts-0158",
+    "openthoughts-0159",
+    "openthoughts-0160",
+    "openthoughts-0161",
+    "openthoughts-0162",
+    "openthoughts-0163",
+    "openthoughts-0164",
+    "openthoughts-0165",
+    "openthoughts-0166",
+    "openthoughts-0167",
+    "openthoughts-0168",
+    "openthoughts-0169",
+    "openthoughts-0170",
+    "openthoughts-0171",
+    "openthoughts-0172",
+    "openthoughts-0173",
+    "openthoughts-0174",
+    "openthoughts-0175",
+    "openthoughts-0176",
+    "openthoughts-0177",
+    "openthoughts-0178",
+    "openthoughts-0179",
+    "openthoughts-0180",
+    "openthoughts-0181",
+    "openthoughts-0182",
+    "openthoughts-0183",
+    "openthoughts-0184",
+    "openthoughts-0185",
+    "openthoughts-0186",
+    "openthoughts-0187",
+    "openthoughts-0188",
+    "openthoughts-0189",
+    "openthoughts-0190",
+    "openthoughts-0191",
+    "openthoughts-0192",
+    "openthoughts-0193",
+    "openthoughts-0194",
+    "openthoughts-0195",
+    "openthoughts-0196",
+    "openthoughts-0197",
+    "openthoughts-0198",
+    "openthoughts-0199",
+    "openthoughts-0200",
+    "openthoughts-0201",
+    "openthoughts-0202",
+    "openthoughts-0203",
+    "openthoughts-0204",
+    "openthoughts-0205",
+    "openthoughts-0206",
+    "openthoughts-0207",
+    "openthoughts-0208",
+    "openthoughts-0209",
+    "openthoughts-0210",
+    "openthoughts-0211",
+    "openthoughts-0212",
+    "openthoughts-0213",
+    "openthoughts-0214",
+    "openthoughts-0215",
+    "openthoughts-0216",
+    "openthoughts-0217",
+    "openthoughts-0218",
+    "openthoughts-0219",
+    "openthoughts-0220",
+    "openthoughts-0221",
+    "openthoughts-0222",
+    "openthoughts-0223",
+    "openthoughts-0224",
+    "openthoughts-0225",
+    "openthoughts-0226",
+    "openthoughts-0227",
+    "openthoughts-0228",
+    "openthoughts-0229",
+    "openthoughts-0230",
+    "openthoughts-0231",
+    "openthoughts-0232",
+    "openthoughts-0233",
+    "openthoughts-0234",
+    "openthoughts-0235",
+    "openthoughts-0236",
+    "openthoughts-0237",
+    "openthoughts-0238",
+    "openthoughts-0239",
+    "openthoughts-0240",
+    "openthoughts-0241",
+    "openthoughts-0242",
+    "openthoughts-0243",
+    "openthoughts-0244",
+    "openthoughts-0245",
+    "openthoughts-0246",
+    "openthoughts-0247",
+    "openthoughts-0248",
+    "openthoughts-0249",
+    "openthoughts-0250",
+    "openthoughts-0251",
+    "openthoughts-0252",
+    "openthoughts-0253",
+    "openthoughts-0254",
+    "openthoughts-0255",
+    "openthoughts-0256",
+    "openthoughts-0257",
+    "openthoughts-0258",
+    "openthoughts-0259",
+    "openthoughts-0260",
+    "openthoughts-0261",
+    "openthoughts-0262",
+    "openthoughts-0263",
+    "openthoughts-0264",
+    "openthoughts-0265",
+    "openthoughts-0266",
+    "openthoughts-0267",
+    "openthoughts-0268",
+    "openthoughts-0269",
+    "openthoughts-0270",
+    "openthoughts-0271",
+    "openthoughts-0272",
+    "openthoughts-0273",
+    "openthoughts-0274",
+    "openthoughts-0275",
+    "openthoughts-0276",
+    "openthoughts-0277",
+    "openthoughts-0278",
+    "openthoughts-0279",
+    "openthoughts-0280",
+    "openthoughts-0281",
+    "openthoughts-0282",
+    "openthoughts-0283",
+    "openthoughts-0284",
+    "openthoughts-0285",
+    "openthoughts-0286",
+    "openthoughts-0287",
+    "openthoughts-0288",
+    "openthoughts-0289",
+    "openthoughts-0290",
+    "openthoughts-0291",
+    "openthoughts-0292",
+    "openthoughts-0293",
+    "openthoughts-0294",
+    "openthoughts-0295",
+    "openthoughts-0296",
+    "openthoughts-0297",
+    "openthoughts-0298",
+    "openthoughts-0299",
+    "openthoughts-0300",
+    "openthoughts-0301",
+    "openthoughts-0302",
+    "openthoughts-0303",
+    "openthoughts-0304",
+    "openthoughts-0305",
+    "openthoughts-0306",
+    "openthoughts-0307",
+    "openthoughts-0308",
+    "openthoughts-0309",
+    "openthoughts-0310",
+    "openthoughts-0311",
+    "openthoughts-0312",
+    "openthoughts-0313",
+    "openthoughts-0314",
+    "openthoughts-0315",
+    "openthoughts-0316",
+    "openthoughts-0317",
+    "openthoughts-0318",
+    "openthoughts-0319",
+    "openthoughts-0320",
+    "openthoughts-0321",
+    "openthoughts-0322",
+    "openthoughts-0323",
+    "openthoughts-0324",
+    "openthoughts-0325",
+    "openthoughts-0326",
+    "openthoughts-0327",
+    "openthoughts-0328",
+    "openthoughts-0329",
+    "openthoughts-0330",
+    "openthoughts-0331",
+    "openthoughts-0332",
+    "openthoughts-0333",
+    "openthoughts-0334",
+    "openthoughts-0335",
+    "openthoughts-0336",
+    "openthoughts-0337",
+    "openthoughts-0338",
+    "openthoughts-0339",
+    "openthoughts-0340",
+    "openthoughts-0341",
+    "openthoughts-0342",
+    "openthoughts-0343",
+    "openthoughts-0344",
+    "openthoughts-0345",
+    "openthoughts-0346",
+    "openthoughts-0347",
+    "openthoughts-0348",
+    "openthoughts-0349",
+    "openthoughts-0350",
+    "openthoughts-0351",
+    "openthoughts-0352",
+    "openthoughts-0353",
+    "openthoughts-0354",
+    "openthoughts-0355",
+    "openthoughts-0356",
+    "openthoughts-0357",
+    "openthoughts-0358",
+    "openthoughts-0359",
+    "openthoughts-0360",
+    "openthoughts-0361",
+    "openthoughts-0362",
+    "openthoughts-0363",
+    "openthoughts-0364",
+    "openthoughts-0365",
+    "openthoughts-0366",
+    "openthoughts-0367",
+    "openthoughts-0368",
+    "openthoughts-0369",
+    "openthoughts-0370",
+    "openthoughts-0371",
+    "openthoughts-0372",
+    "openthoughts-0373",
+    "openthoughts-0374",
+    "openthoughts-0375",
+    "openthoughts-0376",
+    "openthoughts-0377",
+    "openthoughts-0378",
+    "openthoughts-0379",
+    "openthoughts-0380",
+    "openthoughts-0381",
+    "openthoughts-0382",
+    "openthoughts-0383"
+  ],
+  "selection_size": 384,
+  "statistics": {
+    "difficulty_bins": {
+      "unlabeled": 384
+    },
+    "domain_counts": {
+      "math_code_science": 384
+    },
+    "length_bins": {
+      "4097_8192": 115,
+      "8193_16384": 194,
+      "le_4096": 75
+    }
+  },
+  "total_tokens": 3413460,
+  "validation": {
+    "group_integrity": true,
+    "unique_ids": true
+  }
+}
