@@ -1,0 +1,66 @@
+{
+  "revisions": {
+    "inspect_ai": "987f9fa436f64ffb04e986fc805584c29204acd8",
+    "data_juicer": "cddfa5750304dd1cdf8c13307e7f22408d3054c5",
+    "curation_lab": "d3f7bc826fea52071f5f6f5abbb6f0092f384a45"
+  },
+  "ray_version": "2.52.0",
+  "datasets_version": "4.8.4",
+  "pyarrow_version": "26.0.1",
+  "normalization_sha256": {
+    "original": "519b8dc04b50531e4243d08f585275f83c5787e253e20c3f076e2cc203ebfd8f",
+    "guarded": "65b4776eb6d46f42b245a3ffeb42769addad8fe2c158aec0021976249e797699"
+  },
+  "independent_ray_normalization_matched": true,
+  "strict_export_rejected_order_drift": true,
+  "recovery_rejected_changed_payload": true,
+  "review_export_rejected_wrong_normalization_receipt": true,
+  "original": {
+    "baseline_sha256": "d8d779c003032566bb172b30b8c3f49761842741247ef7cd2ab5a616a817e165",
+    "repaired_sha256": "23c5ff7d30f5b649501750514a9e84499a5eb509663ac903a5c44beb0f404312",
+    "queue_sha256": "855add97d0ecc2c011c4c907e2de1735227e911b4380aeb3c8e4cf7e3681babb",
+    "rows": 21,
+    "labels_changed": [
+      "gsm8k-test:1265:turn:3",
+      "gsm8k-test:866:turn:4"
+    ],
+    "review_counts": {
+      "helpful": 2,
+      "unhelpful": 3,
+      "uncertain": 0,
+      "pending": 16
+    },
+    "routing": {
+      "candidate_preserved": 21
+    }
+  },
+  "recovered": {
+    "baseline_sha256": "ab2a1030b4eb581e6dfe94b5b766fc74ac716f13cef95bc154c5f301d6775945",
+    "repaired_sha256": "a570d5923ca3052a3e603a59c06ac6ec31cbf2fb703adebaaf86dc60af3c8881",
+    "queue_sha256": "bbdf0f4e9da362544e14c2dd317e0ee1a7dbb5f2a09d742312d58c2bed2cf887",
+    "rows": 21,
+    "labels_changed": [
+      "gsm8k-test:1265:turn:3",
+      "gsm8k-test:866:turn:4"
+    ],
+    "review_counts": {
+      "helpful": 2,
+      "unhelpful": 3,
+      "uncertain": 0,
+      "pending": 16
+    },
+    "routing": {
+      "original_after_reorder": 21
+    }
+  },
+  "trajectory_routes": {
+    "candidate_preserved": 30,
+    "original_after_reorder": 10
+  },
+  "matching_normalized_rows_including_empty_controls": 42,
+  "matching_execution_events": 47,
+  "matching_retry_pairs": 5,
+  "old_queue_verdicts_rejected": true,
+  "independent_release_replay_matched": true,
+  "new_independent_human_verdicts": 0
+}

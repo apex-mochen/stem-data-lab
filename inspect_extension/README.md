@@ -144,3 +144,65 @@ oversight references match in both arms. This offline replay uses no additional
 model tokens. The approval events are from Inspect's automatic approver.
 
 [Recorded comparison](../results/gsm8k-tool-rollouts/inspect-rescore-transcript-audit.json)
+
+## Carry verified Inspect events into score repair
+
+Export the two rescored logs using their originals as the transcript reference.
+Set `--recover-order` to read the original record for samples whose event
+order changed. An added, missing or modified event, sample, or review input
+stops the export. Each accepted record carries the digests of both input logs
+and identifies which log supplied its evidence.
+
+~~~bash
+python inspect_extension/replay_datajuicer_lineage.py export rescored-control.eval rescored-retry.eval guarded.json --original-logs control.eval injected-retry.eval --recover-order
+python inspect_extension/replay_datajuicer_lineage.py prepare-mapper-input guarded.json mapper-input.jsonl
+~~~
+
+Run the pinned Data-Juicer checkout above with the following recipe and supply
+its Parquet output to the lineage audit. Use the recipe's absolute input and
+output paths when running Data-Juicer from another checkout.
+
+~~~yaml
+dataset:
+  configs:
+    - type: local
+      path: mapper-input.jsonl
+executor_type: ray
+ray_address: local
+export_path: normalized.parquet
+export_type: parquet
+export_shard_size: 0
+op_fusion: false
+auto_op_parallelism: false
+np: 2
+process:
+  - agent_dialog_normalize_mapper:
+      num_proc: 2
+      emit_turn_source_indices: true
+~~~
+
+~~~bash
+python -m tools.process_data --config recipe.yaml
+python inspect_extension/replay_datajuicer_lineage.py audit guarded.json guarded-audit.json --normalized-parquet normalized.parquet
+python export_step_review.py results/gsm8k-tool-rollouts guarded-bundle --inspect-export guarded.json --inspect-audit guarded-audit.json
+~~~
+
+For the original-only comparison, repeat with the original logs in both
+positions and use fresh paths. With [Curation Lab d3f7bc8](https://github.com/apex-mochen/llm-data-curation-lab/tree/d3f7bc826fea52071f5f6f5abbb6f0092f384a45)
+on the Python import path, replay the published evaluation-only verdicts.
+
+~~~bash
+python inspect_extension/replay_guarded_review.py original-bundle guarded-bundle original-audit.json guarded-audit.json runs/guarded-review
+~~~
+
+For the streamed overwrite logs in the previous experiment, order recovery
+selected the original record for 10 of 40 trajectories. The other 30 used
+their rescored record. Data-Juicer on local Ray reproduced the same 42 ordered
+normalization rows as the original-only route, including two empty controls,
+47 execution references and five retry pairs. The release verified the
+execution binding for all 21 control calculator steps. It replayed the five
+existing Codex verdicts and changed the same two labels. Replaying the guarded
+bundle produced identical snapshot digests. Verdicts tied to the earlier
+queue could not be applied to the new queue.
+
+[Guarded review and repair receipt](../results/gsm8k-tool-rollouts/inspect-guarded-review-release.json)
