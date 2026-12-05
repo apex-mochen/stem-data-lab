@@ -1,0 +1,37 @@
+--- base.py
++++ duration.py
+@@ -1044,6 +1044,12 @@
+     return num_errored_blocks
+ 
+ 
++def _next_wait_size(state: Optional[OpState], waitable_count: int) -> int:
++    if state is not None and state.op.metrics._has_task_duration_skew:
++        return (waitable_count + 1) // 2
++    return waitable_count
++
++
+ def process_completed_tasks(
+     topology: Topology,
+     backpressure_policies: List[BackpressurePolicy],
+@@ -1144,9 +1150,20 @@
+ 
+         ready = []
+         if waitables:
++            # Only shorten waits while one streaming data operator has queued
++            # input and the recent worker times point to a straggler.
++            wait_state = None
++            if len(waitables) >= 3 and not output_backpressured:
++                state, _ = active_tasks[waitables[0]]
++                if state.has_pending_input_bundles() and all(
++                    active_tasks[ref][0] is state
++                    and isinstance(active_tasks[ref][1], DataOpTask)
++                    for ref in waitables
++                ):
++                    wait_state = state
+             ready, _ = ray.wait(
+                 waitables,
+-                num_returns=len(waitables),
++                num_returns=_next_wait_size(wait_state, len(waitables)),
+                 fetch_local=False,
+                 timeout=WAIT_FOR_TASK_COMPLETION_TIMEOUT_S,
+             )

@@ -1,0 +1,35 @@
+--- base.py
++++ duration-metrics.py
+@@ -1,5 +1,5 @@
+ import time
+-from collections import defaultdict
++from collections import defaultdict, deque
+ from dataclasses import Field, dataclass, field
+ from enum import Enum
+ from typing import TYPE_CHECKING, Any, Dict, List, Optional, Set
+@@ -627,6 +627,8 @@
+         self.block_size_bytes = RuntimeMetricsHistogram(histogram_buckets_bytes)
+         self.block_size_rows = RuntimeMetricsHistogram(histogram_bucket_rows)
+         self._op_task_duration_stats = DistributionTracker()
++        self._recent_worker_durations = deque(maxlen=16)
++        self._has_task_duration_skew = False
+         self._max_uss_bytes = DistributionTracker()
+         # Number of failed tasks whose error was caused by a lost object (e.g.
+         # lineage reconstruction failed or the owner died). Used for usage
+@@ -1234,6 +1236,16 @@
+         #       the workers executing the task
+         if task_exec_stats is not None:
+             self.task_worker_completion_time_s += task_exec_stats.task_wall_time_s
++            duration = task_exec_stats.task_wall_time_s
++            if exception is None and 0 < duration < float("inf"):
++                self._recent_worker_durations.append(duration)
++                if len(self._recent_worker_durations) >= 8:
++                    durations = sorted(self._recent_worker_durations)
++                    middle = durations[len(durations) // 2]
++                    upper = durations[-2]
++                    self._has_task_duration_skew = (
++                        upper >= 2.5 * middle and upper - middle >= 0.05
++                    )
+ 
+         # NOTE: This is used for Issue Detection
+         self._op_task_duration_stats.add_sample(task_wall_time_s)

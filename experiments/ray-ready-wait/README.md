@@ -24,3 +24,5 @@ The table uses three independently started, warmed clusters per policy. Policy a
 [Summary](report.json) · [Nine raw receipts](matrix/)
 
 [Follow-up on ready batch size and uneven task lengths](quorum/)
+
+[Adaptive waiting with recent worker timings](adaptive/)

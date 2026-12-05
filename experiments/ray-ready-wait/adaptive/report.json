@@ -1,0 +1,257 @@
+{
+  "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+  "workloads": {
+    "short4": {
+      "rows": 240,
+      "output_sha256": "4fdd7985d01899c071810cc6b0c4edd059f1a741c95961cd248bb8652ca8f0fc",
+      "policies": {
+        "all": {
+          "median_wall_seconds": 6.23376255200003,
+          "median_scheduler_cpu_seconds": 0.4848724,
+          "median_scheduler_steps": 294,
+          "paired_wall_change_percent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ]
+        },
+        "half": {
+          "median_wall_seconds": 6.096092493000015,
+          "median_scheduler_cpu_seconds": 0.5399237,
+          "median_scheduler_steps": 417,
+          "paired_wall_change_percent": [
+            -21.906277167553554,
+            5.534601600910682,
+            5.484934567316624
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ]
+        },
+        "duration": {
+          "median_wall_seconds": 6.844013703999963,
+          "median_scheduler_cpu_seconds": 0.5652341000000002,
+          "median_scheduler_steps": 262,
+          "paired_wall_change_percent": [
+            -8.01299873865523,
+            0.693545136494067,
+            19.53178875922694
+          ],
+          "wait_counts": [
+            {
+              "eligible": 162,
+              "early": 0,
+              "total": 206
+            },
+            {
+              "eligible": 234,
+              "early": 0,
+              "total": 280
+            },
+            {
+              "eligible": 190,
+              "early": 0,
+              "total": 238
+            }
+          ]
+        }
+      }
+    },
+    "skew4": {
+      "rows": 240,
+      "output_sha256": "4fdd7985d01899c071810cc6b0c4edd059f1a741c95961cd248bb8652ca8f0fc",
+      "policies": {
+        "all": {
+          "median_wall_seconds": 12.35649218499998,
+          "median_scheduler_cpu_seconds": 0.5563495000000005,
+          "median_scheduler_steps": 226,
+          "paired_wall_change_percent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ]
+        },
+        "half": {
+          "median_wall_seconds": 5.825430390999998,
+          "median_scheduler_cpu_seconds": 0.6296170999999999,
+          "median_scheduler_steps": 529,
+          "paired_wall_change_percent": [
+            -51.68208101238307,
+            -52.77397754149542,
+            -52.992996086291214
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ]
+        },
+        "duration": {
+          "median_wall_seconds": 6.158008510000002,
+          "median_scheduler_cpu_seconds": 0.7187881000000003,
+          "median_scheduler_steps": 449,
+          "paired_wall_change_percent": [
+            -50.811502149884326,
+            -51.12374440582048,
+            -48.634468836513165
+          ],
+          "wait_counts": [
+            {
+              "eligible": 285,
+              "early": 285,
+              "total": 330
+            },
+            {
+              "eligible": 431,
+              "early": 431,
+              "total": 477
+            },
+            {
+              "eligible": 381,
+              "early": 381,
+              "total": 425
+            }
+          ]
+        }
+      }
+    },
+    "wide": {
+      "rows": 16384,
+      "output_sha256": "17232e77a39405c92fb5f2caf5b2d019a2b2eb4e870109d3a570a01ff5e56808",
+      "policies": {
+        "all": {
+          "median_wall_seconds": 8.698843254000053,
+          "median_scheduler_cpu_seconds": 0.7253552999999995,
+          "median_scheduler_steps": 185,
+          "paired_wall_change_percent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ]
+        },
+        "half": {
+          "median_wall_seconds": 7.889447331000042,
+          "median_scheduler_cpu_seconds": 1.0127747999999992,
+          "median_scheduler_steps": 416,
+          "paired_wall_change_percent": [
+            6.725054683957166,
+            -42.696110644539445,
+            -9.304638552118071
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ]
+        },
+        "duration": {
+          "median_wall_seconds": 11.428367917999992,
+          "median_scheduler_cpu_seconds": 0.9548988000000003,
+          "median_scheduler_steps": 219,
+          "paired_wall_change_percent": [
+            34.21638087363894,
+            -9.567587868053062,
+            39.39653573392255
+          ],
+          "wait_counts": [
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 209
+            },
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 218
+            },
+            {
+              "eligible": 0,
+              "early": 0,
+              "total": 233
+            }
+          ]
+        }
+      }
+    },
+    "phase4": {
+      "rows": 240,
+      "output_sha256": "4fdd7985d01899c071810cc6b0c4edd059f1a741c95961cd248bb8652ca8f0fc",
+      "policies": {
+        "all": {
+          "median_wall_seconds": 9.431253280000021,
+          "median_scheduler_cpu_seconds": 0.5487336000000004,
+          "median_scheduler_steps": 236,
+          "paired_wall_change_percent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ]
+        },
+        "half": {
+          "median_wall_seconds": 5.97014096800001,
+          "median_scheduler_cpu_seconds": 0.5490709000000001,
+          "median_scheduler_steps": 473,
+          "paired_wall_change_percent": [
+            -38.807020735636186,
+            -46.50238745885841,
+            -33.76437151155921
+          ],
+          "wait_counts": [
+            {},
+            {},
+            {}
+          ]
+        },
+        "duration": {
+          "median_wall_seconds": 6.4948026459999255,
+          "median_scheduler_cpu_seconds": 0.6422684999999994,
+          "median_scheduler_steps": 443,
+          "paired_wall_change_percent": [
+            -29.35976493041489,
+            -42.464291980427184,
+            -28.03674595649486
+          ],
+          "wait_counts": [
+            {
+              "eligible": 200,
+              "early": 126,
+              "total": 254
+            },
+            {
+              "eligible": 369,
+              "early": 246,
+              "total": 419
+            },
+            {
+              "eligible": 399,
+              "early": 291,
+              "total": 443
+            }
+          ]
+        }
+      }
+    }
+  }
+}
