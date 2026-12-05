@@ -1,0 +1,52 @@
+# Rebased Ray Data metadata wait on CC-News
+
+This replay compares the exact Python implementation from
+[Ray #68754](https://github.com/ray-project/ray/pull/68754) at `c38dd2e` with
+its parent `2e5b841`. Both runs use the official Windows wheel from the
+parent commit. The candidate replaces the two implementation modules with
+the exact pull request versions. The runner checks both Git blob IDs before
+starting Ray.
+
+Each invocation reads the same eight CC-News Parquet shards through the
+public Ray Data API, trims the text, computes character lengths, and
+consumes the output via `iter_batches`. The two transformations are fused
+by Ray in both variants. Every run compares complete normalized text, ID,
+length, and source order with an independent PyArrow read. Each processes
+177 metadata references.
+
+The matrix uses six logical CPUs, a 384 MiB object store and the threaded task
+executor. The instrumented fetcher adds either zero or 20 ms before each
+driver-side metadata fetch call, on both versions. The stopwatch runs from
+the Parquet read call through the final batch and excludes cluster startup.
+Three pairs alternate both variant and delay order. A separate local VM ran
+during part of this Windows measurement.
+
+| Added fetch delay | Baseline median rows/s | PR median rows/s | Baseline → PR first batch | Paired wall-time changes |
+| --- | ---: | ---: | ---: | --- |
+| 0 ms | 2,970 | 3,220 | 4.484 → 3.939 s | −7.73%, −15.59%, −14.71% |
+| 20 ms | 4,697 | 5,179 | 1.813 → 1.549 s | −26.46%, −2.89%, +1.95% |
+
+Delay order balances the first and second execution positions within each
+pair. The first execution starts with cold workers, so comparisons are
+within the same delay rather than between delay columns. The candidate
+spent 0.007–0.012 seconds in the bounded wait with zero added delay, and
+0.600–0.764 seconds with the injected delay. All 12 runs reproduced the
+complete result. The injected delay models waiting at the fetch call on
+this driver. [Raw receipts and fixture hashes](windows-results.json)
+
+## Reproduce the Windows task matrix
+
+Prepare the [pinned CC-News shards](https://github.com/apex-mochen/stem-data-lab/tree/ea2be872281d1ad991857e54b0df94cf9654ec38/experiments/ray-zero-budget-retry#native-resource-budget-backpressure-on-cc-news)
+and copy shards `00.parquet` through `07.parquet` into one directory.
+Download the [official parent wheel](https://s3-us-west-2.amazonaws.com/ray-wheels/master/2e5b8412254d45b8f50e6093d1b37ddf780b851e/ray-3.0.0.dev0-cp312-cp312-win_amd64.whl)
+and extract it into `runtime-base` and `runtime-head` alongside the replay
+script. Copy `metadata_fetcher.py` and `streaming_executor_state.py` from
+[the PR head](https://github.com/ray-project/ray/tree/c38dd2e47d8ff501ce1c44dc379071a022a4048f/python/ray/data/_internal/execution)
+into `runtime-head/ray/data/_internal/execution`. Install the Ray Data runtime
+dependencies in the selected interpreter. The measured environment used
+Python 3.12.14 and PyArrow 26.0.1.
+
+```powershell
+./run-windows.ps1 -Python $Python -ReplayRoot . -Shards $Shards -Output results-run
+& $Python summarize.py results-run windows-results-replayed.json
+```

@@ -1,0 +1,271 @@
+{
+  "ray_base": "2e5b8412254d45b8f50e6093d1b37ddf780b851e",
+  "pr_head": "c38dd2e47d8ff501ce1c44dc379071a022a4048f",
+  "python": "3.12.14",
+  "pyarrow": "26.0.1",
+  "fixtures": {
+    "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+    "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+    "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+    "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+    "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+    "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+    "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+    "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9"
+  },
+  "output_sha256": "8532284ededdda53130984b89781f662e61e6465a5b6d61789563a25fe16fb9c",
+  "summaries": {
+    "0": {
+      "paired_wall_change_pct": [
+        -7.726448773848505,
+        -15.58665938723821,
+        -14.709467026600208
+      ],
+      "base": {
+        "seconds": 5.515867800000706,
+        "first_batch_seconds": 4.483739699993748,
+        "rows_per_second": 2970.3394994343234
+      },
+      "head": {
+        "seconds": 5.088786299995263,
+        "first_batch_seconds": 3.938822000010987,
+        "rows_per_second": 3219.628224516964
+      }
+    },
+    "20": {
+      "paired_wall_change_pct": [
+        -26.45670922603306,
+        -2.887926649279182,
+        1.9533682708290367
+      ],
+      "base": {
+        "seconds": 3.487916400001268,
+        "first_batch_seconds": 1.8131698000070173,
+        "rows_per_second": 4697.3602922346545
+      },
+      "head": {
+        "seconds": 3.163502499999595,
+        "first_batch_seconds": 1.5489457999938168,
+        "rows_per_second": 5179.069717821339
+      }
+    }
+  },
+  "runs": [
+    {
+      "pair": 1,
+      "variant": "base",
+      "backend": "task",
+      "delay_ms": 0,
+      "rows": 16384,
+      "seconds": 5.515867800000706,
+      "first_batch_seconds": 4.808494000011706,
+      "rows_per_second": 2970.3394994343234,
+      "executors": [
+        "StreamingExecutor"
+      ],
+      "fetch": {
+        "get_calls": 75,
+        "refs": 177
+      }
+    },
+    {
+      "pair": 1,
+      "variant": "base",
+      "backend": "task",
+      "delay_ms": 20,
+      "rows": 16384,
+      "seconds": 3.487916400001268,
+      "first_batch_seconds": 1.3665557999920566,
+      "rows_per_second": 4697.3602922346545,
+      "executors": [
+        "StreamingExecutor"
+      ],
+      "fetch": {
+        "get_calls": 60,
+        "refs": 177
+      }
+    },
+    {
+      "pair": 1,
+      "variant": "head",
+      "backend": "task",
+      "delay_ms": 0,
+      "rows": 16384,
+      "seconds": 5.089687100000447,
+      "first_batch_seconds": 3.938822000010987,
+      "rows_per_second": 3219.0583975188893,
+      "executors": [
+        "StreamingExecutor"
+      ],
+      "fetch": {
+        "wait_in_flight": 36,
+        "get_calls": 59,
+        "refs": 177,
+        "wait_seconds": 0.0101037999993423
+      }
+    },
+    {
+      "pair": 1,
+      "variant": "head",
+      "backend": "task",
+      "delay_ms": 20,
+      "rows": 16384,
+      "seconds": 2.5651285000058124,
+      "first_batch_seconds": 1.3412068000034196,
+      "rows_per_second": 6387.204383703535,
+      "executors": [
+        "StreamingExecutor"
+      ],
+      "fetch": {
+        "wait_in_flight": 116,
+        "get_calls": 64,
+        "refs": 177,
+        "wait_seconds": 0.7118884000956314
+      }
+    },
+    {
+      "pair": 2,
+      "variant": "base",
+      "backend": "task",
+      "delay_ms": 20,
+      "rows": 16384,
+      "seconds": 6.167670499999076,
+      "first_batch_seconds": 4.4734344000025885,
+      "rows_per_second": 2656.432440741193,
+      "executors": [
+        "StreamingExecutor"
+      ],
+      "fetch": {
+        "get_calls": 67,
+        "refs": 177
+      }
+    },
+    {
+      "pair": 2,
+      "variant": "base",
+      "backend": "task",
+      "delay_ms": 0,
+      "rows": 16384,
+      "seconds": 2.2795833999989554,
+      "first_batch_seconds": 1.3467075999942608,
+      "rows_per_second": 7187.278166706911,
+      "executors": [
+        "StreamingExecutor"
+      ],
+      "fetch": {
+        "get_calls": 67,
+        "refs": 177
+      }
+    },
+    {
+      "pair": 2,
+      "variant": "head",
+      "backend": "task",
+      "delay_ms": 20,
+      "rows": 16384,
+      "seconds": 5.989552699989872,
+      "first_batch_seconds": 4.227407999991556,
+      "rows_per_second": 2735.429642355047,
+      "executors": [
+        "StreamingExecutor"
+      ],
+      "fetch": {
+        "wait_in_flight": 119,
+        "get_calls": 65,
+        "refs": 177,
+        "wait_seconds": 0.7642896999750519
+      }
+    },
+    {
+      "pair": 2,
+      "variant": "head",
+      "backend": "task",
+      "delay_ms": 0,
+      "rows": 16384,
+      "seconds": 1.9242724999930942,
+      "first_batch_seconds": 1.2796096999954898,
+      "rows_per_second": 8514.3866058777,
+      "executors": [
+        "StreamingExecutor"
+      ],
+      "fetch": {
+        "wait_in_flight": 29,
+        "get_calls": 56,
+        "refs": 177,
+        "wait_seconds": 0.007463600020855665
+      }
+    },
+    {
+      "pair": 3,
+      "variant": "base",
+      "backend": "task",
+      "delay_ms": 0,
+      "rows": 16384,
+      "seconds": 5.966413999994984,
+      "first_batch_seconds": 4.483739699993748,
+      "rows_per_second": 2746.0380724525276,
+      "executors": [
+        "StreamingExecutor"
+      ],
+      "fetch": {
+        "get_calls": 72,
+        "refs": 177
+      }
+    },
+    {
+      "pair": 3,
+      "variant": "base",
+      "backend": "task",
+      "delay_ms": 20,
+      "rows": 16384,
+      "seconds": 3.102891600006842,
+      "first_batch_seconds": 1.8131698000070173,
+      "rows_per_second": 5280.2360224133745,
+      "executors": [
+        "StreamingExecutor"
+      ],
+      "fetch": {
+        "get_calls": 65,
+        "refs": 177
+      }
+    },
+    {
+      "pair": 3,
+      "variant": "head",
+      "backend": "task",
+      "delay_ms": 0,
+      "rows": 16384,
+      "seconds": 5.088786299995263,
+      "first_batch_seconds": 4.013751599995885,
+      "rows_per_second": 3219.628224516964,
+      "executors": [
+        "StreamingExecutor"
+      ],
+      "fetch": {
+        "wait_in_flight": 36,
+        "get_calls": 58,
+        "refs": 177,
+        "wait_seconds": 0.011766900061047636
+      }
+    },
+    {
+      "pair": 3,
+      "variant": "head",
+      "backend": "task",
+      "delay_ms": 20,
+      "rows": 16384,
+      "seconds": 3.163502499999595,
+      "first_batch_seconds": 1.5489457999938168,
+      "rows_per_second": 5179.069717821339,
+      "executors": [
+        "StreamingExecutor"
+      ],
+      "fetch": {
+        "wait_in_flight": 95,
+        "get_calls": 66,
+        "refs": 177,
+        "wait_seconds": 0.5995901998976478
+      }
+    }
+  ]
+}
