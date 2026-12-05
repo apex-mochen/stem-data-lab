@@ -1,0 +1,87 @@
+{
+  "consumer_runs": 12,
+  "consumers": {
+    "16": {
+      "median_first_seconds": {
+        "baseline": 30.94798861700002,
+        "candidate": 2.1568068579999817
+      },
+      "median_total_seconds": {
+        "baseline": 31.316524351999988,
+        "candidate": 2.643392462999998
+      },
+      "paired_seconds_change_pct": [
+        -82.52978976461206,
+        -91.06990062788026,
+        -92.16656852329358
+      ],
+      "relief_grants": {
+        "baseline": [
+          241,
+          241,
+          241
+        ],
+        "candidate": [
+          0,
+          0,
+          0
+        ]
+      }
+    },
+    "384": {
+      "median_first_seconds": {
+        "baseline": 2.69035058999998,
+        "candidate": 2.8442616940000107
+      },
+      "median_total_seconds": {
+        "baseline": 3.1385402829999975,
+        "candidate": 3.2207514439999727
+      },
+      "paired_seconds_change_pct": [
+        -20.20933998610387,
+        14.723480092233189,
+        0.8710197268480657
+      ],
+      "relief_grants": {
+        "baseline": [
+          0,
+          0,
+          0
+        ],
+        "candidate": [
+          0,
+          0,
+          0
+        ]
+      }
+    }
+  },
+  "median_sampled_peak_bytes": {
+    "baseline": 98254738,
+    "candidate": 104433390
+  },
+  "sampled_spills": {
+    "baseline": [
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0
+    ]
+  },
+  "sampled_restores": {
+    "baseline": [
+      0,
+      0,
+      0
+    ],
+    "candidate": [
+      0,
+      0,
+      0
+    ]
+  }
+}

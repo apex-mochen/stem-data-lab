@@ -1,0 +1,70 @@
+diff --git a/python/ray/data/_internal/execution/resource_bank.py b/python/ray/data/_internal/execution/resource_bank.py
+--- a/python/ray/data/_internal/execution/resource_bank.py
++++ b/python/ray/data/_internal/execution/resource_bank.py
+@@ -762,8 +762,19 @@
+         return 1
+ 
+     def bytes_per_output_estimate(self) -> float:
+-        """Average bytes one output block of this operator produces"""
+-        return self.average_bytes_per_output() or DEFAULT_BYTES_PER_OUTPUT
++        """Use the measured block size or a bounded estimate before first output."""
++        observed = self.average_bytes_per_output()
++        if observed:
++            return observed
++
++        # The actor's prebuffer can fill before the first block is pulled.
++        # Seeding small-block pipelines at 128 MiB per block can exhaust their
++        # pull budget before that first pull can establish a measured size.
++        target = (
++            self.op.target_max_block_size_override
++            or self.op.data_context.target_max_block_size
++        )
++        return min(target or DEFAULT_BYTES_PER_OUTPUT, DEFAULT_BYTES_PER_OUTPUT)
+ 
+ 
+ @dataclass(kw_only=True)
+diff --git a/python/ray/data/tests/actor_only/test_resource_bank.py b/python/ray/data/tests/actor_only/test_resource_bank.py
+--- a/python/ray/data/tests/actor_only/test_resource_bank.py
++++ b/python/ray/data/tests/actor_only/test_resource_bank.py
+@@ -103,6 +103,8 @@
+             "_actor_generator_backpressure_num_objects": prebuffered_outputs * 2,
+         }
+         self._ray_actor_task_remote_args = {}
++        self.data_context = DataContext.get_current().copy()
++        self.target_max_block_size_override = None
+         self._actor_pool = _FakeActorPool(
+             max_concurrency=max_concurrency,
+             active_actors_by_node=active_actors_by_node,
+@@ -149,6 +151,32 @@
+             active_actors_by_node=active_actors_by_node,
+         ),
+     )
++
++
++@pytest.mark.parametrize(
++    "override, cold_bytes, observed_bytes",
++    [
++        (None, 512 << 10, 100),
++        (256 << 10, 256 << 10, 100),
++        (256 << 20, 128 << 20, 160 << 20),
++    ],
++)
++def test_prebuffer_bytes_use_effective_target_until_output_is_measured(
++    override, cold_bytes, observed_bytes
++):
++    op = cast(Any, _make_op(prebuffered_outputs=2))
++    op.data_context.target_max_block_size = 512 << 10
++    op.target_max_block_size_override = override
++    bank = ResourceBank()
++    bank.maybe_register_actor(op=op, actor_id=ACTOR, node_id=NODE)
++    bank.on_task_submitted(actor_id=ACTOR, task_id=TASK, input_bms=[])
++
++    usage = bank.live_object_store(actor_id=ACTOR)
++    assert usage.num_prebuffered_output_bytes == 2 * cold_bytes
++
++    _new_output(bank, op, "known-size", task_id=TASK, size_bytes=observed_bytes)
++    usage = bank.live_object_store(actor_id=ACTOR)
++    assert usage.num_prebuffered_output_bytes == 2 * observed_bytes
+ 
+ 
+ def _bm(
