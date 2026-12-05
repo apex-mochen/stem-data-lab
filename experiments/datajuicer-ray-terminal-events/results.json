@@ -1,0 +1,83 @@
+{
+  "runtime": "Windows, 2 Ray CPUs",
+  "base": {
+    "input_sha256": "cd3c6aacca98d43f46e1d5b4a6c4838e06a1124b35fa09f866b581b40c7b0643",
+    "input_rows": 8192,
+    "ray_version": "2.52.0",
+    "python_version": "3.12.14",
+    "revision": "66797faf55b76a1e1ac7531a303fbd65883c98c2",
+    "cases": {
+      "success": {
+        "ray_status": "SUCCEEDED",
+        "job_starts": 1,
+        "recorded_events": 13,
+        "terminal_events": [
+          "job_complete"
+        ],
+        "terminal_error_type": null,
+        "output": {
+          "rows": 7217,
+          "ordered_by_id_sha256": "475c2bf125acf979a6d262f0dd6e739185265732a65441199c1e0e059c107357"
+        }
+      },
+      "operator-failure": {
+        "ray_status": "FAILED",
+        "job_starts": 1,
+        "recorded_events": 10,
+        "terminal_events": [],
+        "terminal_error_type": null,
+        "output": null
+      },
+      "export-failure": {
+        "ray_status": "FAILED",
+        "job_starts": 1,
+        "recorded_events": 12,
+        "terminal_events": [],
+        "terminal_error_type": null,
+        "output": null
+      }
+    }
+  },
+  "candidate": {
+    "input_sha256": "cd3c6aacca98d43f46e1d5b4a6c4838e06a1124b35fa09f866b581b40c7b0643",
+    "input_rows": 8192,
+    "ray_version": "2.52.0",
+    "python_version": "3.12.14",
+    "revision": "b98435a03dcf883770231f3a7835776b8fbf9611",
+    "cases": {
+      "success": {
+        "ray_status": "SUCCEEDED",
+        "job_starts": 1,
+        "recorded_events": 13,
+        "terminal_events": [
+          "job_complete"
+        ],
+        "terminal_error_type": null,
+        "output": {
+          "rows": 7217,
+          "ordered_by_id_sha256": "475c2bf125acf979a6d262f0dd6e739185265732a65441199c1e0e059c107357"
+        }
+      },
+      "operator-failure": {
+        "ray_status": "FAILED",
+        "job_starts": 1,
+        "recorded_events": 11,
+        "terminal_events": [
+          "job_failed"
+        ],
+        "terminal_error_type": "RayTaskError(UserCodeException)",
+        "output": null
+      },
+      "export-failure": {
+        "ray_status": "FAILED",
+        "job_starts": 1,
+        "recorded_events": 13,
+        "terminal_events": [
+          "job_failed"
+        ],
+        "terminal_error_type": "FileExistsError",
+        "output": null
+      }
+    }
+  }
+}
