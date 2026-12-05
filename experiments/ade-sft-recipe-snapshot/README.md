@@ -64,3 +64,38 @@ same recipe worker count, selected data digest, 48-step checkpoint interval
 and 72-step limit from both revisions with two requested Ray workers.
 
 [Layout, launch and native preprocessing receipts](layout-results.json)
+
+## Keep the final partial training batch
+
+This replay uses the same frozen OpenThoughts selection of 384 rows. It sets
+the per-device batch size to seven and gradient accumulation to one. The
+Engine prepares 55 updates per epoch, a save interval of 110 updates, and a
+three-epoch maximum of 165 updates. The real LlamaFactory preprocessor
+returns all 384 sequences for every recipe that reaches staging. The native
+trainer's CPU DataLoader then shows which rows and label tokens actually
+reach one epoch of batches.
+
+| Layout | Accepted on `7d10a37` | Rows in one epoch | Trainer updates per epoch | Trainer scheduled epochs | Accepted after the change |
+| --- | --- | ---: | ---: | ---: | --- |
+| Default or explicit `dataloader_drop_last: false` | Yes | 384 | 55 | 3 | Yes, with identical rows and labels |
+| `dataloader_drop_last: true` | Yes | 378 | 54 | 4 | Rejected at compile time |
+| Previously compiled binding allowing `true` | Yes | 378 | 54 | 4 | Rejected before launch staging |
+
+The default DataLoader consumes 3,125,002 supervised tokens in the observed
+epoch. Dropping the tail consumes 3,092,647. The pinned 165-step ceiling would
+begin a fourth epoch with the shorter DataLoader. The preprocessed order
+digest is the same across accepted recipes on the baseline. The DataLoader's
+consumed-row digest exposes the loss after preprocessing. The validation
+reuses the prompt-contract entry points and does not modify the selected
+content, tokenizer, or budget.
+
+Invoke `replay.py` as above with `--native-loader --batch-probe --batch-size 7
+--gradient-accumulation 1`. Run `normal`, `drop-last`, `legacy-drop-last`, and
+`keep-last` in separate output directories on each revision. The legacy case
+constructs the same contract that the old compiler accepted for the same
+recipe bytes. Both compilation and launch checks run through the production
+entry points. The replay uses the native trainer and a CPU row-ID collator to
+measure batching. It makes no model forward or optimizer call and uses a
+single worker on Windows.
+
+[Frozen input and eight comparison receipts](drop-last-results.json)

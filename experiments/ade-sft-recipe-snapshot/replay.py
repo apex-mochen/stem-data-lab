@@ -35,6 +35,9 @@ VARIANTS = {
     "before-check": {"packing": True},
     "after-check-packing": {"packing": True},
     "after-check-limit": {"max_samples": 18},
+    "drop-last": {"dataloader_drop_last": True},
+    "keep-last": {"dataloader_drop_last": False},
+    "legacy-drop-last": {"dataloader_drop_last": True},
 }
 
 
@@ -60,10 +63,14 @@ def recipe_variant(data, variant):
         config = yaml.safe_load(text)
         config["deepspeed"] = {"zero_optimization": {"stage": 3}}
         return yaml.safe_dump(config, sort_keys=False).encode()
+    if variant in {"drop-last", "keep-last"}:
+        config = yaml.safe_load(text)
+        config.update(VARIANTS[variant])
+        return yaml.safe_dump(config, sort_keys=False).encode()
     return data
 
 
-def native_fingerprint(config, output):
+def native_fingerprint(config, output, *, batch_probe=False):
     from llamafactory.data import get_dataset, get_template_and_fix_tokenizer
     from llamafactory.hparams import DataArguments, ModelArguments
     from transformers import AutoTokenizer, Seq2SeqTrainingArguments, set_seed
@@ -86,8 +93,42 @@ def native_fingerprint(config, output):
         inputs += len(ids)
         labels += sum(token != -100 for token in target)
         sequences += 1
-    return {"sequences": sequences, "input_tokens": inputs, "supervised_tokens": labels,
-            "ordered_input_and_label_sha256": digest.hexdigest()}
+    result = {"sequences": sequences, "input_tokens": inputs, "supervised_tokens": labels,
+              "ordered_input_and_label_sha256": digest.hexdigest()}
+    if batch_probe:
+        result["epoch_batches"] = native_epoch_batches(config, output, dataset["train_dataset"], tokenizer)
+    return result
+
+
+def native_epoch_batches(config, output, dataset, tokenizer):
+    import torch
+    from datasets import Dataset
+    from llamafactory.hparams import FinetuningArguments, TrainingArguments
+    from llamafactory.train.sft.trainer import CustomSeq2SeqTrainer
+    from transformers import set_seed
+
+    keys = ("per_device_train_batch_size", "gradient_accumulation_steps", "dataloader_drop_last", "seed",
+            "max_steps", "num_train_epochs")
+    training = TrainingArguments(output_dir=str(output), use_cpu=True, report_to=[],
+                                 remove_unused_columns=False, **{key: config[key] for key in keys if key in config})
+    # The real trainer sampler and collator batching path run on row IDs so
+    # this check can count the actual rows without a GPU or model forward pass.
+    set_seed(training.seed)
+    trainer = CustomSeq2SeqTrainer(
+        args=training, finetuning_args=FinetuningArguments(), processor=None, tokenizer=tokenizer,
+        model=torch.nn.Linear(1, 1), train_dataset=Dataset.from_dict({"row_id": list(range(len(dataset)))}),
+        data_collator=lambda rows: {"row_id": torch.tensor([row["row_id"] for row in rows])},
+    )
+    loader = trainer.get_train_dataloader()
+    batch_size = training.per_device_train_batch_size * training.gradient_accumulation_steps
+    scheduled_epochs, updates_per_epoch, *_ = trainer.set_initial_training_values(training, loader, batch_size)
+    batches = [batch["row_id"].tolist() for batch in loader]
+    indices = [index for batch in batches for index in batch]
+    return {"consumed_rows": len(indices), "distinct_rows": len(set(indices)), "batches": len(batches),
+            "last_batch_size": len(batches[-1]), "dropped_row_indices": sorted(set(range(len(dataset))) - set(indices)),
+            "trainer_updates_per_epoch": updates_per_epoch, "trainer_scheduled_epochs": scheduled_epochs,
+            "supervised_tokens": sum(sum(value != -100 for value in dataset[index]["labels"]) for index in indices),
+            "row_order_sha256": sha256(json.dumps(indices).encode()).hexdigest()}
 
 
 def run(args):
@@ -114,14 +155,37 @@ def run(args):
         original = original.replace(b"\n", b"\r\n")
     recipe = root / "recipe.yaml"
     recipe.write_bytes(original)
-    contract = resolve_sft_prompt_contract(project_root=args.checkout, recipe_path=recipe, model_path=args.model,
-                                           prompt_protocol=protocol)
+    revision = subprocess.check_output(["git", "-C", str(args.checkout), "rev-parse", "HEAD"], text=True).strip()
+    receipt = {"variant": args.variant, "input_rows": args.count, "pool_sha256": manifest["pool_sha256"],
+               "checkout_revision": revision}
+
+    def write_receipt():
+        (root / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
+        print(json.dumps(receipt))
+
+    try:
+        contract = resolve_sft_prompt_contract(project_root=args.checkout, recipe_path=recipe, model_path=args.model,
+                                               prompt_protocol=protocol)
+    except ValueError as exc:
+        if args.variant != "drop-last" or "dataloader_drop_last" not in str(exc):
+            raise
+        receipt.update({"rejected": str(exc), "rejection_stage": "compile"})
+        write_receipt()
+        return
     assert contract["training_template"]["recipe_sha256"] == sha256(original).hexdigest()
+    if args.variant == "legacy-drop-last":
+        # Emulate a valid contract produced before this loader option was checked.
+        original = recipe_variant(original, "drop-last")
+        recipe.write_bytes(original)
+        contract["training_template"]["recipe_sha256"] = sha256(original).hexdigest()
+    receipt["verified_recipe_sha256"] = sha256(original).hexdigest()
+    global_batch = args.batch_size * args.gradient_accumulation
     request = {"project_root": str(args.checkout), "recipe_path": str(recipe), "model": str(args.model),
                "prompt_protocol": protocol, "training_prompt_contract": contract, "default_system": system,
-               "train_on_prompt": False, "mask_history": False, "per_device_train_batch_size": 4,
-               "gradient_accumulation_steps": 2, "cutoff_len": 16384, "num_train_epochs": 3,
-               "max_steps": (args.count + 7) // 8 * 3, "seed": 13, "train_gpus": 1, "bf16": False,
+               "train_on_prompt": False, "mask_history": False, "per_device_train_batch_size": args.batch_size,
+               "gradient_accumulation_steps": args.gradient_accumulation, "cutoff_len": 16384, "num_train_epochs": 3,
+               "max_steps": (args.count + global_batch - 1) // global_batch * 3, "seed": 13,
+               "train_gpus": 1, "bf16": False,
                "artifact_interval": 2, "task_id": "recipe-replay", "run_dir": str(root / "audit"),
                "checkpoint_output_dir": str(root / "checkpoints"), "stop_file": str(root / "STOP")}
     sft = {"dataset": binding, "request": request}
@@ -143,11 +207,6 @@ def run(args):
             if args.variant.startswith("after-check-"):
                 replace_recipe()
             yield training_request
-
-    receipt = {"variant": args.variant, "input_rows": args.count, "pool_sha256": manifest["pool_sha256"],
-               "verified_recipe_sha256": sha256(original).hexdigest(),
-               "checkout_revision": subprocess.check_output(["git", "-C", str(args.checkout), "rev-parse", "HEAD"],
-                                                           text=True).strip()}
 
     def inspect_launch(path, project):
         from omegaconf import OmegaConf
@@ -175,7 +234,7 @@ def run(args):
                         "launch_max_samples": config.get("max_samples"), "save_steps": config["save_steps"],
                         "max_steps": config["max_steps"]})
         if args.native_loader:
-            receipt["native"] = native_fingerprint(config, root / "native")
+            receipt["native"] = native_fingerprint(config, root / "native", batch_probe=args.batch_probe)
         raise LaunchCaptured
 
     if args.variant == "before-check":
@@ -190,16 +249,17 @@ def run(args):
             if args.variant == "before-check":
                 raise AssertionError("Invalid recipe reached launch")
         except ValueError as exc:
-            if args.variant != "before-check" or "recipe packing" not in str(exc):
+            reject_packing = args.variant == "before-check" and "recipe packing" in str(exc)
+            reject_drop_last = args.variant == "legacy-drop-last" and "dataloader_drop_last" in str(exc)
+            if not (reject_packing or reject_drop_last):
                 raise
             assert not fence["entered"]
-            receipt["rejected"] = str(exc)
+            receipt.update({"rejected": str(exc), "rejection_stage": "launch"})
         else:
             raise AssertionError("Expected a captured launch or preflight rejection")
     assert not list((root / "audit").glob(".sft-input-*"))
     receipt["recipe_at_launch_sha256"] = sha256(recipe.read_bytes()).hexdigest()
-    (root / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps(receipt))
+    write_receipt()
 
 
 if __name__ == "__main__":
@@ -209,4 +269,7 @@ if __name__ == "__main__":
     parser.add_argument("--count", type=int, default=384)
     parser.add_argument("--variant", choices=VARIANTS, required=True)
     parser.add_argument("--native-loader", action="store_true")
+    parser.add_argument("--batch-probe", action="store_true")
+    parser.add_argument("--batch-size", type=int, default=4)
+    parser.add_argument("--gradient-accumulation", type=int, default=2)
     run(parser.parse_args())
