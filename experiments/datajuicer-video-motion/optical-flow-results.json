@@ -1,0 +1,135 @@
+{
+  "video_sha256": {
+    "video1.mp4": "113f71463801448d327a4f07652c76d4033898db14cba60436065b2b19e91118",
+    "video2.mp4": "b55d9e66811a919d43d72d06dbce4c4e2b3aeff2155bea826e825c0d372d4a78",
+    "video3.mp4": "90a248e839add0e4d99eb4980e24505eef07ae457c2dcd13a6c49d52901206ba",
+    "video11.mp4": "26b14bdb2b7c412fc88dc3dabcfbb9c755668d0ea9560ea2951fe3e9ddfcd05b",
+    "video12.mp4": "36c75c982bb48b4b66b97850309057805a93b84281f75d6240a0f85bef3d1c74",
+    "video13.mp4": "60fe22d189b5e4c7ce731c8d2683796de65e42766cc61aa7609ef90cdcd1cf12"
+  },
+  "inputs": 7,
+  "runs": {
+    "32x32-0": {
+      "raw": {
+        "baseline": [
+          {
+            "seconds": 14.057936400000472,
+            "peak_bytes": 364670976,
+            "rows": 7,
+            "ordered_scores": [
+              [
+                "video1.mp4",
+                [
+                  0.8593819228
+                ]
+              ],
+              [
+                "video2.mp4",
+                [
+                  0.717220929
+                ]
+              ],
+              [
+                "video3.mp4",
+                [
+                  0.1683893335
+                ]
+              ],
+              [
+                "duplicate",
+                [
+                  0.8593819228,
+                  0.8593819228
+                ]
+              ],
+              [
+                "video11.mp4",
+                [
+                  0.3797503607
+                ]
+              ],
+              [
+                "video12.mp4",
+                [
+                  1.2761181733
+                ]
+              ],
+              [
+                "video13.mp4",
+                [
+                  1.2225049386
+                ]
+              ]
+            ],
+            "output_sha256": "86f5c8e7e15d16828124b16d80b122bf7d5cdd5444829b15752f26eea2e8f0b9"
+          }
+        ],
+        "candidate": [
+          {
+            "seconds": 13.907059500008472,
+            "peak_bytes": 366190592,
+            "rows": 7,
+            "ordered_scores": [
+              [
+                "video1.mp4",
+                [
+                  0.8593819228
+                ]
+              ],
+              [
+                "video2.mp4",
+                [
+                  0.717220929
+                ]
+              ],
+              [
+                "video3.mp4",
+                [
+                  0.1683893335
+                ]
+              ],
+              [
+                "duplicate",
+                [
+                  0.8593819228,
+                  0.8593819228
+                ]
+              ],
+              [
+                "video11.mp4",
+                [
+                  0.3797503607
+                ]
+              ],
+              [
+                "video12.mp4",
+                [
+                  1.2761181733
+                ]
+              ],
+              [
+                "video13.mp4",
+                [
+                  1.2225049386
+                ]
+              ]
+            ],
+            "output_sha256": "86f5c8e7e15d16828124b16d80b122bf7d5cdd5444829b15752f26eea2e8f0b9"
+          }
+        ]
+      },
+      "median": {
+        "baseline": {
+          "seconds": 14.057936400000472,
+          "rows_per_second": 0.4979393703900784,
+          "peak_bytes": 364670976
+        },
+        "candidate": {
+          "seconds": 13.907059500008472,
+          "rows_per_second": 0.5033414863865172,
+          "peak_bytes": 366190592
+        }
+      }
+    }
+  }
+}

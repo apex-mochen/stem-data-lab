@@ -1,0 +1,97 @@
+{
+  "video_sha256": {
+    "video1.mp4": "113f71463801448d327a4f07652c76d4033898db14cba60436065b2b19e91118",
+    "video2.mp4": "b55d9e66811a919d43d72d06dbce4c4e2b3aeff2155bea826e825c0d372d4a78",
+    "video3.mp4": "90a248e839add0e4d99eb4980e24505eef07ae457c2dcd13a6c49d52901206ba",
+    "video11.mp4": "26b14bdb2b7c412fc88dc3dabcfbb9c755668d0ea9560ea2951fe3e9ddfcd05b",
+    "video12.mp4": "36c75c982bb48b4b66b97850309057805a93b84281f75d6240a0f85bef3d1c74",
+    "video13.mp4": "60fe22d189b5e4c7ce731c8d2683796de65e42766cc61aa7609ef90cdcd1cf12"
+  },
+  "inputs": 7,
+  "runs": {
+    "360x640-3": {
+      "raw": {
+        "baseline": [
+          {
+            "seconds": 28.01339169999119,
+            "peak_bytes": 4096172032,
+            "rows": 4,
+            "ordered_scores": [
+              [
+                "video2.mp4",
+                [
+                  4.0771134374
+                ]
+              ],
+              [
+                "video11.mp4",
+                [
+                  5.3975102305
+                ]
+              ],
+              [
+                "video12.mp4",
+                [
+                  12.6590307653
+                ]
+              ],
+              [
+                "video13.mp4",
+                [
+                  11.8302665287
+                ]
+              ]
+            ],
+            "output_sha256": "f6aca08af229f9685fc3e31269fa901dde07a57e3a1ae54c37914bac42c83aff"
+          }
+        ],
+        "candidate": [
+          {
+            "seconds": 20.789333499997156,
+            "peak_bytes": 366284800,
+            "rows": 4,
+            "ordered_scores": [
+              [
+                "video2.mp4",
+                [
+                  4.0771134374
+                ]
+              ],
+              [
+                "video11.mp4",
+                [
+                  5.3975102305
+                ]
+              ],
+              [
+                "video12.mp4",
+                [
+                  12.6590307653
+                ]
+              ],
+              [
+                "video13.mp4",
+                [
+                  11.8302665287
+                ]
+              ]
+            ],
+            "output_sha256": "f6aca08af229f9685fc3e31269fa901dde07a57e3a1ae54c37914bac42c83aff"
+          }
+        ]
+      },
+      "median": {
+        "baseline": {
+          "seconds": 28.01339169999119,
+          "rows_per_second": 0.2498804884094846,
+          "peak_bytes": 4096172032
+        },
+        "candidate": {
+          "seconds": 20.789333499997156,
+          "rows_per_second": 0.336711131215484,
+          "peak_bytes": 366284800
+        }
+      }
+    }
+  }
+}
