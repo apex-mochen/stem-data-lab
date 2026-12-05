@@ -116,4 +116,4 @@ if __name__ == "__main__":
     report["unequal"] = load_unequal(opts.root / "unequal")
     if len({entry["data_sha256"] for entry in report.values()}) != 1:
         raise ValueError("Input data changed between DDP arms")
-    opts.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
+    opts.out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8", newline="\n")
