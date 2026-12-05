@@ -1,0 +1,9 @@
+{
+  "receipt_sha256": "6d68de475b1387e92016ccd8a4704b0cc58fdd02d1b3120b660918011052e2e9",
+  "relocation_matches": true,
+  "rejected": {
+    "substituted_eval": "Inspect artifact hashes differ",
+    "reordered_parquet": "Normalized row content or order differs",
+    "changed_source": "Review row does not link back to source dataset"
+  }
+}
