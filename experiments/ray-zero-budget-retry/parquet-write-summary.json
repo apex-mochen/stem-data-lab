@@ -1,0 +1,935 @@
+{
+  "source_sha256": {
+    "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+    "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+    "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+    "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+    "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+    "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+    "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+    "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+    "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+    "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+    "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+    "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+    "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+    "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+    "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+    "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+  },
+  "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+  "writer_concurrency": {
+    "1": {
+      "summary": {
+        "paired_wall_time_change_percent": [
+          22.721687034939176,
+          17.457240143309228,
+          26.05637792811033
+        ],
+        "median_paired_wall_time_change_percent": 22.721687034939176,
+        "candidate_faster_pairs": 0,
+        "baseline": {
+          "median_seconds": 8.111012899986235,
+          "median_rows_per_second": 4039.9393274366025,
+          "median_output_files": 172,
+          "median_output_bytes": 32128972,
+          "zero_read_steps": 746,
+          "finish_delta_on_zero_read_steps": 2,
+          "submit_delta_on_zero_read_steps": 119,
+          "zero_read_policies": {
+            "DownstreamCapacity": 620,
+            "ResourceBudget": 126
+          },
+          "max_peak_buffered_bytes": 2207867,
+          "max_peak_tracked_output_bytes": 2753421
+        },
+        "candidate": {
+          "median_seconds": 9.693681500008097,
+          "median_rows_per_second": 3380.346259568424,
+          "median_output_files": 173,
+          "median_output_bytes": 32136933,
+          "zero_read_steps": 765,
+          "finish_delta_on_zero_read_steps": 225,
+          "submit_delta_on_zero_read_steps": 274,
+          "zero_read_policies": {
+            "DownstreamCapacity": 734,
+            "ResourceBudget": 31
+          },
+          "max_peak_buffered_bytes": 2428957,
+          "max_peak_tracked_output_bytes": 2768444
+        }
+      },
+      "runs": [
+        {
+          "baseline": {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "source_sha256": {
+              "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+              "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+              "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+              "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+              "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+              "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+              "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+              "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+              "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+              "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+              "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+              "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+              "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+              "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+              "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+              "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+            },
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 172,
+            "output_bytes": 32127517,
+            "seconds": 7.898914799996419,
+            "rows_per_second": 4148.417957364834,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 514,
+                "zero_read_steps": 244,
+                "zero_read_with_pending_input": 237,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 47,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 2080207,
+                "peak_tracked_output_bytes": 2753421,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 208,
+                  "ResourceBudget": 36
+                }
+              }
+            }
+          },
+          "candidate": {
+            "variant": "candidate",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+            "source_sha256": {
+              "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+              "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+              "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+              "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+              "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+              "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+              "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+              "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+              "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+              "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+              "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+              "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+              "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+              "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+              "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+              "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+            },
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 173,
+            "output_bytes": 32130115,
+            "seconds": 9.693681500008097,
+            "rows_per_second": 3380.346259568424,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 524,
+                "zero_read_steps": 259,
+                "zero_read_with_pending_input": 249,
+                "finish_delta_on_zero_read_steps": 80,
+                "submit_delta_on_zero_read_steps": 96,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 2428957,
+                "peak_tracked_output_bytes": 2768444,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 248,
+                  "ResourceBudget": 11
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseline": {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "source_sha256": {
+              "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+              "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+              "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+              "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+              "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+              "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+              "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+              "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+              "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+              "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+              "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+              "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+              "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+              "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+              "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+              "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+            },
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 172,
+            "output_bytes": 32148723,
+            "seconds": 8.111012899986235,
+            "rows_per_second": 4039.9393274366025,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 517,
+                "zero_read_steps": 251,
+                "zero_read_with_pending_input": 249,
+                "finish_delta_on_zero_read_steps": 1,
+                "submit_delta_on_zero_read_steps": 35,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 2207867,
+                "peak_tracked_output_bytes": 2753421,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 201,
+                  "ResourceBudget": 50
+                }
+              }
+            }
+          },
+          "candidate": {
+            "variant": "candidate",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+            "source_sha256": {
+              "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+              "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+              "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+              "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+              "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+              "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+              "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+              "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+              "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+              "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+              "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+              "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+              "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+              "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+              "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+              "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+            },
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 173,
+            "output_bytes": 32136933,
+            "seconds": 9.526971899991622,
+            "rows_per_second": 3439.497916439621,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 519,
+                "zero_read_steps": 243,
+                "zero_read_with_pending_input": 234,
+                "finish_delta_on_zero_read_steps": 67,
+                "submit_delta_on_zero_read_steps": 80,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 2107830,
+                "peak_tracked_output_bytes": 2768444,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 233,
+                  "ResourceBudget": 10
+                }
+              }
+            }
+          }
+        },
+        {
+          "baseline": {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "source_sha256": {
+              "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+              "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+              "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+              "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+              "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+              "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+              "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+              "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+              "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+              "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+              "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+              "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+              "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+              "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+              "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+              "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+            },
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 171,
+            "output_bytes": 32128972,
+            "seconds": 8.198275700007798,
+            "rows_per_second": 3996.9380390523866,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 513,
+                "zero_read_steps": 251,
+                "zero_read_with_pending_input": 246,
+                "finish_delta_on_zero_read_steps": 1,
+                "submit_delta_on_zero_read_steps": 37,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 2042020,
+                "peak_tracked_output_bytes": 2706276,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 211,
+                  "ResourceBudget": 40
+                }
+              }
+            }
+          },
+          "candidate": {
+            "variant": "candidate",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+            "source_sha256": {
+              "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+              "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+              "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+              "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+              "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+              "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+              "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+              "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+              "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+              "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+              "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+              "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+              "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+              "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+              "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+              "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+            },
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 173,
+            "output_bytes": 32141853,
+            "seconds": 10.334449399990262,
+            "rows_per_second": 3170.7543122743314,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 512,
+                "zero_read_steps": 263,
+                "zero_read_with_pending_input": 252,
+                "finish_delta_on_zero_read_steps": 78,
+                "submit_delta_on_zero_read_steps": 98,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 2428957,
+                "peak_tracked_output_bytes": 2753421,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 253,
+                  "ResourceBudget": 10
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    "4": {
+      "summary": {
+        "paired_wall_time_change_percent": [
+          16.44837919530351,
+          20.60757057892708,
+          13.78316668239461
+        ],
+        "median_paired_wall_time_change_percent": 16.44837919530351,
+        "candidate_faster_pairs": 0,
+        "baseline": {
+          "median_seconds": 6.9826022000052035,
+          "median_rows_per_second": 4692.806358061695,
+          "median_output_files": 152,
+          "median_output_bytes": 32135185,
+          "zero_read_steps": 0,
+          "finish_delta_on_zero_read_steps": 0,
+          "submit_delta_on_zero_read_steps": 0,
+          "zero_read_policies": {},
+          "max_peak_buffered_bytes": 516,
+          "max_peak_tracked_output_bytes": 26144
+        },
+        "candidate": {
+          "median_seconds": 7.9450259000004735,
+          "median_rows_per_second": 4124.341495223829,
+          "median_output_files": 151,
+          "median_output_bytes": 32120719,
+          "zero_read_steps": 0,
+          "finish_delta_on_zero_read_steps": 0,
+          "submit_delta_on_zero_read_steps": 0,
+          "zero_read_policies": {},
+          "max_peak_buffered_bytes": 516,
+          "max_peak_tracked_output_bytes": 26144
+        }
+      },
+      "runs": [
+        {
+          "baseline": {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "source_sha256": {
+              "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+              "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+              "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+              "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+              "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+              "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+              "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+              "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+              "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+              "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+              "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+              "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+              "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+              "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+              "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+              "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+            },
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 152,
+            "output_bytes": 32138578,
+            "seconds": 6.7764616000058595,
+            "rows_per_second": 4835.561969387042,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 210,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 26144,
+                "zero_read_policies": {}
+              }
+            }
+          },
+          "candidate": {
+            "variant": "candidate",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+            "source_sha256": {
+              "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+              "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+              "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+              "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+              "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+              "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+              "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+              "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+              "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+              "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+              "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+              "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+              "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+              "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+              "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+              "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+            },
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 151,
+            "output_bytes": 32118378,
+            "seconds": 7.891079699998954,
+            "rows_per_second": 4152.5369462437875,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 215,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 25972,
+                "zero_read_policies": {}
+              }
+            }
+          }
+        },
+        {
+          "baseline": {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "source_sha256": {
+              "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+              "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+              "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+              "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+              "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+              "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+              "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+              "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+              "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+              "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+              "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+              "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+              "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+              "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+              "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+              "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+            },
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 152,
+            "output_bytes": 32124331,
+            "seconds": 7.049090500018792,
+            "rows_per_second": 4648.542957408852,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 214,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 26144,
+                "zero_read_policies": {}
+              }
+            }
+          },
+          "candidate": {
+            "variant": "candidate",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+            "source_sha256": {
+              "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+              "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+              "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+              "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+              "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+              "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+              "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+              "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+              "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+              "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+              "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+              "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+              "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+              "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+              "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+              "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+            },
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 151,
+            "output_bytes": 32120719,
+            "seconds": 8.50173679998261,
+            "rows_per_second": 3854.2712825533517,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 223,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 25972,
+                "zero_read_policies": {}
+              }
+            }
+          }
+        },
+        {
+          "baseline": {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "source_sha256": {
+              "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+              "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+              "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+              "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+              "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+              "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+              "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+              "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+              "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+              "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+              "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+              "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+              "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+              "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+              "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+              "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+            },
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 151,
+            "output_bytes": 32135185,
+            "seconds": 6.9826022000052035,
+            "rows_per_second": 4692.806358061695,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 209,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 25972,
+                "zero_read_policies": {}
+              }
+            }
+          },
+          "candidate": {
+            "variant": "candidate",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+            "source_sha256": {
+              "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+              "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+              "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+              "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+              "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+              "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+              "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+              "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+              "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+              "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+              "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+              "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+              "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+              "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+              "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+              "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+            },
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 152,
+            "output_bytes": 32127382,
+            "seconds": 7.9450259000004735,
+            "rows_per_second": 4124.341495223829,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 221,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 26144,
+                "zero_read_policies": {}
+              }
+            }
+          }
+        }
+      ]
+    }
+  },
+  "same_runtime_profile": {
+    "profile-w1-baseline": {
+      "variant": "baseline",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+      "source_sha256": {
+        "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+        "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+        "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+        "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+        "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+        "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+        "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+        "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+        "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+        "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+        "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+        "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+        "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+        "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+        "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+        "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+      },
+      "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+      "rows": 32768,
+      "cpu_slots": 4,
+      "object_store_bytes": 167772160,
+      "output_files": 172,
+      "output_bytes": 32130284,
+      "seconds": 15.548180999991018,
+      "rows_per_second": 2107.513412663445,
+      "write_concurrency": 1,
+      "execution_budget_mib": 8,
+      "map_operators": {
+        "MapBatches(prepare_features)": {
+          "steps": 554,
+          "zero_read_steps": 252,
+          "zero_read_with_pending_input": 244,
+          "finish_delta_on_zero_read_steps": 1,
+          "submit_delta_on_zero_read_steps": 64,
+          "finishes": 152,
+          "submissions": 152,
+          "peak_buffered_bytes": 2148107,
+          "peak_tracked_output_bytes": 2753421,
+          "zero_read_policies": {
+            "DownstreamCapacity": 241,
+            "ResourceBudget": 11
+          }
+        }
+      },
+      "pull_profile": {
+        "zero_calls": 488,
+        "zero_read_ns": 2222800,
+        "terminal_poll_calls": 0,
+        "terminal_poll_ns": 0
+      }
+    },
+    "profile-w1-candidate": {
+      "variant": "candidate",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+      "source_sha256": {
+        "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+        "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+        "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+        "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+        "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+        "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+        "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+        "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+        "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+        "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+        "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+        "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+        "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+        "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+        "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+        "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+      },
+      "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+      "rows": 32768,
+      "cpu_slots": 4,
+      "object_store_bytes": 167772160,
+      "output_files": 171,
+      "output_bytes": 32123788,
+      "seconds": 16.4715607999824,
+      "rows_per_second": 1989.3682449349315,
+      "write_concurrency": 1,
+      "execution_budget_mib": 8,
+      "map_operators": {
+        "MapBatches(prepare_features)": {
+          "steps": 560,
+          "zero_read_steps": 219,
+          "zero_read_with_pending_input": 212,
+          "finish_delta_on_zero_read_steps": 71,
+          "submit_delta_on_zero_read_steps": 78,
+          "finishes": 152,
+          "submissions": 152,
+          "peak_buffered_bytes": 2150877,
+          "peak_tracked_output_bytes": 2711104,
+          "zero_read_policies": {
+            "DownstreamCapacity": 203,
+            "ResourceBudget": 16
+          }
+        }
+      },
+      "pull_profile": {
+        "zero_calls": 324,
+        "zero_read_ns": 8972600,
+        "terminal_poll_calls": 306,
+        "terminal_poll_ns": 6991100
+      }
+    },
+    "profile-w4-baseline": {
+      "variant": "baseline",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+      "source_sha256": {
+        "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+        "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+        "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+        "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+        "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+        "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+        "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+        "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+        "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+        "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+        "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+        "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+        "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+        "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+        "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+        "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+      },
+      "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+      "rows": 32768,
+      "cpu_slots": 4,
+      "object_store_bytes": 167772160,
+      "output_files": 151,
+      "output_bytes": 32126773,
+      "seconds": 14.14803420001408,
+      "rows_per_second": 2316.081480773307,
+      "write_concurrency": 4,
+      "execution_budget_mib": 8,
+      "map_operators": {
+        "MapBatches(prepare_features)->Write": {
+          "steps": 266,
+          "zero_read_steps": 0,
+          "zero_read_with_pending_input": 0,
+          "finish_delta_on_zero_read_steps": 0,
+          "submit_delta_on_zero_read_steps": 0,
+          "finishes": 151,
+          "submissions": 151,
+          "peak_buffered_bytes": 516,
+          "peak_tracked_output_bytes": 25972,
+          "zero_read_policies": {}
+        }
+      },
+      "pull_profile": {
+        "zero_calls": 94,
+        "zero_read_ns": 498800,
+        "terminal_poll_calls": 0,
+        "terminal_poll_ns": 0
+      }
+    },
+    "profile-w4-candidate": {
+      "variant": "candidate",
+      "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+      "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+      "source_sha256": {
+        "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+        "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+        "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+        "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+        "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+        "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+        "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+        "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+        "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+        "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+        "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+        "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+        "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+        "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+        "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+        "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+      },
+      "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+      "rows": 32768,
+      "cpu_slots": 4,
+      "object_store_bytes": 167772160,
+      "output_files": 151,
+      "output_bytes": 32134921,
+      "seconds": 13.816501399996923,
+      "rows_per_second": 2371.6568363686697,
+      "write_concurrency": 4,
+      "execution_budget_mib": 8,
+      "map_operators": {
+        "MapBatches(prepare_features)->Write": {
+          "steps": 272,
+          "zero_read_steps": 0,
+          "zero_read_with_pending_input": 0,
+          "finish_delta_on_zero_read_steps": 0,
+          "submit_delta_on_zero_read_steps": 0,
+          "finishes": 151,
+          "submissions": 151,
+          "peak_buffered_bytes": 516,
+          "peak_tracked_output_bytes": 25972,
+          "zero_read_policies": {}
+        }
+      },
+      "pull_profile": {
+        "zero_calls": 114,
+        "zero_read_ns": 1010400,
+        "terminal_poll_calls": 110,
+        "terminal_poll_ns": 212300
+      }
+    }
+  },
+  "raylet_access_violation_logs": [
+    "profile-w1-baseline",
+    "profile-w1-candidate",
+    "profile-w4-baseline",
+    "profile-w4-candidate",
+    "w1-1-baseline",
+    "w1-1-candidate",
+    "w1-2-baseline",
+    "w1-2-candidate",
+    "w1-3-baseline",
+    "w1-3-candidate",
+    "w4-1-baseline",
+    "w4-1-candidate",
+    "w4-2-baseline",
+    "w4-2-candidate",
+    "w4-3-baseline",
+    "w4-3-candidate"
+  ]
+}

@@ -506,3 +506,52 @@ python public_consumer_close.py baseline D:/ray-close-baseline-threaded
 Repeat with the candidate package and `candidate`. Set `RAY_DATA_METADATA_PREFETCH_ON_THREAD` to `0` for inline metadata. Use fresh output directories with enough room for Ray's local data. To extract the worker counts from the local logs, pass the output directories to `public_consumer_close_report.py --output combined.json`.
 
 [Per-run receipts and local worker log counts](public-consumer-close-windows.json)
+
+## Parquet writes under native backpressure
+
+The full pipeline reads the same 16 pinned CC-News shards, trims text and
+computes character counts, then writes Zstd-compressed Parquet. The timer
+includes reading, transforming, and writing. A separate Arrow readback
+verifies every ID, text digest and character count outside the timed region.
+All 12 runs wrote all 32,768 rows and matched the same ID-aligned digest.
+
+The comparison uses the pinned Windows Ray `558a8ca` Core with the exact
+operator from [#68782](https://github.com/ray-project/ray/pull/68782).
+There are four logical CPUs, 8 MiB of Ray Data execution budget, and an
+independent 160 MiB object store. The native backpressure policies stay
+enabled. The runs alternate arm order across three pairs for each sink
+concurrency. The 3,008 non-cache Ray package files differ only in
+`physical_operator.py`.
+
+| Write concurrency | Physical plan | Baseline → candidate median wall time | Median paired change |
+| --- | --- | ---: | ---: |
+| 1 | Separate map and write operators | 8.111 → 9.694 s | +22.7% |
+| 4 | Fused map and write operator | 6.983 → 7.945 s | +16.4% |
+
+In the single-writer plan, map task completions counted on scheduler steps
+reporting a zero read budget increase from 2 to 225 across the three runs.
+Most of those zero-budget steps report the downstream-capacity policy.
+The fused map/write observer reports no zero-budget steps in either arm.
+The candidate is slower in all six timed pairs. The output shard boundaries can differ,
+even though the per-ID contents agree. All 12 Raylet error logs contain
+Windows access-violation text. All 12 drivers exit successfully and their
+Parquet files pass the readback check.
+
+Four diagnostic runs swap only the operator file at the same package path
+and instrument all calls with a zero byte or block budget. The candidate
+spends 6.99 ms across 306 terminal polls with one writer and 0.21 ms across
+110 polls with four writers. Other operators can reach zero budget even
+when the fused map/write operator does not. The direct terminal-poll time
+is small compared with the timed-pair gaps. These separate instrumented
+runs leave the cause of the end-to-end slowdown unresolved.
+
+Use the same pinned fixtures and package copies as in
+[the CC-News consumer comparison](#native-resource-budget-backpressure-on-cc-news).
+From this directory, pass absolute paths to the Windows runner:
+
+```powershell
+./run_write_matrix.ps1 -Source CC_NEWS_SHARDS -Baseline BASELINE_PACKAGE `
+  -Candidate CANDIDATE_PACKAGE -Output FRESH_OUTPUT
+```
+
+[Paired wall times and readback receipts](parquet-write-summary.json)
