@@ -1,0 +1,83 @@
+{
+  "ray": "2.52.0",
+  "baseline": "66797fa",
+  "candidate": "0e30dca",
+  "observations": {
+    "elastic-orig2": {
+      "mode": "elastic",
+      "cpus": 4,
+      "rows": 2030,
+      "digest": "09f35628c5bc3aaeb3ed7072a6b2d94f1ca431648a1fb18595f99adbeb87000f",
+      "seconds": 3.8924783999973442
+    },
+    "automatic-reserve1": {
+      "mode": "automatic",
+      "cpus": 4,
+      "rows": 2030,
+      "digest": "09f35628c5bc3aaeb3ed7072a6b2d94f1ca431648a1fb18595f99adbeb87000f",
+      "seconds": 3.249834500005818
+    },
+    "large-candidate-1": {
+      "mode": "automatic",
+      "cpus": 4,
+      "rows": 31772,
+      "digest": "025f79eb631d540e8d2ea54caca5c0b735e1bea65a88dd269fa475824129649c",
+      "seconds": 7.859909099992365
+    },
+    "large-candidate-2": {
+      "mode": "automatic",
+      "cpus": 4,
+      "rows": 31772,
+      "digest": "025f79eb631d540e8d2ea54caca5c0b735e1bea65a88dd269fa475824129649c",
+      "seconds": 6.618039599998156
+    },
+    "large-candidate-3": {
+      "mode": "automatic",
+      "cpus": 4,
+      "rows": 31772,
+      "digest": "025f79eb631d540e8d2ea54caca5c0b735e1bea65a88dd269fa475824129649c",
+      "seconds": 7.874979100000928
+    },
+    "large-elastic-1": {
+      "mode": "elastic",
+      "cpus": 4,
+      "rows": 31772,
+      "digest": "025f79eb631d540e8d2ea54caca5c0b735e1bea65a88dd269fa475824129649c",
+      "seconds": 7.7648323999892455
+    },
+    "large-elastic-2": {
+      "mode": "elastic",
+      "cpus": 4,
+      "rows": 31772,
+      "digest": "025f79eb631d540e8d2ea54caca5c0b735e1bea65a88dd269fa475824129649c",
+      "seconds": 7.5224424000043655
+    },
+    "large-elastic-3": {
+      "mode": "elastic",
+      "cpus": 4,
+      "rows": 31772,
+      "digest": "025f79eb631d540e8d2ea54caca5c0b735e1bea65a88dd269fa475824129649c",
+      "seconds": 6.935436100000516
+    }
+  },
+  "baseline_timeouts": [
+    {
+      "min_actors": [
+        2,
+        2
+      ],
+      "limit_seconds": 40,
+      "input_rows": 2048,
+      "export_produced": false
+    },
+    {
+      "min_actors": [
+        2,
+        2
+      ],
+      "limit_seconds": 40,
+      "input_rows": 32768,
+      "export_produced": false
+    }
+  ]
+}
