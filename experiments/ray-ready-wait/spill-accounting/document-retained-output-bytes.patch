@@ -1,0 +1,21 @@
+diff --git a/python/ray/data/_internal/execution/resource_bank.py b/python/ray/data/_internal/execution/resource_bank.py
+--- a/python/ray/data/_internal/execution/resource_bank.py
++++ b/python/ray/data/_internal/execution/resource_bank.py
+@@ -1332,10 +1332,13 @@
+ 
+     @override
+     def resident_output_bytes(self, *, actor_id: ActorId) -> int:
+-        """Bytes of ``actor_id``'s outputs still in the object store: counted
+-        until Ray Core frees each object, not until Ray Data hands it on as
+-        the pulled counts are. Refs Core can't watch aren't counted. Not read
+-        by any budget yet."""
++        """Bytes of an actor's outputs with a pending Core release callback.
++
++        A driver can keep an output in scope after Data hands it on or the
++        object spills. These bytes measure tracked object lifetimes, separate
++        from pulled bytes and physical object-store usage. Outputs without a
++        registered callback only contribute to pulled bytes until hand-on.
++        """
+         if not actor_only_backend_enabled():
+             raise NotImplementedError
+         return self._resident_bytes_by_actor.get(actor_id, 0)

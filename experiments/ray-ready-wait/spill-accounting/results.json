@@ -1,0 +1,224 @@
+{
+  "summary": {
+    "96": {
+      "tracked_output_bytes": 136894471,
+      "physical_used_bytes": [
+        75098370,
+        63145110,
+        88773035
+      ],
+      "median_physical_used_bytes": 75098370,
+      "known_spilled_refs": [
+        12,
+        15,
+        8
+      ],
+      "restored_during_readback_bytes": [
+        102745484,
+        128377231,
+        68605768
+      ]
+    },
+    "256": {
+      "tracked_output_bytes": 136894471,
+      "physical_used_bytes": [
+        239247079,
+        218782004,
+        198316929
+      ],
+      "median_physical_used_bytes": 218782004,
+      "known_spilled_refs": [
+        0,
+        0,
+        0
+      ],
+      "restored_during_readback_bytes": [
+        0,
+        0,
+        0
+      ]
+    }
+  },
+  "receipts": [
+    {
+      "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "resource_sha256": "af36683e5ea5c60938e7833c2b17c45ea6a717b3f21260b104251637fc8297d2",
+      "store_mib": 96,
+      "input_parquet_sha256": "6488fc39f9b39e1b65e074a5e4cc8d5b69b52eaaabdbc404ef80b342b4660167",
+      "rows": 1024,
+      "blocks": 16,
+      "after_consumption": {
+        "tracked_bytes": 136894471,
+        "tracked_refs": 16,
+        "released_data_budget_refs": 15
+      },
+      "location_reports": 16,
+      "known_spilled_refs": 12,
+      "known_spilled_ref_bytes": 102745556,
+      "store_before_restore": {
+        "object_store_bytes_used": 75098370,
+        "object_store_bytes_fallback": 0,
+        "spilled_bytes_total": 430194676,
+        "restored_bytes_total": 573021918
+      },
+      "store_after_restore": {
+        "object_store_bytes_used": 85387334,
+        "object_store_bytes_fallback": 0,
+        "spilled_bytes_total": 430194676,
+        "restored_bytes_total": 675767402
+      },
+      "delivered_seconds": 3.7969999999913853,
+      "content_sha256": "84d0f7b59762667c9aec90d6ab48914505a1fc97be488e6295d2d01a417d4154"
+    },
+    {
+      "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "resource_sha256": "af36683e5ea5c60938e7833c2b17c45ea6a717b3f21260b104251637fc8297d2",
+      "store_mib": 96,
+      "input_parquet_sha256": "6488fc39f9b39e1b65e074a5e4cc8d5b69b52eaaabdbc404ef80b342b4660167",
+      "rows": 1024,
+      "blocks": 16,
+      "after_consumption": {
+        "tracked_bytes": 136894471,
+        "tracked_refs": 16,
+        "released_data_budget_refs": 15
+      },
+      "location_reports": 16,
+      "known_spilled_refs": 15,
+      "known_spilled_ref_bytes": 128377321,
+      "store_before_restore": {
+        "object_store_bytes_used": 63145110,
+        "object_store_bytes_fallback": 0,
+        "spilled_bytes_total": 455826441,
+        "restored_bytes_total": 593486985
+      },
+      "store_after_restore": {
+        "object_store_bytes_used": 85387334,
+        "object_store_bytes_fallback": 0,
+        "spilled_bytes_total": 455826441,
+        "restored_bytes_total": 721864216
+      },
+      "delivered_seconds": 3.5780000000086147,
+      "content_sha256": "84d0f7b59762667c9aec90d6ab48914505a1fc97be488e6295d2d01a417d4154"
+    },
+    {
+      "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "resource_sha256": "af36683e5ea5c60938e7833c2b17c45ea6a717b3f21260b104251637fc8297d2",
+      "store_mib": 96,
+      "input_parquet_sha256": "6488fc39f9b39e1b65e074a5e4cc8d5b69b52eaaabdbc404ef80b342b4660167",
+      "rows": 1024,
+      "blocks": 16,
+      "after_consumption": {
+        "tracked_bytes": 136894471,
+        "tracked_refs": 16,
+        "released_data_budget_refs": 15
+      },
+      "location_reports": 16,
+      "known_spilled_refs": 8,
+      "known_spilled_ref_bytes": 68605816,
+      "store_before_restore": {
+        "object_store_bytes_used": 88773035,
+        "object_store_bytes_fallback": 0,
+        "spilled_bytes_total": 396054936,
+        "restored_bytes_total": 593486985
+      },
+      "store_after_restore": {
+        "object_store_bytes_used": 85387334,
+        "object_store_bytes_fallback": 0,
+        "spilled_bytes_total": 396054936,
+        "restored_bytes_total": 662092753
+      },
+      "delivered_seconds": 3.89000000001397,
+      "content_sha256": "84d0f7b59762667c9aec90d6ab48914505a1fc97be488e6295d2d01a417d4154"
+    },
+    {
+      "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "resource_sha256": "af36683e5ea5c60938e7833c2b17c45ea6a717b3f21260b104251637fc8297d2",
+      "store_mib": 256,
+      "input_parquet_sha256": "6488fc39f9b39e1b65e074a5e4cc8d5b69b52eaaabdbc404ef80b342b4660167",
+      "rows": 1024,
+      "blocks": 16,
+      "after_consumption": {
+        "tracked_bytes": 136894471,
+        "tracked_refs": 16,
+        "released_data_budget_refs": 16
+      },
+      "location_reports": 16,
+      "known_spilled_refs": 0,
+      "known_spilled_ref_bytes": 0,
+      "store_before_restore": {
+        "object_store_bytes_used": 239247079,
+        "object_store_bytes_fallback": 0,
+        "spilled_bytes_total": 306976117,
+        "restored_bytes_total": 368371236
+      },
+      "store_after_restore": {
+        "object_store_bytes_used": 239247079,
+        "object_store_bytes_fallback": 0,
+        "spilled_bytes_total": 306976117,
+        "restored_bytes_total": 368371236
+      },
+      "delivered_seconds": 3.76500000001397,
+      "content_sha256": "84d0f7b59762667c9aec90d6ab48914505a1fc97be488e6295d2d01a417d4154"
+    },
+    {
+      "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "resource_sha256": "af36683e5ea5c60938e7833c2b17c45ea6a717b3f21260b104251637fc8297d2",
+      "store_mib": 256,
+      "input_parquet_sha256": "6488fc39f9b39e1b65e074a5e4cc8d5b69b52eaaabdbc404ef80b342b4660167",
+      "rows": 1024,
+      "blocks": 16,
+      "after_consumption": {
+        "tracked_bytes": 136894471,
+        "tracked_refs": 16,
+        "released_data_budget_refs": 15
+      },
+      "location_reports": 16,
+      "known_spilled_refs": 0,
+      "known_spilled_ref_bytes": 0,
+      "store_before_restore": {
+        "object_store_bytes_used": 218782004,
+        "object_store_bytes_fallback": 0,
+        "spilled_bytes_total": 286511042,
+        "restored_bytes_total": 429766439
+      },
+      "store_after_restore": {
+        "object_store_bytes_used": 218782004,
+        "object_store_bytes_fallback": 0,
+        "spilled_bytes_total": 286511042,
+        "restored_bytes_total": 429766439
+      },
+      "delivered_seconds": 4.10899999999674,
+      "content_sha256": "84d0f7b59762667c9aec90d6ab48914505a1fc97be488e6295d2d01a417d4154"
+    },
+    {
+      "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "resource_sha256": "af36683e5ea5c60938e7833c2b17c45ea6a717b3f21260b104251637fc8297d2",
+      "store_mib": 256,
+      "input_parquet_sha256": "6488fc39f9b39e1b65e074a5e4cc8d5b69b52eaaabdbc404ef80b342b4660167",
+      "rows": 1024,
+      "blocks": 16,
+      "after_consumption": {
+        "tracked_bytes": 136894471,
+        "tracked_refs": 16,
+        "released_data_budget_refs": 15
+      },
+      "location_reports": 16,
+      "known_spilled_refs": 0,
+      "known_spilled_ref_bytes": 0,
+      "store_before_restore": {
+        "object_store_bytes_used": 198316929,
+        "object_store_bytes_fallback": 0,
+        "spilled_bytes_total": 306976117,
+        "restored_bytes_total": 429766437
+      },
+      "store_after_restore": {
+        "object_store_bytes_used": 198316929,
+        "object_store_bytes_fallback": 0,
+        "spilled_bytes_total": 306976117,
+        "restored_bytes_total": 429766437
+      },
+      "delivered_seconds": 4.0310000000172295,
+      "content_sha256": "84d0f7b59762667c9aec90d6ab48914505a1fc97be488e6295d2d01a417d4154"
+    }
+  ]
+}
