@@ -1,0 +1,57 @@
+{
+  "source_rows": 32768,
+  "export_rows": 3672,
+  "output_sorted_sha256": "2e71c67bcef68588c7e7db97b7ed6f6addb1e6fcb8184f2899f680ac1cf2bd48",
+  "min_max_text_bytes_per_shard": {
+    "clustered": [
+      1010096,
+      19033041
+    ],
+    "striped": [
+      5321666,
+      5407508
+    ]
+  },
+  "median_wall_seconds": {
+    "clustered": 48.085448732499984,
+    "striped": 49.180769129
+  },
+  "median_mapper_max_seconds": {
+    "clustered": 9.215,
+    "striped": 2.625
+  },
+  "paired_wall_change_percent": [
+    -5.42061913109343,
+    11.648817992168636
+  ],
+  "runs": {
+    "clustered": [
+      {
+        "round": 1,
+        "wall_seconds": 52.79689042499999,
+        "mapper_remote_wall_min_seconds": 0.48139,
+        "mapper_remote_wall_max_seconds": 9.78
+      },
+      {
+        "round": 2,
+        "wall_seconds": 43.37400703999998,
+        "mapper_remote_wall_min_seconds": 0.39089,
+        "mapper_remote_wall_max_seconds": 8.65
+      }
+    ],
+    "striped": [
+      {
+        "round": 1,
+        "wall_seconds": 49.934972082,
+        "mapper_remote_wall_min_seconds": 2.29,
+        "mapper_remote_wall_max_seconds": 2.69
+      },
+      {
+        "round": 2,
+        "wall_seconds": 48.426566175999994,
+        "mapper_remote_wall_min_seconds": 2.26,
+        "mapper_remote_wall_max_seconds": 2.56
+      }
+    ]
+  }
+}
