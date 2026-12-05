@@ -1,0 +1,57 @@
+{
+  "platform": "Windows, Python 3.12.14, Ray 2.52.0, four CPU slots",
+  "input_rows": 32768,
+  "main": "66797faf55b76a1e1ac7531a303fbd65883c98c2",
+  "candidate": "80e9475ed170fbd22f6e9b9fcdcd76ca4860a083",
+  "cases": {
+    "explicit": {
+      "partition_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "export_rows": 3672,
+      "seconds": 34.20095009999932,
+      "checkpoint_files": 133,
+      "checkpoint_save_events": 36,
+      "checkpoint_load_partition_ids": [],
+      "output_sorted_sha256": "2e71c67bcef68588c7e7db97b7ed6f6addb1e6fcb8184f2899f680ac1cf2bd48"
+    },
+    "implicit": {
+      "partition_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "export_rows": 3672,
+      "seconds": 36.055994599999394,
+      "checkpoint_files": 133,
+      "checkpoint_save_events": 36,
+      "checkpoint_load_partition_ids": [],
+      "output_sorted_sha256": "2e71c67bcef68588c7e7db97b7ed6f6addb1e6fcb8184f2899f680ac1cf2bd48"
+    },
+    "resumed": {
+      "partition_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "export_rows": 3672,
+      "seconds": 5.677182100000209,
+      "checkpoint_files": 133,
+      "checkpoint_save_events": 36,
+      "checkpoint_load_partition_ids": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "output_sorted_sha256": "2e71c67bcef68588c7e7db97b7ed6f6addb1e6fcb8184f2899f680ac1cf2bd48",
+      "checkpoint_files_unchanged": true,
+      "interrupted_seconds": 37.817657799998415
+    }
+  }
+}

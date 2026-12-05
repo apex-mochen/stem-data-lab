@@ -20,3 +20,21 @@ python fusion_replay.py run source-shards fixed-full
 Run the first two lines on main and the last two on the patched checkout. For standalone parity use `--executor default --short`, set `--cap 1` for the main branch, and omit the cap for the patch.
 
 [Replayed outputs and runtime](results.json)
+
+## Four partitions and checkpoint resume
+
+Using the same 32,768 rows and 11 operators, the standard partitioned Ray executor exported the same 3,672 source IDs and cleaned texts on main with explicit counts and the candidate with implicit counts. Each run completed four partitions and emitted 36 checkpoint saves. A separate candidate run interrupted just before final export and resumed in a fresh Ray session. The resume loaded the last checkpoint for each partition, left all 133 checkpoint fragments byte-for-byte unchanged, and exported the same result. The interruption was injected before any output write.
+
+```sh
+# Main checkout
+python fusion_partition_replay.py source-shards main-partitioned --cap 4
+
+# Candidate checkout
+python fusion_partition_replay.py source-shards candidate-partitioned
+python fusion_partition_replay.py source-shards resume-partitioned --interrupt
+python fusion_partition_replay.py source-shards resume-partitioned --resume
+```
+
+The verifier binds the normal CLI arguments for resume validation. The separate Python API argument archival fix is tracked in [Data-Juicer #1349](https://github.com/datajuicer/data-juicer/pull/1349).
+
+[Partitioned and resumed receipts](partition-results.json)
