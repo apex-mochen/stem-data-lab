@@ -1,0 +1,96 @@
+{
+  "source_sha256": "6488fc39f9b39e1b65e074a5e4cc8d5b69b52eaaabdbc404ef80b342b4660167",
+  "rows": 8192,
+  "manifests": {
+    "jsonl": {
+      "file_sha256": {
+        "results.json": "74c690bc8993780b4d5bb7d6cfe6aa5158385a170444110e9a380c1e1f9af343",
+        "suite.json": "87858fccb5e1d50675813705e5fdecaad4bd546f8286384e1fcc85374708bd56"
+      },
+      "id_key": "row_id",
+      "namespace": "dj1081-cc-news",
+      "source_sha256": "b544f6693eac8ed69c7ed9403bbb98bac3681c60b69a3588f0302c65851c9960",
+      "status_counts": {
+        "missing_dimensions": 512,
+        "missing_record": 512,
+        "out_of_range": 512,
+        "scored": 6656
+      },
+      "summary": {
+        "avg_score": 0.6000000000000577,
+        "failed": 3072,
+        "pass_rate": 0.5384615384615384,
+        "passed": 3584,
+        "skipped": 1536,
+        "total": 8192
+      },
+      "text_key": "text"
+    },
+    "parquet": {
+      "file_sha256": {
+        "results.json": "bdbcb0d844038cfee05f0045e9c8fc089edebd628ea1cffe865924f2056fe487",
+        "suite.json": "87858fccb5e1d50675813705e5fdecaad4bd546f8286384e1fcc85374708bd56"
+      },
+      "id_key": "row_id",
+      "namespace": "dj1081-cc-news",
+      "source_sha256": "568d645d98bae95f9762d1f849cb946af212fb298367b87a34e797e05f2d936d",
+      "status_counts": {
+        "missing_dimensions": 512,
+        "missing_record": 512,
+        "out_of_range": 512,
+        "scored": 6656
+      },
+      "summary": {
+        "avg_score": 0.6000000000000577,
+        "failed": 3072,
+        "pass_rate": 0.5384615384615384,
+        "passed": 3584,
+        "skipped": 1536,
+        "total": 8192
+      },
+      "text_key": "text"
+    }
+  },
+  "measurements": {
+    "jsonl": {
+      "runs": [
+        {
+          "seconds": 0.9231899000005797,
+          "sampled_peak_rss_bytes": 26087424
+        },
+        {
+          "seconds": 0.816127600002801,
+          "sampled_peak_rss_bytes": 26222592
+        },
+        {
+          "seconds": 0.7701725000224542,
+          "sampled_peak_rss_bytes": 26566656
+        }
+      ],
+      "median_seconds": 0.816127600002801,
+      "median_peak_rss_bytes": 26222592,
+      "input_bytes": 22767855,
+      "median_rows_per_second": 10037.646073937316
+    },
+    "parquet": {
+      "runs": [
+        {
+          "seconds": 0.8517897999845445,
+          "sampled_peak_rss_bytes": 118243328
+        },
+        {
+          "seconds": 0.7370559000119101,
+          "sampled_peak_rss_bytes": 117952512
+        },
+        {
+          "seconds": 0.796247599995695,
+          "sampled_peak_rss_bytes": 119975936
+        }
+      ],
+      "median_seconds": 0.796247599995695,
+      "median_peak_rss_bytes": 118243328,
+      "input_bytes": 12103397,
+      "median_rows_per_second": 10288.257069841455
+    }
+  }
+}

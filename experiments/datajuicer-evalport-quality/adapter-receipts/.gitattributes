@@ -1,0 +1,2 @@
+*.json text eol=lf
+four-case-analyzer.jsonl -text whitespace=cr-at-eol
