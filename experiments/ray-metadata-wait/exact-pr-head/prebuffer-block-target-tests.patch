@@ -1,12 +1,12 @@
 diff --git a/python/ray/data/tests/actor_only/test_resource_bank.py b/python/ray/data/tests/actor_only/test_resource_bank.py
-index 23c91c2..90e4e4f 100644
+index 95eeb8c..3b60869 100644
 --- a/python/ray/data/tests/actor_only/test_resource_bank.py
 +++ b/python/ray/data/tests/actor_only/test_resource_bank.py
 @@ -103,6 +103,8 @@ class _FakeActorOp:
              "_actor_generator_backpressure_num_objects": prebuffered_outputs * 2,
          }
          self._ray_actor_task_remote_args = {}
-+        self.data_context = DataContext()
++        self.data_context = DataContext.get_current().copy()
 +        self.target_max_block_size_override = None
          self._actor_pool = _FakeActorPool(
              max_concurrency=max_concurrency,

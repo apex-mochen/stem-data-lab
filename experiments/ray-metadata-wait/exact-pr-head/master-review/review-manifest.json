@@ -1,0 +1,12 @@
+{
+  "revision": "525d21bdbc5924397b6f7e8082561167b5786490",
+  "original_resource_bank_blob": "c28f6cb15bdc3e993dac42e4e87aa6298250de4a",
+  "candidate_source_blobs": {
+    "python/ray/data/_internal/execution/resource_bank.py": "3abab2795b0364f1bc809b04a30f04e46cceb0ad",
+    "python/ray/data/tests/actor_only/test_resource_bank.py": "3b6086923a3757f5c4f561a8ea118e517b6543b0"
+  },
+  "wheel_sha256": {
+    "ray-3.0.0.dev0-cp312-cp312-manylinux2014_x86_64.whl": "6eda6e645a037ef5f88bf7543a32c8f5f4955ac0a7d689dd5d9522e590eec993",
+    "ray-3.0.0.dev0-cp312-cp312-win_amd64.whl": "a233d7d99ac21396f1ab84eb762938049a08779d6727a0e081328be7a5c9bd0c"
+  }
+}

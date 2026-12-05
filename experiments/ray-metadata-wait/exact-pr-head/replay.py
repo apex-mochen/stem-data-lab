@@ -45,8 +45,8 @@ class Length:
         return length(batch)
 
 
-def verify_modules(variant):
-    assert ray.__commit__ == BASE
+def verify_modules(variant, runtime_commit=BASE):
+    assert ray.__commit__ == runtime_commit
     modules = (metadata_fetcher, streaming_executor_state)
     blobs = {}
     for module, expected in zip(modules, SOURCE_BLOBS[variant], strict=True):
@@ -190,8 +190,8 @@ def pipeline_run(paths, expected, variant, backend, delay_ms, profile_actors=Fal
     return result
 
 
-def main(args):
-    blobs = verify_modules(args.variant)
+def main(args, *, runtime_commit=BASE):
+    blobs = verify_modules(args.variant, runtime_commit)
     args.output.mkdir(parents=True)
     paths = sorted(args.shards.resolve().glob("*.parquet"))
     expected = expected_rows(paths)
@@ -218,7 +218,7 @@ def main(args):
         with path.open("rb") as stream:
             fixtures[path.name] = file_digest(stream, "sha256").hexdigest()
     data_hash = sha256(json.dumps(sorted(expected.items()), ensure_ascii=False, separators=(",", ":")).encode())
-    receipt = {"ray_base": BASE, "pr_head": HEAD, "source_blobs": blobs, "python": platform.python_version(),
+    receipt = {"ray_base": runtime_commit, "pr_head": HEAD, "source_blobs": blobs, "python": platform.python_version(),
                "pyarrow": pa.__version__, "datasource_v2": ctx.use_datasource_v2,
                "object_store_mib": args.object_store_mib,
                "fixtures": fixtures, "output_sha256": data_hash.hexdigest(),

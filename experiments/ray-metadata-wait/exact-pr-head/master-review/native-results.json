@@ -1,0 +1,541 @@
+{
+  "linux_candidate_test_report": "37 passed, 3 warnings in 1.35s",
+  "linux_original_regression": "failed with 268435456 bytes",
+  "comparison": [
+    {
+      "source_blobs": {
+        "metadata_fetcher.py": "7050324502f23e1abeb9991a819ca57720315e89",
+        "streaming_executor_state.py": "0ed391917f4ed7095f8ec87c682ce22c653e2a27"
+      },
+      "python": "3.12.3",
+      "pyarrow": "24.0.0",
+      "datasource_v2": true,
+      "object_store_mib": 384,
+      "fixtures": {
+        "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+        "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+        "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+        "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+        "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+        "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+        "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+        "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9"
+      },
+      "output_sha256": "8532284ededdda53130984b89781f662e61e6465a5b6d61789563a25fe16fb9c",
+      "results": [
+        {
+          "variant": "base",
+          "backend": "actor-only",
+          "delay_ms": 0,
+          "rows": 16384,
+          "seconds": 12.02464166599998,
+          "first_batch_seconds": 9.587289130999977,
+          "rows_per_second": 1362.5354048034737,
+          "executors": [
+            "ExperimentalStreamingExecutor"
+          ],
+          "fetch": {
+            "get_calls": 93,
+            "refs": 166
+          },
+          "read_parquet_plan_seconds": 0.15231181299998298,
+          "actor_phases": {
+            "ListFiles": {
+              "minimum_actors_ready": {
+                "count": 2,
+                "first_s": 0.38421895899995206,
+                "first_enter_s": 0.38421375899997656,
+                "last_s": 2.486499462999973
+              },
+              "task_submitted": {
+                "count": 1,
+                "first_s": 6.161029324999959,
+                "last_s": 6.161029324999959
+              },
+              "output_callback": {
+                "count": 1,
+                "first_s": 9.173834228999965,
+                "last_s": 9.173834228999965
+              }
+            },
+            "ReadFilesParquetV2": {
+              "minimum_actors_ready": {
+                "count": 2,
+                "first_s": 0.38473909399999684,
+                "first_enter_s": 0.38473679300000185,
+                "last_s": 6.152698278999992
+              },
+              "task_submitted": {
+                "count": 1,
+                "first_s": 9.175979969999958,
+                "last_s": 9.175979969999958
+              },
+              "output_callback": {
+                "count": 78,
+                "first_s": 9.49004968099996,
+                "last_s": 11.956261509
+              }
+            },
+            "MapBatches(Normalize)->MapBatches(Length)": {
+              "minimum_actors_ready": {
+                "count": 2,
+                "first_s": 0.38514011999996,
+                "first_enter_s": 0.38513791999997693,
+                "last_s": 4.156412106999994
+              },
+              "task_submitted": {
+                "count": 76,
+                "first_s": 9.491653185999951,
+                "last_s": 11.959671330999981
+              },
+              "output_callback": {
+                "count": 87,
+                "first_s": 9.527789345999963,
+                "last_s": 11.97979324299996
+              }
+            }
+          }
+        }
+      ],
+      "runtime_revision": "525d21bdbc5924397b6f7e8082561167b5786490",
+      "resource_bank_blob": "3abab2795b0364f1bc809b04a30f04e46cceb0ad",
+      "estimate": "operator-target",
+      "name": "candidate-a",
+      "gcs_kill_actor_report_count": 1
+    },
+    {
+      "source_blobs": {
+        "metadata_fetcher.py": "7050324502f23e1abeb9991a819ca57720315e89",
+        "streaming_executor_state.py": "0ed391917f4ed7095f8ec87c682ce22c653e2a27"
+      },
+      "python": "3.12.3",
+      "pyarrow": "24.0.0",
+      "datasource_v2": true,
+      "object_store_mib": 384,
+      "fixtures": {
+        "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+        "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+        "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+        "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+        "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+        "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+        "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+        "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9"
+      },
+      "output_sha256": "8532284ededdda53130984b89781f662e61e6465a5b6d61789563a25fe16fb9c",
+      "results": [
+        {
+          "variant": "base",
+          "backend": "actor-only",
+          "delay_ms": 0,
+          "rows": 16384,
+          "seconds": 95.59533444600004,
+          "first_batch_seconds": 94.626772244,
+          "rows_per_second": 171.3891174182251,
+          "executors": [
+            "ExperimentalStreamingExecutor"
+          ],
+          "fetch": {
+            "get_calls": 81,
+            "refs": 166
+          },
+          "read_parquet_plan_seconds": 0.17655794400002378,
+          "actor_phases": {
+            "ListFiles": {
+              "minimum_actors_ready": {
+                "count": 2,
+                "first_s": 0.5096201310000197,
+                "first_enter_s": 0.5096149310000442,
+                "last_s": 2.78545073600003
+              },
+              "task_submitted": {
+                "count": 1,
+                "first_s": 6.305179937000048,
+                "last_s": 6.305179937000048
+              },
+              "backpressure_granted": {
+                "count": 97,
+                "first_s": 8.318992469000023,
+                "last_s": 20.224573727000006
+              },
+              "output_callback": {
+                "count": 1,
+                "first_s": 20.230303195000033,
+                "last_s": 20.230303195000033
+              }
+            },
+            "ReadFilesParquetV2": {
+              "minimum_actors_ready": {
+                "count": 2,
+                "first_s": 0.510364280000033,
+                "first_enter_s": 0.5103598790000206,
+                "last_s": 6.300146211000026
+              },
+              "task_submitted": {
+                "count": 1,
+                "first_s": 20.23108654500004,
+                "last_s": 20.23108654500004
+              },
+              "backpressure_granted": {
+                "count": 225,
+                "first_s": 20.338388631000043,
+                "last_s": 44.21000777400002
+              },
+              "output_callback": {
+                "count": 78,
+                "first_s": 44.21601145600005,
+                "last_s": 44.49512271700007
+              }
+            },
+            "MapBatches(Normalize)->MapBatches(Length)": {
+              "minimum_actors_ready": {
+                "count": 2,
+                "first_s": 0.5109585180000522,
+                "first_enter_s": 0.5109562180000466,
+                "last_s": 4.557743493000032
+              },
+              "task_submitted": {
+                "count": 76,
+                "first_s": 44.21705962300007,
+                "last_s": 95.53744849999998
+              },
+              "backpressure_granted": {
+                "count": 454,
+                "first_s": 44.31224838000003,
+                "last_s": 94.61297467500003
+              },
+              "output_callback": {
+                "count": 87,
+                "first_s": 94.621236296,
+                "last_s": 95.55733155200005
+              }
+            }
+          }
+        }
+      ],
+      "runtime_revision": "525d21bdbc5924397b6f7e8082561167b5786490",
+      "resource_bank_blob": "c28f6cb15bdc3e993dac42e4e87aa6298250de4a",
+      "estimate": "original",
+      "name": "base-a",
+      "gcs_kill_actor_report_count": 0
+    },
+    {
+      "source_blobs": {
+        "metadata_fetcher.py": "7050324502f23e1abeb9991a819ca57720315e89",
+        "streaming_executor_state.py": "0ed391917f4ed7095f8ec87c682ce22c653e2a27"
+      },
+      "python": "3.12.3",
+      "pyarrow": "24.0.0",
+      "datasource_v2": true,
+      "object_store_mib": 384,
+      "fixtures": {
+        "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+        "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+        "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+        "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+        "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+        "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+        "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+        "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9"
+      },
+      "output_sha256": "8532284ededdda53130984b89781f662e61e6465a5b6d61789563a25fe16fb9c",
+      "results": [
+        {
+          "variant": "base",
+          "backend": "actor-only",
+          "delay_ms": 0,
+          "rows": 16384,
+          "seconds": 94.02485126199997,
+          "first_batch_seconds": 92.96832096499998,
+          "rows_per_second": 174.2518044973667,
+          "executors": [
+            "ExperimentalStreamingExecutor"
+          ],
+          "fetch": {
+            "get_calls": 82,
+            "refs": 166
+          },
+          "read_parquet_plan_seconds": 0.12076450000006389,
+          "actor_phases": {
+            "ListFiles": {
+              "minimum_actors_ready": {
+                "count": 2,
+                "first_s": 0.3176793920000591,
+                "first_enter_s": 0.3176757920000455,
+                "last_s": 1.878950332000045
+              },
+              "task_submitted": {
+                "count": 1,
+                "first_s": 4.639060865000033,
+                "last_s": 4.639060865000033
+              },
+              "backpressure_granted": {
+                "count": 97,
+                "first_s": 6.6428002810000635,
+                "last_s": 18.557741783999973
+              },
+              "output_callback": {
+                "count": 1,
+                "first_s": 18.563318034000076,
+                "last_s": 18.563318034000076
+              }
+            },
+            "ReadFilesParquetV2": {
+              "minimum_actors_ready": {
+                "count": 2,
+                "first_s": 0.3180000119999704,
+                "first_enter_s": 0.31799821200002043,
+                "last_s": 4.634117154000023
+              },
+              "task_submitted": {
+                "count": 1,
+                "first_s": 18.564504608999982,
+                "last_s": 18.564504608999982
+              },
+              "backpressure_granted": {
+                "count": 225,
+                "first_s": 18.67194495700005,
+                "last_s": 42.555577932999995
+              },
+              "output_callback": {
+                "count": 78,
+                "first_s": 42.56359553499999,
+                "last_s": 42.90664824300006
+              }
+            },
+            "MapBatches(Normalize)->MapBatches(Length)": {
+              "minimum_actors_ready": {
+                "count": 2,
+                "first_s": 0.31846274100007577,
+                "first_enter_s": 0.31846114100005707,
+                "last_s": 3.284516960000019
+              },
+              "task_submitted": {
+                "count": 76,
+                "first_s": 42.56470020500001,
+                "last_s": 93.914754174
+              },
+              "backpressure_granted": {
+                "count": 455,
+                "first_s": 42.65672147400005,
+                "last_s": 92.95121559500001
+              },
+              "output_callback": {
+                "count": 87,
+                "first_s": 92.95824223500006,
+                "last_s": 93.99254574100007
+              }
+            }
+          }
+        }
+      ],
+      "runtime_revision": "525d21bdbc5924397b6f7e8082561167b5786490",
+      "resource_bank_blob": "c28f6cb15bdc3e993dac42e4e87aa6298250de4a",
+      "estimate": "original",
+      "name": "base-b",
+      "gcs_kill_actor_report_count": 0
+    },
+    {
+      "source_blobs": {
+        "metadata_fetcher.py": "7050324502f23e1abeb9991a819ca57720315e89",
+        "streaming_executor_state.py": "0ed391917f4ed7095f8ec87c682ce22c653e2a27"
+      },
+      "python": "3.12.3",
+      "pyarrow": "24.0.0",
+      "datasource_v2": true,
+      "object_store_mib": 384,
+      "fixtures": {
+        "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+        "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+        "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+        "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+        "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+        "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+        "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+        "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9"
+      },
+      "output_sha256": "8532284ededdda53130984b89781f662e61e6465a5b6d61789563a25fe16fb9c",
+      "results": [
+        {
+          "variant": "base",
+          "backend": "actor-only",
+          "delay_ms": 0,
+          "rows": 16384,
+          "seconds": 7.664617374000045,
+          "first_batch_seconds": 6.5487430880000375,
+          "rows_per_second": 2137.6148606684387,
+          "executors": [
+            "ExperimentalStreamingExecutor"
+          ],
+          "fetch": {
+            "get_calls": 94,
+            "refs": 166
+          },
+          "read_parquet_plan_seconds": 0.10786014699999669,
+          "actor_phases": {
+            "ListFiles": {
+              "minimum_actors_ready": {
+                "count": 2,
+                "first_s": 0.2831915140000092,
+                "first_enter_s": 0.28318901400007235,
+                "last_s": 1.8135958369999798
+              },
+              "task_submitted": {
+                "count": 1,
+                "first_s": 4.352678143000048,
+                "last_s": 4.352678143000048
+              },
+              "output_callback": {
+                "count": 1,
+                "first_s": 6.245756539000013,
+                "last_s": 6.245756539000013
+              }
+            },
+            "ReadFilesParquetV2": {
+              "minimum_actors_ready": {
+                "count": 2,
+                "first_s": 0.2837022460000753,
+                "first_enter_s": 0.283700045000046,
+                "last_s": 4.348655192000024
+              },
+              "task_submitted": {
+                "count": 1,
+                "first_s": 6.246711299000026,
+                "last_s": 6.246711299000026
+              },
+              "output_callback": {
+                "count": 78,
+                "first_s": 6.500772987999994,
+                "last_s": 7.594073062000007
+              }
+            },
+            "MapBatches(Normalize)->MapBatches(Length)": {
+              "minimum_actors_ready": {
+                "count": 2,
+                "first_s": 0.2839973640000153,
+                "first_enter_s": 0.2839962640000522,
+                "last_s": 3.116678539000077
+              },
+              "task_submitted": {
+                "count": 76,
+                "first_s": 6.502080070000034,
+                "last_s": 7.635037724000085
+              },
+              "output_callback": {
+                "count": 87,
+                "first_s": 6.5254921340000465,
+                "last_s": 7.64445101199999
+              }
+            }
+          }
+        }
+      ],
+      "runtime_revision": "525d21bdbc5924397b6f7e8082561167b5786490",
+      "resource_bank_blob": "3abab2795b0364f1bc809b04a30f04e46cceb0ad",
+      "estimate": "operator-target",
+      "name": "candidate-b",
+      "gcs_kill_actor_report_count": 0
+    }
+  ],
+  "default_command_smoke": {
+    "source_blobs": {
+      "metadata_fetcher.py": "7050324502f23e1abeb9991a819ca57720315e89",
+      "streaming_executor_state.py": "0ed391917f4ed7095f8ec87c682ce22c653e2a27"
+    },
+    "python": "3.12.3",
+    "pyarrow": "24.0.0",
+    "datasource_v2": true,
+    "object_store_mib": 384,
+    "fixtures": {
+      "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+      "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+      "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+      "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+      "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+      "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+      "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9"
+    },
+    "output_sha256": "8532284ededdda53130984b89781f662e61e6465a5b6d61789563a25fe16fb9c",
+    "results": [
+      {
+        "variant": "base",
+        "backend": "actor-only",
+        "delay_ms": 0,
+        "rows": 16384,
+        "seconds": 7.732157013999995,
+        "first_batch_seconds": 6.518799458999979,
+        "rows_per_second": 2118.9430026233053,
+        "executors": [
+          "ExperimentalStreamingExecutor"
+        ],
+        "fetch": {
+          "get_calls": 100,
+          "refs": 166
+        },
+        "read_parquet_plan_seconds": 0.11829359599994405,
+        "actor_phases": {
+          "ListFiles": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.3006829999999354,
+              "first_enter_s": 0.3006789999999455,
+              "last_s": 1.7954900590000307
+            },
+            "task_submitted": {
+              "count": 1,
+              "first_s": 4.3830619369999795,
+              "last_s": 4.3830619369999795
+            },
+            "output_callback": {
+              "count": 1,
+              "first_s": 6.272185041999933,
+              "last_s": 6.272185041999933
+            }
+          },
+          "ReadFilesParquetV2": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.30104392199996255,
+              "first_enter_s": 0.30104212200001257,
+              "last_s": 4.3782582369999545
+            },
+            "task_submitted": {
+              "count": 1,
+              "first_s": 6.274026256999946,
+              "last_s": 6.274026256999946
+            },
+            "output_callback": {
+              "count": 78,
+              "first_s": 6.468814134000013,
+              "last_s": 7.650295595999978
+            }
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.3013394409999819,
+              "first_enter_s": 0.30133824099993944,
+              "last_s": 3.0782508600000256
+            },
+            "task_submitted": {
+              "count": 76,
+              "first_s": 6.469463274999953,
+              "last_s": 7.691332261999946
+            },
+            "output_callback": {
+              "count": 87,
+              "first_s": 6.490040561000001,
+              "last_s": 7.7038363430000345
+            }
+          }
+        }
+      }
+    ],
+    "runtime_revision": "525d21bdbc5924397b6f7e8082561167b5786490",
+    "resource_bank_blob": "3abab2795b0364f1bc809b04a30f04e46cceb0ad",
+    "estimate": "operator-target",
+    "name": "candidate-default",
+    "gcs_kill_actor_report_count": 0
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "runtime_revision": "525d21bdbc5924397b6f7e8082561167b5786490",
+  "wheel_sha256": "a233d7d99ac21396f1ab84eb762938049a08779d6727a0e081328be7a5c9bd0c",
+  "original_regression": "failed with 268435456 bytes",
+  "candidate_test_report": "37 passed, 3 warnings in 0.96s",
+  "candidate_source_blobs": {
+    "python/ray/data/_internal/execution/resource_bank.py": "3abab2795b0364f1bc809b04a30f04e46cceb0ad",
+    "python/ray/data/tests/actor_only/test_resource_bank.py": "3b6086923a3757f5c4f561a8ea118e517b6543b0"
+  }
+}

@@ -216,3 +216,10 @@ python summarize_cluster.py cluster-summary cluster-head/receipt.json cluster-ta
 
 To exercise the oversized-row workload, use the shards from
 `make_oversized_fixture.py` and set `--consumer-delay-ms 20` on both invocations.
+
+## Independent master review
+
+The [review package](master-review/README.md) verifies the source and the
+official native Windows and Linux nightlies for Ray master `525d21b`.
+It includes the original regression failure, candidate test results, and
+an end-to-end comparison using the wheel's original metadata implementation.
