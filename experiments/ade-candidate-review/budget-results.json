@@ -1,0 +1,61 @@
+{
+  "after": {
+    "input_tokens": 78093,
+    "ordered_native_sha256": "dc5b55eed1bf5c7f19785c300270af8eef2c26e89311d29f76edaa359d5ceb07",
+    "rows": 384,
+    "supervised_tokens": 48907
+  },
+  "before": {
+    "input_tokens": 78093,
+    "ordered_native_sha256": "4394926fc0a2714b7b49a8ee4c56410b417be2d8d175cc8c7e9ed279ea0538a5",
+    "rows": 384,
+    "supervised_tokens": 48907
+  },
+  "engine_objects_after": {
+    "data_ref": "06d41af9b2911e95719f68d23a16fb1b0d382647563aad0deebe5ec50805bd6b",
+    "info_ref": "ce8f270a0365a2ed7eb7ccf8fe43dd30b9f0b889ce9914fa9481d86b347b7455",
+    "selection_ref": "a49be5a4255be375f0450808fd057fd7b9b615e2cca6c739781786206f893c5e"
+  },
+  "engine_objects_before": {
+    "data_ref": "9061cfcc0d6a9243cb655ea28f528a6d8739991f983c96372241f068f3fd910a",
+    "info_ref": "ce8f270a0365a2ed7eb7ccf8fe43dd30b9f0b889ce9914fa9481d86b347b7455",
+    "selection_ref": "3c3ae4f2f56424b2fbe685f7735a9b1a1f66369119fea9b083665e7318e76de8"
+  },
+  "original_selection_sha256": "3c3ae4f2f56424b2fbe685f7735a9b1a1f66369119fea9b083665e7318e76de8",
+  "per_position_input_and_supervision_match": true,
+  "pool_inventory_sha256": "29bc4ecab472ae5e83d2bd1542c7f53c3a1c1b0a1575c129ddeebb69c8bb4b6a",
+  "pool_training_sha256": "ef034990a3b903bc0ff118b2fb6fa318805d87c1d7ef7e098c24cd76ebf46ac5",
+  "queue_sha256": "bec92aa672d28012c73ef06a38fde405d74dccbccea7f2c03b802a5dfd89437f",
+  "replacements": [
+    {
+      "added": "openthoughts-4639",
+      "archive_candidate_sha256": "8039a1623c0349fa7f3c96195aba4d69adf28f8ec40f826ae7037bc4c130d9c8",
+      "input_tokens": 182,
+      "position": 116,
+      "removed": "openthoughts-2311",
+      "supervised_tokens": 117
+    },
+    {
+      "added": "openthoughts-3868",
+      "archive_candidate_sha256": "29f87ca820de2da493cb7d0e62a3ce74c2a8243ebaafb77ebee1f544c3a89325",
+      "input_tokens": 137,
+      "position": 338,
+      "removed": "openthoughts-6789",
+      "supervised_tokens": 85
+    }
+  ],
+  "review_counts": {
+    "helpful": 3,
+    "pending": 5,
+    "uncertain": 2,
+    "unhelpful": 2
+  },
+  "reviewed_sha256": "e8bf891e55e5268efef07573b1bffc968a558b3455246d6b4ae0e615f1714904",
+  "reviewer": "simulation",
+  "source": {
+    "catalog_sha256": "327a30fa3e27ea4737a3ed46637c3b95f54a56ef77c805b756741c7be383885b",
+    "manifest_sha256": "c2ad5b8bb5926c9edc9eea4f83765d94177b2538990959d92340e573b4adb9e3"
+  },
+  "tokenizer_sha256": "70121227bcece96ca02a2f551e476cefb32271048e59f5356ded0cd6b3d86b6e",
+  "unchanged_positions": 382
+}

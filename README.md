@@ -21,6 +21,8 @@ For the first-error experiment, see the [ProcessBench replay](https://github.com
 
 The [ADE candidate review replay](experiments/ade-candidate-review) turns 12 real selected GSM8K trajectories into a blind review packet. It imports two simulated batches, keeps both reviewed versions readable, and verifies every candidate against its original training row. The replay links the decision ledger, Analyzer package and verified candidate records. [Example receipt](experiments/ade-candidate-review/results.json)
 
+Its [equal-budget reselection replay](experiments/ade-candidate-review#reselect-under-an-exact-token-budget) replaces two candidates flagged in the simulated review. The native training loader confirms the same 384 rows, 78,093 input tokens and 48,907 supervised tokens in the new pack.
+
 ## Do calculator annotations earn their training tokens?
 
 GSM8K solutions often write an equation twice. In `<<20+3=23>>23`, the marked calculation is followed by the answer in ordinary prose. We compared keeping the original markup with removing only the double-angle-bracket spans. Both models saw the same seeded document order and exactly **1,048,576 next-token targets**. The shorter format reached 2,057–2,095 distinct documents across three seeds, compared with 1,903–1,939 for the original. This experiment measures the whole recipe, including that extra document exposure.

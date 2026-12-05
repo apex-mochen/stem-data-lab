@@ -39,3 +39,19 @@ python replay.py --experiment "$EXPERIMENT" --different-experiment "$SECOND_EXPE
   --manifest-sha256 "$MANIFEST_SHA" --catalog-sha256 "$CATALOG_SHA" \
   --gsm8k-train ./train.jsonl --output ./replay-work
 ```
+
+## Reselect under an exact token budget
+
+The replay removes candidates tagged `unhelpful` in a verified review snapshot. For each removal it selects a distinct unselected row with the same native input and supervised-token counts. It keeps all other positions and uses a seeded tie-break within each exact match bucket.
+
+In the seed-13 GSM8K selection, both rows flagged by the simulated review had exact matches. ADE staged both 384-row packs through its verified training-input path. LlamaFactory counted **78,093 input tokens** and **48,907 supervised tokens** in each pack. All 384 per-position token-count pairs matched, and 382 native row hashes matched at their original positions. Each added row was checked against the same Analyzer archive. Two independent runs produced the same receipt. [Equal-budget receipt](budget-results.json)
+
+Use the compiled pool and the original seed-13 Engine selection created for the Analyzer replay. Use the second reviewed snapshot and its queue from the simulated review run. The receipt records the inventory, training data, selection and tokenizer pins. Include ADE's vendored LlamaFactory source and its dependencies in the Python environment.
+
+```bash
+python replay_budget.py --experiment "$EXPERIMENT" --review-root ./replay-work/release \
+  --queue "$QUEUE_SHA" --reviewed "$REVIEWED_SHA" --pool "$POOL" \
+  --selection "$SELECTION" --tokenizer "$TOKENIZER" --output ./reselection-work \
+  --inventory-sha256 "$INVENTORY_SHA" --training-sha256 "$TRAINING_SHA" \
+  --selection-sha256 "$SELECTION_SHA" --tokenizer-sha256 "$TOKENIZER_SHA"
+```
