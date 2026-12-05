@@ -21,7 +21,7 @@ For the first-error experiment, see the [ProcessBench replay](https://github.com
 
 The [ADE candidate review replay](experiments/ade-candidate-review) turns 12 real selected GSM8K trajectories into a blind review packet. It imports two simulated batches, keeps both reviewed versions readable, and verifies every candidate against its original training row. The replay links the decision ledger, Analyzer package and verified candidate records. [Example receipt](experiments/ade-candidate-review/results.json)
 
-Its [equal-budget reselection replay](experiments/ade-candidate-review#reselect-under-an-exact-token-budget) replaces two candidates flagged in the simulated review. The native training loader confirms the same 384 rows, 78,093 input tokens and 48,907 supervised tokens in the new pack.
+Its [equal-budget reselection replay](experiments/ade-candidate-review#reselect-under-an-exact-token-budget) replaces two candidates flagged in the simulated review. The native training loader confirms the same 384 rows, 78,093 input tokens and 48,907 supervised tokens in the new pack. The [paired CUDA training replay](experiments/ade-candidate-review#train-the-reselected-pack-and-score-a-fixed-holdout) runs both packs under matched budgets and publishes the held-out generations.
 
 ## Do calculator annotations earn their training tokens?
 

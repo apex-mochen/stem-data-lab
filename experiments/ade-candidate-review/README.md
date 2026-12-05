@@ -55,3 +55,53 @@ python replay_budget.py --experiment "$EXPERIMENT" --review-root ./replay-work/r
   --inventory-sha256 "$INVENTORY_SHA" --training-sha256 "$TRAINING_SHA" \
   --selection-sha256 "$SELECTION_SHA" --tokenizer-sha256 "$TOKENIZER_SHA"
 ```
+
+## Train the reselected pack and score a fixed holdout
+
+Reuse the two Engine packs produced by the previous section. Use ADE revision `bb48e545e95a6647e211412ac5e80fe8ca4bcb6f` and put its checkout and vendored LlamaFactory source on the Python path. Run on one CUDA device supporting BF16. The local run used Python 3.12, PyTorch 2.8.0+cu128, Transformers 4.56.1 and PEFT 0.18.1. Use the original Qwen tokenizer directory from the candidate replay plus [Qwen2.5-0.5B-Instruct at the pinned revision](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775). The tokenizer files must match byte for byte even though the model and tokenizer directories have different model configs.
+
+Use the same pinned official GSM8K training file from the previous section and [the official test file at the same revision](https://raw.githubusercontent.com/openai/grade-school-math/3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl). Freeze 96 test questions by normalized-question SHA-256 rank after excluding exact normalized matches to the entire official training split.
+
+```bash
+python train_reselection.py freeze --model "$MODEL" --tokenizer "$TOKENIZER" \
+  --pack ./reselection-work --benchmark ./test.jsonl --training ./train.jsonl \
+  --output ./training-work
+
+for seed in 13 27 41; do
+  for arm in original reselected; do
+    python train_reselection.py fit --model "$MODEL" --pack ./reselection-work \
+      --output ./training-work --arm "$arm" --seed "$seed"
+    python train_reselection.py evaluate --model "$MODEL" \
+      --output ./training-work --arm "$arm" --seed "$seed"
+  done
+done
+
+python train_reselection.py compare --output ./training-work
+```
+
+Both arms train the Qwen LoRA adapter for one epoch with rank 8 on q and v projections, BF16, microbatch size 2, four gradient accumulation steps and 48 optimizer updates. The script checks Engine object hashes, verifies the trainer's native ordered input and label sequences, and records actual collated input, supervised and padded tokens. The comparison demands identical batch budgets for each pair of runs.
+
+The primary metric checks the last explicit `####` answer against the official number. Last-number accuracy is a diagnostic. Generation is greedy with a 256-token cap. The interval resamples questions while keeping all three seed pairs for each question together. The two replacement decisions came from the simulated review queue. Each removed and added response has the official final answer.
+
+### Results
+
+| Seed | Padded tokens per arm | Original | Reselected |
+| ---: | ---: | ---: | ---: |
+| 13 | 94,400 | 29/96 | 24/96 |
+| 27 | 93,744 | 22/96 | 25/96 |
+| 41 | 93,744 | 23/96 | 25/96 |
+
+Across three pairs, the original and reselected adapters scored 74/288 and 74/288. The paired difference was +0.00 percentage points (question-bootstrap 95% interval -3.47 to +3.12). The interval spans zero, so the size and direction of an accuracy effect remain uncertain.
+
+The last-number diagnostic was 81/288 and 81/288 (+0.00 percentage points). Generation reached a stop token for 269/288 and 265/288. Every run consumed 78,093 input and 48,907 supervised tokens. The pair matched at each of 192 observed microbatches for all three seeds.
+
+The archive includes the frozen cohort, all 576 raw generations and all six training receipts. Offline scoring reproduced the comparison file byte for byte. Changing a recorded score caused replay to fail. Freezing the cohort twice also produced identical bytes, and altering a bound training file was rejected.
+
+[Comparison](training-reselection-results.json) · [Replay archive](training-reselection-replay.zip)
+
+To rerun scoring without a GPU or a model download, extract the archive and point the comparison at that directory.
+
+```bash
+python -m zipfile -e training-reselection-replay.zip ./offline-replay
+python train_reselection.py compare --output ./offline-replay
+```
