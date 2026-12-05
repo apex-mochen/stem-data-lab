@@ -1,0 +1,7 @@
+{
+  "pool_rows": 7473,
+  "pool_sha256": "bf87608d599ca1ace7a91f18e0cb0d9adb7049bc153d7cd4b62eb08adc3dce37",
+  "source": "GSM8K train from the fixed-pool batching replay",
+  "pool_bytes": 4662626,
+  "system_prompt": "Solve the problem."
+}
