@@ -1,0 +1,40 @@
+{
+  "schema_sha256": "c313bc8a726e823db6a95ed7053b2b0985b64cc6b318fa0b7e2c031c8d4206f8",
+  "observations": [
+    {
+      "id": "accepted",
+      "score": 0.8,
+      "record": "{\"dimension_scores\": {\"accuracy\": 4, \"grammar\": 4, \"informativeness\": 4, \"coherence\": 4}, \"recommendation\": [\"review\"], \"rationale\": \"Synthetic fixture accepted\", \"tags\": {\"fixture\": \"accepted\"}}",
+      "tags": "{\"fixture\": \"accepted\"}",
+      "retained_by_filter": true,
+      "raw_score_is_schema_valid": true
+    },
+    {
+      "id": "low",
+      "score": 0.4,
+      "record": "{\"dimension_scores\": {\"accuracy\": 2, \"grammar\": 2, \"informativeness\": 2, \"coherence\": 2}, \"recommendation\": [\"review\"], \"rationale\": \"Synthetic fixture low\", \"tags\": {\"fixture\": \"low\"}}",
+      "tags": "{\"fixture\": \"low\"}",
+      "retained_by_filter": false,
+      "raw_score_is_schema_valid": true
+    },
+    {
+      "id": "missing",
+      "score": 0.0,
+      "record": null,
+      "tags": null,
+      "retained_by_filter": false,
+      "raw_score_is_schema_valid": true
+    },
+    {
+      "id": "out-of-range",
+      "score": 1.2,
+      "record": "{\"dimension_scores\": {\"accuracy\": 6, \"grammar\": 6, \"informativeness\": 6, \"coherence\": 6}, \"recommendation\": [\"review\"], \"rationale\": \"Synthetic fixture out-of-range\", \"tags\": {\"fixture\": \"out-of-range\"}}",
+      "tags": "{\"fixture\": \"out-of-range\"}",
+      "retained_by_filter": false,
+      "raw_score_is_schema_valid": false
+    }
+  ],
+  "analyzed_rows": 4,
+  "processed_rows": 1,
+  "stats_sidecar_has_ids": false
+}
