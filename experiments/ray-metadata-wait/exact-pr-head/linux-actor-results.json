@@ -1,0 +1,65 @@
+{
+  "vm": "QEMU with WHPX",
+  "guest": "Ubuntu 24.04.5",
+  "logical_cpus": 6,
+  "object_store_mib": 384,
+  "wheel_sha256": "e985f73c8dccb52a1f1367bd6448a7c25e15d2d964d495e8386e9e2da53fa7e7",
+  "base_completed_run": {
+    "variant": "base",
+    "backend": "actor-only",
+    "delay_ms": 0,
+    "rows": 16384,
+    "seconds": 97.71605189899999,
+    "first_batch_seconds": 96.86377588399999,
+    "rows_per_second": 167.66948399567573,
+    "executors": [
+      "ExperimentalStreamingExecutor"
+    ],
+    "fetch": {
+      "get_calls": 89,
+      "refs": 177
+    }
+  },
+  "head_receipt": {
+    "ray_base": "2e5b8412254d45b8f50e6093d1b37ddf780b851e",
+    "pr_head": "c38dd2e47d8ff501ce1c44dc379071a022a4048f",
+    "source_blobs": {
+      "metadata_fetcher.py": "2e323073b2b404b2b197de6f7ebcdd5356647348",
+      "streaming_executor_state.py": "969010e0eb2a873b8c92fd55433886447d0945b2"
+    },
+    "python": "3.12.3",
+    "pyarrow": "24.0.0",
+    "fixtures": {
+      "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+      "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+      "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+      "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+      "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+      "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+      "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9"
+    },
+    "output_sha256": "8532284ededdda53130984b89781f662e61e6465a5b6d61789563a25fe16fb9c",
+    "results": [
+      {
+        "variant": "head",
+        "backend": "actor-only",
+        "delay_ms": 0,
+        "rows": 16384,
+        "seconds": 95.50356791599998,
+        "first_batch_seconds": 94.348859481,
+        "rows_per_second": 171.55380010944222,
+        "executors": [
+          "ExperimentalStreamingExecutor"
+        ],
+        "fetch": {
+          "wait_in_flight": 70,
+          "get_calls": 70,
+          "refs": 177,
+          "wait_seconds": 0.017269341999764265
+        }
+      }
+    ]
+  },
+  "windows_and_linux_output_digest_match": true
+}

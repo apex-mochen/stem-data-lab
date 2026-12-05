@@ -50,3 +50,36 @@ Python 3.12.14 and PyArrow 26.0.1.
 ./run-windows.ps1 -Python $Python -ReplayRoot . -Shards $Shards -Output results-run
 & $Python summarize.py results-run windows-results-replayed.json
 ```
+
+## Linux actor-only check
+
+The same files completed once per variant through the experimental
+actor-only executor on Ubuntu 24.04.5. The guest used QEMU with WHPX,
+six logical CPUs, the official Linux wheel for `2e5b841`, and a 384 MiB
+object store. Actor-only delivery was compared by ID. Both runs matched
+all 16,384 records and consumed 177 metadata references. The PR ran the
+bounded wait 70 times and spent 17.3 ms in those calls. First batch took
+96.864 seconds on the base and 94.349 seconds at the PR head. Total
+pipeline times were 97.716 and 95.504 seconds. These times describe a
+single paired observation with zero added fetch delay.
+
+The base result was captured after the first successful iteration of a
+multi-iteration command. Its next iteration reached the command deadline.
+The head was run in a separate single-iteration command. The earlier
+software-emulated guest attempt also reached its deadline. The first-batch
+latency warrants separate investigation.
+
+Prepare `runtime-base` and `runtime-head` as above using the
+[official Linux wheel](https://s3-us-west-2.amazonaws.com/ray-wheels/master/2e5b8412254d45b8f50e6093d1b37ddf780b851e/ray-3.0.0.dev0-cp312-cp312-manylinux2014_x86_64.whl).
+Use the same dependency environment for each variant and preserve the
+wheel executables' modes.
+
+```bash
+export RAY_DATA_METADATA_PREFETCH_ON_THREAD=1
+export RAY_prestart_worker_first_driver=0 RAY_worker_register_timeout_seconds=180
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+PYTHONPATH="$PWD/runtime-base" python replay.py "$SHARDS" actor-base --variant base --backend actor-only --delays 0
+PYTHONPATH="$PWD/runtime-head" python replay.py "$SHARDS" actor-head --variant head --backend actor-only --delays 0
+```
+
+[Linux per-run receipts](linux-actor-results.json)
