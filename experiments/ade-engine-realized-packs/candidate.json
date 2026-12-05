@@ -1,0 +1,46 @@
+{
+  "clean": {
+    "recorded": {
+      "selection_ref": "f2382ba5dffbdcae6e528a01f106a2a815247adb1f0eca701ab3dd20dfc145ad",
+      "data_ref": "44973c447953be03c83e0a55808882743985c32044100d9329ac97be23c68471",
+      "info_ref": "baa76b34bb71b80b1159f7787e5a3f6bd301b4b610359f0173c00160261cc5c5"
+    },
+    "native": {
+      "rows": 24,
+      "digest": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813"
+    }
+  },
+  "refill": {
+    "recorded": {
+      "selection_ref": "2b3e17f169fc3011bf58abe3ef00f511a7d4757f748a7a4d6c7fad641b8210bb",
+      "data_ref": "9436a118662b9de3384c2415abbc88d12af27ff81176ec48799d24573a8aca10",
+      "info_ref": "baa76b34bb71b80b1159f7787e5a3f6bd301b4b610359f0173c00160261cc5c5"
+    },
+    "native": {
+      "rows": 24,
+      "digest": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c"
+    }
+  },
+  "replace-at-publish": {
+    "rejected": "SFT selection input SHA-256 mismatch for data_ref"
+  },
+  "replace-after-localize": {
+    "rejected": "SFT launch input SHA-256 mismatch for data_ref"
+  },
+  "legacy-retry": {
+    "recorded": {
+      "selection_ref": "31af475fb75e9ae75b1866ac3e1eddec7b218bcaaed8f4615dc94bbd847e2135",
+      "data_ref": "6e357ea91dc7ae51c094313998172ea6f1633c8883c2f9d59ecae35b8660c6af",
+      "info_ref": "310ec3e9ee4951633c7b823eb932cdca3db1423976e55599896901b1a6d5720a"
+    },
+    "native": {
+      "rows": 24,
+      "digest": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813"
+    }
+  },
+  "store_race": {
+    "concurrent_puts": 16,
+    "consistent_digest": "5751395a6830ef46c871f46f460e2574d82cd58b4fd41feb2b32a6415bd60579",
+    "conflicting_content_rejected": true
+  }
+}

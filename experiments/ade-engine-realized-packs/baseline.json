@@ -1,0 +1,37 @@
+{
+  "clean": {
+    "recorded": null,
+    "native": {
+      "rows": 24,
+      "digest": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813"
+    }
+  },
+  "refill": {
+    "recorded": null,
+    "native": {
+      "rows": 24,
+      "digest": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c"
+    }
+  },
+  "replace-at-publish": {
+    "recorded": null,
+    "native": {
+      "rows": 24,
+      "digest": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c"
+    }
+  },
+  "replace-after-localize": {
+    "recorded": null,
+    "native": {
+      "rows": 24,
+      "digest": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c"
+    }
+  },
+  "legacy-retry": {
+    "recorded": null,
+    "native": {
+      "rows": 24,
+      "digest": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813"
+    }
+  }
+}
