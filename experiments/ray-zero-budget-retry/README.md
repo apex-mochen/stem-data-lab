@@ -509,6 +509,10 @@ Repeat with the candidate package and `candidate`. Set `RAY_DATA_METADATA_PREFET
 
 ## Parquet writes under native backpressure
 
+The wheel copies used in these initial timings had different Python bytecode
+cache coverage. The [same-installation replay](#parquet-write-replay-with-matched-import-caches)
+holds the runtime path and cache policy fixed.
+
 The full pipeline reads the same 16 pinned CC-News shards, trims text and
 computes character counts, then writes Zstd-compressed Parquet. The timer
 includes reading, transforming, and writing. A separate Arrow readback
@@ -555,3 +559,66 @@ From this directory, pass absolute paths to the Windows runner:
 ```
 
 [Paired wall times and readback receipts](parquet-write-summary.json)
+
+## Parquet write replay with matched import caches
+
+The earlier two wheel copies matched across their non-cache Ray package files
+apart from the operator patch. A later audit of Python 3.12 cache headers
+found 931 matching timestamp caches in the baseline and 366 in the
+candidate. The shared set contains 103 Ray Data modules, and the baseline
+has another 292 Ray Data modules with cached bytecode.
+
+The paired replay uses one scratch copy of the runtime and swaps only
+`physical_operator.py` between processes. Both arms start with the same
+fresh cache prefix and bytecode writing disabled. Each writer setting has
+one warmup, four paired comparisons and a baseline-only pair. All runs use
+the original CC-News shards, budget and write settings. The second experiment
+keeps the baseline code and changes only which Ray modules are precompiled,
+using the two coverage sets from the [cache audit](bytecode-coverage.json).
+
+| Write concurrency | Candidate minus baseline, paired median | Candidate faster | Baseline-only repeat, second minus first |
+| --- | ---: | ---: | ---: |
+| 1 | +1.2% | 1/4 | +7.5% |
+| 4 | −6.6% | 3/4 | −2.4% |
+
+All 22 same-installation runs match the original 32,768-row digest. The
+single-writer observer counts 3 versus 289 map task completions on steps
+reporting a zero read budget. The write regression from the unmatched
+comparison does not reproduce. The measurements cover a local Windows
+cluster with fresh processes in each run, and all 22 Raylet error logs
+contain the same access-violation text seen in the earlier test.
+
+The bytecode control uses the baseline operator in all eight runs. Only
+the precompiled Ray module list changes. The denser profile comes from
+the original baseline and the sparser profile from the original candidate.
+A separate verbose Python import of `ray.data` confirms 494 versus 325
+Ray module cache hits in the driver.
+
+| Write concurrency | Sparse minus dense cache, paired changes | Paired median |
+| --- | --- | ---: |
+| 1 | +0.9%, +16.0% | +8.5% |
+| 4 | +1.2%, +8.0% | +4.6% |
+
+All eight cache-control runs produce the same complete readback digest.
+Changing cache coverage by itself changes the measured write time in this
+experiment. The original larger timing gap cannot be assigned to the
+operator patch. The cache-control sample also leaves the contribution of
+other startup and scheduling effects unquantified.
+
+Use the same runtime copies, CC-News shards and Python 3.12 interpreter
+described above. Both runners make their own scratch runtime from the
+baseline package. Use separate fresh output paths and run them serially:
+
+```powershell
+$inputs = @{
+  Source = 'CC_NEWS_SHARDS'
+  Baseline = 'BASELINE_PACKAGE'
+  Python = 'PYTHON'
+}
+./run_same_runtime_writes.ps1 @inputs -Candidate CANDIDATE_PACKAGE -Output CROSS_OUTPUT
+./run_import_cache_control.ps1 @inputs -Manifest bytecode-coverage.json -Output CACHE_OUTPUT
+python same_runtime_write_report.py CROSS_OUTPUT parquet-write-summary.json replay-summary.json `
+  --cache-controls CACHE_OUTPUT --cache-manifest bytecode-coverage.json
+```
+
+[Paired runs, baseline-only controls and cache comparisons](same-runtime-summary.json)

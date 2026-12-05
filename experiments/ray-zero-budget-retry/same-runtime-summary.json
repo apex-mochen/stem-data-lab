@@ -1,0 +1,1233 @@
+{
+  "source_sha256": {
+    "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+    "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+    "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+    "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+    "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+    "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+    "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+    "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9",
+    "08.parquet": "7568332886b13d3cd86bc2fdbc4186ed4de1876d6e7877a8a81bc4239c78df88",
+    "09.parquet": "35178d798bb2d85fe32734e1852485e67af0be419be1cc9cb04b03245c939d4c",
+    "10.parquet": "0b63f28da8443cff24bfd8d6cd0304bb10b725141d073d30f4a87db55b3ba56f",
+    "11.parquet": "ac07ee5d25d26b626d320c2910b8d3f9a1e119d07f861a838a52141d6b0aa8dd",
+    "12.parquet": "e54e43a3627ede432778a68cbb028656c3b2c53a5425f1bd410dc9fd978db14e",
+    "13.parquet": "82e14df86788e78066647399d79d61179d2cfa0aff6cb1a5fe2c08769d93e768",
+    "14.parquet": "a54804a19024f6e68081ec9c6b99d1801858f7f27d511f9bad89cee1a000fa98",
+    "15.parquet": "5684c422d417e3aaeb06bc4b35b0fb684247899f5807647e5aedf96e49eb33cb"
+  },
+  "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+  "writer_concurrency": {
+    "1": {
+      "summary": {
+        "arms": {
+          "baseline": {
+            "median_seconds": 19.609430099997553,
+            "median_rows_per_second": 1680.814239264068,
+            "median_executor_seconds": 19.085,
+            "median_worker_starts": 13.0,
+            "median_worker_starts_after_execution_started": 9.0,
+            "finish_delta_on_zero_read_steps": 3
+          },
+          "candidate": {
+            "median_seconds": 19.037051799998153,
+            "median_rows_per_second": 1756.4327164808774,
+            "median_executor_seconds": 18.54,
+            "median_worker_starts": 12.0,
+            "median_worker_starts_after_execution_started": 8.0,
+            "finish_delta_on_zero_read_steps": 289
+          }
+        },
+        "paired_wall_time_change_percent": [
+          0.4866186317046495,
+          2.9616499412243646,
+          1.9181277363927718,
+          -11.501660602659536
+        ],
+        "median_paired_wall_time_change_percent": 1.2023731840487106,
+        "candidate_faster_pairs": 1,
+        "previous_paired_wall_time_change_percent": [
+          22.721687034939176,
+          17.457240143309228,
+          26.05637792811033
+        ]
+      },
+      "pairs_in_run_order": [
+        [
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 171,
+            "output_bytes": 32136658,
+            "seconds": 16.264543700002832,
+            "rows_per_second": 2014.6891670864577,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 563,
+                "zero_read_steps": 231,
+                "zero_read_with_pending_input": 223,
+                "finish_delta_on_zero_read_steps": 2,
+                "submit_delta_on_zero_read_steps": 36,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 2105798,
+                "peak_tracked_output_bytes": 2644365,
+                "zero_read_policies": {
+                  "ResourceBudget": 55,
+                  "DownstreamCapacity": 176
+                }
+              }
+            },
+            "run": "w1-1-p1-baseline",
+            "executor_seconds": 15.83,
+            "worker_starts": 13,
+            "worker_starts_after_execution_started": 9,
+            "raylet_access_violation": true
+          },
+          {
+            "variant": "candidate",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 171,
+            "output_bytes": 32139375,
+            "seconds": 16.34369000000879,
+            "rows_per_second": 2004.932790574367,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 577,
+                "zero_read_steps": 244,
+                "zero_read_with_pending_input": 237,
+                "finish_delta_on_zero_read_steps": 70,
+                "submit_delta_on_zero_read_steps": 77,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 2157573,
+                "peak_tracked_output_bytes": 2806683,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 230,
+                  "ResourceBudget": 14
+                }
+              }
+            },
+            "run": "w1-1-p2-candidate",
+            "executor_seconds": 15.9,
+            "worker_starts": 13,
+            "worker_starts_after_execution_started": 9,
+            "raylet_access_violation": true
+          }
+        ],
+        [
+          {
+            "variant": "candidate",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 172,
+            "output_bytes": 32140365,
+            "seconds": 21.730413599987514,
+            "rows_per_second": 1507.9326423873877,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 587,
+                "zero_read_steps": 236,
+                "zero_read_with_pending_input": 226,
+                "finish_delta_on_zero_read_steps": 66,
+                "submit_delta_on_zero_read_steps": 82,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 2557092,
+                "peak_tracked_output_bytes": 3343336,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 210,
+                  "ResourceBudget": 26
+                }
+              }
+            },
+            "run": "w1-2-p1-candidate",
+            "executor_seconds": 21.18,
+            "worker_starts": 12,
+            "worker_starts_after_execution_started": 8,
+            "raylet_access_violation": true
+          },
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 173,
+            "output_bytes": 32142550,
+            "seconds": 21.10534710000502,
+            "rows_per_second": 1552.5923286043567,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 579,
+                "zero_read_steps": 221,
+                "zero_read_with_pending_input": 219,
+                "finish_delta_on_zero_read_steps": 1,
+                "submit_delta_on_zero_read_steps": 24,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 2038661,
+                "peak_tracked_output_bytes": 2753421,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 161,
+                  "ResourceBudget": 60
+                }
+              }
+            },
+            "run": "w1-2-p2-baseline",
+            "executor_seconds": 20.51,
+            "worker_starts": 12,
+            "worker_starts_after_execution_started": 8,
+            "raylet_access_violation": true
+          }
+        ],
+        [
+          {
+            "variant": "candidate",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 171,
+            "output_bytes": 32129571,
+            "seconds": 22.646373600000516,
+            "rows_per_second": 1446.9424808923604,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 604,
+                "zero_read_steps": 264,
+                "zero_read_with_pending_input": 257,
+                "finish_delta_on_zero_read_steps": 77,
+                "submit_delta_on_zero_read_steps": 93,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 2428957,
+                "peak_tracked_output_bytes": 2768444,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 257,
+                  "ResourceBudget": 7
+                }
+              }
+            },
+            "run": "w1-3-p1-candidate",
+            "executor_seconds": 22.0,
+            "worker_starts": 12,
+            "worker_starts_after_execution_started": 8,
+            "raylet_access_violation": true
+          },
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 172,
+            "output_bytes": 32135076,
+            "seconds": 22.22016250001616,
+            "rows_per_second": 1474.6966859480065,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 574,
+                "zero_read_steps": 210,
+                "zero_read_with_pending_input": 205,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 36,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 1810478,
+                "peak_tracked_output_bytes": 2376301,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 180,
+                  "ResourceBudget": 30
+                }
+              }
+            },
+            "run": "w1-3-p2-baseline",
+            "executor_seconds": 21.61,
+            "worker_starts": 13,
+            "worker_starts_after_execution_started": 9,
+            "raylet_access_violation": true
+          }
+        ],
+        [
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 171,
+            "output_bytes": 32130142,
+            "seconds": 18.113513099990087,
+            "rows_per_second": 1809.036149923779,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 575,
+                "zero_read_steps": 247,
+                "zero_read_with_pending_input": 231,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 41,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 2178033,
+                "peak_tracked_output_bytes": 2584831,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 208,
+                  "ResourceBudget": 39
+                }
+              }
+            },
+            "run": "w1-4-p1-baseline",
+            "executor_seconds": 17.66,
+            "worker_starts": 13,
+            "worker_starts_after_execution_started": 9,
+            "raylet_access_violation": true
+          },
+          {
+            "variant": "candidate",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 170,
+            "output_bytes": 32128654,
+            "seconds": 16.030158300010953,
+            "rows_per_second": 2044.1470000940421,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 575,
+                "zero_read_steps": 259,
+                "zero_read_with_pending_input": 250,
+                "finish_delta_on_zero_read_steps": 76,
+                "submit_delta_on_zero_read_steps": 94,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 2185876,
+                "peak_tracked_output_bytes": 2860662,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 242,
+                  "ResourceBudget": 17
+                }
+              }
+            },
+            "run": "w1-4-p2-candidate",
+            "executor_seconds": 15.58,
+            "worker_starts": 12,
+            "worker_starts_after_execution_started": 8,
+            "raylet_access_violation": true
+          }
+        ]
+      ],
+      "warmup": {
+        "variant": "baseline",
+        "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+        "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+        "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+        "rows": 32768,
+        "cpu_slots": 4,
+        "object_store_bytes": 167772160,
+        "output_files": 172,
+        "output_bytes": 32172991,
+        "seconds": 16.201264900009846,
+        "rows_per_second": 2022.558127543491,
+        "write_concurrency": 1,
+        "execution_budget_mib": 8,
+        "map_operators": {
+          "MapBatches(prepare_features)": {
+            "steps": 566,
+            "zero_read_steps": 248,
+            "zero_read_with_pending_input": 237,
+            "finish_delta_on_zero_read_steps": 2,
+            "submit_delta_on_zero_read_steps": 53,
+            "finishes": 151,
+            "submissions": 151,
+            "peak_buffered_bytes": 2118648,
+            "peak_tracked_output_bytes": 2671862,
+            "zero_read_policies": {
+              "DownstreamCapacity": 219,
+              "ResourceBudget": 29
+            }
+          }
+        },
+        "run": "warm-w1",
+        "executor_seconds": 15.78,
+        "worker_starts": 13,
+        "worker_starts_after_execution_started": 9,
+        "raylet_access_violation": true
+      },
+      "baseline_only_repeat": {
+        "pair": [
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 171,
+            "output_bytes": 32139457,
+            "seconds": 15.98017009999603,
+            "rows_per_second": 2050.541376903625,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 566,
+                "zero_read_steps": 242,
+                "zero_read_with_pending_input": 233,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 40,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 2157628,
+                "peak_tracked_output_bytes": 2820221,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 197,
+                  "ResourceBudget": 45
+                }
+              }
+            },
+            "run": "w1-5-p1-baseline",
+            "executor_seconds": 15.51,
+            "worker_starts": 13,
+            "worker_starts_after_execution_started": 9,
+            "raylet_access_violation": true
+          },
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 172,
+            "output_bytes": 32135245,
+            "seconds": 17.17278309998801,
+            "rows_per_second": 1908.135670800086,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 582,
+                "zero_read_steps": 246,
+                "zero_read_with_pending_input": 240,
+                "finish_delta_on_zero_read_steps": 1,
+                "submit_delta_on_zero_read_steps": 45,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 2136365,
+                "peak_tracked_output_bytes": 2673424,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 212,
+                  "ResourceBudget": 34
+                }
+              }
+            },
+            "run": "w1-5-p2-baseline",
+            "executor_seconds": 16.71,
+            "worker_starts": 12,
+            "worker_starts_after_execution_started": 8,
+            "raylet_access_violation": true
+          }
+        ],
+        "second_minus_first_percent": 7.463080759023177
+      }
+    },
+    "4": {
+      "summary": {
+        "arms": {
+          "baseline": {
+            "median_seconds": 15.696094650003943,
+            "median_rows_per_second": 2087.889920884364,
+            "median_executor_seconds": 15.219999999999999,
+            "median_worker_starts": 14.0,
+            "median_worker_starts_after_execution_started": 10.0,
+            "finish_delta_on_zero_read_steps": 0
+          },
+          "candidate": {
+            "median_seconds": 14.518179399994551,
+            "median_rows_per_second": 2257.957227433473,
+            "median_executor_seconds": 14.04,
+            "median_worker_starts": 14.0,
+            "median_worker_starts_after_execution_started": 10.0,
+            "finish_delta_on_zero_read_steps": 0
+          }
+        },
+        "paired_wall_time_change_percent": [
+          1.1205818107078214,
+          -10.331613547876305,
+          -3.0115267558584624,
+          -10.215245323589595
+        ],
+        "median_paired_wall_time_change_percent": -6.613386039724029,
+        "candidate_faster_pairs": 3,
+        "previous_paired_wall_time_change_percent": [
+          16.44837919530351,
+          20.60757057892708,
+          13.78316668239461
+        ]
+      },
+      "pairs_in_run_order": [
+        [
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 151,
+            "output_bytes": 32118332,
+            "seconds": 13.701311099983286,
+            "rows_per_second": 2391.5959400440133,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 265,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 25972,
+                "zero_read_policies": {}
+              }
+            },
+            "run": "w4-1-p1-baseline",
+            "executor_seconds": 13.27,
+            "worker_starts": 14,
+            "worker_starts_after_execution_started": 10,
+            "raylet_access_violation": true
+          },
+          {
+            "variant": "candidate",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 151,
+            "output_bytes": 32133921,
+            "seconds": 13.854845499998191,
+            "rows_per_second": 2365.09313654954,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 269,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 25972,
+                "zero_read_policies": {}
+              }
+            },
+            "run": "w4-1-p2-candidate",
+            "executor_seconds": 13.43,
+            "worker_starts": 14,
+            "worker_starts_after_execution_started": 10,
+            "raylet_access_violation": true
+          }
+        ],
+        [
+          {
+            "variant": "candidate",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 152,
+            "output_bytes": 32126292,
+            "seconds": 14.224342999979854,
+            "rows_per_second": 2303.65648522722,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 267,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 26144,
+                "zero_read_policies": {}
+              }
+            },
+            "run": "w4-2-p1-candidate",
+            "executor_seconds": 13.79,
+            "worker_starts": 14,
+            "worker_starts_after_execution_started": 10,
+            "raylet_access_violation": true
+          },
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 151,
+            "output_bytes": 32140230,
+            "seconds": 15.863275300012901,
+            "rows_per_second": 2065.6515997029537,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 276,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 25972,
+                "zero_read_policies": {}
+              }
+            },
+            "run": "w4-2-p2-baseline",
+            "executor_seconds": 15.4,
+            "worker_starts": 12,
+            "worker_starts_after_execution_started": 8,
+            "raylet_access_violation": true
+          }
+        ],
+        [
+          {
+            "variant": "candidate",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 151,
+            "output_bytes": 32133679,
+            "seconds": 15.061256599990884,
+            "rows_per_second": 2175.6484780970954,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 282,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 25972,
+                "zero_read_policies": {}
+              }
+            },
+            "run": "w4-3-p1-candidate",
+            "executor_seconds": 14.55,
+            "worker_starts": 14,
+            "worker_starts_after_execution_started": 10,
+            "raylet_access_violation": true
+          },
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 151,
+            "output_bytes": 32129373,
+            "seconds": 15.528913999994984,
+            "rows_per_second": 2110.128242065774,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 277,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 25972,
+                "zero_read_policies": {}
+              }
+            },
+            "run": "w4-3-p2-baseline",
+            "executor_seconds": 15.04,
+            "worker_starts": 14,
+            "worker_starts_after_execution_started": 10,
+            "raylet_access_violation": true
+          }
+        ],
+        [
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 151,
+            "output_bytes": 32111177,
+            "seconds": 16.497250400017947,
+            "rows_per_second": 1986.2703908503656,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 276,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 25972,
+                "zero_read_policies": {}
+              }
+            },
+            "run": "w4-4-p1-baseline",
+            "executor_seconds": 15.93,
+            "worker_starts": 14,
+            "worker_starts_after_execution_started": 10,
+            "raylet_access_violation": true
+          },
+          {
+            "variant": "candidate",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "88daea5b51b7097569761d3cf85ed1664c4a49063d88ac76cfdbae1cbfd9dc2e",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 152,
+            "output_bytes": 32111439,
+            "seconds": 14.812015800009249,
+            "rows_per_second": 2212.2579696397256,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 278,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 26144,
+                "zero_read_policies": {}
+              }
+            },
+            "run": "w4-4-p2-candidate",
+            "executor_seconds": 14.29,
+            "worker_starts": 14,
+            "worker_starts_after_execution_started": 10,
+            "raylet_access_violation": true
+          }
+        ]
+      ],
+      "warmup": {
+        "variant": "baseline",
+        "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+        "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+        "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+        "rows": 32768,
+        "cpu_slots": 4,
+        "object_store_bytes": 167772160,
+        "output_files": 152,
+        "output_bytes": 32145581,
+        "seconds": 14.136186399991857,
+        "rows_per_second": 2318.022631621416,
+        "write_concurrency": 4,
+        "execution_budget_mib": 8,
+        "map_operators": {
+          "MapBatches(prepare_features)->Write": {
+            "steps": 269,
+            "zero_read_steps": 0,
+            "zero_read_with_pending_input": 0,
+            "finish_delta_on_zero_read_steps": 0,
+            "submit_delta_on_zero_read_steps": 0,
+            "finishes": 152,
+            "submissions": 152,
+            "peak_buffered_bytes": 516,
+            "peak_tracked_output_bytes": 26144,
+            "zero_read_policies": {}
+          }
+        },
+        "run": "warm-w4",
+        "executor_seconds": 13.68,
+        "worker_starts": 14,
+        "worker_starts_after_execution_started": 10,
+        "raylet_access_violation": true
+      },
+      "baseline_only_repeat": {
+        "pair": [
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 152,
+            "output_bytes": 32122576,
+            "seconds": 14.058112099999562,
+            "rows_per_second": 2330.8961948027872,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 259,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 26144,
+                "zero_read_policies": {}
+              }
+            },
+            "run": "w4-5-p1-baseline",
+            "executor_seconds": 13.63,
+            "worker_starts": 14,
+            "worker_starts_after_execution_started": 10,
+            "raylet_access_violation": true
+          },
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 152,
+            "output_bytes": 32124537,
+            "seconds": 13.726546099991538,
+            "rows_per_second": 2387.1992095681085,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 271,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 26144,
+                "zero_read_policies": {}
+              }
+            },
+            "run": "w4-5-p2-baseline",
+            "executor_seconds": 13.31,
+            "worker_starts": 14,
+            "worker_starts_after_execution_started": 10,
+            "raylet_access_violation": true
+          }
+        ],
+        "second_minus_first_percent": -2.3585385978536544
+      }
+    }
+  },
+  "baseline_code_cache_controls": {
+    "1": {
+      "paired_sparse_minus_dense_percent": [
+        0.946726945686005,
+        16.032080108154247
+      ],
+      "median_paired_sparse_minus_dense_percent": 8.489403526920126,
+      "pairs_in_run_order": [
+        [
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 172,
+            "output_bytes": 32140611,
+            "seconds": 14.93688339999062,
+            "rows_per_second": 2193.7641958174872,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 571,
+                "zero_read_steps": 240,
+                "zero_read_with_pending_input": 235,
+                "finish_delta_on_zero_read_steps": 1,
+                "submit_delta_on_zero_read_steps": 49,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 2033683,
+                "peak_tracked_output_bytes": 2615529,
+                "zero_read_policies": {
+                  "ResourceBudget": 23,
+                  "DownstreamCapacity": 217
+                }
+              }
+            },
+            "run": "cache-w1-1-baseline",
+            "executor_seconds": 14.6,
+            "worker_starts": 13,
+            "worker_starts_after_execution_started": 9,
+            "raylet_access_violation": true,
+            "cache_profile": "baseline"
+          },
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 172,
+            "output_bytes": 32135834,
+            "seconds": 15.07829489998403,
+            "rows_per_second": 2173.1900203142136,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 546,
+                "zero_read_steps": 237,
+                "zero_read_with_pending_input": 231,
+                "finish_delta_on_zero_read_steps": 2,
+                "submit_delta_on_zero_read_steps": 43,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 2253405,
+                "peak_tracked_output_bytes": 2753421,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 207,
+                  "ResourceBudget": 30
+                }
+              }
+            },
+            "run": "cache-w1-1-candidate",
+            "executor_seconds": 14.66,
+            "worker_starts": 12,
+            "worker_starts_after_execution_started": 8,
+            "raylet_access_violation": true,
+            "cache_profile": "candidate"
+          }
+        ],
+        [
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 171,
+            "output_bytes": 32133921,
+            "seconds": 16.3382455999963,
+            "rows_per_second": 2005.6008951173694,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 558,
+                "zero_read_steps": 237,
+                "zero_read_with_pending_input": 231,
+                "finish_delta_on_zero_read_steps": 1,
+                "submit_delta_on_zero_read_steps": 48,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 2136365,
+                "peak_tracked_output_bytes": 2649114,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 203,
+                  "ResourceBudget": 34
+                }
+              }
+            },
+            "run": "cache-w1-2-candidate",
+            "executor_seconds": 15.9,
+            "worker_starts": 13,
+            "worker_starts_after_execution_started": 9,
+            "raylet_access_violation": true,
+            "cache_profile": "candidate"
+          },
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 171,
+            "output_bytes": 32139486,
+            "seconds": 14.080800399999134,
+            "rows_per_second": 2327.1404372724446,
+            "write_concurrency": 1,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)": {
+                "steps": 550,
+                "zero_read_steps": 243,
+                "zero_read_with_pending_input": 234,
+                "finish_delta_on_zero_read_steps": 1,
+                "submit_delta_on_zero_read_steps": 35,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 2330501,
+                "peak_tracked_output_bytes": 2651520,
+                "zero_read_policies": {
+                  "DownstreamCapacity": 183,
+                  "ResourceBudget": 60
+                }
+              }
+            },
+            "run": "cache-w1-2-baseline",
+            "executor_seconds": 13.73,
+            "worker_starts": 13,
+            "worker_starts_after_execution_started": 9,
+            "raylet_access_violation": true,
+            "cache_profile": "baseline"
+          }
+        ]
+      ]
+    },
+    "4": {
+      "paired_sparse_minus_dense_percent": [
+        1.2477638176702888,
+        7.972714363578337
+      ],
+      "median_paired_sparse_minus_dense_percent": 4.610239090624313,
+      "pairs_in_run_order": [
+        [
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 152,
+            "output_bytes": 32128509,
+            "seconds": 12.618381600012071,
+            "rows_per_second": 2596.846492577832,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 260,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 26144,
+                "zero_read_policies": {}
+              }
+            },
+            "run": "cache-w4-1-baseline",
+            "executor_seconds": 12.26,
+            "worker_starts": 14,
+            "worker_starts_after_execution_started": 10,
+            "raylet_access_violation": true,
+            "cache_profile": "baseline"
+          },
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 151,
+            "output_bytes": 32119571,
+            "seconds": 12.775829199992586,
+            "rows_per_second": 2564.8433058277747,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 254,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 151,
+                "submissions": 151,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 25972,
+                "zero_read_policies": {}
+              }
+            },
+            "run": "cache-w4-1-candidate",
+            "executor_seconds": 12.3,
+            "worker_starts": 13,
+            "worker_starts_after_execution_started": 9,
+            "raylet_access_violation": true,
+            "cache_profile": "candidate"
+          }
+        ],
+        [
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 152,
+            "output_bytes": 32131322,
+            "seconds": 12.581525399989914,
+            "rows_per_second": 2604.4536698249854,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 257,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 26144,
+                "zero_read_policies": {}
+              }
+            },
+            "run": "cache-w4-2-candidate",
+            "executor_seconds": 12.15,
+            "worker_starts": 14,
+            "worker_starts_after_execution_started": 10,
+            "raylet_access_violation": true,
+            "cache_profile": "candidate"
+          },
+          {
+            "variant": "baseline",
+            "ray_commit": "558a8ca020b357c5816f291c4222ff2635f4e92e",
+            "physical_operator_sha256": "b9d0e403e2166fdb3a66f4116eac189ead37fa20132be4701e30219ae9628e28",
+            "result_sha256": "73fe849d0f1a14c4ffc04fabc78c14feb65ec19ebaaf893a84864532be0659b5",
+            "rows": 32768,
+            "cpu_slots": 4,
+            "object_store_bytes": 167772160,
+            "output_files": 152,
+            "output_bytes": 32113070,
+            "seconds": 11.652504500001669,
+            "rows_per_second": 2812.099321651865,
+            "write_concurrency": 4,
+            "execution_budget_mib": 8,
+            "map_operators": {
+              "MapBatches(prepare_features)->Write": {
+                "steps": 247,
+                "zero_read_steps": 0,
+                "zero_read_with_pending_input": 0,
+                "finish_delta_on_zero_read_steps": 0,
+                "submit_delta_on_zero_read_steps": 0,
+                "finishes": 152,
+                "submissions": 152,
+                "peak_buffered_bytes": 516,
+                "peak_tracked_output_bytes": 26144,
+                "zero_read_policies": {}
+              }
+            },
+            "run": "cache-w4-2-baseline",
+            "executor_seconds": 11.32,
+            "worker_starts": 14,
+            "worker_starts_after_execution_started": 10,
+            "raylet_access_violation": true,
+            "cache_profile": "baseline"
+          }
+        ]
+      ]
+    }
+  },
+  "original_ray_bytecode_profiles": {
+    "python_cache_tag": "cpython-312",
+    "baseline_counts": {
+      "matching_timestamp": 931
+    },
+    "candidate_counts": {
+      "matching_timestamp": 366
+    }
+  }
+}
