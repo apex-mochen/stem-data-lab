@@ -1,0 +1,380 @@
+{
+  "completed_executions": 12,
+  "early_closed_executions": 12,
+  "input_sha256": "19a92c0bd82d881d3d90e3fd1222ac4979e2c0b867e0b18716454d4befd44cf0",
+  "paired_clusters": 2,
+  "raw": {
+    "1-source": {
+      "all_banks_reclaimed_after_release": true,
+      "bank_sha256": "af36683e5ea5c60938e7833c2b17c45ea6a717b3f21260b104251637fc8297d2",
+      "executions": [
+        {
+          "early_close": false,
+          "ordered_sha256": "f4773b18c318202fc635eb6a908e0dd11e3163bb87baf768f5c1d4515771a8a6",
+          "refs": 8,
+          "retained_sha256": "513e6c5753bf4744482e838beb5b650b1cc63c24f5239906c8fe9e1dc409668b",
+          "rows": 512,
+          "seconds": 4.967999999993481
+        },
+        {
+          "early_close": true,
+          "ordered_sha256": "8c4a1d26b7ebf071d563ce1fb075ec529b3e0e08910d1aa2bfc3986411087b2c",
+          "refs": 4,
+          "retained_sha256": "74279593c2fde4c83d38614cdb2b69038a8bbaa36c6ba2de443cc6b304fdc9a8",
+          "rows": 256,
+          "seconds": 3.4839999999967404
+        },
+        {
+          "early_close": false,
+          "ordered_sha256": "8e2a6a28b4945ef9e33516903bb902ea182ba78d8fbc74017bdaacd8d8452ba6",
+          "refs": 8,
+          "retained_sha256": "0ba444b4cf4feb79b046ae00bb25496b0551b70042c872ddd2eb9c8cf233dccb",
+          "rows": 512,
+          "seconds": 3.4679999999934807
+        },
+        {
+          "early_close": true,
+          "ordered_sha256": "b50442930798ea96f4d8007ee02b9d624df3dc15710608c04aed928e35875caf",
+          "refs": 4,
+          "retained_sha256": "60cefb844085d63fd58cbb63477eb0ccf6ceabda4bffa01222fb50180ee9ed42",
+          "rows": 256,
+          "seconds": 3.4839999999967404
+        },
+        {
+          "early_close": false,
+          "ordered_sha256": "50f5dadc576d1a24530b3b195c01a1cd86c8a94ebf61b3f8235df952ecc72e5f",
+          "refs": 8,
+          "retained_sha256": "9ce582a3971db178e317a8bd69b46bd47af03cad8e72e056c4db5e4abb3feb11",
+          "rows": 512,
+          "seconds": 3.5469999999913853
+        },
+        {
+          "early_close": true,
+          "ordered_sha256": "6a57ae8f0709fd122a8b627ccf8f0d129e80d5b74f622e2cd1abc6ed27cd17a5",
+          "refs": 4,
+          "retained_sha256": "281b64bbc8341665215791d3430c1ab314cc350780f3974590035ee6e686be5f",
+          "rows": 256,
+          "seconds": 3.4679999999934807
+        }
+      ],
+      "input_sha256": "19a92c0bd82d881d3d90e3fd1222ac4979e2c0b867e0b18716454d4befd44cf0",
+      "mode": "source",
+      "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "while_retained": [
+        {
+          "alive": true,
+          "pending_frees": 7,
+          "released_outputs_queued": 7
+        },
+        {
+          "alive": true,
+          "pending_frees": 3,
+          "released_outputs_queued": 3
+        },
+        {
+          "alive": true,
+          "pending_frees": 7,
+          "released_outputs_queued": 7
+        },
+        {
+          "alive": true,
+          "pending_frees": 3,
+          "released_outputs_queued": 3
+        },
+        {
+          "alive": true,
+          "pending_frees": 7,
+          "released_outputs_queued": 7
+        },
+        {
+          "alive": true,
+          "pending_frees": 3,
+          "released_outputs_queued": 3
+        }
+      ],
+      "while_retained_settled": true
+    },
+    "1-teardown": {
+      "all_banks_reclaimed_after_release": true,
+      "bank_sha256": "98689ba3a6741ae8ce684e12440b8a2efcfd65c00a3a4acf2d2f6844147ab19d",
+      "executions": [
+        {
+          "early_close": false,
+          "ordered_sha256": "f4773b18c318202fc635eb6a908e0dd11e3163bb87baf768f5c1d4515771a8a6",
+          "refs": 8,
+          "retained_sha256": "513e6c5753bf4744482e838beb5b650b1cc63c24f5239906c8fe9e1dc409668b",
+          "rows": 512,
+          "seconds": 5.140999999974156
+        },
+        {
+          "early_close": true,
+          "ordered_sha256": "8c4a1d26b7ebf071d563ce1fb075ec529b3e0e08910d1aa2bfc3986411087b2c",
+          "refs": 4,
+          "retained_sha256": "74279593c2fde4c83d38614cdb2b69038a8bbaa36c6ba2de443cc6b304fdc9a8",
+          "rows": 256,
+          "seconds": 3.562999999994645
+        },
+        {
+          "early_close": false,
+          "ordered_sha256": "8e2a6a28b4945ef9e33516903bb902ea182ba78d8fbc74017bdaacd8d8452ba6",
+          "refs": 8,
+          "retained_sha256": "0ba444b4cf4feb79b046ae00bb25496b0551b70042c872ddd2eb9c8cf233dccb",
+          "rows": 512,
+          "seconds": 3.437999999994645
+        },
+        {
+          "early_close": true,
+          "ordered_sha256": "b50442930798ea96f4d8007ee02b9d624df3dc15710608c04aed928e35875caf",
+          "refs": 4,
+          "retained_sha256": "60cefb844085d63fd58cbb63477eb0ccf6ceabda4bffa01222fb50180ee9ed42",
+          "rows": 256,
+          "seconds": 3.437000000005355
+        },
+        {
+          "early_close": false,
+          "ordered_sha256": "50f5dadc576d1a24530b3b195c01a1cd86c8a94ebf61b3f8235df952ecc72e5f",
+          "refs": 8,
+          "retained_sha256": "9ce582a3971db178e317a8bd69b46bd47af03cad8e72e056c4db5e4abb3feb11",
+          "rows": 512,
+          "seconds": 3.562999999994645
+        },
+        {
+          "early_close": true,
+          "ordered_sha256": "6a57ae8f0709fd122a8b627ccf8f0d129e80d5b74f622e2cd1abc6ed27cd17a5",
+          "refs": 4,
+          "retained_sha256": "281b64bbc8341665215791d3430c1ab314cc350780f3974590035ee6e686be5f",
+          "rows": 256,
+          "seconds": 3.437999999994645
+        }
+      ],
+      "input_sha256": "19a92c0bd82d881d3d90e3fd1222ac4979e2c0b867e0b18716454d4befd44cf0",
+      "mode": "teardown",
+      "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "while_retained": [
+        {
+          "alive": false,
+          "pending_frees": 0,
+          "released_outputs_queued": 0
+        },
+        {
+          "alive": false,
+          "pending_frees": 0,
+          "released_outputs_queued": 0
+        },
+        {
+          "alive": false,
+          "pending_frees": 0,
+          "released_outputs_queued": 0
+        },
+        {
+          "alive": false,
+          "pending_frees": 0,
+          "released_outputs_queued": 0
+        },
+        {
+          "alive": false,
+          "pending_frees": 0,
+          "released_outputs_queued": 0
+        },
+        {
+          "alive": false,
+          "pending_frees": 0,
+          "released_outputs_queued": 0
+        }
+      ],
+      "while_retained_settled": true
+    },
+    "2-source": {
+      "all_banks_reclaimed_after_release": true,
+      "bank_sha256": "af36683e5ea5c60938e7833c2b17c45ea6a717b3f21260b104251637fc8297d2",
+      "executions": [
+        {
+          "early_close": false,
+          "ordered_sha256": "f4773b18c318202fc635eb6a908e0dd11e3163bb87baf768f5c1d4515771a8a6",
+          "refs": 8,
+          "retained_sha256": "513e6c5753bf4744482e838beb5b650b1cc63c24f5239906c8fe9e1dc409668b",
+          "rows": 512,
+          "seconds": 4.76600000000326
+        },
+        {
+          "early_close": true,
+          "ordered_sha256": "8c4a1d26b7ebf071d563ce1fb075ec529b3e0e08910d1aa2bfc3986411087b2c",
+          "refs": 4,
+          "retained_sha256": "74279593c2fde4c83d38614cdb2b69038a8bbaa36c6ba2de443cc6b304fdc9a8",
+          "rows": 256,
+          "seconds": 3.562000000005355
+        },
+        {
+          "early_close": false,
+          "ordered_sha256": "8e2a6a28b4945ef9e33516903bb902ea182ba78d8fbc74017bdaacd8d8452ba6",
+          "refs": 8,
+          "retained_sha256": "0ba444b4cf4feb79b046ae00bb25496b0551b70042c872ddd2eb9c8cf233dccb",
+          "rows": 512,
+          "seconds": 3.4530000000086147
+        },
+        {
+          "early_close": true,
+          "ordered_sha256": "b50442930798ea96f4d8007ee02b9d624df3dc15710608c04aed928e35875caf",
+          "refs": 4,
+          "retained_sha256": "60cefb844085d63fd58cbb63477eb0ccf6ceabda4bffa01222fb50180ee9ed42",
+          "rows": 256,
+          "seconds": 3.437000000005355
+        },
+        {
+          "early_close": false,
+          "ordered_sha256": "50f5dadc576d1a24530b3b195c01a1cd86c8a94ebf61b3f8235df952ecc72e5f",
+          "refs": 8,
+          "retained_sha256": "9ce582a3971db178e317a8bd69b46bd47af03cad8e72e056c4db5e4abb3feb11",
+          "rows": 512,
+          "seconds": 3.4690000000118744
+        },
+        {
+          "early_close": true,
+          "ordered_sha256": "6a57ae8f0709fd122a8b627ccf8f0d129e80d5b74f622e2cd1abc6ed27cd17a5",
+          "refs": 4,
+          "retained_sha256": "281b64bbc8341665215791d3430c1ab314cc350780f3974590035ee6e686be5f",
+          "rows": 256,
+          "seconds": 3.51500000001397
+        }
+      ],
+      "input_sha256": "19a92c0bd82d881d3d90e3fd1222ac4979e2c0b867e0b18716454d4befd44cf0",
+      "mode": "source",
+      "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "while_retained": [
+        {
+          "alive": true,
+          "pending_frees": 7,
+          "released_outputs_queued": 7
+        },
+        {
+          "alive": true,
+          "pending_frees": 3,
+          "released_outputs_queued": 3
+        },
+        {
+          "alive": true,
+          "pending_frees": 7,
+          "released_outputs_queued": 7
+        },
+        {
+          "alive": true,
+          "pending_frees": 3,
+          "released_outputs_queued": 3
+        },
+        {
+          "alive": true,
+          "pending_frees": 7,
+          "released_outputs_queued": 7
+        },
+        {
+          "alive": true,
+          "pending_frees": 3,
+          "released_outputs_queued": 3
+        }
+      ],
+      "while_retained_settled": true
+    },
+    "2-teardown": {
+      "all_banks_reclaimed_after_release": true,
+      "bank_sha256": "98689ba3a6741ae8ce684e12440b8a2efcfd65c00a3a4acf2d2f6844147ab19d",
+      "executions": [
+        {
+          "early_close": false,
+          "ordered_sha256": "f4773b18c318202fc635eb6a908e0dd11e3163bb87baf768f5c1d4515771a8a6",
+          "refs": 8,
+          "retained_sha256": "513e6c5753bf4744482e838beb5b650b1cc63c24f5239906c8fe9e1dc409668b",
+          "rows": 512,
+          "seconds": 4.905999999988126
+        },
+        {
+          "early_close": true,
+          "ordered_sha256": "8c4a1d26b7ebf071d563ce1fb075ec529b3e0e08910d1aa2bfc3986411087b2c",
+          "refs": 4,
+          "retained_sha256": "74279593c2fde4c83d38614cdb2b69038a8bbaa36c6ba2de443cc6b304fdc9a8",
+          "rows": 256,
+          "seconds": 3.437999999994645
+        },
+        {
+          "early_close": false,
+          "ordered_sha256": "8e2a6a28b4945ef9e33516903bb902ea182ba78d8fbc74017bdaacd8d8452ba6",
+          "refs": 8,
+          "retained_sha256": "0ba444b4cf4feb79b046ae00bb25496b0551b70042c872ddd2eb9c8cf233dccb",
+          "rows": 512,
+          "seconds": 3.4679999999934807
+        },
+        {
+          "early_close": true,
+          "ordered_sha256": "b50442930798ea96f4d8007ee02b9d624df3dc15710608c04aed928e35875caf",
+          "refs": 4,
+          "retained_sha256": "60cefb844085d63fd58cbb63477eb0ccf6ceabda4bffa01222fb50180ee9ed42",
+          "rows": 256,
+          "seconds": 3.437000000005355
+        },
+        {
+          "early_close": false,
+          "ordered_sha256": "50f5dadc576d1a24530b3b195c01a1cd86c8a94ebf61b3f8235df952ecc72e5f",
+          "refs": 8,
+          "retained_sha256": "9ce582a3971db178e317a8bd69b46bd47af03cad8e72e056c4db5e4abb3feb11",
+          "rows": 512,
+          "seconds": 3.4530000000086147
+        },
+        {
+          "early_close": true,
+          "ordered_sha256": "6a57ae8f0709fd122a8b627ccf8f0d129e80d5b74f622e2cd1abc6ed27cd17a5",
+          "refs": 4,
+          "retained_sha256": "281b64bbc8341665215791d3430c1ab314cc350780f3974590035ee6e686be5f",
+          "rows": 256,
+          "seconds": 3.4219999999913853
+        }
+      ],
+      "input_sha256": "19a92c0bd82d881d3d90e3fd1222ac4979e2c0b867e0b18716454d4befd44cf0",
+      "mode": "teardown",
+      "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "while_retained": [
+        {
+          "alive": false,
+          "pending_frees": 0,
+          "released_outputs_queued": 0
+        },
+        {
+          "alive": false,
+          "pending_frees": 0,
+          "released_outputs_queued": 0
+        },
+        {
+          "alive": false,
+          "pending_frees": 0,
+          "released_outputs_queued": 0
+        },
+        {
+          "alive": false,
+          "pending_frees": 0,
+          "released_outputs_queued": 0
+        },
+        {
+          "alive": false,
+          "pending_frees": 0,
+          "released_outputs_queued": 0
+        },
+        {
+          "alive": false,
+          "pending_frees": 0,
+          "released_outputs_queued": 0
+        }
+      ],
+      "while_retained_settled": true
+    }
+  },
+  "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+  "rows_delivered_per_cluster": 2304,
+  "source": {
+    "bank_sha256": "af36683e5ea5c60938e7833c2b17c45ea6a717b3f21260b104251637fc8297d2",
+    "matching_queued_releases_per_cluster": 30,
+    "retained_banks_per_cluster": 6
+  },
+  "teardown": {
+    "bank_sha256": "98689ba3a6741ae8ce684e12440b8a2efcfd65c00a3a4acf2d2f6844147ab19d",
+    "matching_queued_releases_per_cluster": 0,
+    "retained_banks_per_cluster": 0
+  }
+}

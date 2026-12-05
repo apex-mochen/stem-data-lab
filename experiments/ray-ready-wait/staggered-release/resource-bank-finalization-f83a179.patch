@@ -1,0 +1,69 @@
+--- a/python/ray/data/_internal/execution/resource_bank.py
++++ b/python/ray/data/_internal/execution/resource_bank.py
+@@ -32,6 +32,7 @@
+ import logging
+ import math
+ import threading
++import weakref
+ from abc import ABC
+ from dataclasses import dataclass, field
+ from typing import (
+@@ -1196,6 +1197,7 @@
+         self._consumed_refs: List[str] = []
+         self._freed_refs: List[str] = []
+         self._consumed_refs_lock: threading.Lock = threading.Lock()
++        self._finalized = False
+         self._add_object_out_of_scope_callback = add_object_out_of_scope_callback
+         # See ``resident_output_bytes``.
+         self._resident_bytes_by_actor: Dict[ActorId, int] = {}
+@@ -1302,6 +1304,8 @@
+             raise NotImplementedError
+ 
+         with self._consumed_refs_lock:
++            if self._finalized:
++                return
+             self._consumed_refs.append(
+                 input_ref.hex()  # pyrefly: ignore[missing-attribute]
+             )
+@@ -1460,8 +1464,16 @@
+             add_callback = (
+                 global_worker.core_worker.add_object_out_of_scope_callback  # pyrefly: ignore[missing-attribute]
+             )
++        # Consumer-held ObjectRefs can outlive the dataset and its bank.
++        bank_ref = weakref.ref(self)
++
++        def on_freed(id_bytes: bytes) -> None:
++            bank = bank_ref()
++            if bank is not None:
++                bank._on_object_freed(id_bytes)
++
+         try:
+-            return add_callback(ref, self._on_object_freed)
++            return add_callback(ref, on_freed)
+         except ValueError:
+             # Core only reports to the owner (e.g. a block passed in by another
+             # worker); such a block is tracked until handed on, as before.
+@@ -1471,7 +1483,8 @@
+         """Ray Core's callback thread. Must be O(1) and non-blocking, so it
+         only queues the report for the executor thread."""
+         with self._consumed_refs_lock:
+-            self._freed_refs.append(id_bytes.hex())
++            if not self._finalized:
++                self._freed_refs.append(id_bytes.hex())
+ 
+     def _set_resident(self, *, unique_bm: UniqueBlockMetadata, resident: bool):
+         unique_bm.resident = resident
+@@ -1634,10 +1647,10 @@
+         self.live_block_refs = {}
+         self._reserved_headroom_bytes = {}
+         self._resident_bytes_by_actor = {}
+-        # Drop any reports that arrived after the drain above (e.g. a straggler
+-        # consumer); they reference now-released refs and would otherwise
+-        # accumulate unbounded across executions.
++        # Drop late reports and close both queues, since there is no executor
++        # left to drain them after finalization.
+         with self._consumed_refs_lock:
++            self._finalized = True
+             self._consumed_refs = []
+             self._freed_refs = []
+ 
