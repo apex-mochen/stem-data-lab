@@ -1,0 +1,255 @@
+{
+  "parent": "108361b",
+  "candidate": "6b68ac6",
+  "cases": {
+    "384": {
+      "baseline": [
+        {
+          "rows": 384,
+          "bytes": 13019790,
+          "prepare_seconds": 0.09887590000289492,
+          "process_peak_mib": 145.87890625,
+          "full_json_parses": 1,
+          "checkpoint_schedule": {
+            "save_steps": 96,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519"
+        },
+        {
+          "rows": 384,
+          "bytes": 13019790,
+          "prepare_seconds": 0.09343329998955596,
+          "process_peak_mib": 145.77734375,
+          "full_json_parses": 1,
+          "checkpoint_schedule": {
+            "save_steps": 96,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519"
+        },
+        {
+          "rows": 384,
+          "bytes": 13019790,
+          "prepare_seconds": 0.08920420000504237,
+          "process_peak_mib": 145.77734375,
+          "full_json_parses": 1,
+          "checkpoint_schedule": {
+            "save_steps": 96,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519"
+        }
+      ],
+      "candidate": [
+        {
+          "rows": 384,
+          "bytes": 13019790,
+          "prepare_seconds": 0.06399709999095649,
+          "process_peak_mib": 114.4296875,
+          "full_json_parses": 0,
+          "checkpoint_schedule": {
+            "save_steps": 96,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519"
+        },
+        {
+          "rows": 384,
+          "bytes": 13019790,
+          "prepare_seconds": 0.06170679999922868,
+          "process_peak_mib": 114.81640625,
+          "full_json_parses": 0,
+          "checkpoint_schedule": {
+            "save_steps": 96,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519"
+        },
+        {
+          "rows": 384,
+          "bytes": 13019790,
+          "prepare_seconds": 0.056331300002057105,
+          "process_peak_mib": 114.375,
+          "full_json_parses": 0,
+          "checkpoint_schedule": {
+            "save_steps": 96,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519"
+        }
+      ]
+    },
+    "1920": {
+      "baseline": [
+        {
+          "rows": 1920,
+          "bytes": 64675351,
+          "prepare_seconds": 0.2804403999907663,
+          "process_peak_mib": 288.01953125,
+          "full_json_parses": 1,
+          "checkpoint_schedule": {
+            "save_steps": 480,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "9653176e0f944a699c77d2b113c4fa671220b196aae142cdb0d1cf4a12ec6f19"
+        },
+        {
+          "rows": 1920,
+          "bytes": 64675351,
+          "prepare_seconds": 0.32115170000179205,
+          "process_peak_mib": 288.09765625,
+          "full_json_parses": 1,
+          "checkpoint_schedule": {
+            "save_steps": 480,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "9653176e0f944a699c77d2b113c4fa671220b196aae142cdb0d1cf4a12ec6f19"
+        },
+        {
+          "rows": 1920,
+          "bytes": 64675351,
+          "prepare_seconds": 0.28523569999379106,
+          "process_peak_mib": 288.44921875,
+          "full_json_parses": 1,
+          "checkpoint_schedule": {
+            "save_steps": 480,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "9653176e0f944a699c77d2b113c4fa671220b196aae142cdb0d1cf4a12ec6f19"
+        }
+      ],
+      "candidate": [
+        {
+          "rows": 1920,
+          "bytes": 64675351,
+          "prepare_seconds": 0.1341507999895839,
+          "process_peak_mib": 114.7265625,
+          "full_json_parses": 0,
+          "checkpoint_schedule": {
+            "save_steps": 480,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "9653176e0f944a699c77d2b113c4fa671220b196aae142cdb0d1cf4a12ec6f19"
+        },
+        {
+          "rows": 1920,
+          "bytes": 64675351,
+          "prepare_seconds": 0.1360687999986112,
+          "process_peak_mib": 113.26953125,
+          "full_json_parses": 0,
+          "checkpoint_schedule": {
+            "save_steps": 480,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "9653176e0f944a699c77d2b113c4fa671220b196aae142cdb0d1cf4a12ec6f19"
+        },
+        {
+          "rows": 1920,
+          "bytes": 64675351,
+          "prepare_seconds": 0.17172250000294298,
+          "process_peak_mib": 114.4609375,
+          "full_json_parses": 0,
+          "checkpoint_schedule": {
+            "save_steps": 480,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "9653176e0f944a699c77d2b113c4fa671220b196aae142cdb0d1cf4a12ec6f19"
+        }
+      ]
+    },
+    "3840": {
+      "baseline": [
+        {
+          "rows": 3840,
+          "bytes": 126180051,
+          "prepare_seconds": 0.5263247999973828,
+          "process_peak_mib": 457.48828125,
+          "full_json_parses": 1,
+          "checkpoint_schedule": {
+            "save_steps": 960,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "5d7c1e9e5666918abcb0a9f6589365132b99035a95740a9c93d68b789691e1e9"
+        },
+        {
+          "rows": 3840,
+          "bytes": 126180051,
+          "prepare_seconds": 0.5167211000079988,
+          "process_peak_mib": 457.1328125,
+          "full_json_parses": 1,
+          "checkpoint_schedule": {
+            "save_steps": 960,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "5d7c1e9e5666918abcb0a9f6589365132b99035a95740a9c93d68b789691e1e9"
+        },
+        {
+          "rows": 3840,
+          "bytes": 126180051,
+          "prepare_seconds": 0.553125699996599,
+          "process_peak_mib": 457.12109375,
+          "full_json_parses": 1,
+          "checkpoint_schedule": {
+            "save_steps": 960,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "5d7c1e9e5666918abcb0a9f6589365132b99035a95740a9c93d68b789691e1e9"
+        }
+      ],
+      "candidate": [
+        {
+          "rows": 3840,
+          "bytes": 126180051,
+          "prepare_seconds": 0.23570489999838173,
+          "process_peak_mib": 114.12890625,
+          "full_json_parses": 0,
+          "checkpoint_schedule": {
+            "save_steps": 960,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "5d7c1e9e5666918abcb0a9f6589365132b99035a95740a9c93d68b789691e1e9"
+        },
+        {
+          "rows": 3840,
+          "bytes": 126180051,
+          "prepare_seconds": 0.2313105000066571,
+          "process_peak_mib": 114.0625,
+          "full_json_parses": 0,
+          "checkpoint_schedule": {
+            "save_steps": 960,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "5d7c1e9e5666918abcb0a9f6589365132b99035a95740a9c93d68b789691e1e9"
+        },
+        {
+          "rows": 3840,
+          "bytes": 126180051,
+          "prepare_seconds": 0.2219760000007227,
+          "process_peak_mib": 115.0859375,
+          "full_json_parses": 0,
+          "checkpoint_schedule": {
+            "save_steps": 960,
+            "num_train_epochs": 3
+          },
+          "data_sha256": "5d7c1e9e5666918abcb0a9f6589365132b99035a95740a9c93d68b789691e1e9"
+        }
+      ]
+    }
+  },
+  "legacy": {
+    "rows": 384,
+    "bytes": 13019790,
+    "prepare_seconds": 0.08455820000381209,
+    "process_peak_mib": 146.30859375,
+    "full_json_parses": 1,
+    "checkpoint_schedule": {
+      "save_steps": 96,
+      "num_train_epochs": 3
+    },
+    "data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519"
+  },
+  "invalid_count": {
+    "rejected": "SFT ordered selection receipt has an invalid row count"
+  }
+}
