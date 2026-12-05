@@ -1,0 +1,325 @@
+{
+  "candidate_revision": "bb48e545e95a6647e211412ac5e80fe8ca4bcb6f",
+  "corpora": {
+    "gsm8k": {
+      "candidate_rows": 7473,
+      "measurements": [
+        {
+          "indexed": {
+            "candidate_evidence_bytes": 1306102,
+            "index_bytes": 1293098,
+            "lookup_seconds": 0.006686699984129518,
+            "pool_bytes": 11605540,
+            "pool_rows": 7473,
+            "pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+            "publish_seconds": 0.19314819999272004,
+            "query": [
+              "openthoughts-7469",
+              "openthoughts-0036",
+              "openthoughts-0955",
+              "openthoughts-1796",
+              "openthoughts-2630",
+              "openthoughts-3727",
+              "openthoughts-4935",
+              "openthoughts-5771",
+              "openthoughts-6750",
+              "openthoughts-7469"
+            ],
+            "result_sha256": "842b64f70ad6b98fa825fbbc7c20d7f6fffa893fa1f0f53cb05bc4e0b1364bf9"
+          },
+          "verified_scan": {
+            "candidate_evidence_bytes": 11605540,
+            "index_bytes": 0,
+            "lookup_seconds": 0.04383589999633841,
+            "pool_bytes": 11605540,
+            "pool_rows": 7473,
+            "pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+            "publish_seconds": 0.13888710000901483,
+            "query": [
+              "openthoughts-7469",
+              "openthoughts-0036",
+              "openthoughts-0955",
+              "openthoughts-1796",
+              "openthoughts-2630",
+              "openthoughts-3727",
+              "openthoughts-4935",
+              "openthoughts-5771",
+              "openthoughts-6750",
+              "openthoughts-7469"
+            ],
+            "result_sha256": "842b64f70ad6b98fa825fbbc7c20d7f6fffa893fa1f0f53cb05bc4e0b1364bf9"
+          }
+        },
+        {
+          "indexed": {
+            "candidate_evidence_bytes": 1307716,
+            "index_bytes": 1293098,
+            "lookup_seconds": 0.005824799998663366,
+            "pool_bytes": 11605540,
+            "pool_rows": 7473,
+            "pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+            "publish_seconds": 0.20365089998813346,
+            "query": [
+              "openthoughts-7470",
+              "openthoughts-0003",
+              "openthoughts-0967",
+              "openthoughts-2147",
+              "openthoughts-3135",
+              "openthoughts-4060",
+              "openthoughts-4933",
+              "openthoughts-5729",
+              "openthoughts-6506",
+              "openthoughts-7470"
+            ],
+            "result_sha256": "a51e01aec450748bbc8ef2454562128513adcb67f67e700cb6dd34f94972a330"
+          },
+          "verified_scan": {
+            "candidate_evidence_bytes": 11605540,
+            "index_bytes": 0,
+            "lookup_seconds": 0.048264000011840835,
+            "pool_bytes": 11605540,
+            "pool_rows": 7473,
+            "pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+            "publish_seconds": 0.1377949999878183,
+            "query": [
+              "openthoughts-7470",
+              "openthoughts-0003",
+              "openthoughts-0967",
+              "openthoughts-2147",
+              "openthoughts-3135",
+              "openthoughts-4060",
+              "openthoughts-4933",
+              "openthoughts-5729",
+              "openthoughts-6506",
+              "openthoughts-7470"
+            ],
+            "result_sha256": "a51e01aec450748bbc8ef2454562128513adcb67f67e700cb6dd34f94972a330"
+          }
+        },
+        {
+          "indexed": {
+            "candidate_evidence_bytes": 1308958,
+            "index_bytes": 1293098,
+            "lookup_seconds": 0.006021899986080825,
+            "pool_bytes": 11605540,
+            "pool_rows": 7473,
+            "pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+            "publish_seconds": 0.20393250000779517,
+            "query": [
+              "openthoughts-7467",
+              "openthoughts-0006",
+              "openthoughts-0872",
+              "openthoughts-1729",
+              "openthoughts-2792",
+              "openthoughts-3898",
+              "openthoughts-4846",
+              "openthoughts-5796",
+              "openthoughts-6755",
+              "openthoughts-7467"
+            ],
+            "result_sha256": "4b2c74eb430fcf948ae84f7dd86d3d7bb50d1464618bd20534710cf08a4485c4"
+          },
+          "verified_scan": {
+            "candidate_evidence_bytes": 11605540,
+            "index_bytes": 0,
+            "lookup_seconds": 0.04851799999596551,
+            "pool_bytes": 11605540,
+            "pool_rows": 7473,
+            "pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+            "publish_seconds": 0.1477745000156574,
+            "query": [
+              "openthoughts-7467",
+              "openthoughts-0006",
+              "openthoughts-0872",
+              "openthoughts-1729",
+              "openthoughts-2792",
+              "openthoughts-3898",
+              "openthoughts-4846",
+              "openthoughts-5796",
+              "openthoughts-6755",
+              "openthoughts-7467"
+            ],
+            "result_sha256": "4b2c74eb430fcf948ae84f7dd86d3d7bb50d1464618bd20534710cf08a4485c4"
+          }
+        }
+      ],
+      "medians": {
+        "indexed": {
+          "candidate_evidence_bytes": 1307716,
+          "index_bytes": 1293098,
+          "lookup_seconds": 0.006021899986080825,
+          "publish_seconds": 0.20365089998813346
+        },
+        "verified_scan": {
+          "candidate_evidence_bytes": 11605540,
+          "index_bytes": 0,
+          "lookup_seconds": 0.048264000011840835,
+          "publish_seconds": 0.13888710000901483
+        }
+      }
+    },
+    "openthoughts": {
+      "candidate_rows": 3840,
+      "measurements": [
+        {
+          "indexed": {
+            "candidate_evidence_bytes": 1146368,
+            "index_bytes": 675227,
+            "lookup_seconds": 0.004509500024141744,
+            "pool_bytes": 252871399,
+            "pool_rows": 3840,
+            "pool_sha256": "fe722c4b4d45f8be7972d4e1017547df58cc23f567aabfef5591959c33951fec",
+            "publish_seconds": 1.643547599989688,
+            "query": [
+              "openthoughts-3838",
+              "openthoughts-0011",
+              "openthoughts-0512",
+              "openthoughts-1010",
+              "openthoughts-1515",
+              "openthoughts-1951",
+              "openthoughts-2538",
+              "openthoughts-2955",
+              "openthoughts-3437",
+              "openthoughts-3838"
+            ],
+            "result_sha256": "5262d82b3936cbcad5f4f82e8c7e80df2622a0aa4eb0934a1a958db0827a5a89"
+          },
+          "verified_scan": {
+            "candidate_evidence_bytes": 252871399,
+            "index_bytes": 0,
+            "lookup_seconds": 0.688089300005231,
+            "pool_bytes": 252871399,
+            "pool_rows": 3840,
+            "pool_sha256": "fe722c4b4d45f8be7972d4e1017547df58cc23f567aabfef5591959c33951fec",
+            "publish_seconds": 1.363670999999158,
+            "query": [
+              "openthoughts-3838",
+              "openthoughts-0011",
+              "openthoughts-0512",
+              "openthoughts-1010",
+              "openthoughts-1515",
+              "openthoughts-1951",
+              "openthoughts-2538",
+              "openthoughts-2955",
+              "openthoughts-3437",
+              "openthoughts-3838"
+            ],
+            "result_sha256": "5262d82b3936cbcad5f4f82e8c7e80df2622a0aa4eb0934a1a958db0827a5a89"
+          }
+        },
+        {
+          "indexed": {
+            "candidate_evidence_bytes": 1679445,
+            "index_bytes": 675227,
+            "lookup_seconds": 0.006275500025367364,
+            "pool_bytes": 252871399,
+            "pool_rows": 3840,
+            "pool_sha256": "fe722c4b4d45f8be7972d4e1017547df58cc23f567aabfef5591959c33951fec",
+            "publish_seconds": 1.638339500001166,
+            "query": [
+              "openthoughts-3838",
+              "openthoughts-0002",
+              "openthoughts-0542",
+              "openthoughts-0962",
+              "openthoughts-1534",
+              "openthoughts-2114",
+              "openthoughts-2550",
+              "openthoughts-2918",
+              "openthoughts-3435",
+              "openthoughts-3838"
+            ],
+            "result_sha256": "cb409528117eae9ad793ed92d3278e7caa61ef7c46c2f016127359b1e898ad6e"
+          },
+          "verified_scan": {
+            "candidate_evidence_bytes": 252871399,
+            "index_bytes": 0,
+            "lookup_seconds": 0.6698810000088997,
+            "pool_bytes": 252871399,
+            "pool_rows": 3840,
+            "pool_sha256": "fe722c4b4d45f8be7972d4e1017547df58cc23f567aabfef5591959c33951fec",
+            "publish_seconds": 1.3855884999793489,
+            "query": [
+              "openthoughts-3838",
+              "openthoughts-0002",
+              "openthoughts-0542",
+              "openthoughts-0962",
+              "openthoughts-1534",
+              "openthoughts-2114",
+              "openthoughts-2550",
+              "openthoughts-2918",
+              "openthoughts-3435",
+              "openthoughts-3838"
+            ],
+            "result_sha256": "cb409528117eae9ad793ed92d3278e7caa61ef7c46c2f016127359b1e898ad6e"
+          }
+        },
+        {
+          "indexed": {
+            "candidate_evidence_bytes": 1251799,
+            "index_bytes": 675227,
+            "lookup_seconds": 0.004756999987876043,
+            "pool_bytes": 252871399,
+            "pool_rows": 3840,
+            "pool_sha256": "fe722c4b4d45f8be7972d4e1017547df58cc23f567aabfef5591959c33951fec",
+            "publish_seconds": 1.6724328999989666,
+            "query": [
+              "openthoughts-3835",
+              "openthoughts-0010",
+              "openthoughts-0430",
+              "openthoughts-1015",
+              "openthoughts-1625",
+              "openthoughts-2029",
+              "openthoughts-2456",
+              "openthoughts-2925",
+              "openthoughts-3408",
+              "openthoughts-3835"
+            ],
+            "result_sha256": "4d6c2a30d6473c90382ca8aea834fa28ffa0041c947959707f0d41fb45d1c33c"
+          },
+          "verified_scan": {
+            "candidate_evidence_bytes": 252871399,
+            "index_bytes": 0,
+            "lookup_seconds": 0.6728566999954637,
+            "pool_bytes": 252871399,
+            "pool_rows": 3840,
+            "pool_sha256": "fe722c4b4d45f8be7972d4e1017547df58cc23f567aabfef5591959c33951fec",
+            "publish_seconds": 1.352686400001403,
+            "query": [
+              "openthoughts-3835",
+              "openthoughts-0010",
+              "openthoughts-0430",
+              "openthoughts-1015",
+              "openthoughts-1625",
+              "openthoughts-2029",
+              "openthoughts-2456",
+              "openthoughts-2925",
+              "openthoughts-3408",
+              "openthoughts-3835"
+            ],
+            "result_sha256": "4d6c2a30d6473c90382ca8aea834fa28ffa0041c947959707f0d41fb45d1c33c"
+          }
+        }
+      ],
+      "medians": {
+        "indexed": {
+          "candidate_evidence_bytes": 1251799,
+          "index_bytes": 675227,
+          "lookup_seconds": 0.004756999987876043,
+          "publish_seconds": 1.643547599989688
+        },
+        "verified_scan": {
+          "candidate_evidence_bytes": 252871399,
+          "index_bytes": 0,
+          "lookup_seconds": 0.6728566999954637,
+          "publish_seconds": 1.363670999999158
+        }
+      }
+    }
+  },
+  "parent_revision": "858a08694ef279e1eedc870db7dd522409894757",
+  "public_cli_match": true,
+  "verified_offsets": {
+    "gsm8k": 7473,
+    "openthoughts": 3840
+  }
+}
