@@ -1,0 +1,368 @@
+{
+  "baseline-canonical": {
+    "case": "canonical",
+    "staged": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_add_special_tokens": "<think>,</think>",
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3413460,
+      "supervised_tokens": 3124348,
+      "only_fast_tokenizer": true,
+      "marker_token_ids": {
+        "<think>": [
+          151665
+        ],
+        "</think>": [
+          151666
+        ],
+        "<|im_start|>": [
+          151644
+        ],
+        "<|im_end|>": [
+          151645
+        ]
+      },
+      "ordered_input_and_label_sha256": "f73425b6ee8d48b123cb4865d5a8e9412bfda9b29ac85325898e07d7e87aa6c1"
+    }
+  },
+  "baseline-external-special": {
+    "case": "external-special",
+    "staged": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_add_special_tokens": "<think>,</think>",
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3414152,
+      "supervised_tokens": 3125040,
+      "only_fast_tokenizer": true,
+      "marker_token_ids": {
+        "<think>": [
+          13708,
+          766,
+          29
+        ],
+        "</think>": [
+          522,
+          26865,
+          29
+        ],
+        "<|im_start|>": [
+          151644
+        ],
+        "<|im_end|>": [
+          151645
+        ]
+      },
+      "ordered_input_and_label_sha256": "80299f17d6e803efd065d637908de715d5bc97f055788d6a7848bad1e9d619e6"
+    }
+  },
+  "baseline-list": {
+    "case": "list",
+    "staged": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_add_special_tokens": [
+      "<think>",
+      "</think>"
+    ],
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native_error": "'list' object has no attribute 'split'"
+  },
+  "baseline-omitted": {
+    "case": "omitted",
+    "staged": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_add_special_tokens": null,
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3414114,
+      "supervised_tokens": 3125002,
+      "only_fast_tokenizer": true,
+      "marker_token_ids": {
+        "<think>": [
+          13708,
+          766,
+          29
+        ],
+        "</think>": [
+          522,
+          26865,
+          29
+        ],
+        "<|im_start|>": [
+          151644
+        ],
+        "<|im_end|>": [
+          151645
+        ]
+      },
+      "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4"
+    }
+  },
+  "baseline-recipe-custom": {
+    "case": "recipe-custom",
+    "staged": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_add_special_tokens": "def",
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3415804,
+      "supervised_tokens": 3125813,
+      "only_fast_tokenizer": true,
+      "marker_token_ids": {
+        "<think>": [
+          13708,
+          766,
+          29
+        ],
+        "</think>": [
+          522,
+          26865,
+          29
+        ],
+        "<|im_start|>": [
+          151644
+        ],
+        "<|im_end|>": [
+          151645
+        ]
+      },
+      "ordered_input_and_label_sha256": "f723cfa5b7084e47332c41d149ab61cf199b034d77195bade2fabcc7c27a125c"
+    }
+  },
+  "baseline-regular-token": {
+    "case": "regular-token",
+    "staged": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_add_special_tokens": "<think>,</think>",
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3413460,
+      "supervised_tokens": 3124348,
+      "only_fast_tokenizer": true,
+      "marker_token_ids": {
+        "<think>": [
+          151666
+        ],
+        "</think>": [
+          151667
+        ],
+        "<|im_start|>": [
+          151644
+        ],
+        "<|im_end|>": [
+          151645
+        ]
+      },
+      "ordered_input_and_label_sha256": "7acf8fb93327fe79134549bf062d8fd928b8eb9707d1f8d3053ae5e8781203db"
+    }
+  },
+  "baseline-split-special": {
+    "case": "split-special",
+    "staged": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_add_special_tokens": "<think>,</think>",
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3422298,
+      "supervised_tokens": 3124738,
+      "only_fast_tokenizer": true,
+      "marker_token_ids": {
+        "<think>": [
+          13708,
+          766,
+          29
+        ],
+        "</think>": [
+          522,
+          26865,
+          29
+        ],
+        "<|im_start|>": [
+          27,
+          91,
+          318,
+          4906,
+          91,
+          29
+        ],
+        "<|im_end|>": [
+          27,
+          91,
+          318,
+          6213,
+          91,
+          29
+        ]
+      },
+      "ordered_input_and_label_sha256": "80e7bb22f6292afae2193f2685d34fed49b4a7f3aa48594625f449da6225c96c"
+    }
+  },
+  "baseline-stored-custom": {
+    "case": "stored-custom",
+    "staged": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_add_special_tokens": "def",
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3415804,
+      "supervised_tokens": 3125813,
+      "only_fast_tokenizer": true,
+      "marker_token_ids": {
+        "<think>": [
+          13708,
+          766,
+          29
+        ],
+        "</think>": [
+          522,
+          26865,
+          29
+        ],
+        "<|im_start|>": [
+          151644
+        ],
+        "<|im_end|>": [
+          151645
+        ]
+      },
+      "ordered_input_and_label_sha256": "f723cfa5b7084e47332c41d149ab61cf199b034d77195bade2fabcc7c27a125c"
+    }
+  },
+  "candidate-canonical": {
+    "case": "canonical",
+    "staged": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_add_special_tokens": "<think>,</think>",
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3413460,
+      "supervised_tokens": 3124348,
+      "only_fast_tokenizer": true,
+      "marker_token_ids": {
+        "<think>": [
+          151665
+        ],
+        "</think>": [
+          151666
+        ],
+        "<|im_start|>": [
+          151644
+        ],
+        "<|im_end|>": [
+          151645
+        ]
+      },
+      "ordered_input_and_label_sha256": "f73425b6ee8d48b123cb4865d5a8e9412bfda9b29ac85325898e07d7e87aa6c1"
+    }
+  },
+  "candidate-external-special": {
+    "case": "external-special",
+    "staged": false,
+    "compiler_rejection": "SFT recipe must omit new_special_tokens_config to match the frozen tokenizer vocabulary",
+    "launch_rejection": "SFT recipe must omit new_special_tokens_config to match the frozen tokenizer vocabulary"
+  },
+  "candidate-list": {
+    "case": "list",
+    "staged": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_add_special_tokens": "<think>,</think>",
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3413460,
+      "supervised_tokens": 3124348,
+      "only_fast_tokenizer": true,
+      "marker_token_ids": {
+        "<think>": [
+          151665
+        ],
+        "</think>": [
+          151666
+        ],
+        "<|im_start|>": [
+          151644
+        ],
+        "<|im_end|>": [
+          151645
+        ]
+      },
+      "ordered_input_and_label_sha256": "f73425b6ee8d48b123cb4865d5a8e9412bfda9b29ac85325898e07d7e87aa6c1"
+    }
+  },
+  "candidate-omitted": {
+    "case": "omitted",
+    "staged": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_add_special_tokens": "<think>,</think>",
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3413460,
+      "supervised_tokens": 3124348,
+      "only_fast_tokenizer": true,
+      "marker_token_ids": {
+        "<think>": [
+          151665
+        ],
+        "</think>": [
+          151666
+        ],
+        "<|im_start|>": [
+          151644
+        ],
+        "<|im_end|>": [
+          151645
+        ]
+      },
+      "ordered_input_and_label_sha256": "f73425b6ee8d48b123cb4865d5a8e9412bfda9b29ac85325898e07d7e87aa6c1"
+    }
+  },
+  "candidate-recipe-custom": {
+    "case": "recipe-custom",
+    "staged": false,
+    "launch_rejection": "SFT add_special_tokens must match the frozen thinking tokens ['<think>', '</think>']"
+  },
+  "candidate-regular-token": {
+    "case": "regular-token",
+    "staged": false,
+    "compiler_rejection": "SFT recipe must omit add_tokens to match the frozen tokenizer vocabulary",
+    "launch_rejection": "SFT recipe must omit add_tokens to match the frozen tokenizer vocabulary"
+  },
+  "candidate-slow": {
+    "case": "slow",
+    "staged": false,
+    "compiler_rejection": "SFT recipe use_fast_tokenizer must be enabled to match candidate preparation",
+    "launch_rejection": "SFT recipe use_fast_tokenizer must be enabled to match candidate preparation"
+  },
+  "candidate-split-special": {
+    "case": "split-special",
+    "staged": false,
+    "compiler_rejection": "SFT recipe split_special_tokens must be disabled to match candidate preparation",
+    "launch_rejection": "SFT recipe split_special_tokens must be disabled to match candidate preparation"
+  },
+  "candidate-stored-custom": {
+    "case": "stored-custom",
+    "staged": false,
+    "launch_rejection": "SFT add_special_tokens must match the frozen thinking tokens ['<think>', '</think>']"
+  }
+}

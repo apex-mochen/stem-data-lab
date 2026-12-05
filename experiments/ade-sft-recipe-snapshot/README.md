@@ -1,5 +1,7 @@
 # ADE launch uses its validated SFT recipe
 
+The earlier loader and Trainer controls use default tokenizer options. The [emitted-tokenizer replay](#verify-the-tokenizer-settings-emitted-by-the-engine) records the complete launch settings and the corresponding native token counts.
+
 ADE binds selected training rows to content digests and verifies them while staging. The launch also checks the SFT recipe before staging, then derives the LlamaFactory configuration. In ADE `71d7683` the latter step rereads the path. If the recipe file is edited in that interval, training can use a different loader mode or sample limit even though the selected data bytes match their binding. ADE `5858c78` reads the recipe once, validates and hashes those bytes, and uses their decoded content to generate the launch configuration.
 
 | Recipe during staging | Sequences before | Sequences after | Supervised tokens before | Supervised tokens after |
@@ -282,3 +284,51 @@ Use a fresh output directory for each case. Other cases are `default`,
 `explicit-true` and `short-cutoff`. Add `--legacy` to cover older requests
 without the optional digests. [Paired receipts](supervision-budget-results.json)
 include the actual collated counts and both rejection stages.
+
+## Verify the tokenizer settings emitted by the Engine
+
+The same 384 OpenThoughts records and same Qwen tokenizer files were loaded
+through both `aaf1a812a9509dabf0ca24c679e4d7135b5a7b31` and
+`8bc2d3ddc26fce5a26022e3036c36402bd272754`. The replay captures the Engine's
+actual launch mapping and passes its tokenizer options to native LlamaFactory.
+The canonical control has 3,413,460 input tokens, exactly the aggregate in the
+frozen selection receipt, and 3,124,348 supervised tokens. Both thinking tags
+and both ChatML boundaries encode to a single token. The source bytes and
+24-step training budget match across emitted launches.
+
+| Earlier launch | Native input tokens | Native supervised tokens | Updated launch |
+| --- | ---: | ---: | --- |
+| Canonical options | 3,413,460 | 3,124,348 | Matches all marker IDs and ordered labels |
+| Split special tokens | 3,422,298 | 3,124,738 | Rejected before staging |
+| Load a separate special-token YAML | 3,414,152 | 3,125,040 | Rejected before staging |
+| Add one regular token | 3,413,460 | 3,124,348 | Rejected before staging |
+| Replace thinking tokens in a persisted request or recipe fallback | 3,415,804 | 3,125,813 | Rejected before staging |
+| Pass the canonical tags as a YAML list | Native parser error | — | Normalized to canonical input |
+| Omit the thinking token setting in a legacy request | 3,414,114 | 3,125,002 | Canonical pair restored |
+
+The regular-token case changes the thinking token IDs and ordered label digest
+while preserving both counts. Splitting special tokens expands the two thinking
+markers to three IDs each and both ChatML boundaries to six IDs each. The
+updated compiler and launcher also reject an explicit slow tokenizer setting.
+The canonical, list, and omitted-setting controls on the updated Engine give
+identical marker IDs, input count, and ordered label digest.
+
+Rerunning the loss-target comparison above with all emitted ModelArguments
+counts 3,124,348 canonical targets. The earlier launcher that accepts unmasked
+padding supervises 2,820,412 padding positions, for a denominator of 5,944,760.
+A persisted 4,096-token cutoff on that earlier launcher gives 1,211,075
+supervised targets. The current launch rejects both settings before staging.
+The original counts in the previous sections use the default tokenizer control.
+
+These CPU checks cover the actual native tokenizer, preprocessor, collator and
+Trainer target counting on Windows, with no base-model forward or optimizer
+update. See [tokenizer receipts](tokenizer-options-results.json) and
+[emitted-tokenizer loss receipts](emitted-tokenizer-loss-results.json).
+
+```sh
+export PYTHONPATH="ADE:ADE/third_party/llamafactory/src"
+python tokenizer_options.py --ade ADE --tokenizer TOKENIZER --pack PACK_STORE \
+  --output FRESH_OUTPUT --case split-special
+python supervision_budget.py --ade ADE --tokenizer TOKENIZER --pack PACK_STORE \
+  --output ANOTHER_FRESH_OUTPUT --case default --emitted-tokenizer
+```

@@ -35,7 +35,7 @@ class LossDenominatorProbe(torch.nn.Module):
         raise RuntimeError("This replay stops at the native loss denominator")
 
 
-def native_counts(config, output):
+def native_counts(config, output, *, emitted_tokenizer):
     torch.set_num_threads(2)
     keys = ("dataset", "dataset_dir", "template", "default_system", "cutoff_len", "train_on_prompt", "mask_history",
             "ignore_pad_token_for_loss", "overwrite_cache", "preprocessing_num_workers")
@@ -77,11 +77,14 @@ def native_counts(config, output):
         raise CaptureComplete
 
     set_seed(args.seed)
+    tokenizer_fields = ("use_fast_tokenizer", "split_special_tokens", "add_tokens", "new_special_tokens_config",
+                        "add_special_tokens", "resize_vocab") if emitted_tokenizer else ()
+    model_args = ModelArguments(model_name_or_path=config["model_name_or_path"],
+                                **{key: config[key] for key in tokenizer_fields if key in config})
     with (patch.object(workflow, "load_model", return_value=LossDenominatorProbe()),
           patch.object(workflow, "CustomSeq2SeqTrainer", side_effect=capture_trainer)):
         try:
-            workflow.run_sft(ModelArguments(model_name_or_path=config["model_name_or_path"]), data, args,
-                             FinetuningArguments(), GeneratingArguments())
+            workflow.run_sft(model_args, data, args, FinetuningArguments(), GeneratingArguments())
         except CaptureComplete:
             return counts
     raise AssertionError("LlamaFactory did not construct the training dataloader")
@@ -120,6 +123,8 @@ def run(args):
 
     compiled = compile_input()
     receipt = {"case": args.case, "without_pack_digests": args.legacy, "staged": False}
+    if args.emitted_tokenizer:
+        receipt["uses_emitted_tokenizer"] = True
     if args.case in {"explicit-true", "supervise-padding"}:
         base["ignore_pad_token_for_loss"] = args.case == "explicit-true"
         recipe.write_text(yaml.safe_dump(base, sort_keys=False), encoding="utf-8")
@@ -173,7 +178,7 @@ def run(args):
         receipt.update(training_data_sha256=digest, emitted_cutoff=config["cutoff_len"],
                        emitted_ignore_pad=config.get("ignore_pad_token_for_loss"),
                        emitted_max_steps=config["max_steps"], emitted_save_steps=config["save_steps"])
-        receipt["native"] = native_counts(config, args.output / "probe")
+        receipt["native"] = native_counts(config, args.output / "probe", emitted_tokenizer=args.emitted_tokenizer)
         raise CaptureComplete
 
     with (patch.object(execution, "stage_verified_sft_dataset", tracked_stage),
@@ -197,4 +202,6 @@ if __name__ == "__main__":
         parser.add_argument(f"--{name}", required=True, type=lambda value: Path(value).resolve())
     parser.add_argument("--case", required=True, choices=["default", "explicit-true", "supervise-padding", "short-cutoff"])
     parser.add_argument("--legacy", action="store_true")
+    parser.add_argument("--emitted-tokenizer", action="store_true",
+                        help="Pass all emitted tokenizer settings instead of the earlier default-tokenizer control")
     run(parser.parse_args())

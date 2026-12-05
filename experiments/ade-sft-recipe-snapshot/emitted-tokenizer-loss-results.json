@@ -1,0 +1,134 @@
+{
+  "loss-baseline-canonical": {
+    "case": "default",
+    "without_pack_digests": false,
+    "staged": true,
+    "uses_emitted_tokenizer": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_cutoff": 16384,
+    "emitted_ignore_pad": null,
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3413460,
+      "preprocessed_supervised_tokens": 3124348,
+      "padded_positions": 2820412,
+      "supervised_padding": 0,
+      "loss_denominator": 3124348,
+      "optimizer_batches": 8,
+      "micro_batches": 30,
+      "ordered_input_and_label_sha256": "f73425b6ee8d48b123cb4865d5a8e9412bfda9b29ac85325898e07d7e87aa6c1",
+      "label_pad_token_id": -100
+    }
+  },
+  "loss-candidate-canonical": {
+    "case": "default",
+    "without_pack_digests": false,
+    "staged": true,
+    "uses_emitted_tokenizer": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_cutoff": 16384,
+    "emitted_ignore_pad": null,
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3413460,
+      "preprocessed_supervised_tokens": 3124348,
+      "padded_positions": 2820412,
+      "supervised_padding": 0,
+      "loss_denominator": 3124348,
+      "optimizer_batches": 8,
+      "micro_batches": 30,
+      "ordered_input_and_label_sha256": "f73425b6ee8d48b123cb4865d5a8e9412bfda9b29ac85325898e07d7e87aa6c1",
+      "label_pad_token_id": -100
+    }
+  },
+  "loss-candidate-legacy-canonical": {
+    "case": "default",
+    "without_pack_digests": true,
+    "staged": true,
+    "uses_emitted_tokenizer": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_cutoff": 16384,
+    "emitted_ignore_pad": null,
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3413460,
+      "preprocessed_supervised_tokens": 3124348,
+      "padded_positions": 2820412,
+      "supervised_padding": 0,
+      "loss_denominator": 3124348,
+      "optimizer_batches": 8,
+      "micro_batches": 30,
+      "ordered_input_and_label_sha256": "f73425b6ee8d48b123cb4865d5a8e9412bfda9b29ac85325898e07d7e87aa6c1",
+      "label_pad_token_id": -100
+    }
+  },
+  "loss-earlier-padding": {
+    "case": "supervise-padding",
+    "without_pack_digests": false,
+    "staged": false,
+    "uses_emitted_tokenizer": true,
+    "compiler_rejection": "SFT recipe ignore_pad_token_for_loss must be enabled to preserve assistant-only supervision",
+    "launch_rejection": "SFT recipe ignore_pad_token_for_loss must be enabled to preserve assistant-only supervision"
+  },
+  "loss-earlier-short": {
+    "case": "short-cutoff",
+    "without_pack_digests": true,
+    "staged": false,
+    "uses_emitted_tokenizer": true,
+    "compiler_rejection": "canonical SFT cutoff_len must be 16384",
+    "launch_rejection": "canonical SFT cutoff_len must be 16384"
+  },
+  "loss-pre-guard-padding": {
+    "case": "supervise-padding",
+    "without_pack_digests": false,
+    "staged": true,
+    "uses_emitted_tokenizer": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_cutoff": 16384,
+    "emitted_ignore_pad": false,
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3413460,
+      "preprocessed_supervised_tokens": 3124348,
+      "padded_positions": 2820412,
+      "supervised_padding": 2820412,
+      "loss_denominator": 5944760,
+      "optimizer_batches": 8,
+      "micro_batches": 30,
+      "ordered_input_and_label_sha256": "f73425b6ee8d48b123cb4865d5a8e9412bfda9b29ac85325898e07d7e87aa6c1",
+      "label_pad_token_id": 151643
+    }
+  },
+  "loss-pre-guard-short": {
+    "case": "short-cutoff",
+    "without_pack_digests": true,
+    "staged": true,
+    "uses_emitted_tokenizer": true,
+    "compiler_rejection": "canonical SFT cutoff_len must be 16384",
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_cutoff": 4096,
+    "emitted_ignore_pad": null,
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 1496671,
+      "preprocessed_supervised_tokens": 1211075,
+      "padded_positions": 76193,
+      "supervised_padding": 0,
+      "loss_denominator": 1211075,
+      "optimizer_batches": 8,
+      "micro_batches": 30,
+      "ordered_input_and_label_sha256": "84d38e988af4cec7d2e54ba7a27d48b9d93188e4986c1fd162a7bef7a7346833",
+      "label_pad_token_id": -100
+    }
+  }
+}
