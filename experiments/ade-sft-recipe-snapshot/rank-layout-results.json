@@ -1,0 +1,450 @@
+{
+  "baseline_sha": "d6f9cba48159cf30d7e91c0d8a0164149a412500",
+  "accelerate": "1.11.0",
+  "transformers": "4.56.1",
+  "torch_cpu": "2.11.0",
+  "sampler_layouts_checked": 4000,
+  "sampler_exact_layouts": 636,
+  "cases": {
+    "single-partial": {
+      "before": {
+        "case": "single-partial",
+        "configured_rows": 384,
+        "worker_count": 1,
+        "per_worker_batch": 7,
+        "compiled_steps_per_epoch": 55,
+        "staged": true,
+        "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+        "save_steps": 110,
+        "max_steps": 165,
+        "native": {
+          "sequences": 384,
+          "input_tokens": 3414114,
+          "supervised_tokens": 3125002,
+          "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+          "epoch_batches": {
+            "ranks": [
+              {
+                "steps_per_epoch": 55,
+                "scheduled_epochs": 3,
+                "batches": 55,
+                "rows": 384,
+                "last_batch_size": 6,
+                "row_order_sha256": "cb30668386569902b310423382f0e3493b89acf07d8934feab7faffc261e7830"
+              }
+            ],
+            "total_rows": 384,
+            "distinct_rows": 384,
+            "repeated_rows": 0,
+            "supervised_tokens": 3125002
+          }
+        }
+      },
+      "after": {
+        "case": "single-partial",
+        "configured_rows": 384,
+        "worker_count": 1,
+        "per_worker_batch": 7,
+        "compiled_steps_per_epoch": 55,
+        "staged": true,
+        "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+        "save_steps": 110,
+        "max_steps": 165,
+        "native": {
+          "sequences": 384,
+          "input_tokens": 3414114,
+          "supervised_tokens": 3125002,
+          "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+          "epoch_batches": {
+            "ranks": [
+              {
+                "steps_per_epoch": 55,
+                "scheduled_epochs": 3,
+                "batches": 55,
+                "rows": 384,
+                "last_batch_size": 6,
+                "row_order_sha256": "cb30668386569902b310423382f0e3493b89acf07d8934feab7faffc261e7830"
+              }
+            ],
+            "total_rows": 384,
+            "distinct_rows": 384,
+            "repeated_rows": 0,
+            "supervised_tokens": 3125002
+          }
+        }
+      }
+    },
+    "two-aligned": {
+      "before": {
+        "case": "two-aligned",
+        "configured_rows": 384,
+        "worker_count": 2,
+        "per_worker_batch": 8,
+        "compiled_steps_per_epoch": 24,
+        "staged": true,
+        "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+        "save_steps": 48,
+        "max_steps": 72,
+        "native": {
+          "sequences": 384,
+          "input_tokens": 3414114,
+          "supervised_tokens": 3125002,
+          "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+          "epoch_batches": {
+            "ranks": [
+              {
+                "steps_per_epoch": 24,
+                "scheduled_epochs": 3,
+                "batches": 24,
+                "rows": 192,
+                "last_batch_size": 8,
+                "row_order_sha256": "019259cf652e50a3922c7e36f857d782745941dc286a06457405356739d06aa8"
+              },
+              {
+                "steps_per_epoch": 24,
+                "scheduled_epochs": 3,
+                "batches": 24,
+                "rows": 192,
+                "last_batch_size": 8,
+                "row_order_sha256": "cc873cce70c76e0b15b9a98a9e92fc053dfcca8c29438a20360d499a452d9f19"
+              }
+            ],
+            "total_rows": 384,
+            "distinct_rows": 384,
+            "repeated_rows": 0,
+            "supervised_tokens": 3125002
+          }
+        }
+      },
+      "after": {
+        "case": "two-aligned",
+        "configured_rows": 384,
+        "worker_count": 2,
+        "per_worker_batch": 8,
+        "compiled_steps_per_epoch": 24,
+        "staged": true,
+        "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+        "save_steps": 48,
+        "max_steps": 72,
+        "native": {
+          "sequences": 384,
+          "input_tokens": 3414114,
+          "supervised_tokens": 3125002,
+          "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+          "epoch_batches": {
+            "ranks": [
+              {
+                "steps_per_epoch": 24,
+                "scheduled_epochs": 3,
+                "batches": 24,
+                "rows": 192,
+                "last_batch_size": 8,
+                "row_order_sha256": "019259cf652e50a3922c7e36f857d782745941dc286a06457405356739d06aa8"
+              },
+              {
+                "steps_per_epoch": 24,
+                "scheduled_epochs": 3,
+                "batches": 24,
+                "rows": 192,
+                "last_batch_size": 8,
+                "row_order_sha256": "cc873cce70c76e0b15b9a98a9e92fc053dfcca8c29438a20360d499a452d9f19"
+              }
+            ],
+            "total_rows": 384,
+            "distinct_rows": 384,
+            "repeated_rows": 0,
+            "supervised_tokens": 3125002
+          }
+        }
+      }
+    },
+    "two-padded": {
+      "before": {
+        "case": "two-padded",
+        "configured_rows": 384,
+        "worker_count": 2,
+        "per_worker_batch": 7,
+        "compiled_steps_per_epoch": 28,
+        "staged": true,
+        "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+        "save_steps": 56,
+        "max_steps": 84,
+        "native": {
+          "sequences": 384,
+          "input_tokens": 3414114,
+          "supervised_tokens": 3125002,
+          "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+          "epoch_batches": {
+            "ranks": [
+              {
+                "steps_per_epoch": 28,
+                "scheduled_epochs": 3,
+                "batches": 28,
+                "rows": 196,
+                "last_batch_size": 7,
+                "row_order_sha256": "7186ac35717e4e9dc5bc09dcd8f9cf36d45bbb00f53ee826944cf47b34a4a7bb"
+              },
+              {
+                "steps_per_epoch": 28,
+                "scheduled_epochs": 3,
+                "batches": 28,
+                "rows": 196,
+                "last_batch_size": 7,
+                "row_order_sha256": "374f4a46ba56f342b936c57e2a845742699cd743aac61c767fab09cf85cb6107"
+              }
+            ],
+            "total_rows": 392,
+            "distinct_rows": 384,
+            "repeated_rows": 8,
+            "supervised_tokens": 3201221
+          }
+        }
+      },
+      "after": {
+        "case": "two-padded",
+        "configured_rows": 384,
+        "worker_count": 2,
+        "per_worker_batch": 7,
+        "compiler_rejected": "Distributed ADE SFT cannot deliver 384 rows with batch size 7 on 2 ranks without repeating rows or giving ranks unequal batch counts",
+        "launcher_rejected": "Distributed ADE SFT cannot deliver 384 rows with batch size 7 on 2 ranks without repeating rows or giving ranks unequal batch counts"
+      }
+    },
+    "two-split": {
+      "before": {
+        "case": "two-split",
+        "configured_rows": 384,
+        "worker_count": 2,
+        "per_worker_batch": 8,
+        "compiled_steps_per_epoch": 24,
+        "staged": true,
+        "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+        "save_steps": 48,
+        "max_steps": 72,
+        "native": {
+          "sequences": 384,
+          "input_tokens": 3414114,
+          "supervised_tokens": 3125002,
+          "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+          "epoch_batches": {
+            "ranks": [
+              {
+                "steps_per_epoch": 48,
+                "scheduled_epochs": 2,
+                "batches": 48,
+                "rows": 192,
+                "last_batch_size": 4,
+                "row_order_sha256": "a17470177dbfc445fbf187cecf320acdaab6e0d9f6d9e55f1ea870865155452f"
+              },
+              {
+                "steps_per_epoch": 48,
+                "scheduled_epochs": 2,
+                "batches": 48,
+                "rows": 192,
+                "last_batch_size": 4,
+                "row_order_sha256": "4854204dcf4f5694d72062d88401704a336e7340b393aa760739b57dff770ac3"
+              }
+            ],
+            "total_rows": 384,
+            "distinct_rows": 384,
+            "repeated_rows": 0,
+            "supervised_tokens": 3125002
+          }
+        }
+      },
+      "after": {
+        "case": "two-split",
+        "configured_rows": 384,
+        "worker_count": 2,
+        "per_worker_batch": 8,
+        "compiler_rejected": "Distributed ADE SFT requires split_batches=false to preserve the per-device batch size",
+        "launcher_rejected": "Distributed ADE SFT requires split_batches=false to preserve the per-device batch size"
+      }
+    },
+    "two-unsynchronized": {
+      "before": {
+        "case": "two-unsynchronized",
+        "configured_rows": 384,
+        "worker_count": 2,
+        "per_worker_batch": 7,
+        "compiled_steps_per_epoch": 28,
+        "staged": true,
+        "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+        "save_steps": 56,
+        "max_steps": 84,
+        "native": {
+          "sequences": 384,
+          "input_tokens": 3414114,
+          "supervised_tokens": 3125002,
+          "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+          "epoch_batches": {
+            "ranks": [
+              {
+                "steps_per_epoch": 28,
+                "scheduled_epochs": 3,
+                "batches": 28,
+                "rows": 195,
+                "last_batch_size": 6,
+                "row_order_sha256": "d1da72e17615a96da1d6c17d7ee228b180fea2b33734ba9f56870c07271ae8c5"
+              },
+              {
+                "steps_per_epoch": 27,
+                "scheduled_epochs": 4,
+                "batches": 27,
+                "rows": 189,
+                "last_batch_size": 7,
+                "row_order_sha256": "9bc40d5c8e075be41d63f359197724ae8a6f215ef249a296546495354ac11a7d"
+              }
+            ],
+            "total_rows": 384,
+            "distinct_rows": 384,
+            "repeated_rows": 0,
+            "supervised_tokens": 3125002
+          }
+        }
+      },
+      "after": {
+        "case": "two-unsynchronized",
+        "configured_rows": 384,
+        "worker_count": 2,
+        "per_worker_batch": 7,
+        "compiler_rejected": "Distributed ADE SFT cannot deliver 384 rows with batch size 7 on 2 ranks without repeating rows or giving ranks unequal batch counts",
+        "launcher_rejected": "Distributed ADE SFT cannot deliver 384 rows with batch size 7 on 2 ranks without repeating rows or giving ranks unequal batch counts"
+      }
+    },
+    "two-partial-padded": {
+      "before": {
+        "case": "two-partial-padded",
+        "configured_rows": 384,
+        "worker_count": 2,
+        "per_worker_batch": 13,
+        "compiled_steps_per_epoch": 15,
+        "staged": true,
+        "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+        "save_steps": 30,
+        "max_steps": 45,
+        "native": {
+          "sequences": 384,
+          "input_tokens": 3414114,
+          "supervised_tokens": 3125002,
+          "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+          "epoch_batches": {
+            "ranks": [
+              {
+                "steps_per_epoch": 15,
+                "scheduled_epochs": 3,
+                "batches": 15,
+                "rows": 195,
+                "last_batch_size": 13,
+                "row_order_sha256": "e50ea02f8ac8847d157b8cc5ef7e07482faec92ac3153f599d97b7a26e5aed03"
+              },
+              {
+                "steps_per_epoch": 15,
+                "scheduled_epochs": 3,
+                "batches": 15,
+                "rows": 195,
+                "last_batch_size": 13,
+                "row_order_sha256": "b7d7f14a9cd240f4fa3a9458f92a637ef5307ddcf84c15b756a62f26149e82ea"
+              }
+            ],
+            "total_rows": 390,
+            "distinct_rows": 384,
+            "repeated_rows": 6,
+            "supervised_tokens": 3183981
+          }
+        }
+      },
+      "after": {
+        "case": "two-partial-padded",
+        "configured_rows": 384,
+        "worker_count": 2,
+        "per_worker_batch": 13,
+        "compiler_rejected": "Distributed ADE SFT with a partial final batch requires even_batches=false and dispatch_batches=false to consume the selected rows exactly once",
+        "launcher_rejected": "Distributed ADE SFT with a partial final batch requires even_batches=false and dispatch_batches=false to consume the selected rows exactly once"
+      }
+    },
+    "two-partial-exact": {
+      "before": {
+        "case": "two-partial-exact",
+        "configured_rows": 384,
+        "worker_count": 2,
+        "per_worker_batch": 13,
+        "compiled_steps_per_epoch": 15,
+        "staged": true,
+        "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+        "save_steps": 30,
+        "max_steps": 45,
+        "native": {
+          "sequences": 384,
+          "input_tokens": 3414114,
+          "supervised_tokens": 3125002,
+          "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+          "epoch_batches": {
+            "ranks": [
+              {
+                "steps_per_epoch": 15,
+                "scheduled_epochs": 3,
+                "batches": 15,
+                "rows": 195,
+                "last_batch_size": 13,
+                "row_order_sha256": "e50ea02f8ac8847d157b8cc5ef7e07482faec92ac3153f599d97b7a26e5aed03"
+              },
+              {
+                "steps_per_epoch": 15,
+                "scheduled_epochs": 3,
+                "batches": 15,
+                "rows": 189,
+                "last_batch_size": 7,
+                "row_order_sha256": "4d9f51443c3c8477163b9bbf21142c4cedfe3498c1489083e643664f63901810"
+              }
+            ],
+            "total_rows": 384,
+            "distinct_rows": 384,
+            "repeated_rows": 0,
+            "supervised_tokens": 3125002
+          }
+        }
+      },
+      "after": {
+        "case": "two-partial-exact",
+        "configured_rows": 384,
+        "worker_count": 2,
+        "per_worker_batch": 13,
+        "compiled_steps_per_epoch": 15,
+        "staged": true,
+        "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+        "save_steps": 30,
+        "max_steps": 45,
+        "native": {
+          "sequences": 384,
+          "input_tokens": 3414114,
+          "supervised_tokens": 3125002,
+          "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+          "epoch_batches": {
+            "ranks": [
+              {
+                "steps_per_epoch": 15,
+                "scheduled_epochs": 3,
+                "batches": 15,
+                "rows": 195,
+                "last_batch_size": 13,
+                "row_order_sha256": "e50ea02f8ac8847d157b8cc5ef7e07482faec92ac3153f599d97b7a26e5aed03"
+              },
+              {
+                "steps_per_epoch": 15,
+                "scheduled_epochs": 3,
+                "batches": 15,
+                "rows": 189,
+                "last_batch_size": 7,
+                "row_order_sha256": "4d9f51443c3c8477163b9bbf21142c4cedfe3498c1489083e643664f63901810"
+              }
+            ],
+            "total_rows": 384,
+            "distinct_rows": 384,
+            "repeated_rows": 0,
+            "supervised_tokens": 3125002
+          }
+        }
+      }
+    }
+  }
+}

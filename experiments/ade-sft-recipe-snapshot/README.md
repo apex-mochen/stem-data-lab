@@ -99,3 +99,47 @@ measure batching. It makes no model forward or optimizer call and uses a
 single worker on Windows.
 
 [Frozen input and eight comparison receipts](drop-last-results.json)
+
+## Verify distributed SFT consumes the selected rows once
+
+The same 384 frozen OpenThoughts sequences contain 3,125,002 supervised
+tokens. The replay sends each recipe through the ADE SFT compiler and the
+normal Engine staging and launch path. It intercepts the subprocess, loads
+the actual training data with LlamaFactory, and measures the native Trainer
+DataLoader and Accelerate shard for each configured rank on a single CPU host.
+
+| Layout | Baseline rows delivered per epoch | Baseline steps per rank | With validation |
+| --- | ---: | --- | --- |
+| Two ranks, batch 7, default padding | 392 | 28, 28 | Rejected |
+| Two ranks, batch 7, padding disabled | 384 | 28, 27 | Rejected |
+| Two ranks, batch 8, split batches | 384 | 48, 48 | Rejected |
+| Two ranks, batch 13, default padding | 390 | 15, 15 | Rejected |
+| Two ranks, batch 13, padding disabled | 384 | 15, 15 | Accepted |
+| Two ranks, batch 8, aligned | 384 | 24, 24 | Accepted |
+| One rank, batch 7 | 384 | 55 | Accepted |
+
+Padding at batch 7 adds 76,219 supervised tokens in the observed epoch. With
+split batches, the configured 72 updates cover one and a half native epochs,
+while the ADE schedule assumes three. Turning off padding at batch 13
+preserves the seven-row tail and every selected row, with both ranks taking
+15 steps. Across the three valid layouts, input bytes, preprocessed labels,
+per-rank row order and checkpoint schedule match the baseline.
+
+Each incompatible layout is rejected by the compiler and by the launcher
+using a contract from the older path. A separate 4,000-case matrix also checks
+the preflight against the actual Accelerate sampler for varying sample counts,
+batch sizes, rank counts and padding settings. The validation matches all
+4,000 outcomes, including 636 exact layouts. This replay covers Windows CPU
+with Torch 2.11.0, Transformers 4.56.1 and Accelerate 1.11.0. It runs each
+rank's sampler separately and stops before any GPU or distributed optimizer
+step. [Accelerate sharding contract](https://huggingface.co/docs/accelerate/v1.11.0/en/package_reference/torch_wrappers)
+
+```sh
+python rank_layout.py --checkout ADE --model TOKENIZER --packs PACK_STORE --output CASE_OUT --case two-padded
+python check_rank_layout.py
+```
+
+Use `rank_layout.py --help` to see all cases and use a different output
+directory for each run. The ADE checkout and its vendored LlamaFactory
+`src` directory must be on the Python path.
+[Compiler, launcher and native-loader comparison](rank-layout-results.json)
