@@ -1,0 +1,37 @@
+{
+  "historical_delivery_input_digests_match": true,
+  "rejected_exports": {
+    "row_order": {
+      "error": "clean-after export differs from its verified snapshot c388d2782afadd67d7056356a569c17e1b166ec3e4f86e6880ca7856c3708b44",
+      "output_created": false
+    },
+    "unrelated_metadata": {
+      "error": "clean-after export differs from its verified snapshot c388d2782afadd67d7056356a569c17e1b166ec3e4f86e6880ca7856c3708b44",
+      "output_created": false
+    },
+    "unrelated_prompt": {
+      "error": "clean-after export differs from its verified snapshot c388d2782afadd67d7056356a569c17e1b166ec3e4f86e6880ca7856c3708b44",
+      "output_created": false
+    }
+  },
+  "repair_replay_sha256": "da49a3195c42528ccc38538ce5a3a693e272ddcc28e2b37c8af9ab293d8a077e",
+  "verified_exports": {
+    "clean-after": {
+      "rows": 24,
+      "sha256": "aaeb2ad743f69e91e52d9947abe3fdf94ebedbc3870fcb17184ccea62292bdb0"
+    },
+    "clean-before": {
+      "rows": 24,
+      "sha256": "448dd8dfb0eeac05a7e378957422a4ed321a0c4b5f28dbebee3c9c2db9e8bfde"
+    },
+    "refill-after": {
+      "rows": 24,
+      "sha256": "8fb04997c7c0f99136869798ab56971fb6bd662e555a318cafef657a9e1894a3"
+    },
+    "refill-before": {
+      "rows": 24,
+      "sha256": "c68549f162ccc9e41264cf942778d70ad6eb5309f6fd46ba0726b01ba68eb504"
+    }
+  },
+  "verified_replays": 2
+}

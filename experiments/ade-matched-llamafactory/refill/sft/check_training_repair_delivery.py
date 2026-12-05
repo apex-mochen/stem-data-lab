@@ -9,6 +9,9 @@ import sys
 
 
 SYSTEM = "Solve the math problem step by step. End the response with #### followed by the final number."
+TEACHER = (
+    Path(__file__).resolve().parents[3] / "ade-trajectory-selection" / "terminal-repair" / "teacher" / "repairs"
+)
 
 
 def sha(data):
@@ -19,7 +22,59 @@ def read(path):
     return json.loads(path.read_bytes())
 
 
+def canonical_json(value):
+    return json.dumps(value, sort_keys=True, separators=(",", ":"))
+
+
+def verify_exports(replay, teacher):
+    from curation_lab.release import ReleaseReader
+    from curation_lab.training_repair import verify_repair
+
+    repair_bytes = (replay / "repair-replay.json").read_bytes()
+    repair = json.loads(repair_bytes)
+    comparison = replay / "feedback" / "one-shot"
+    if set(repair["arms"]) != {"clean", "refill"}:
+        raise ValueError("expected clean and refill repair arms")
+    packs = {}
+    for arm, manifest in repair["arms"].items():
+        verified = verify_repair(comparison, teacher, candidate_sha256=manifest["candidate_sha256"])
+        if any(verified[key] != manifest[key] for key in (
+            "parent_sha256", "teacher_sha256", "corrected_target_ids",
+        )) or verified["teacher_sha256"] != repair["teacher_sha256"]:
+            raise ValueError(f"{arm} replay disagrees with the verified training pack")
+        stages = {}
+        for stage, snapshot in (("before", verified["parent_sha256"]), ("after", verified["candidate_sha256"])):
+            label = f"{arm}-{stage}"
+            payload = (replay / f"{label}.json").read_bytes()
+            rows = json.loads(payload)
+            with ReleaseReader(comparison / "training", snapshot_sha256=snapshot) as reader:
+                expected = [json.loads(line) for line in reader]
+                if stage == "after" and (
+                    reader.provenance["arm"] != arm
+                    or reader.provenance["review_context"] != {"id": repair["review_case"], **repair["feedback"]}
+                ):
+                    raise ValueError(f"{label} disagrees with the reviewed comparison")
+            if (
+                canonical_json(rows) != canonical_json(expected)
+                or [row["id"] for row in rows] != manifest["ordered_ids"]
+            ):
+                raise ValueError(f"{label} export differs from its verified snapshot {snapshot}")
+            stages[stage] = (rows, sha(payload))
+        packs[arm] = stages
+    return repair, sha(repair_bytes), packs
+
+
 def run(args):
+    repair, repair_sha, packs = verify_exports(args.replay, args.teacher)
+    if args.verify_only:
+        return {
+            "repair_replay_sha256": repair_sha,
+            "verified_exports": {
+                f"{arm}-{stage}": {"rows": len(rows), "sha256": digest}
+                for arm, stages in packs.items()
+                for stage, (rows, digest) in stages.items()
+            },
+        }
     sys.path[:0] = [str(args.ade), str(args.ade / "third_party" / "llamafactory" / "src")]
     from ade.core.engine import TrainSFTCommand
     from ade.engine.requests import decode_sft_input
@@ -38,16 +93,12 @@ def run(args):
     trainer = Seq2SeqTrainingArguments(output_dir=str(args.output / "sft"), use_cpu=True, report_to=[])
     tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)
     model = ModelArguments(model_name_or_path=str(args.tokenizer))
-    repair = read(args.replay / "repair-replay.json")
-    proof = {"repair_replay_sha256": sha((args.replay / "repair-replay.json").read_bytes()), "arms": {}}
+    proof = {"repair_replay_sha256": repair_sha, "arms": {}}
     for arm, manifest in repair["arms"].items():
         outputs, histories = {}, {}
         for stage in ("before", "after"):
             label = f"{arm}-{stage}"
-            release = args.replay / f"{label}.json"
-            rows = read(release)
-            source_ids = [row["id"] for row in rows]
-            assert manifest["ordered_ids"] == source_ids
+            rows, source_digest = packs[arm][stage]
             examples = [row["training_example"] for row in rows]
             trajectory_ids = [row["candidate_id"] for row in rows]
             ordered = ordered_rows_sha256(trajectory_ids, examples)
@@ -78,7 +129,7 @@ def run(args):
             histories[stage] = history
             outputs[stage] = {"rows": len(rows), "input_tokens": sum(len(row[0]) for row in history),
                               "supervised_tokens": expected, "ordered_training_sha256": ordered,
-                              "training_data_sha256": sha(bound.read_bytes()), "source_rows_sha256": sha(release.read_bytes())}
+                              "training_data_sha256": sha(bound.read_bytes()), "source_rows_sha256": source_digest}
         paired = zip(manifest["ordered_ids"], histories["before"], histories["after"], strict=True)
         changed = [key for key, original, repaired in paired if original[1] != repaired[1]]
         assert changed == manifest["corrected_target_ids"]
@@ -88,9 +139,18 @@ def run(args):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    for field in ("ade", "tokenizer", "replay", "captures", "output"):
-        parser.add_argument(f"--{field}", type=lambda value: Path(value).resolve(), required=True)
+    parser.add_argument("--replay", type=Path, required=True)
+    parser.add_argument("--teacher", type=Path, default=TEACHER)
+    parser.add_argument("--verify-only", action="store_true")
+    for field in ("ade", "tokenizer", "captures", "output"):
+        parser.add_argument(f"--{field}", type=Path)
     args = parser.parse_args()
+    if not args.verify_only:
+        for field in ("ade", "tokenizer", "captures", "output"):
+            value = getattr(args, field)
+            if value is None:
+                parser.error(f"--{field} is required for SFT preprocessing")
+            setattr(args, field, value.resolve())
     with redirect_stdout(sys.stderr):
         report = run(args)
     print(json.dumps(report, sort_keys=True, indent=2))

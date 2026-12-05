@@ -24,12 +24,20 @@ training. The receipt contains no independent human judgments.
 - [Whole-pack verification receipt](training-pack-verification.json)
 - [ADE and LlamaFactory delivery receipt](training-repair-delivery.json)
 
+The delivery command verifies each exported row against its reviewed parent or
+teacher-supported candidate before initializing ADE. It passes the verified rows
+to the training binding in memory. The [export verification receipt](training-export-verification.json)
+records the four accepted exports and the rejected changes to a prompt,
+unrelated metadata and row order.
+
 ```bash
 exp=experiments/ade-matched-llamafactory/refill/sft
 # Use Curation Lab at 68b7e00 or later.
 PYTHONPATH="$CURATION_CHECKOUT" python "$exp/replay_training_repair.py" \
   --output "$NEW_REPAIR_REPLAY"
-python "$exp/check_training_repair_delivery.py" \
+PYTHONPATH="$CURATION_CHECKOUT" python "$exp/check_training_repair_delivery.py" \
+  --replay "$NEW_REPAIR_REPLAY" --verify-only
+PYTHONPATH="$CURATION_CHECKOUT" python "$exp/check_training_repair_delivery.py" \
   --ade "$ADE_CHECKOUT" --tokenizer "$QWEN_0_5B" --captures "$exp/packs" \
   --replay "$NEW_REPAIR_REPLAY" --output "$NEW_DELIVERY_REPLAY"
 ```
