@@ -30,3 +30,5 @@ The table uses three independently started, warmed clusters per policy. Policy a
 [Follow-up with lazy timing windows](lazy/)
 
 [One-pass eligibility check and comparison](single-pass/)
+
+[CPU-bound CC-News MinHash comparison](cc-news-minhash/)

@@ -1,0 +1,20 @@
+{
+  "balanced": {
+    "rows": 16384,
+    "blocks": 64,
+    "min_input_bytes_per_block": 664826,
+    "median_input_bytes_per_block": 676187.5,
+    "max_input_bytes_per_block": 742298,
+    "all_text_utf8_bytes": 43645277,
+    "membership_sha256": "c32b27a93c43acf766ac44fc7ceaeb56999ec6fed1193044f9d6f71f85b1d83f"
+  },
+  "length-skew": {
+    "rows": 16384,
+    "blocks": 64,
+    "min_input_bytes_per_block": 103866,
+    "median_input_bytes_per_block": 517467.5,
+    "max_input_bytes_per_block": 3970284,
+    "all_text_utf8_bytes": 43645277,
+    "membership_sha256": "c32b27a93c43acf766ac44fc7ceaeb56999ec6fed1193044f9d6f71f85b1d83f"
+  }
+}
