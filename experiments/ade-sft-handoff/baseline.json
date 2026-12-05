@@ -1,0 +1,56 @@
+{
+  "original": {
+    "snapshot": false,
+    "native": {
+      "examples": 24,
+      "input_tokens": 2716,
+      "supervised_tokens": 605,
+      "digest": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813"
+    }
+  },
+  "alternate": {
+    "snapshot": false,
+    "native": {
+      "examples": 24,
+      "input_tokens": 2716,
+      "supervised_tokens": 605,
+      "digest": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c"
+    }
+  },
+  "between-checks-data": {
+    "snapshot": false,
+    "native": {
+      "examples": 24,
+      "input_tokens": 2716,
+      "supervised_tokens": 605,
+      "digest": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c"
+    }
+  },
+  "between-checks-descriptor": {
+    "snapshot": false,
+    "native": {
+      "examples": 24,
+      "input_tokens": 2716,
+      "supervised_tokens": 605,
+      "digest": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c"
+    }
+  },
+  "at-launch": {
+    "snapshot": false,
+    "native": {
+      "examples": 24,
+      "input_tokens": 2716,
+      "supervised_tokens": 605,
+      "digest": "608612cc80768312cb0f5d220c34df526369026f4187d5d07966990f5a9e614c"
+    }
+  },
+  "legacy": {
+    "snapshot": false,
+    "native": {
+      "examples": 24,
+      "input_tokens": 2716,
+      "supervised_tokens": 605,
+      "digest": "43372e71b47f816b2e4ef56bc32ac7213525f02f3989374c8fdbb62f4f18f813"
+    }
+  }
+}
