@@ -1,0 +1,117 @@
+{
+  "input_rows": 8192,
+  "input_sha256": "6488fc39f9b39e1b65e074a5e4cc8d5b69b52eaaabdbc404ef80b342b4660167",
+  "input_shards": {
+    "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+    "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+    "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+    "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba"
+  },
+  "trace_budget": 319,
+  "runs": [
+    {
+      "name": "base-1-1",
+      "workers": 1,
+      "seconds": 66.40515330100001,
+      "processing_to_clustering_s": 58.512,
+      "clustering_s": 0.118,
+      "selection_s": 0.108,
+      "rows": 7073,
+      "sha256": "57346c0f0ee7af1a63ca509967b6e939ee79edc1b4198ab1402f25c342e2c398",
+      "trace_rows": 319,
+      "trace_sha256": "a102bbf7592b9a7c7f93e14164ad74b6bf1f3b3abc3693e49e39fa651730352e",
+      "observed_hash": "document_minhash_deduplicator_compute_hash (num_proc=1):   0%|          | 0/8192 [00:00<?, ? examples/s]"
+    },
+    {
+      "name": "candidate-1-1",
+      "workers": 1,
+      "seconds": 65.101937249,
+      "processing_to_clustering_s": 59.453,
+      "clustering_s": 0.104,
+      "selection_s": 0.041,
+      "rows": 7073,
+      "sha256": "57346c0f0ee7af1a63ca509967b6e939ee79edc1b4198ab1402f25c342e2c398",
+      "trace_rows": 319,
+      "trace_sha256": "a102bbf7592b9a7c7f93e14164ad74b6bf1f3b3abc3693e49e39fa651730352e",
+      "observed_hash": "document_minhash_deduplicator_compute_hash (num_proc=1):   0%|          | 0/8192 [00:00<?, ? examples/s]"
+    },
+    {
+      "name": "base-4-1",
+      "workers": 4,
+      "seconds": 24.919064601000002,
+      "processing_to_clustering_s": 19.361,
+      "clustering_s": 0.107,
+      "selection_s": 0.114,
+      "rows": 7073,
+      "sha256": "57346c0f0ee7af1a63ca509967b6e939ee79edc1b4198ab1402f25c342e2c398",
+      "trace_rows": 319,
+      "trace_sha256": "a102bbf7592b9a7c7f93e14164ad74b6bf1f3b3abc3693e49e39fa651730352e",
+      "observed_hash": "document_minhash_deduplicator_compute_hash (num_proc=4):   0%|          | 0/8192 [00:00<?, ? examples/s]"
+    },
+    {
+      "name": "candidate-4-1",
+      "workers": 4,
+      "seconds": 21.59767223,
+      "processing_to_clustering_s": 15.965,
+      "clustering_s": 0.145,
+      "selection_s": 0.052,
+      "rows": 7073,
+      "sha256": "57346c0f0ee7af1a63ca509967b6e939ee79edc1b4198ab1402f25c342e2c398",
+      "trace_rows": 319,
+      "trace_sha256": "a102bbf7592b9a7c7f93e14164ad74b6bf1f3b3abc3693e49e39fa651730352e",
+      "observed_hash": "document_minhash_deduplicator_compute_hash (num_proc=4):   0%|          | 0/8192 [00:00<?, ? examples/s]"
+    },
+    {
+      "name": "candidate-1-2",
+      "workers": 1,
+      "seconds": 67.71804930299999,
+      "processing_to_clustering_s": 61.734,
+      "clustering_s": 0.116,
+      "selection_s": 0.036,
+      "rows": 7073,
+      "sha256": "57346c0f0ee7af1a63ca509967b6e939ee79edc1b4198ab1402f25c342e2c398",
+      "trace_rows": 319,
+      "trace_sha256": "a102bbf7592b9a7c7f93e14164ad74b6bf1f3b3abc3693e49e39fa651730352e",
+      "observed_hash": "document_minhash_deduplicator_compute_hash (num_proc=1):   0%|          | 0/8192 [00:00<?, ? examples/s]"
+    },
+    {
+      "name": "base-1-2",
+      "workers": 1,
+      "seconds": 67.89601177300005,
+      "processing_to_clustering_s": 62.547,
+      "clustering_s": 0.083,
+      "selection_s": 0.096,
+      "rows": 7073,
+      "sha256": "57346c0f0ee7af1a63ca509967b6e939ee79edc1b4198ab1402f25c342e2c398",
+      "trace_rows": 319,
+      "trace_sha256": "a102bbf7592b9a7c7f93e14164ad74b6bf1f3b3abc3693e49e39fa651730352e",
+      "observed_hash": "document_minhash_deduplicator_compute_hash (num_proc=1):   0%|          | 0/8192 [00:00<?, ? examples/s]"
+    },
+    {
+      "name": "candidate-4-2",
+      "workers": 4,
+      "seconds": 23.71554758000002,
+      "processing_to_clustering_s": 16.625,
+      "clustering_s": 0.106,
+      "selection_s": 0.036,
+      "rows": 7073,
+      "sha256": "57346c0f0ee7af1a63ca509967b6e939ee79edc1b4198ab1402f25c342e2c398",
+      "trace_rows": 319,
+      "trace_sha256": "a102bbf7592b9a7c7f93e14164ad74b6bf1f3b3abc3693e49e39fa651730352e",
+      "observed_hash": "document_minhash_deduplicator_compute_hash (num_proc=4):   0%|          | 0/8192 [00:00<?, ? examples/s]"
+    },
+    {
+      "name": "base-4-2",
+      "workers": 4,
+      "seconds": 22.34211656900004,
+      "processing_to_clustering_s": 17.11,
+      "clustering_s": 0.114,
+      "selection_s": 0.144,
+      "rows": 7073,
+      "sha256": "57346c0f0ee7af1a63ca509967b6e939ee79edc1b4198ab1402f25c342e2c398",
+      "trace_rows": 319,
+      "trace_sha256": "a102bbf7592b9a7c7f93e14164ad74b6bf1f3b3abc3693e49e39fa651730352e",
+      "observed_hash": "document_minhash_deduplicator_compute_hash (num_proc=4):   0%|          | 0/8192 [00:00<?, ? examples/s]"
+    }
+  ]
+}

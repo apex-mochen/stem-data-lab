@@ -1,0 +1,246 @@
+{
+  "rows": 74,
+  "wikipedia_rows": 64,
+  "input_sha256": "2fb90ca22b268391a853bcf747b6fdf7740a0b18da07704903a701da57019cb4",
+  "wiki_response_sha256": "42acb6f5a9d6b8066d919baad213e248fbe0005906b0332c56e1a7bbbb86668d",
+  "weights_sha256": "240f156d70a4b04cb078b4f127ae0103378454143a77442c18e5e24b93404e56",
+  "tokenizer_sha256": "ff2189b2cc84a513a76d24f9a0154e52f0afaf3010dc5fd1034ed37c9d2b5970",
+  "kenlm": "0.3.0",
+  "sentencepiece": "0.2.1",
+  "controls": {
+    "issue": {
+      "pieces": [
+        "▁",
+        "支付",
+        "完成"
+      ],
+      "scored_events": 4,
+      "log10_probability": -13.76417064666748,
+      "perplexity": 2760.8
+    },
+    "issue-sentence": {
+      "pieces": [
+        "▁",
+        "订",
+        "单",
+        "已",
+        "支付",
+        "完成",
+        ",",
+        "请",
+        "返回",
+        "订",
+        "单",
+        "详",
+        "情",
+        "查看",
+        "收",
+        "据",
+        "。"
+      ],
+      "scored_events": 18,
+      "log10_probability": -59.942039489746094,
+      "perplexity": 2138.5
+    },
+    "issue-traditional": {
+      "pieces": [
+        "▁",
+        "支付",
+        "完成",
+        ",",
+        "請",
+        "返回",
+        "訂",
+        "單",
+        "詳",
+        "情",
+        "查看",
+        "收",
+        "據",
+        "。"
+      ],
+      "scored_events": 15,
+      "log10_probability": -51.86116027832031,
+      "perplexity": 2866.9
+    },
+    "payment-status": {
+      "pieces": [
+        "▁",
+        "交易",
+        "成功",
+        ",",
+        "款",
+        "项",
+        "已经",
+        "到",
+        "账",
+        "。"
+      ],
+      "scored_events": 11,
+      "log10_probability": -34.63872146606445,
+      "perplexity": 1409.2
+    },
+    "ordinary-sentence": {
+      "pieces": [
+        "▁北京",
+        "是中国",
+        "的首都",
+        ",",
+        "拥有",
+        "丰富的",
+        "历史文化",
+        "。"
+      ],
+      "scored_events": 9,
+      "log10_probability": -27.35682487487793,
+      "perplexity": 1095.6
+    },
+    "technical": {
+      "pieces": [
+        "▁",
+        "模型",
+        "在",
+        "测试",
+        "集",
+        "上的",
+        "准确",
+        "率",
+        "为",
+        "▁",
+        "9",
+        "3",
+        ".",
+        "5",
+        "%",
+        ",",
+        "随后",
+        "重新",
+        "训练",
+        "。"
+      ],
+      "scored_events": 21,
+      "log10_probability": -73.2291259765625,
+      "perplexity": 3069.7
+    },
+    "punctuation": {
+      "pieces": [
+        "▁",
+        "。",
+        "?",
+        "!",
+        "......"
+      ],
+      "scored_events": 6,
+      "log10_probability": -19.83684730529785,
+      "perplexity": 2023.7
+    },
+    "whitespace": {
+      "pieces": [
+        "▁",
+        "支付",
+        "完成",
+        "▁",
+        "查看",
+        "订",
+        "单",
+        "▁",
+        "下载",
+        "收",
+        "据"
+      ],
+      "scored_events": 12,
+      "log10_probability": -43.689796447753906,
+      "perplexity": 4373.4
+    },
+    "out-of-domain": {
+      "pieces": [
+        "▁",
+        "刚刚",
+        "恭",
+        "喜",
+        "🧪",
+        "ab",
+        "1",
+        "2",
+        "_",
+        "!"
+      ],
+      "scored_events": 11,
+      "log10_probability": -44.48110580444336,
+      "perplexity": 11059.5
+    },
+    "english": {
+      "pieces": [
+        "▁The",
+        "▁pa",
+        "y",
+        "ment",
+        "▁",
+        "has",
+        "▁be",
+        "en",
+        "▁comp",
+        "le",
+        "ted",
+        "."
+      ],
+      "scored_events": 13,
+      "log10_probability": -29.448476791381836,
+      "perplexity": 184.2
+    }
+  },
+  "runs": [
+    {
+      "workers": 1,
+      "method": "fork",
+      "max_perplexity": 2000.0,
+      "rows": 57,
+      "seconds": 4.447134250999966,
+      "stats_sha256": "f47f3107c4169dbdf2fc6cef2f63593e9a881d4209e4a5f2d067cfacda848d4f",
+      "scoring_worker_counts": [
+        1
+      ],
+      "observed_start_methods": [
+        "fork"
+      ],
+      "observed_worker_names": [
+        "ForkPoolWorker-3"
+      ]
+    },
+    {
+      "workers": 4,
+      "method": "fork",
+      "max_perplexity": 2000.0,
+      "rows": 57,
+      "seconds": 4.811594216999993,
+      "stats_sha256": "f47f3107c4169dbdf2fc6cef2f63593e9a881d4209e4a5f2d067cfacda848d4f",
+      "scoring_worker_counts": [
+        4
+      ],
+      "observed_start_methods": [
+        "fork"
+      ],
+      "observed_worker_names": [
+        "ForkPoolWorker-6",
+        "ForkPoolWorker-7",
+        "ForkPoolWorker-8",
+        "ForkPoolWorker-9"
+      ]
+    },
+    {
+      "workers": 4,
+      "method": "spawn",
+      "max_perplexity": 2000.0,
+      "rows": 57,
+      "seconds": 14.286470085000019,
+      "stats_sha256": "f47f3107c4169dbdf2fc6cef2f63593e9a881d4209e4a5f2d067cfacda848d4f",
+      "scoring_worker_counts": [
+        4
+      ],
+      "observed_start_methods": [
+        "spawn"
+      ],
+      "observed_worker_names": []
+    }
+  ]
+}
