@@ -91,13 +91,60 @@ def instrument(delay_ms, metrics):
     metadata_fetcher.ThreadedMetadataFetcher = MeasuredFetcher
 
 
-def pipeline_run(paths, expected, variant, backend, delay_ms):
+def install_actor_profile(start, phases):
+    from functools import wraps
+
+    from ray.data._internal.experimental.execution.operators.actor_pool_map_operator import (
+        ExperimentalActorPoolMapOperator,
+    )
+
+    def instrument_method(name, event, *, only_if_granted=False, record_start=False):
+        original = getattr(ExperimentalActorPoolMapOperator, name)
+
+        @wraps(original)
+        def measured(operator, *args, **kwargs):
+            entered = perf_counter() - start if record_start else None
+            result = original(operator, *args, **kwargs)
+            if not only_if_granted or result:
+                observed = perf_counter() - start
+                counters = phases.setdefault(operator.name, {}).setdefault(event, {"count": 0})
+                if counters["count"] == 0:
+                    counters["first_s"] = observed
+                    if record_start:
+                        counters["first_enter_s"] = entered
+                counters["count"] += 1
+                counters["last_s"] = observed
+            return result
+
+        setattr(ExperimentalActorPoolMapOperator, name, measured)
+        return name, original
+
+    originals = dict(
+        (
+            instrument_method("wait_for_min_actors", "minimum_actors_ready", record_start=True),
+            instrument_method("_submit_to_actor", "task_submitted"),
+            instrument_method("_on_task_output_ready", "output_callback"),
+            instrument_method("relieve_backpressure_deadlock", "backpressure_granted", only_if_granted=True),
+        )
+    )
+
+    def restore():
+        for name, original in originals.items():
+            setattr(ExperimentalActorPoolMapOperator, name, original)
+
+    return restore
+
+
+def pipeline_run(paths, expected, variant, backend, delay_ms, profile_actors=False, consumer_delay_ms=0):
     metrics = Counter()
     instrument(delay_ms, metrics)
     context = DataContext.get_current()
     context.execution_options.preserve_order = backend == "task"
     start = perf_counter()
+    phases = {}
+    restore = install_actor_profile(start, phases) if profile_actors else None
     pipeline = ray.data.read_parquet(str(paths[0].parent), columns=["row_id", "text"], override_num_blocks=64)
+    plan_read_seconds = perf_counter() - start
     if backend == "actor-only":
         compute = ray.data.ActorPoolStrategy(min_size=1, max_size=2)
         pipeline = pipeline.map_batches(Normalize, batch_format="pyarrow", batch_size=128, compute=compute, num_cpus=1)
@@ -116,7 +163,11 @@ def pipeline_run(paths, expected, variant, backend, delay_ms):
             key = item.pop("row_id")
             assert key not in observed, key
             observed[key] = item
+        if consumer_delay_ms:
+            sleep(consumer_delay_ms / 1000)
     seconds = perf_counter() - start
+    if restore:
+        restore()
     assert observed == expected
     if backend == "task":
         assert list(observed) == list(expected)
@@ -130,6 +181,11 @@ def pipeline_run(paths, expected, variant, backend, delay_ms):
         "seconds": seconds, "first_batch_seconds": first_batch, "rows_per_second": len(observed) / seconds,
         "executors": sorted(executor_types), "fetch": dict(metrics),
     }
+    if profile_actors:
+        result["read_parquet_plan_seconds"] = plan_read_seconds
+        result["actor_phases"] = phases
+    if consumer_delay_ms:
+        result["consumer_delay_ms"] = consumer_delay_ms
     print(json.dumps(result), flush=True)
     return result
 
@@ -147,8 +203,13 @@ def main(args):
     ctx = DataContext.get_current()
     ctx.enable_progress_bars = False
     ctx.target_max_block_size = 512 << 10
+    ctx.use_datasource_v2 = not args.datasource_v1
     try:
-        rows = [pipeline_run(paths, expected, args.variant, args.backend, delay) for delay in args.delays]
+        rows = [
+            pipeline_run(paths, expected, args.variant, args.backend, delay,
+                         profile_actors=args.profile_actors, consumer_delay_ms=args.consumer_delay_ms)
+            for delay in args.delays
+        ]
     finally:
         metadata_fetcher.ThreadedMetadataFetcher = FETCHER
         ray.shutdown()
@@ -158,7 +219,9 @@ def main(args):
             fixtures[path.name] = file_digest(stream, "sha256").hexdigest()
     data_hash = sha256(json.dumps(sorted(expected.items()), ensure_ascii=False, separators=(",", ":")).encode())
     receipt = {"ray_base": BASE, "pr_head": HEAD, "source_blobs": blobs, "python": platform.python_version(),
-               "pyarrow": pa.__version__, "fixtures": fixtures, "output_sha256": data_hash.hexdigest(),
+               "pyarrow": pa.__version__, "datasource_v2": ctx.use_datasource_v2,
+               "object_store_mib": args.object_store_mib,
+               "fixtures": fixtures, "output_sha256": data_hash.hexdigest(),
                "results": rows}
     (args.output / "receipt.json").write_text(json.dumps(receipt, indent=2) + "\n", encoding="utf-8")
 
@@ -171,4 +234,7 @@ if __name__ == "__main__":
     parser.add_argument("--backend", choices=("task", "actor-only"), required=True)
     parser.add_argument("--delays", nargs="+", type=int, default=(0, 20))
     parser.add_argument("--object-store-mib", type=int, default=384)
+    parser.add_argument("--datasource-v1", action="store_true")
+    parser.add_argument("--profile-actors", action="store_true")
+    parser.add_argument("--consumer-delay-ms", type=int, default=0)
     main(parser.parse_args())

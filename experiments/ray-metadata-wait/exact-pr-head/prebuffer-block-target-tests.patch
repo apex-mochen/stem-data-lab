@@ -1,0 +1,34 @@
+diff --git a/python/ray/data/tests/actor_only/test_resource_bank.py b/python/ray/data/tests/actor_only/test_resource_bank.py
+index 23c91c2..90e4e4f 100644
+--- a/python/ray/data/tests/actor_only/test_resource_bank.py
++++ b/python/ray/data/tests/actor_only/test_resource_bank.py
+@@ -103,6 +103,8 @@ class _FakeActorOp:
+             "_actor_generator_backpressure_num_objects": prebuffered_outputs * 2,
+         }
+         self._ray_actor_task_remote_args = {}
++        self.data_context = DataContext()
++        self.target_max_block_size_override = None
+         self._actor_pool = _FakeActorPool(
+             max_concurrency=max_concurrency,
+             active_actors_by_node=active_actors_by_node,
+@@ -151,6 +153,20 @@ def _make_op(
+     )
+ 
+ 
++def test_prebuffer_bytes_use_effective_target_until_output_is_measured():
++    op = cast(Any, _make_op(prebuffered_outputs=2))
++    op.data_context.target_max_block_size = 512 << 10
++    op.target_max_block_size_override = 256 << 10
++    bank = ResourceBank()
++    bank.maybe_register_actor(op=op, actor_id=ACTOR, node_id=NODE)
++    bank.on_task_submitted(actor_id=ACTOR, task_id=TASK, input_bms=[])
++
++    assert bank.live_object_store(actor_id=ACTOR).num_prebuffered_output_bytes == 512 << 10
++
++    _new_output(bank, op, "known-size", task_id=TASK)
++    assert bank.live_object_store(actor_id=ACTOR).num_prebuffered_output_bytes == 200
++
++
+ def _bm(
+     task_idx: int = 0,
+     size_bytes: int = 100,

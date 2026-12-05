@@ -83,3 +83,84 @@ PYTHONPATH="$PWD/runtime-head" python replay.py "$SHARDS" actor-head --variant h
 ```
 
 [Linux per-run receipts](linux-actor-results.json)
+
+## Actor-only time to first batch
+
+The same node and CC-News pipeline were run with the rebased metadata wait
+implementation in both arms. The comparison changes only the ResourceBank
+estimate before an operator reports its first output block. The pipeline
+targets 512 KiB blocks and uses the PyArrow Parquet V2 reader, two fused
+transforms, and a streaming consumer. Time starts immediately before calling
+`read_parquet`. Each run uses a fresh six-CPU local Ray session.
+
+| Change | Object store | Runs | First batch, seconds | Full pipeline, seconds | Backpressure grants |
+| --- | ---: | ---: | --- | --- | --- |
+| Existing estimate | 384 MiB | 2 | 97.879, 97.814 | 98.978, 98.885 | 792, 790 |
+| Operator target estimate | 384 MiB | 2 | 4.431, 5.005 | 6.479, 7.399 | 0, 0 |
+| Existing estimate | 768 MiB | 2 | 84.339, 82.565 | 85.377, 83.515 | 659, 657 |
+| Operator target estimate | 768 MiB | 1 | 4.912 | 7.257 | 0 |
+
+All seven runs produced the same 16,384 records by ID, including text and
+length, with output digest `8532284ededdda53130984b89781f662e61e6465a5b6d61789563a25fe16fb9c`.
+At 384 MiB the median full-pipeline time went from 98.931 to 6.939 seconds.
+The measured time in metadata waits was below 20 ms in every run.
+
+In the first 768 MiB control, the last initial actor was ready at 4.976 s.
+`ListFiles`, `ReadFilesParquetV2`, and the fused map then recorded their first
+output callbacks at 15.958, 37.928, and 84.268 s. They recorded 65, 193,
+and 401 backpressure grants respectively. Doubling the object store still
+left hundreds of grants ahead of the first output.
+
+The default pre-measurement estimate charges 128 MiB for each prebuffered
+block. When a small output budget is already full under that estimate, the
+driver needs additional headroom to pull the first block and obtain a
+measured size. The proposed change seeds the estimate from the effective
+operator block target, capped at the legacy 128 MiB. Once output sizes are
+measured, those measurements take precedence. The ResourceBank source blob
+`c28f6cb15bdc3e993dac42e4e87aa6298250de4a` was identical at the official
+wheel revision and on checked Ray master `525d21b`.
+
+The existing pinned ResourceBank suite passed all 36 tests. The new
+regression failed against the original implementation because it charged
+256 MiB for two prebuffered blocks with a 256 KiB operator target. The
+candidate passed all 37 tests, and five additional checks covered the
+context target, operator override, measured sizes, the legacy ceiling, and
+idle actors. [Related upstream block-count accounting](https://github.com/ray-project/ray/pull/68257)
+
+### Oversized row and slow consumer
+
+One additional pair used 384 MiB, appended 3 MiB of text to the first input
+row, and paused 20 ms after consuming each batch. Both runs returned the
+same 16,384 output rows, including the enlarged text and its length.
+First-batch time was 97.038 → 5.147 s and total pipeline time was
+99.235 → 8.583 s. The original estimate triggered 810 grants, and the
+operator-target estimate triggered zero. This is a correctness and latency
+check with one oversized record and one consumer rate. Peak resident
+object-store usage and multi-node behavior remain unmeasured.
+
+### Replay the estimate comparison
+
+Create an independent copy of `runtime-head` and apply the proposed change
+with the included script. On a Ray source checkout, the two `.patch` files
+apply to the native implementation and the existing pytest suite.
+
+```bash
+cp -a runtime-head runtime-target-estimate
+bank=ray/data/_internal/execution/resource_bank.py
+python apply_prebuffer_candidate.py prebuffer-block-target.patch \
+  "runtime-head/$bank" "runtime-target-estimate/$bank"
+export RAY_DATA_METADATA_PREFETCH_ON_THREAD=1
+export RAY_prestart_worker_first_driver=0 RAY_worker_register_timeout_seconds=180
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for name in head target-estimate; do
+  PYTHONPATH="$PWD/runtime-$name" python replay.py "$SHARDS" "profile-$name" \
+    --variant head --backend actor-only --delays 0 --object-store-mib 384 --profile-actors
+done
+PYTHONPATH="$PWD/runtime-target-estimate" python check_prebuffer_estimate.py
+```
+
+For the oversized-row comparison, run `python make_oversized_fixture.py
+"$SHARDS" stress-shards`, then use `stress-shards` in place of `"$SHARDS"`
+and add `--consumer-delay-ms 20` to each replay. Use fresh output paths.
+
+[Per-operator timings and readback digests](actor-prebuffer-results.json)

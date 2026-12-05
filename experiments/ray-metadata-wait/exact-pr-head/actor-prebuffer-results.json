@@ -1,0 +1,829 @@
+{
+  "ray_base": "2e5b8412254d45b8f50e6093d1b37ddf780b851e",
+  "pr_head": "c38dd2e47d8ff501ce1c44dc379071a022a4048f",
+  "source_blobs": {
+    "metadata_fetcher.py": "2e323073b2b404b2b197de6f7ebcdd5356647348",
+    "streaming_executor_state.py": "969010e0eb2a873b8c92fd55433886447d0945b2"
+  },
+  "python": "3.12.3",
+  "pyarrow": "24.0.0",
+  "resource_bank_sha256": {
+    "original": "d9c77ba2965a6c4012b2b863f19f9876c792dfc906c12ba368ab4fd7986285bb",
+    "operator-target": "efee7557e4a0dc6deeafddfd0a46488de94ee8465537699bb42929ac036ceddf"
+  },
+  "resource_bank_tests": {
+    "original_existing_passed": 36,
+    "original_new_expected_failure": 1,
+    "operator_target_passed": 37,
+    "additional_operator_target_checks_passed": 5
+  },
+  "standard_replay": {
+    "fixtures": {
+      "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+      "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+      "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+      "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+      "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+      "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+      "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9"
+    },
+    "output_sha256": "8532284ededdda53130984b89781f662e61e6465a5b6d61789563a25fe16fb9c",
+    "runs": [
+      {
+        "estimate": "original",
+        "case": "384-a",
+        "object_store_mib": 384,
+        "variant": "head",
+        "backend": "actor-only",
+        "delay_ms": 0,
+        "rows": 16384,
+        "seconds": 98.97754562599994,
+        "first_batch_seconds": 97.87856322200014,
+        "rows_per_second": 165.53249422762173,
+        "executors": [
+          "ExperimentalStreamingExecutor"
+        ],
+        "fetch": {
+          "wait_in_flight": 35,
+          "get_calls": 35,
+          "refs": 177,
+          "wait_seconds": 0.019201111000256788
+        },
+        "read_parquet_plan_seconds": 0.061825567000141746,
+        "actor_phases": {
+          "ListFiles": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.1208591920001254,
+              "first_enter_s": 0.12085459200011428,
+              "last_s": 1.100486520000004
+            },
+            "task_submitted": {
+              "count": 1,
+              "first_s": 2.8846542050000608,
+              "last_s": 2.8846542050000608
+            },
+            "backpressure_granted": {
+              "count": 97,
+              "first_s": 4.939473182000029,
+              "last_s": 17.622472172000016
+            },
+            "output_callback": {
+              "count": 8,
+              "first_s": 17.628398437999977,
+              "last_s": 17.629003424000075
+            }
+          },
+          "ReadFilesParquetV2": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.1214426789999834,
+              "first_enter_s": 0.12143927900001472,
+              "last_s": 2.878714935000062
+            },
+            "task_submitted": {
+              "count": 8,
+              "first_s": 17.630937379999978,
+              "last_s": 44.01272308600005
+            },
+            "backpressure_granted": {
+              "count": 225,
+              "first_s": 17.74551289200008,
+              "last_s": 43.12202644600006
+            },
+            "output_callback": {
+              "count": 80,
+              "first_s": 43.23195432200009,
+              "last_s": 44.32448713300005
+            }
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.12201786600007836,
+              "first_enter_s": 0.12201556700006222,
+              "last_s": 1.9419016859999374
+            },
+            "task_submitted": {
+              "count": 77,
+              "first_s": 43.23294449800005,
+              "last_s": 98.80480269000009
+            },
+            "backpressure_granted": {
+              "count": 470,
+              "first_s": 43.47935261700013,
+              "last_s": 97.8598911040001
+            },
+            "output_callback": {
+              "count": 89,
+              "first_s": 97.86466078100011,
+              "last_s": 98.93914421800014
+            }
+          }
+        }
+      },
+      {
+        "estimate": "original",
+        "case": "384-b",
+        "object_store_mib": 384,
+        "variant": "head",
+        "backend": "actor-only",
+        "delay_ms": 0,
+        "rows": 16384,
+        "seconds": 98.88523011300003,
+        "first_batch_seconds": 97.81372926400013,
+        "rows_per_second": 165.6870291071514,
+        "executors": [
+          "ExperimentalStreamingExecutor"
+        ],
+        "fetch": {
+          "wait_in_flight": 38,
+          "get_calls": 38,
+          "refs": 177,
+          "wait_seconds": 0.010922530999778246
+        },
+        "read_parquet_plan_seconds": 0.07489575199997489,
+        "actor_phases": {
+          "ListFiles": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.15163835600014863,
+              "first_enter_s": 0.15163585599998441,
+              "last_s": 1.1344602830001804
+            },
+            "task_submitted": {
+              "count": 1,
+              "first_s": 3.0598135110001294,
+              "last_s": 3.0598135110001294
+            },
+            "backpressure_granted": {
+              "count": 97,
+              "first_s": 5.131689208000125,
+              "last_s": 17.930296961000067
+            },
+            "output_callback": {
+              "count": 8,
+              "first_s": 17.933574075000024,
+              "last_s": 17.93391436600018
+            }
+          },
+          "ReadFilesParquetV2": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.15193594800007304,
+              "first_enter_s": 0.15193464800017864,
+              "last_s": 3.0538773660000516
+            },
+            "task_submitted": {
+              "count": 8,
+              "first_s": 17.935079535000114,
+              "last_s": 44.225558159
+            },
+            "backpressure_granted": {
+              "count": 225,
+              "first_s": 18.05366529600019,
+              "last_s": 43.16467317700017
+            },
+            "output_callback": {
+              "count": 80,
+              "first_s": 43.27696645700007,
+              "last_s": 44.64301268600002
+            }
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.15225324000016371,
+              "first_enter_s": 0.15225194000004194,
+              "last_s": 2.0284423000000515
+            },
+            "task_submitted": {
+              "count": 77,
+              "first_s": 43.278495594000105,
+              "last_s": 98.72456887200019
+            },
+            "backpressure_granted": {
+              "count": 468,
+              "first_s": 43.55484504700007,
+              "last_s": 97.79709116800018
+            },
+            "output_callback": {
+              "count": 89,
+              "first_s": 97.80261412000004,
+              "last_s": 98.84763251800018
+            }
+          }
+        }
+      },
+      {
+        "estimate": "original",
+        "case": "768-a",
+        "object_store_mib": 768,
+        "variant": "head",
+        "backend": "actor-only",
+        "delay_ms": 0,
+        "rows": 16384,
+        "seconds": 85.37657943399995,
+        "first_batch_seconds": 84.33870234200003,
+        "rows_per_second": 191.90274556110074,
+        "executors": [
+          "ExperimentalStreamingExecutor"
+        ],
+        "fetch": {
+          "wait_in_flight": 36,
+          "get_calls": 36,
+          "refs": 177,
+          "wait_seconds": 0.011597169000197027
+        },
+        "read_parquet_plan_seconds": 0.1745433639998737,
+        "actor_phases": {
+          "ListFiles": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.38762571100005516,
+              "first_enter_s": 0.3876199110000016,
+              "last_s": 2.008802211999864
+            },
+            "task_submitted": {
+              "count": 1,
+              "first_s": 4.980907410999862,
+              "last_s": 4.980907410999862
+            },
+            "backpressure_granted": {
+              "count": 65,
+              "first_s": 7.001340924000033,
+              "last_s": 15.916432385999997
+            },
+            "output_callback": {
+              "count": 8,
+              "first_s": 15.958094848999963,
+              "last_s": 15.958585040999878
+            }
+          },
+          "ReadFilesParquetV2": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.38846369999987473,
+              "first_enter_s": 0.38846029999990606,
+              "last_s": 4.975926480999988
+            },
+            "task_submitted": {
+              "count": 8,
+              "first_s": 15.960039318999861,
+              "last_s": 38.80015574799995
+            },
+            "backpressure_granted": {
+              "count": 193,
+              "first_s": 16.071067321999863,
+              "last_s": 37.81926316099998
+            },
+            "output_callback": {
+              "count": 80,
+              "first_s": 37.92781375699997,
+              "last_s": 39.10443808299988
+            }
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.389322588999903,
+              "first_enter_s": 0.38931978899995556,
+              "last_s": 3.558577671999956
+            },
+            "task_submitted": {
+              "count": 77,
+              "first_s": 37.92920173199991,
+              "last_s": 85.22412207000002
+            },
+            "backpressure_granted": {
+              "count": 401,
+              "first_s": 38.17529811600002,
+              "last_s": 84.261463176
+            },
+            "output_callback": {
+              "count": 89,
+              "first_s": 84.26784324100004,
+              "last_s": 85.34594178399993
+            }
+          }
+        }
+      },
+      {
+        "estimate": "original",
+        "case": "768-b",
+        "object_store_mib": 768,
+        "variant": "head",
+        "backend": "actor-only",
+        "delay_ms": 0,
+        "rows": 16384,
+        "seconds": 83.5146093809999,
+        "first_batch_seconds": 82.56471966499998,
+        "rows_per_second": 196.18124447250858,
+        "executors": [
+          "ExperimentalStreamingExecutor"
+        ],
+        "fetch": {
+          "wait_in_flight": 33,
+          "get_calls": 33,
+          "refs": 177,
+          "wait_seconds": 0.01481840400015244
+        },
+        "read_parquet_plan_seconds": 0.05367937300002268,
+        "actor_phases": {
+          "ListFiles": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.11550463599996874,
+              "first_enter_s": 0.11549973399996816,
+              "last_s": 0.9817870060001042
+            },
+            "task_submitted": {
+              "count": 1,
+              "first_s": 2.562902582000106,
+              "last_s": 2.562902582000106
+            },
+            "backpressure_granted": {
+              "count": 65,
+              "first_s": 4.67110707400002,
+              "last_s": 13.6631295279999
+            },
+            "output_callback": {
+              "count": 8,
+              "first_s": 13.667338857000004,
+              "last_s": 13.667726343999902
+            }
+          },
+          "ReadFilesParquetV2": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.11606032899999263,
+              "first_enter_s": 0.11605682699996578,
+              "last_s": 2.5591953559999183
+            },
+            "task_submitted": {
+              "count": 8,
+              "first_s": 13.668928522999977,
+              "last_s": 36.30323221200001
+            },
+            "backpressure_granted": {
+              "count": 193,
+              "first_s": 13.787872158000027,
+              "last_s": 35.41877776899992
+            },
+            "output_callback": {
+              "count": 80,
+              "first_s": 35.52807944799997,
+              "last_s": 36.47188152300009
+            }
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.11653087700005926,
+              "first_enter_s": 0.11652927599993745,
+              "last_s": 1.7964289449998887
+            },
+            "task_submitted": {
+              "count": 77,
+              "first_s": 35.52954225600001,
+              "last_s": 83.46990979499992
+            },
+            "backpressure_granted": {
+              "count": 399,
+              "first_s": 35.7776358829999,
+              "last_s": 82.54730169899995
+            },
+            "output_callback": {
+              "count": 89,
+              "first_s": 82.55399556099997,
+              "last_s": 83.47494993800001
+            }
+          }
+        }
+      },
+      {
+        "estimate": "operator-target",
+        "case": "384-a",
+        "object_store_mib": 384,
+        "variant": "head",
+        "backend": "actor-only",
+        "delay_ms": 0,
+        "rows": 16384,
+        "seconds": 6.478907882000158,
+        "first_batch_seconds": 4.430903761000081,
+        "rows_per_second": 2528.8212609903567,
+        "executors": [
+          "ExperimentalStreamingExecutor"
+        ],
+        "fetch": {
+          "wait_in_flight": 30,
+          "get_calls": 42,
+          "refs": 177,
+          "wait_seconds": 0.008918926999740506
+        },
+        "read_parquet_plan_seconds": 0.07877610900004584,
+        "actor_phases": {
+          "ListFiles": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.16402311600018038,
+              "first_enter_s": 0.16401781500007928,
+              "last_s": 1.2644822030001706
+            },
+            "task_submitted": {
+              "count": 1,
+              "first_s": 2.894756056999995,
+              "last_s": 2.894756056999995
+            },
+            "output_callback": {
+              "count": 8,
+              "first_s": 4.022616694000135,
+              "last_s": 4.146926887000063
+            }
+          },
+          "ReadFilesParquetV2": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.1646867110000585,
+              "first_enter_s": 0.16468301000008978,
+              "last_s": 2.8912124370001493
+            },
+            "task_submitted": {
+              "count": 8,
+              "first_s": 4.0241551340000115,
+              "last_s": 5.245348754000133
+            },
+            "output_callback": {
+              "count": 80,
+              "first_s": 4.284130372000163,
+              "last_s": 5.72273347700002
+            }
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.16533660200002487,
+              "first_enter_s": 0.1653341010000986,
+              "last_s": 2.111103311000079
+            },
+            "task_submitted": {
+              "count": 77,
+              "first_s": 4.287766413000099,
+              "last_s": 6.329021291000117
+            },
+            "output_callback": {
+              "count": 89,
+              "first_s": 4.425549538000041,
+              "last_s": 6.451631612000028
+            }
+          }
+        }
+      },
+      {
+        "estimate": "operator-target",
+        "case": "384-b",
+        "object_store_mib": 384,
+        "variant": "head",
+        "backend": "actor-only",
+        "delay_ms": 0,
+        "rows": 16384,
+        "seconds": 7.399200895999911,
+        "first_batch_seconds": 5.004647703000046,
+        "rows_per_second": 2214.293168990366,
+        "executors": [
+          "ExperimentalStreamingExecutor"
+        ],
+        "fetch": {
+          "wait_in_flight": 29,
+          "get_calls": 42,
+          "refs": 176,
+          "wait_seconds": 0.01949466700011726
+        },
+        "read_parquet_plan_seconds": 0.08314382200001091,
+        "actor_phases": {
+          "ListFiles": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.1569426809999186,
+              "first_enter_s": 0.15693977999990238,
+              "last_s": 1.1602258549999078
+            },
+            "task_submitted": {
+              "count": 1,
+              "first_s": 3.002150733999997,
+              "last_s": 3.002150733999997
+            },
+            "output_callback": {
+              "count": 8,
+              "first_s": 4.6148823460000585,
+              "last_s": 4.739779403000057
+            }
+          },
+          "ReadFilesParquetV2": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.15727886600006968,
+              "first_enter_s": 0.15727726499994787,
+              "last_s": 2.9953090340000017
+            },
+            "task_submitted": {
+              "count": 8,
+              "first_s": 4.617180713999915,
+              "last_s": 5.863188893999904
+            },
+            "output_callback": {
+              "count": 80,
+              "first_s": 4.8778078039999855,
+              "last_s": 6.495230118999871
+            }
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.1575977459999649,
+              "first_enter_s": 0.15759654599992245,
+              "last_s": 2.010880537000048
+            },
+            "task_submitted": {
+              "count": 76,
+              "first_s": 4.879232755999965,
+              "last_s": 7.231907970000066
+            },
+            "output_callback": {
+              "count": 88,
+              "first_s": 4.9906233579999935,
+              "last_s": 7.3635881479999625
+            }
+          }
+        }
+      },
+      {
+        "estimate": "operator-target",
+        "case": "768-a",
+        "object_store_mib": 768,
+        "variant": "head",
+        "backend": "actor-only",
+        "delay_ms": 0,
+        "rows": 16384,
+        "seconds": 7.257019348999847,
+        "first_batch_seconds": 4.912247387999969,
+        "rows_per_second": 2257.6762183027695,
+        "executors": [
+          "ExperimentalStreamingExecutor"
+        ],
+        "fetch": {
+          "wait_in_flight": 30,
+          "get_calls": 43,
+          "refs": 177,
+          "wait_seconds": 0.010110469000665034
+        },
+        "read_parquet_plan_seconds": 0.08222093899985339,
+        "actor_phases": {
+          "ListFiles": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.14542698900004325,
+              "first_enter_s": 0.14542138699994211,
+              "last_s": 1.2214966229998936
+            },
+            "task_submitted": {
+              "count": 1,
+              "first_s": 3.2462683720000314,
+              "last_s": 3.2462683720000314
+            },
+            "output_callback": {
+              "count": 8,
+              "first_s": 4.536059850999891,
+              "last_s": 4.660853809999935
+            }
+          },
+          "ReadFilesParquetV2": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.14609737199998563,
+              "first_enter_s": 0.14609407099987948,
+              "last_s": 3.2390675409999403
+            },
+            "task_submitted": {
+              "count": 8,
+              "first_s": 4.538527708999936,
+              "last_s": 5.95294973
+            },
+            "output_callback": {
+              "count": 80,
+              "first_s": 4.78633572800004,
+              "last_s": 6.32201583899996
+            }
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.14683957399984138,
+              "first_enter_s": 0.14683677399989392,
+              "last_s": 2.264108664999867
+            },
+            "task_submitted": {
+              "count": 77,
+              "first_s": 4.788769472000013,
+              "last_s": 7.097945995999908
+            },
+            "output_callback": {
+              "count": 89,
+              "first_s": 4.899914019999869,
+              "last_s": 7.220649525999988
+            }
+          }
+        }
+      }
+    ]
+  },
+  "oversized_row_slow_consumer": {
+    "fixtures": {
+      "00.parquet": "58036b2f1795b518d54a791f16bece8b4433286b000a72f6298819e407f583fe",
+      "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+      "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+      "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+      "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+      "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+      "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+      "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9"
+    },
+    "output_sha256": "d1fe8783ccfd15b0200bb6f92d6ebb9e575f5b601417fd5dc07e46bf57056370",
+    "runs": [
+      {
+        "estimate": "original",
+        "case": "oversized-row-slow-consumer",
+        "object_store_mib": 384,
+        "variant": "head",
+        "backend": "actor-only",
+        "delay_ms": 0,
+        "rows": 16384,
+        "seconds": 99.2348583779999,
+        "first_batch_seconds": 97.03755380899975,
+        "rows_per_second": 165.10327386764618,
+        "executors": [
+          "ExperimentalStreamingExecutor"
+        ],
+        "fetch": {
+          "wait_in_flight": 74,
+          "get_calls": 74,
+          "refs": 184,
+          "wait_seconds": 0.0297910139997839
+        },
+        "read_parquet_plan_seconds": 0.07302165300006891,
+        "actor_phases": {
+          "ListFiles": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.1604681119997622,
+              "first_enter_s": 0.16046491099996274,
+              "last_s": 1.5114170599999852
+            },
+            "task_submitted": {
+              "count": 1,
+              "first_s": 3.9415833009998096,
+              "last_s": 3.9415833009998096
+            },
+            "backpressure_granted": {
+              "count": 97,
+              "first_s": 5.975069935000192,
+              "last_s": 18.125610808000147
+            },
+            "output_callback": {
+              "count": 8,
+              "first_s": 18.12956579599995,
+              "last_s": 18.13034539299997
+            }
+          },
+          "ReadFilesParquetV2": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.16085346299996672,
+              "first_enter_s": 0.16085166199991363,
+              "last_s": 3.9326624400000583
+            },
+            "task_submitted": {
+              "count": 8,
+              "first_s": 18.132424549000007,
+              "last_s": 45.388390156999776
+            },
+            "backpressure_granted": {
+              "count": 225,
+              "first_s": 18.244374767999943,
+              "last_s": 42.62581569899976
+            },
+            "output_callback": {
+              "count": 81,
+              "first_s": 42.73428959700004,
+              "last_s": 45.996523113999956
+            }
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.16124011400006566,
+              "first_enter_s": 0.16123881400017126,
+              "last_s": 2.6948041499999817
+            },
+            "task_submitted": {
+              "count": 76,
+              "first_s": 42.73606329699987,
+              "last_s": 98.23174246200006
+            },
+            "backpressure_granted": {
+              "count": 488,
+              "first_s": 42.949578759999895,
+              "last_s": 97.0200804179999
+            },
+            "output_callback": {
+              "count": 95,
+              "first_s": 97.02595058599991,
+              "last_s": 98.24369181600014
+            }
+          }
+        },
+        "consumer_delay_ms": 20
+      },
+      {
+        "estimate": "operator-target",
+        "case": "oversized-row-slow-consumer",
+        "object_store_mib": 384,
+        "variant": "head",
+        "backend": "actor-only",
+        "delay_ms": 0,
+        "rows": 16384,
+        "seconds": 8.582856764000098,
+        "first_batch_seconds": 5.147112495000101,
+        "rows_per_second": 1908.9215223445167,
+        "executors": [
+          "ExperimentalStreamingExecutor"
+        ],
+        "fetch": {
+          "wait_in_flight": 37,
+          "get_calls": 63,
+          "refs": 184,
+          "wait_seconds": 0.01688939400082745
+        },
+        "read_parquet_plan_seconds": 0.06841587100007018,
+        "actor_phases": {
+          "ListFiles": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.15222059500001706,
+              "first_enter_s": 0.15221449399996345,
+              "last_s": 1.3754650840000977
+            },
+            "task_submitted": {
+              "count": 1,
+              "first_s": 3.294809028000145,
+              "last_s": 3.294809028000145
+            },
+            "output_callback": {
+              "count": 8,
+              "first_s": 4.700471536000123,
+              "last_s": 4.809450120000065
+            }
+          },
+          "ReadFilesParquetV2": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.15306271300005392,
+              "first_enter_s": 0.15305931300008524,
+              "last_s": 3.2900646719999713
+            },
+            "task_submitted": {
+              "count": 8,
+              "first_s": 4.701639496000098,
+              "last_s": 6.972711623000123
+            },
+            "output_callback": {
+              "count": 81,
+              "first_s": 5.02413634100003,
+              "last_s": 7.659457476999933
+            }
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "minimum_actors_ready": {
+              "count": 2,
+              "first_s": 0.15407355399997869,
+              "first_enter_s": 0.15406945400013683,
+              "last_s": 2.3423214659999303
+            },
+            "task_submitted": {
+              "count": 76,
+              "first_s": 5.026473061999923,
+              "last_s": 7.903748320999966
+            },
+            "output_callback": {
+              "count": 95,
+              "first_s": 5.1366871660000015,
+              "last_s": 7.924490929000058
+            }
+          }
+        },
+        "consumer_delay_ms": 20
+      }
+    ]
+  }
+}

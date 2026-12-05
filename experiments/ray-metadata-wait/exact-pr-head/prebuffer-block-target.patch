@@ -1,0 +1,25 @@
+diff --git a/python/ray/data/_internal/execution/resource_bank.py b/python/ray/data/_internal/execution/resource_bank.py
+--- a/python/ray/data/_internal/execution/resource_bank.py
++++ b/python/ray/data/_internal/execution/resource_bank.py
+@@ -762,8 +762,19 @@ class PerOpStats(PerScopeStats):
+         return 1
+ 
+     def bytes_per_output_estimate(self) -> float:
+-        """Average bytes one output block of this operator produces"""
+-        return self.average_bytes_per_output() or DEFAULT_BYTES_PER_OUTPUT
++        """Use the measured block size or a bounded estimate before first output."""
++        observed = self.average_bytes_per_output()
++        if observed:
++            return observed
++
++        # The actor's prebuffer can fill before the first block is pulled.
++        # Seeding small-block pipelines at 128 MiB per block can exhaust their
++        # pull budget before that first pull can establish a measured size.
++        target = (
++            self.op.target_max_block_size_override
++            or self.op.data_context.target_max_block_size
++        )
++        return min(target or DEFAULT_BYTES_PER_OUTPUT, DEFAULT_BYTES_PER_OUTPUT)
+ 
+ 
+ @dataclass(kw_only=True)
