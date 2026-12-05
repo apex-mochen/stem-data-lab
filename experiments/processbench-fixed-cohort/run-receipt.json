@@ -1,0 +1,20 @@
+{
+  "responses": 80,
+  "exact_prompt_echoes": 80,
+  "token_equivalent_prompt_echoes": 80,
+  "archive_and_original_scores_match": true,
+  "recorded_stop_reasons": {
+    "eos": 76,
+    "limit": 4
+  },
+  "runtime_build": "b12931/cdaf1d9e8 Windows Vulkan",
+  "runtime_archive_sha256": "49e61d5cad2794d40fcb405314adc423fe8e26d16ea29ca0de604fb397d0f727",
+  "responses_sha256": "46752d3eb229fa09aad861a1a66882efe0b78d33aa6be0b7503d4ec61985b039",
+  "scores_sha256": "88ae7c9e3e82121c1f974fcb1b92f2b76fd68fb2548b260fdf30aeef57d8cf82",
+  "manifest_sha256": "4c643ad610a25a2993beda4119888b05b369b01b7da2c0e26fbe9fc779ea0c7f",
+  "resumed_committed_responses": 33,
+  "review_cases_ready": 12,
+  "independent_annotations_received": 0,
+  "blind_cases_sha256": "67a2120f012f4b7e58ca5d09b6a5c5195e8ad21fc3e2addde473dd85de55f232",
+  "blank_template_sha256": "fcaa86d920d68bab1caca7c813df1d1ad1b100d4e315ba37d64cecf2f24c8d4f"
+}

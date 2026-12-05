@@ -1,0 +1,26 @@
+[
+  {
+    "split": "gsm8k",
+    "case_id": "gsm8k-255",
+    "tokens": 716,
+    "exact_match": true
+  },
+  {
+    "split": "math",
+    "case_id": "math-674",
+    "tokens": 1024,
+    "exact_match": true
+  },
+  {
+    "split": "olympiadbench",
+    "case_id": "olympiadbench-605",
+    "tokens": 1073,
+    "exact_match": true
+  },
+  {
+    "split": "omnimath",
+    "case_id": "omnimath-776",
+    "tokens": 886,
+    "exact_match": true
+  }
+]
