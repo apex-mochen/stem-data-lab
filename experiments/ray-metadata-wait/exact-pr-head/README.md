@@ -164,3 +164,55 @@ For the oversized-row comparison, run `python make_oversized_fixture.py
 and add `--consumer-delay-ms 20` to each replay. Use fresh output paths.
 
 [Per-operator timings and readback digests](actor-prebuffer-results.json)
+
+## Object-store sampling across Raylets
+
+The Linux guest started three separate Raylets. The head had zero logical
+CPUs and a 96 MiB store. Each worker had three logical CPUs and a 192 MiB
+store. Both workers received actor tasks. The Raylets shared the guest's
+physical CPU and memory, so this exercise covers distributed scheduling and
+store accounting within one host.
+
+Each run queried the three Raylets' `GetNodeStats` RPCs concurrently, waiting
+250 ms between sample attempts. A cluster peak is the largest sum of used
+bytes from a single complete sampling round. Individual node peaks are
+computed separately. The sampling interval can miss short spikes. Spilled,
+restored, and fallback bytes are reported separately. The pipeline wall
+clock includes the sampling thread and excludes cluster launch. [Raylet statistics implementation](https://github.com/ray-project/ray/blob/2e5b8412254d45b8f50e6093d1b37ddf780b851e/src/ray/raylet/node_manager.cc)
+
+| Regular input, 16,384 records | First batch (s) | Full pipeline (s) | Peak sampled across Raylets (MiB) | Backpressure grants |
+| --- | ---: | ---: | ---: | ---: |
+| Existing estimate, run A | 73.637 | 75.134 | 88.02 | 562 |
+| Existing estimate, run B | 76.996 | 78.605 | 94.13 | 572 |
+| Operator target estimate, run A | 6.489 | 9.591 | 80.81 | 0 |
+| Operator target estimate, run B | 5.052 | 8.038 | 67.77 | 0 |
+
+The execution order was candidate, original, original, candidate. All four
+runs exported the same records by ID and reported zero spilled, restored,
+and fallback bytes. Median wall time went from 76.869 to 8.814 seconds and
+median sampled cluster peak from 91.08 to 74.29 MiB. Peak usage on an
+individual worker varied with placement. The largest sampled worker peak
+across the four regular runs was 53.16 MiB on the original estimate.
+
+The oversized-row and slow-consumer pair used the same cluster layout.
+Both runs returned all 16,384 records including the enlarged row. First
+batch went from 70.951 to 4.934 seconds, wall time from 73.270 to 8.380
+seconds, and the sampled cluster peak from 99.52 to 61.96 MiB. Raylet
+counters reported zero spilled, restored, and fallback bytes in both runs.
+
+All 980 sampling rounds completed with replies from all three Raylets
+across the six sessions. The longest interval between sampling attempts
+was 0.357 seconds. [Per-run summaries and actor placements](cluster-results.json) · [Raw Raylet samples](cluster-store-samples.json.gz)
+
+Prepare the two Linux runtimes and the eight Parquet shards as above. Add
+`grpcio==1.76.0` to the chosen Python environment for the stats RPCs.
+
+```bash
+for name in head target-estimate; do
+  PYTHONPATH="$PWD/runtime-$name" python cluster_replay.py "$SHARDS" "cluster-$name"
+done
+python summarize_cluster.py cluster-summary cluster-head/receipt.json cluster-target-estimate/receipt.json
+```
+
+To exercise the oversized-row workload, use the shards from
+`make_oversized_fixture.py` and set `--consumer-delay-ms 20` on both invocations.

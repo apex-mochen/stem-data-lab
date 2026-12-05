@@ -1,0 +1,404 @@
+[
+  {
+    "fixtures": {
+      "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+      "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+      "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+      "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+      "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+      "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+      "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+      "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9"
+    },
+    "runs": [
+      {
+        "name": "base-a",
+        "resource_bank_sha256": "d9c77ba2965a6c4012b2b863f19f9876c792dfc906c12ba368ab4fd7986285bb",
+        "metadata_source_blobs": {
+          "metadata_fetcher.py": "2e323073b2b404b2b197de6f7ebcdd5356647348",
+          "streaming_executor_state.py": "969010e0eb2a873b8c92fd55433886447d0945b2"
+        },
+        "output_sha256": "8532284ededdda53130984b89781f662e61e6465a5b6d61789563a25fe16fb9c",
+        "rows": 16384,
+        "pipeline_seconds": 75.134361544,
+        "first_batch_seconds": 73.63709919500002,
+        "rows_per_second": 218.06267682736936,
+        "consumer_delay_ms": 0,
+        "cluster_startup_s": 4.378892639000014,
+        "task_submissions_by_node": {
+          "ListFiles": {
+            "worker-1": 1
+          },
+          "ReadFilesParquetV2": {
+            "worker-2": 8
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "worker-1": 38,
+            "worker-2": 39
+          }
+        },
+        "backpressure_grants": 562,
+        "raylet_store": {
+          "interval_ms": 250,
+          "complete_samples": 287,
+          "errors": {},
+          "max_sample_duration_s": 0.06547084300001416,
+          "max_interval_between_starts_s": 0.32523146100004396,
+          "peak_cluster_store_used_bytes": 92291597,
+          "nodes": {
+            "head": {
+              "samples": 287,
+              "store_capacity_bytes": 100663296,
+              "peak_store_used_bytes": 24160307,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            },
+            "worker-1": {
+              "samples": 287,
+              "store_capacity_bytes": 201326592,
+              "peak_store_used_bytes": 28787194,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            },
+            "worker-2": {
+              "samples": 287,
+              "store_capacity_bytes": 201326592,
+              "peak_store_used_bytes": 48096547,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            }
+          }
+        }
+      },
+      {
+        "name": "base-b",
+        "resource_bank_sha256": "d9c77ba2965a6c4012b2b863f19f9876c792dfc906c12ba368ab4fd7986285bb",
+        "metadata_source_blobs": {
+          "metadata_fetcher.py": "2e323073b2b404b2b197de6f7ebcdd5356647348",
+          "streaming_executor_state.py": "969010e0eb2a873b8c92fd55433886447d0945b2"
+        },
+        "output_sha256": "8532284ededdda53130984b89781f662e61e6465a5b6d61789563a25fe16fb9c",
+        "rows": 16384,
+        "pipeline_seconds": 78.60456246899997,
+        "first_batch_seconds": 76.99628736599999,
+        "rows_per_second": 208.43573814766177,
+        "consumer_delay_ms": 0,
+        "cluster_startup_s": 4.542613579000033,
+        "task_submissions_by_node": {
+          "ListFiles": {
+            "worker-1": 1
+          },
+          "ReadFilesParquetV2": {
+            "worker-2": 8
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "worker-1": 38,
+            "worker-2": 39
+          }
+        },
+        "backpressure_grants": 572,
+        "raylet_store": {
+          "interval_ms": 250,
+          "complete_samples": 299,
+          "errors": {},
+          "max_sample_duration_s": 0.09197166100000231,
+          "max_interval_between_starts_s": 0.35748835399999734,
+          "peak_cluster_store_used_bytes": 98699233,
+          "nodes": {
+            "head": {
+              "samples": 299,
+              "store_capacity_bytes": 100663296,
+              "peak_store_used_bytes": 23475200,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            },
+            "worker-1": {
+              "samples": 299,
+              "store_capacity_bytes": 201326592,
+              "peak_store_used_bytes": 30512166,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            },
+            "worker-2": {
+              "samples": 299,
+              "store_capacity_bytes": 201326592,
+              "peak_store_used_bytes": 55741269,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            }
+          }
+        }
+      },
+      {
+        "name": "target-ready",
+        "resource_bank_sha256": "efee7557e4a0dc6deeafddfd0a46488de94ee8465537699bb42929ac036ceddf",
+        "metadata_source_blobs": {
+          "metadata_fetcher.py": "2e323073b2b404b2b197de6f7ebcdd5356647348",
+          "streaming_executor_state.py": "969010e0eb2a873b8c92fd55433886447d0945b2"
+        },
+        "output_sha256": "8532284ededdda53130984b89781f662e61e6465a5b6d61789563a25fe16fb9c",
+        "rows": 16384,
+        "pipeline_seconds": 9.590918189000007,
+        "first_batch_seconds": 6.489195162000016,
+        "rows_per_second": 1708.2827396850385,
+        "consumer_delay_ms": 0,
+        "cluster_startup_s": 4.318127873000009,
+        "task_submissions_by_node": {
+          "ListFiles": {
+            "worker-2": 1
+          },
+          "ReadFilesParquetV2": {
+            "worker-1": 8
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "worker-2": 64,
+            "worker-1": 13
+          }
+        },
+        "backpressure_grants": 0,
+        "raylet_store": {
+          "interval_ms": 250,
+          "complete_samples": 38,
+          "errors": {},
+          "max_sample_duration_s": 0.06173444899999936,
+          "max_interval_between_starts_s": 0.3217160270000079,
+          "peak_cluster_store_used_bytes": 84738043,
+          "nodes": {
+            "head": {
+              "samples": 38,
+              "store_capacity_bytes": 100663296,
+              "peak_store_used_bytes": 18463194,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            },
+            "worker-1": {
+              "samples": 38,
+              "store_capacity_bytes": 201326592,
+              "peak_store_used_bytes": 34554850,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            },
+            "worker-2": {
+              "samples": 38,
+              "store_capacity_bytes": 201326592,
+              "peak_store_used_bytes": 35171316,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            }
+          }
+        }
+      },
+      {
+        "name": "target-b",
+        "resource_bank_sha256": "efee7557e4a0dc6deeafddfd0a46488de94ee8465537699bb42929ac036ceddf",
+        "metadata_source_blobs": {
+          "metadata_fetcher.py": "2e323073b2b404b2b197de6f7ebcdd5356647348",
+          "streaming_executor_state.py": "969010e0eb2a873b8c92fd55433886447d0945b2"
+        },
+        "output_sha256": "8532284ededdda53130984b89781f662e61e6465a5b6d61789563a25fe16fb9c",
+        "rows": 16384,
+        "pipeline_seconds": 8.037649848000001,
+        "first_batch_seconds": 5.051758317999997,
+        "rows_per_second": 2038.4067867894012,
+        "consumer_delay_ms": 0,
+        "cluster_startup_s": 4.410893993999991,
+        "task_submissions_by_node": {
+          "ListFiles": {
+            "worker-1": 1
+          },
+          "ReadFilesParquetV2": {
+            "worker-2": 6,
+            "worker-1": 2
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "worker-1": 49,
+            "worker-2": 28
+          }
+        },
+        "backpressure_grants": 0,
+        "raylet_store": {
+          "interval_ms": 250,
+          "complete_samples": 32,
+          "errors": {},
+          "max_sample_duration_s": 0.06676923500003795,
+          "max_interval_between_starts_s": 0.32678004300004204,
+          "peak_cluster_store_used_bytes": 71056866,
+          "nodes": {
+            "head": {
+              "samples": 32,
+              "store_capacity_bytes": 100663296,
+              "peak_store_used_bytes": 14662922,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            },
+            "worker-1": {
+              "samples": 32,
+              "store_capacity_bytes": 201326592,
+              "peak_store_used_bytes": 37040793,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            },
+            "worker-2": {
+              "samples": 32,
+              "store_capacity_bytes": 201326592,
+              "peak_store_used_bytes": 32613957,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            }
+          }
+        }
+      }
+    ]
+  },
+  {
+    "fixtures": {
+      "00.parquet": "58036b2f1795b518d54a791f16bece8b4433286b000a72f6298819e407f583fe",
+      "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d",
+      "02.parquet": "cedfdd7e94f3627330b8f0e148e8cf3e6b4d9f55c38218936d754a9e29e6ea88",
+      "03.parquet": "4f1bcd9d30ae1bc45545bfd1e46cf300cc0bfbc6f2e9aecca1c513ba2454b7ba",
+      "04.parquet": "c90f2cce7952a4e69f045b5103e22dd48844a3318cbd241001dc75e89e8e2d66",
+      "05.parquet": "c09725e65b1c474c85e2a055771784af8824a2153c01a98627687d1a40dde92f",
+      "06.parquet": "865fe725051c7ae58332b5b1663eb4673c1d23a4828b5cd00b7157d1bb741a08",
+      "07.parquet": "038b7505627ebe19fb4f01355fe5c1509ff0d047115ab961e7e2421a0fa402f9"
+    },
+    "runs": [
+      {
+        "name": "base-slow",
+        "resource_bank_sha256": "d9c77ba2965a6c4012b2b863f19f9876c792dfc906c12ba368ab4fd7986285bb",
+        "metadata_source_blobs": {
+          "metadata_fetcher.py": "2e323073b2b404b2b197de6f7ebcdd5356647348",
+          "streaming_executor_state.py": "969010e0eb2a873b8c92fd55433886447d0945b2"
+        },
+        "output_sha256": "d1fe8783ccfd15b0200bb6f92d6ebb9e575f5b601417fd5dc07e46bf57056370",
+        "rows": 16384,
+        "pipeline_seconds": 73.270087902,
+        "first_batch_seconds": 70.95114302700006,
+        "rows_per_second": 223.6110324026618,
+        "consumer_delay_ms": 20,
+        "cluster_startup_s": 4.270185480999999,
+        "task_submissions_by_node": {
+          "ListFiles": {
+            "worker-2": 1
+          },
+          "ReadFilesParquetV2": {
+            "worker-1": 8
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "worker-2": 38,
+            "worker-1": 38
+          }
+        },
+        "backpressure_grants": 588,
+        "raylet_store": {
+          "interval_ms": 250,
+          "complete_samples": 289,
+          "errors": {},
+          "max_sample_duration_s": 0.06691435099997989,
+          "max_interval_between_starts_s": 0.31773091999997405,
+          "peak_cluster_store_used_bytes": 104354175,
+          "nodes": {
+            "head": {
+              "samples": 289,
+              "store_capacity_bytes": 100663296,
+              "peak_store_used_bytes": 21020402,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            },
+            "worker-1": {
+              "samples": 289,
+              "store_capacity_bytes": 201326592,
+              "peak_store_used_bytes": 53509779,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            },
+            "worker-2": {
+              "samples": 289,
+              "store_capacity_bytes": 201326592,
+              "peak_store_used_bytes": 36986121,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            }
+          }
+        }
+      },
+      {
+        "name": "target-slow",
+        "resource_bank_sha256": "efee7557e4a0dc6deeafddfd0a46488de94ee8465537699bb42929ac036ceddf",
+        "metadata_source_blobs": {
+          "metadata_fetcher.py": "2e323073b2b404b2b197de6f7ebcdd5356647348",
+          "streaming_executor_state.py": "969010e0eb2a873b8c92fd55433886447d0945b2"
+        },
+        "output_sha256": "d1fe8783ccfd15b0200bb6f92d6ebb9e575f5b601417fd5dc07e46bf57056370",
+        "rows": 16384,
+        "pipeline_seconds": 8.379570391000016,
+        "first_batch_seconds": 4.933541037999987,
+        "rows_per_second": 1955.2315017959695,
+        "consumer_delay_ms": 20,
+        "cluster_startup_s": 4.435719870000014,
+        "task_submissions_by_node": {
+          "ListFiles": {
+            "worker-2": 1
+          },
+          "ReadFilesParquetV2": {
+            "worker-1": 5,
+            "worker-2": 3
+          },
+          "MapBatches(Normalize)->MapBatches(Length)": {
+            "worker-2": 45,
+            "worker-1": 31
+          }
+        },
+        "backpressure_grants": 0,
+        "raylet_store": {
+          "interval_ms": 250,
+          "complete_samples": 35,
+          "errors": {},
+          "max_sample_duration_s": 0.01706670599998006,
+          "max_interval_between_starts_s": 0.27940687300002764,
+          "peak_cluster_store_used_bytes": 64971597,
+          "nodes": {
+            "head": {
+              "samples": 35,
+              "store_capacity_bytes": 100663296,
+              "peak_store_used_bytes": 23251285,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            },
+            "worker-1": {
+              "samples": 35,
+              "store_capacity_bytes": 201326592,
+              "peak_store_used_bytes": 22544626,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            },
+            "worker-2": {
+              "samples": 35,
+              "store_capacity_bytes": 201326592,
+              "peak_store_used_bytes": 30976727,
+              "peak_store_fallback_bytes": 0,
+              "spilled_bytes": 0,
+              "restored_bytes": 0
+            }
+          }
+        }
+      }
+    ]
+  }
+]
