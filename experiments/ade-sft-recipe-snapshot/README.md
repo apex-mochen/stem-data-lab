@@ -332,3 +332,44 @@ python tokenizer_options.py --ade ADE --tokenizer TOKENIZER --pack PACK_STORE \
 python supervision_budget.py --ade ADE --tokenizer TOKENIZER --pack PACK_STORE \
   --output ANOTHER_FRESH_OUTPUT --case default --emitted-tokenizer
 ```
+
+## Verify native progress before finalizing a checkpoint
+
+The Engine starts a native CPU LlamaFactory Trainer probe as a subprocess,
+using the same 384 frozen OpenThoughts records, tokenizer and launch schedule
+in both checkouts. The requested budget is 24 updates across three epochs.
+The probe runs forward, backward and SGD on two parameters, and calls the
+Trainer's native `save_model` and `save_state` methods. ADE follows its normal
+staging, subprocess wait, finalization and result path.
+
+| Case | Native progress | Earlier Engine | Updated Engine |
+| --- | --- | --- | --- |
+| Trainer callback finishes successfully after two epochs | Step 16, epoch 2 | `completed`, returns `checkpoint-24`, whose state says step 16 | Rejects; keeps `checkpoint-16` and the root state |
+| Normal completion | Step 24, epoch 3 | `completed`, returns `checkpoint-24` | Same progress, probe parameters and checkpoint |
+| Root model and root state after moving the numbered final checkpoint | Step 24, epoch 3 | — | Recreates the final checkpoint from the saved model and copies its recorded state |
+| Checkpoint normalized during evaluation | Step 24, epoch 3 | — | Returns `epoch-003` with the recorded position |
+| Only the existing raw or normalized checkpoint records progress | Step 24, epoch 3 | — | Returns the verified checkpoint |
+| Final checkpoint directory exists with no root or checkpoint state | Step 24, epoch 3 in the probe; records moved | `completed`, returns `checkpoint-24` | Rejects unverifiable completion |
+| Engine receives the stop-file signal | Step 16, epoch 2 | — | Returns `stopped` with no final checkpoint |
+
+Three metadata controls also place a valid saved checkpoint beside an invalid
+root record. A stale step, a fractional epoch and a nonfinite epoch each fail
+the completion check. The existing checkpoint cannot mask stale root progress.
+
+The earlier ADE head is `8bc2d3ddc26fce5a26022e3036c36402bd272754` and the
+updated head is `7592c3c7aafd7782f9665c86f7cae41135099b13`. The matching complete
+runs each consume 384 rows and 3,124,348 supervised tokens per epoch. The
+callback test exits with code 0 on the earlier version and writes an actual
+Trainer state with step 16. The missing-state and retention cases move the
+specified files to the probe's output directory after a real completed Trainer
+run. The Engine stop case writes its stop file and waits for the Engine to stop
+the child. The Windows CPU environment uses Python 3.12.14, Torch 2.11.0 CPU,
+Transformers 4.56.1 and Accelerate 1.11.0. GPU execution and base-model quality
+are outside these measurements. [Native and Engine receipts](final-state-results.json)
+contain the observed step, completed epochs and returned checkpoint path.
+
+```sh
+export PYTHONPATH="ADE:ADE/third_party/llamafactory/src"
+python final_state.py --ade ADE --tokenizer TOKENIZER --pack PACK_STORE \
+  --output FRESH_OUTPUT --case backend-early
+```

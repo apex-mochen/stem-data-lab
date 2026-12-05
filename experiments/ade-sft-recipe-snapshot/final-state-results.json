@@ -1,0 +1,414 @@
+{
+  "native_replays": {
+    "baseline-complete": {
+      "case": "complete",
+      "planned_steps": 24,
+      "planned_epochs": 3,
+      "training_pack_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+      "engine_status": "completed",
+      "engine_exit": 0,
+      "final_ref": "checkpoint-24",
+      "native": {
+        "global_step": 24,
+        "epoch": 3.0,
+        "epoch_rows": [
+          384,
+          384,
+          384
+        ],
+        "epoch_supervised_tokens": [
+          3124348,
+          3124348,
+          3124348
+        ],
+        "final_weight": [
+          0.3207195978841819,
+          0.22461386383726323
+        ]
+      },
+      "output_checkpoints": [
+        "checkpoint-16",
+        "checkpoint-24"
+      ],
+      "root_state_retained": true,
+      "final_state": {
+        "epoch": 3.0,
+        "global_step": 24
+      }
+    },
+    "baseline-early": {
+      "case": "backend-early",
+      "planned_steps": 24,
+      "planned_epochs": 3,
+      "training_pack_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+      "engine_status": "completed",
+      "engine_exit": 0,
+      "final_ref": "checkpoint-24",
+      "native": {
+        "global_step": 16,
+        "epoch": 2.0,
+        "epoch_rows": [
+          384,
+          384
+        ],
+        "epoch_supervised_tokens": [
+          3124348,
+          3124348
+        ],
+        "final_weight": [
+          0.28889317014709054,
+          0.134912944509749
+        ]
+      },
+      "output_checkpoints": [
+        "checkpoint-16",
+        "checkpoint-24"
+      ],
+      "root_state_retained": false,
+      "final_state": {
+        "epoch": 2.0,
+        "global_step": 16
+      }
+    },
+    "baseline-missing-state": {
+      "case": "missing-state",
+      "planned_steps": 24,
+      "planned_epochs": 3,
+      "training_pack_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+      "engine_status": "completed",
+      "engine_exit": 0,
+      "final_ref": "checkpoint-24",
+      "native": {
+        "global_step": 24,
+        "epoch": 3.0,
+        "epoch_rows": [
+          384,
+          384,
+          384
+        ],
+        "epoch_supervised_tokens": [
+          3124348,
+          3124348,
+          3124348
+        ],
+        "final_weight": [
+          0.3207195978841819,
+          0.22461386383726323
+        ]
+      },
+      "output_checkpoints": [
+        "checkpoint-16",
+        "checkpoint-24"
+      ],
+      "root_state_retained": false,
+      "final_state": {
+        "epoch": 3.0,
+        "global_step": 24
+      }
+    },
+    "baseline-missing-all-state": {
+      "case": "missing-all-state",
+      "planned_steps": 24,
+      "planned_epochs": 3,
+      "training_pack_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+      "engine_status": "completed",
+      "engine_exit": 0,
+      "final_ref": "checkpoint-24",
+      "native": {
+        "global_step": 24,
+        "epoch": 3.0,
+        "epoch_rows": [
+          384,
+          384,
+          384
+        ],
+        "epoch_supervised_tokens": [
+          3124348,
+          3124348,
+          3124348
+        ],
+        "final_weight": [
+          0.3207195978841819,
+          0.22461386383726323
+        ]
+      },
+      "output_checkpoints": [
+        "checkpoint-16",
+        "checkpoint-24"
+      ],
+      "root_state_retained": false
+    },
+    "verified-backend-early": {
+      "case": "backend-early",
+      "planned_steps": 24,
+      "planned_epochs": 3,
+      "training_pack_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+      "engine_rejection": "SFT Trainer finished at step 16, epoch 2.0; expected step 24, epoch 3",
+      "native": {
+        "global_step": 16,
+        "epoch": 2.0,
+        "epoch_rows": [
+          384,
+          384
+        ],
+        "epoch_supervised_tokens": [
+          3124348,
+          3124348
+        ],
+        "final_weight": [
+          0.28889317014709054,
+          0.134912944509749
+        ]
+      },
+      "output_checkpoints": [
+        "checkpoint-16"
+      ],
+      "root_state_retained": true
+    },
+    "verified-complete": {
+      "case": "complete",
+      "planned_steps": 24,
+      "planned_epochs": 3,
+      "training_pack_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+      "engine_status": "completed",
+      "engine_exit": 0,
+      "final_ref": "checkpoint-24",
+      "native": {
+        "global_step": 24,
+        "epoch": 3.0,
+        "epoch_rows": [
+          384,
+          384,
+          384
+        ],
+        "epoch_supervised_tokens": [
+          3124348,
+          3124348,
+          3124348
+        ],
+        "final_weight": [
+          0.3207195978841819,
+          0.22461386383726323
+        ]
+      },
+      "output_checkpoints": [
+        "checkpoint-16",
+        "checkpoint-24"
+      ],
+      "root_state_retained": true,
+      "final_state": {
+        "epoch": 3.0,
+        "global_step": 24
+      }
+    },
+    "verified-root-only-final": {
+      "case": "root-only",
+      "planned_steps": 24,
+      "planned_epochs": 3,
+      "training_pack_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+      "engine_status": "completed",
+      "engine_exit": 0,
+      "final_ref": "checkpoint-24",
+      "native": {
+        "global_step": 24,
+        "epoch": 3.0,
+        "epoch_rows": [
+          384,
+          384,
+          384
+        ],
+        "epoch_supervised_tokens": [
+          3124348,
+          3124348,
+          3124348
+        ],
+        "final_weight": [
+          0.3207195978841819,
+          0.22461386383726323
+        ]
+      },
+      "output_checkpoints": [
+        "checkpoint-16",
+        "checkpoint-24"
+      ],
+      "root_state_retained": true,
+      "final_state": {
+        "epoch": 3.0,
+        "global_step": 24
+      },
+      "checkpoint_state_matches_root": true
+    },
+    "verified-normalized": {
+      "case": "normalized",
+      "planned_steps": 24,
+      "planned_epochs": 3,
+      "training_pack_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+      "engine_status": "completed",
+      "engine_exit": 0,
+      "final_ref": "epoch-003",
+      "native": {
+        "global_step": 24,
+        "epoch": 3.0,
+        "epoch_rows": [
+          384,
+          384,
+          384
+        ],
+        "epoch_supervised_tokens": [
+          3124348,
+          3124348,
+          3124348
+        ],
+        "final_weight": [
+          0.3207195978841819,
+          0.22461386383726323
+        ]
+      },
+      "output_checkpoints": [
+        "checkpoint-16",
+        "epoch-003"
+      ],
+      "root_state_retained": true,
+      "final_state": {
+        "epoch": 3,
+        "global_step": 24
+      }
+    },
+    "verified-missing-state-final": {
+      "case": "missing-state",
+      "planned_steps": 24,
+      "planned_epochs": 3,
+      "training_pack_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+      "engine_status": "completed",
+      "engine_exit": 0,
+      "final_ref": "checkpoint-24",
+      "native": {
+        "global_step": 24,
+        "epoch": 3.0,
+        "epoch_rows": [
+          384,
+          384,
+          384
+        ],
+        "epoch_supervised_tokens": [
+          3124348,
+          3124348,
+          3124348
+        ],
+        "final_weight": [
+          0.3207195978841819,
+          0.22461386383726323
+        ]
+      },
+      "output_checkpoints": [
+        "checkpoint-16",
+        "checkpoint-24"
+      ],
+      "root_state_retained": false,
+      "final_state": {
+        "epoch": 3.0,
+        "global_step": 24
+      }
+    },
+    "verified-normalized-only": {
+      "case": "normalized-only",
+      "planned_steps": 24,
+      "planned_epochs": 3,
+      "training_pack_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+      "engine_status": "completed",
+      "engine_exit": 0,
+      "final_ref": "epoch-003",
+      "native": {
+        "global_step": 24,
+        "epoch": 3.0,
+        "epoch_rows": [
+          384,
+          384,
+          384
+        ],
+        "epoch_supervised_tokens": [
+          3124348,
+          3124348,
+          3124348
+        ],
+        "final_weight": [
+          0.3207195978841819,
+          0.22461386383726323
+        ]
+      },
+      "output_checkpoints": [
+        "checkpoint-16",
+        "epoch-003"
+      ],
+      "root_state_retained": false,
+      "final_state": {
+        "epoch": 3,
+        "global_step": 24
+      }
+    },
+    "verified-missing-all-state": {
+      "case": "missing-all-state",
+      "planned_steps": 24,
+      "planned_epochs": 3,
+      "training_pack_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+      "engine_rejection": "SFT final Trainer state is missing or invalid: CHECKPOINT_DIR\\checkpoint-24\\trainer_state.json",
+      "native": {
+        "global_step": 24,
+        "epoch": 3.0,
+        "epoch_rows": [
+          384,
+          384,
+          384
+        ],
+        "epoch_supervised_tokens": [
+          3124348,
+          3124348,
+          3124348
+        ],
+        "final_weight": [
+          0.3207195978841819,
+          0.22461386383726323
+        ]
+      },
+      "output_checkpoints": [
+        "checkpoint-16",
+        "checkpoint-24"
+      ],
+      "root_state_retained": false
+    },
+    "verified-engine-stop": {
+      "case": "engine-stop",
+      "planned_steps": 24,
+      "planned_epochs": 3,
+      "training_pack_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+      "engine_status": "stopped",
+      "engine_exit": 1,
+      "final_ref": null,
+      "native": {
+        "global_step": 16,
+        "epoch": 2.0,
+        "epoch_rows": [
+          384,
+          384
+        ],
+        "epoch_supervised_tokens": [
+          3124348,
+          3124348
+        ],
+        "final_weight": [
+          0.28889317014709054,
+          0.134912944509749
+        ]
+      },
+      "output_checkpoints": [
+        "checkpoint-16"
+      ],
+      "root_state_retained": true
+    }
+  },
+  "metadata_controls": {
+    "stale-step": "SFT Trainer finished at step 23, epoch 3.0; expected step 24, epoch 3",
+    "fractional-epoch": "SFT Trainer finished at step 24, epoch 2.9; expected step 24, epoch 3",
+    "nonfinite-epoch": "SFT Trainer finished at step 24, epoch nan; expected step 24, epoch 3"
+  }
+}
