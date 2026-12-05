@@ -1,0 +1,154 @@
+{
+  "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+  "validated_ordered_outputs": 18,
+  "profiles": {
+    "streaming": {
+      "base": {
+        "end_to_end_seconds": [
+          15.400977327999954,
+          18.133566214999973,
+          17.800705841999957
+        ],
+        "median_rows_per_second": 920.4129401061556,
+        "median_scheduler_cpu_seconds": 0.18006469999999997,
+        "paired_throughput_change_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "two_worker_arms": 0,
+        "wait_counts": [
+          {},
+          {},
+          {}
+        ]
+      },
+      "gate": {
+        "end_to_end_seconds": [
+          16.683082324999987,
+          16.155533193999986,
+          17.057235110999954
+        ],
+        "median_rows_per_second": 982.0727177883787,
+        "median_scheduler_cpu_seconds": 0.18486010000000005,
+        "paired_throughput_change_pct": [
+          -7.685060662194109,
+          12.24368764092918,
+          4.358682554129478
+        ],
+        "two_worker_arms": 0,
+        "wait_counts": [
+          {
+            "eligible": 0,
+            "early": 0,
+            "total": 158
+          },
+          {
+            "eligible": 0,
+            "early": 0,
+            "total": 153
+          },
+          {
+            "eligible": 0,
+            "early": 0,
+            "total": 156
+          }
+        ]
+      },
+      "half": {
+        "end_to_end_seconds": [
+          17.89309903200001,
+          15.577268462999996,
+          17.243477817999974
+        ],
+        "median_rows_per_second": 950.1563531979152,
+        "median_scheduler_cpu_seconds": 0.18152839999999998,
+        "paired_throughput_change_pct": [
+          -13.927837204405712,
+          16.410436515694915,
+          3.2315292186493094
+        ],
+        "two_worker_arms": 0,
+        "wait_counts": [
+          {},
+          {},
+          {}
+        ]
+      }
+    },
+    "staged": {
+      "base": {
+        "end_to_end_seconds": [
+          8.965984848000005,
+          11.635755926999991,
+          11.60700817899999
+        ],
+        "median_rows_per_second": 1411.5609937832899,
+        "median_scheduler_cpu_seconds": 0.13009379999999998,
+        "paired_throughput_change_pct": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "two_worker_arms": 3,
+        "wait_counts": [
+          {},
+          {},
+          {}
+        ]
+      },
+      "gate": {
+        "end_to_end_seconds": [
+          9.6310115,
+          9.193299142,
+          9.387645476999978
+        ],
+        "median_rows_per_second": 1745.2725542460362,
+        "median_scheduler_cpu_seconds": 0.1022263,
+        "paired_throughput_change_pct": [
+          -6.905055112850755,
+          26.56779407777037,
+          23.641313548083165
+        ],
+        "two_worker_arms": 3,
+        "wait_counts": [
+          {
+            "eligible": 0,
+            "early": 0,
+            "total": 101
+          },
+          {
+            "eligible": 0,
+            "early": 0,
+            "total": 91
+          },
+          {
+            "eligible": 0,
+            "early": 0,
+            "total": 94
+          }
+        ]
+      },
+      "half": {
+        "end_to_end_seconds": [
+          9.039615835000006,
+          9.301523920000022,
+          8.80742670199993
+        ],
+        "median_rows_per_second": 1812.4664033358215,
+        "median_scheduler_cpu_seconds": 0.10506580000000001,
+        "paired_throughput_change_pct": [
+          -0.8145366832394973,
+          25.09515674072429,
+          31.786599783616154
+        ],
+        "two_worker_arms": 3,
+        "wait_counts": [
+          {},
+          {},
+          {}
+        ]
+      }
+    }
+  }
+}

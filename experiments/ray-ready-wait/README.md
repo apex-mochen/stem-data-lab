@@ -25,6 +25,8 @@ The table uses three independently started, warmed clusters per policy. Policy a
 
 [Follow-up on ready batch size and uneven task lengths](quorum/)
 
+[Real CC-News cleaning under baseline, adaptive and fixed-half scheduling](cc-news-cleaning/)
+
 [Adaptive waiting with recent worker timings](adaptive/)
 
 [Follow-up with lazy timing windows](lazy/)
