@@ -75,3 +75,37 @@ PYTHONPATH="$BASE" python linux_replay.py shards linux-baseline --mode automatic
 ```
 
 [Linux raw timings, input hashes, and output digests](linux-results.json)
+
+## Explicit zero-CPU actors at the headroom boundary
+
+The same 16 Parquet shards and 32,768 CC-News rows were replayed on Windows
+with one local Ray 2.52.0 instance and three logical CPUs. The pipeline combines
+a two-CPU automatic mapper with a fixed zero-CPU filter actor. The original PR
+head rejected the recipe at startup because it counted the filter as reserving
+a logical CPU.
+
+| Configuration | Completion | Recipe-to-Parquet seconds |
+| --- | ---: | ---: |
+| Previous PR head, automatic mapper | 0 of 1, rejected at startup | — |
+| Revised PR head, automatic mapper | 2 of 2 | 14.104, 13.469 |
+| Revised PR head, explicit one-actor mapper | 1 of 1 | 14.520 |
+
+All three completed runs exported 31,772 distinct source IDs. After sorting
+by source ID, the complete records and statistics produced identical SHA-256
+digests. Timings cover recipe parsing through export and exclude Ray startup,
+shutdown, and result validation. This is a correctness replay.
+
+Use the same shards created with `prepare.py` above. Run the following from
+PowerShell and replace the variables with the corresponding checkout paths.
+Each output directory should be new.
+
+```powershell
+$env:PYTHONPATH = $previous
+python mixed_cpu_replay.py shards previous-auto --cpus 3 --mode automatic
+$env:PYTHONPATH = $revised
+python mixed_cpu_replay.py shards revised-auto --cpus 3 --mode automatic
+python mixed_cpu_replay.py shards revised-auto-repeat --cpus 3 --mode automatic
+python mixed_cpu_replay.py shards revised-explicit --cpus 3 --mode explicit
+```
+
+[Raw receipts and commit IDs](mixed-cpu-results.json)

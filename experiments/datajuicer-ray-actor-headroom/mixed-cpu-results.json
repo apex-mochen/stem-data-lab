@@ -1,0 +1,42 @@
+{
+  "input_rows": 32768,
+  "input_shards": 16,
+  "logical_cpus": 3,
+  "ray": "2.52.0",
+  "datasets": "4.8.4",
+  "pyarrow": "26.0.1",
+  "previous_head": "0e30dca99520eaac66d593cf593ad19314b74e23",
+  "revised_head": "767c4e10d93a2c8d9a0dd1045210da91376f65cc",
+  "runs": {
+    "parent-auto-3": {
+      "mode": "automatic",
+      "cpus": 3,
+      "status": "rejected",
+      "error": "Ray actor pools need at least 3 CPUs, leaving fewer than 1 CPU for streaming tasks on a 3-CPU cluster. Reduce actor CPU requirements or minimum concurrency, or add CPU capacity."
+    },
+    "after-auto-3": {
+      "mode": "automatic",
+      "cpus": 3,
+      "status": "completed",
+      "rows": 31772,
+      "digest": "025f79eb631d540e8d2ea54caca5c0b735e1bea65a88dd269fa475824129649c",
+      "seconds": 14.10388409999723
+    },
+    "after-auto-3-repeat": {
+      "mode": "automatic",
+      "cpus": 3,
+      "status": "completed",
+      "rows": 31772,
+      "digest": "025f79eb631d540e8d2ea54caca5c0b735e1bea65a88dd269fa475824129649c",
+      "seconds": 13.46945639999467
+    },
+    "explicit-control-3": {
+      "mode": "explicit",
+      "cpus": 3,
+      "status": "completed",
+      "rows": 31772,
+      "digest": "025f79eb631d540e8d2ea54caca5c0b735e1bea65a88dd269fa475824129649c",
+      "seconds": 14.51970989999245
+    }
+  }
+}
