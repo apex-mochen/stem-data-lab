@@ -1,0 +1,343 @@
+{
+  "baseline-23": {
+    "requested_steps": 23,
+    "legacy_without_digests": true,
+    "staged": true,
+    "compiler_rejection": "train.max_steps must equal the configured complete-epoch boundary (24)",
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_max_steps": 23,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3414114,
+      "supervised_tokens": 3125002,
+      "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+      "epoch_batches": {
+        "trainer_global_step": 23,
+        "trainer_epoch": 2.9333333333333336,
+        "epochs": [
+          {
+            "rows": 384,
+            "distinct_rows": 384,
+            "missing_rows": 0,
+            "supervised_tokens": 3125002,
+            "updates": 8,
+            "order_sha256": "cb30668386569902b310423382f0e3493b89acf07d8934feab7faffc261e7830"
+          },
+          {
+            "rows": 384,
+            "distinct_rows": 384,
+            "missing_rows": 0,
+            "supervised_tokens": 3125002,
+            "updates": 8,
+            "order_sha256": "54151d7d5a86a47045a6468ebe9be254fa82ec5d84d4e3971e517eb1beb7b469"
+          },
+          {
+            "rows": 364,
+            "distinct_rows": 364,
+            "missing_rows": 20,
+            "supervised_tokens": 2973594,
+            "updates": 7,
+            "order_sha256": "7e3c144efa4fe2c7219a94e81e394b833bb59a7b2a8da6a343162b80ebc238ca"
+          }
+        ],
+        "saved_checkpoints": [
+          "checkpoint-16",
+          "checkpoint-23"
+        ],
+        "ade_final_checkpoint": "checkpoint-24",
+        "weight": [
+          0.3177088739554307,
+          0.2154102438047164
+        ]
+      }
+    }
+  },
+  "baseline-24": {
+    "requested_steps": 24,
+    "legacy_without_digests": false,
+    "staged": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3414114,
+      "supervised_tokens": 3125002,
+      "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+      "epoch_batches": {
+        "trainer_global_step": 24,
+        "trainer_epoch": 3.0,
+        "epochs": [
+          {
+            "rows": 384,
+            "distinct_rows": 384,
+            "missing_rows": 0,
+            "supervised_tokens": 3125002,
+            "updates": 8,
+            "order_sha256": "cb30668386569902b310423382f0e3493b89acf07d8934feab7faffc261e7830"
+          },
+          {
+            "rows": 384,
+            "distinct_rows": 384,
+            "missing_rows": 0,
+            "supervised_tokens": 3125002,
+            "updates": 8,
+            "order_sha256": "54151d7d5a86a47045a6468ebe9be254fa82ec5d84d4e3971e517eb1beb7b469"
+          },
+          {
+            "rows": 384,
+            "distinct_rows": 384,
+            "missing_rows": 0,
+            "supervised_tokens": 3125002,
+            "updates": 8,
+            "order_sha256": "ea3a4485f69ee5174ac1c5971ef27ccb2e6d302ce80de491be258aa7619d75a3"
+          }
+        ],
+        "saved_checkpoints": [
+          "checkpoint-16",
+          "checkpoint-24"
+        ],
+        "ade_final_checkpoint": "checkpoint-24",
+        "weight": [
+          0.3206864718822188,
+          0.2245863443640152
+        ]
+      }
+    }
+  },
+  "baseline-25": {
+    "requested_steps": 25,
+    "legacy_without_digests": false,
+    "staged": true,
+    "compiler_rejection": "train.max_steps must equal the configured complete-epoch boundary (24)",
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_max_steps": 25,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3414114,
+      "supervised_tokens": 3125002,
+      "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+      "epoch_batches": {
+        "trainer_global_step": 25,
+        "trainer_epoch": 3.1333333333333333,
+        "epochs": [
+          {
+            "rows": 384,
+            "distinct_rows": 384,
+            "missing_rows": 0,
+            "supervised_tokens": 3125002,
+            "updates": 8,
+            "order_sha256": "cb30668386569902b310423382f0e3493b89acf07d8934feab7faffc261e7830"
+          },
+          {
+            "rows": 384,
+            "distinct_rows": 384,
+            "missing_rows": 0,
+            "supervised_tokens": 3125002,
+            "updates": 8,
+            "order_sha256": "54151d7d5a86a47045a6468ebe9be254fa82ec5d84d4e3971e517eb1beb7b469"
+          },
+          {
+            "rows": 384,
+            "distinct_rows": 384,
+            "missing_rows": 0,
+            "supervised_tokens": 3125002,
+            "updates": 8,
+            "order_sha256": "ea3a4485f69ee5174ac1c5971ef27ccb2e6d302ce80de491be258aa7619d75a3"
+          },
+          {
+            "rows": 52,
+            "distinct_rows": 52,
+            "missing_rows": 332,
+            "supervised_tokens": 409018,
+            "updates": 1,
+            "order_sha256": "efa726966b70e83308d90d690a298f18685f3e9f5530e2e89e17c9a44868ed35"
+          }
+        ],
+        "saved_checkpoints": [
+          "checkpoint-16",
+          "checkpoint-25"
+        ],
+        "ade_final_checkpoint": "checkpoint-24",
+        "weight": [
+          0.3231844455113867,
+          0.2327021108266551
+        ]
+      }
+    }
+  },
+  "baseline-two-stale": {
+    "requested_steps": 24,
+    "legacy_without_digests": false,
+    "staged": true,
+    "workers": 2,
+    "compiled_max_steps": 12,
+    "compiler_rejection": "train.max_steps must equal the configured complete-epoch boundary (12)",
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 8
+  },
+  "candidate-23": {
+    "requested_steps": 23,
+    "legacy_without_digests": true,
+    "staged": false,
+    "compiler_rejection": "train.max_steps must equal the configured complete-epoch boundary (24)",
+    "launch_rejection": "SFT max_steps must equal the complete-epoch boundary (24) for the bound training pack; got 23"
+  },
+  "candidate-24": {
+    "requested_steps": 24,
+    "legacy_without_digests": false,
+    "staged": true,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3414114,
+      "supervised_tokens": 3125002,
+      "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+      "epoch_batches": {
+        "trainer_global_step": 24,
+        "trainer_epoch": 3.0,
+        "epochs": [
+          {
+            "rows": 384,
+            "distinct_rows": 384,
+            "missing_rows": 0,
+            "supervised_tokens": 3125002,
+            "updates": 8,
+            "order_sha256": "cb30668386569902b310423382f0e3493b89acf07d8934feab7faffc261e7830"
+          },
+          {
+            "rows": 384,
+            "distinct_rows": 384,
+            "missing_rows": 0,
+            "supervised_tokens": 3125002,
+            "updates": 8,
+            "order_sha256": "54151d7d5a86a47045a6468ebe9be254fa82ec5d84d4e3971e517eb1beb7b469"
+          },
+          {
+            "rows": 384,
+            "distinct_rows": 384,
+            "missing_rows": 0,
+            "supervised_tokens": 3125002,
+            "updates": 8,
+            "order_sha256": "ea3a4485f69ee5174ac1c5971ef27ccb2e6d302ce80de491be258aa7619d75a3"
+          }
+        ],
+        "saved_checkpoints": [
+          "checkpoint-16",
+          "checkpoint-24"
+        ],
+        "ade_final_checkpoint": "checkpoint-24",
+        "weight": [
+          0.3206864718822188,
+          0.2245863443640152
+        ]
+      }
+    }
+  },
+  "candidate-25": {
+    "requested_steps": 25,
+    "legacy_without_digests": false,
+    "staged": false,
+    "workers": 1,
+    "compiled_max_steps": 24,
+    "compiler_rejection": "train.max_steps must equal the configured complete-epoch boundary (24)",
+    "launch_rejection": "SFT max_steps must equal the complete-epoch boundary (24) for the bound training pack; got 25"
+  },
+  "candidate-bound-23": {
+    "requested_steps": 23,
+    "legacy_without_digests": false,
+    "staged": false,
+    "workers": 1,
+    "compiled_max_steps": 24,
+    "compiler_rejection": "train.max_steps must equal the configured complete-epoch boundary (24)",
+    "launch_rejection": "SFT max_steps must equal the complete-epoch boundary (24) for the bound training pack; got 23"
+  },
+  "candidate-legacy-24": {
+    "requested_steps": 24,
+    "legacy_without_digests": true,
+    "staged": true,
+    "workers": 1,
+    "compiled_max_steps": 24,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_max_steps": 24,
+    "emitted_save_steps": 16,
+    "native": {
+      "sequences": 384,
+      "input_tokens": 3414114,
+      "supervised_tokens": 3125002,
+      "ordered_input_and_label_sha256": "c7e227450cf1dbc79213fd1c42fd67a39f947d245215e56bf316364ca455bbf4",
+      "epoch_batches": {
+        "trainer_global_step": 24,
+        "trainer_epoch": 3.0,
+        "epochs": [
+          {
+            "rows": 384,
+            "distinct_rows": 384,
+            "missing_rows": 0,
+            "supervised_tokens": 3125002,
+            "updates": 8,
+            "order_sha256": "cb30668386569902b310423382f0e3493b89acf07d8934feab7faffc261e7830"
+          },
+          {
+            "rows": 384,
+            "distinct_rows": 384,
+            "missing_rows": 0,
+            "supervised_tokens": 3125002,
+            "updates": 8,
+            "order_sha256": "54151d7d5a86a47045a6468ebe9be254fa82ec5d84d4e3971e517eb1beb7b469"
+          },
+          {
+            "rows": 384,
+            "distinct_rows": 384,
+            "missing_rows": 0,
+            "supervised_tokens": 3125002,
+            "updates": 8,
+            "order_sha256": "ea3a4485f69ee5174ac1c5971ef27ccb2e6d302ce80de491be258aa7619d75a3"
+          }
+        ],
+        "saved_checkpoints": [
+          "checkpoint-16",
+          "checkpoint-24"
+        ],
+        "ade_final_checkpoint": "checkpoint-24",
+        "weight": [
+          0.3206864718822188,
+          0.2245863443640152
+        ]
+      }
+    }
+  },
+  "candidate-legacy-25": {
+    "requested_steps": 25,
+    "legacy_without_digests": true,
+    "staged": false,
+    "workers": 1,
+    "compiled_max_steps": 24,
+    "compiler_rejection": "train.max_steps must equal the configured complete-epoch boundary (24)",
+    "launch_rejection": "SFT max_steps must equal the complete-epoch boundary (24) for the bound training pack; got 25"
+  },
+  "candidate-two-exact": {
+    "requested_steps": 12,
+    "legacy_without_digests": false,
+    "staged": true,
+    "workers": 2,
+    "compiled_max_steps": 12,
+    "training_data_sha256": "ab66c5ee4a1ed9b8d6870e63d4de9d615f971446f4522da87a13e423faac6519",
+    "emitted_max_steps": 12,
+    "emitted_save_steps": 8
+  },
+  "candidate-two-stale": {
+    "requested_steps": 24,
+    "legacy_without_digests": false,
+    "staged": false,
+    "workers": 2,
+    "compiled_max_steps": 12,
+    "compiler_rejection": "train.max_steps must equal the configured complete-epoch boundary (12)",
+    "launch_rejection": "SFT max_steps must equal the complete-epoch boundary (12) for the bound training pack; got 24"
+  }
+}

@@ -190,3 +190,51 @@ For the aligned control, use `--batch 8 --even --validate`. For the two
 pre-fix controls, use ADE `d6f9cba` with `--batch 7 --even` for the padded run
 and `--batch 7` for the unequal run. Each launch needs a separate output directory.
 [Rank traces and checkpoint receipts](ddp-traces/ddp-report.json)
+
+## Verify the complete-epoch budget at Engine launch
+
+The compiler checks the complete-epoch step budget. The earlier Engine launch
+accepted a persisted request's `max_steps` verbatim while deriving checkpoint
+names and telemetry from the complete-epoch schedule. This replay compares ADE
+`285b0bf77f484158eff84b2a37aad3896cf64416` and
+`f6c264ae71484e0024718085bf56f2ad2c53d03e` against the same frozen 384 OpenThoughts
+rows and tokenizer used above. For the one-worker trial, batch size 13 and
+gradient accumulation 4 give eight updates per epoch, or 24 across three epochs.
+
+| Persisted steps | Earlier native run | Earlier ADE final path | Updated launch |
+| ---: | --- | --- | --- |
+| 23 | 384, 384, 364 rows | `checkpoint-24` | Rejected before staging |
+| 24 | 384, 384, 384 rows | `checkpoint-24` | Native receipts match |
+| 25 | 384, 384, 384, 52 rows | `checkpoint-24` | Rejected before staging |
+
+The early stop misses 151,408 supervised tokens in the third epoch. The late
+stop reads 409,018 supervised tokens in a fourth epoch. The native Trainer saves
+checkpoints at steps 16 and 23 or 25 in these two controls. ADE's earlier final
+materialization still creates `checkpoint-24` from the root model. The corrected
+24-step runs save steps 16 and 24 and consume 3,125,002 supervised tokens in each
+epoch. The three accepted native controls (earlier, updated, and updated without
+the optional input digests) have identical ordered label digest, per-epoch
+sample-order digests and final probe weights. A launch-only second comparison
+uses two requested workers with the same pack and per-rank batch size. The
+earlier launcher emits a stale 24-step budget, while the fix rejects it and
+emits 12 steps and an eight-step save interval for the valid request.
+
+The local Windows replay uses Python 3.12.14, Torch 2.11.0 CPU, Transformers
+4.56.1, Accelerate 1.11.0 and `datasets` 4.0.0. It exercises Engine binding and
+staging, intercepts the subprocess command, then uses its emitted data and
+training configuration in the native LlamaFactory loader and Trainer. The same
+two-parameter token-loss probe as the Gloo replay runs actual forward, backward,
+SGD and checkpoint saves on one CPU worker. The two-worker check captures the
+launch configuration only. This does not run a full supervised ADE workflow, a
+base model, GPU training or DeepSpeed.
+
+```sh
+export PYTHONPATH="ADE:ADE/third_party/llamafactory/src"
+python epoch_budget.py --ade ADE --tokenizer TOKENIZER --pack PACK_STORE \
+  --output FRESH_OUTPUT --steps 23 --legacy
+```
+
+Use distinct output directories for 23, 24 and 25. Add `--legacy` to omit only
+the optional input digests. Use `--workers 2 --capture-only` with 12 or 24 for
+the two-worker configuration checks. The [paired receipts](epoch-budget-results.json)
+include both verified and older bindings.
