@@ -1,0 +1,258 @@
+--- a/default_guard.py
++++ b/default_guard.py
+@@ -1 +1 @@
+-"""Verify public Ray Data actor-lineage reconstruction while output reads are paused."""
++"""Verify actor lineage with Ray Data's default output backpressure guard."""
+@@ -8,0 +9 @@
++from queue import Queue
+@@ -10,0 +12 @@
++import traceback
+@@ -25,3 +27 @@
+-from ray.data._internal.execution.streaming_executor_state import (
+-    OutputBackpressureGuard,
+-)
++from ray.data._internal.execution.streaming_executor_state import OutputBackpressureGuard
+@@ -70,3 +70 @@
+-                "plans": (
+-                    tracker.num_object_reconstruction_attempts if tracker else None
+-                ),
++                "plans": tracker.num_object_reconstruction_attempts if tracker else None,
+@@ -75,10 +73,3 @@
+-                "lineage_tasks": [
+-                    task.lineage_task_id
+-                    for task in tasks
+-                    if hasattr(task, "lineage_task_id")
+-                ],
+-                "terminal_refs": [
+-                    task.get_waitable().completed()
+-                    for task in tasks
+-                    if hasattr(task.get_waitable(), "completed")
+-                ],
++                "lineage_tasks": [task.lineage_task_id for task in tasks if hasattr(task, "lineage_task_id")],
++                "terminal_refs": [task.get_waitable().completed() for task in tasks
++                                  if hasattr(task.get_waitable(), "completed")],
+@@ -120,3 +111 @@
+-        attempt = ray.get(
+-            self.attempts.enter.remote(ray.get_runtime_context().get_node_id())
+-        )
++        attempt = ray.get(self.attempts.enter.remote(ray.get_runtime_context().get_node_id()))
+@@ -129 +118 @@
+-def run(cluster, head, producer, fixture, expected, *, variant, threaded):
++def run(cluster, head, producer, fixture, expected, *, variant, threaded, consumer_waiting):
+@@ -136,7 +125,10 @@
+-    context.custom_execution_callback_classes = [
+-        *context.custom_execution_callback_classes,
+-        ObserveActorMap,
+-    ]
+-    context.set_config(
+-        ENABLED_BACKPRESSURE_POLICIES_CONFIG_KEY,
+-        [*ENABLED_BACKPRESSURE_POLICIES, PauseReads],
++    context.custom_execution_callback_classes = [*context.custom_execution_callback_classes, ObserveActorMap]
++    context.set_config(ENABLED_BACKPRESSURE_POLICIES_CONFIG_KEY, [*ENABLED_BACKPRESSURE_POLICIES, PauseReads])
++    probe = {"closed": threading.Event(), "zero_budget_polls": 0, "latest": {},
++             "guard_offers": 0, "guard_denials": 0, "guard_emissions": 0}
++    setattr(builtins, PROBE, probe)
++    attempts = Attempts.options(scheduling_strategy=NodeAffinitySchedulingStrategy(head.node_id, soft=False)).remote()
++
++    dataset = ray.data.read_parquet(str(fixture), override_num_blocks=1).map_batches(
++        MakeTwoBatches, fn_constructor_args=(attempts,), concurrency=1, batch_size=SOURCE_ROWS,
++        batch_format="pyarrow", num_cpus=1, resources={"producer": 1}, max_restarts=0, max_task_retries=-1,
+@@ -144,22 +136 @@
+-    probe = {"closed": threading.Event(), "zero_budget_polls": 0, "latest": {}}
+-    setattr(builtins, PROBE, probe)
+-    attempts = Attempts.options(
+-        scheduling_strategy=NodeAffinitySchedulingStrategy(head.node_id, soft=False)
+-    ).remote()
+-
+-    dataset = ray.data.read_parquet(str(fixture), override_num_blocks=1).map_batches(
+-        MakeTwoBatches,
+-        fn_constructor_args=(attempts,),
+-        concurrency=1,
+-        batch_size=SOURCE_ROWS,
+-        batch_format="pyarrow",
+-        num_cpus=1,
+-        resources={"producer": 1},
+-        max_restarts=0,
+-        max_task_retries=-1,
+-    )
+-    batches = iter(
+-        dataset.iter_batches(
+-            batch_size=None, batch_format="pyarrow", prefetch_batches=0
+-        )
+-    )
++    batches = iter(dataset.iter_batches(batch_size=None, batch_format="pyarrow", prefetch_batches=0))
+@@ -166,0 +138,8 @@
++    waiting_result = Queue()
++    reader_thread = None
++
++    def consume_while_waiting():
++        try:
++            waiting_result.put((list(batches), None))
++        except BaseException as error:
++            waiting_result.put((None, error))
+@@ -184,11 +163,4 @@
+-        assert 0 < len(first) <= FIRST_ROWS and first.equals(
+-            expected.slice(0, len(first))
+-        )
+-        assert [
+-            node for node, _ in ray.get(attempts.entries_now.remote(), timeout=5)
+-        ] == [producer.node_id]
+-        wait_until(
+-            lambda: snapshot().get("plans") == 0
+-            and any(snapshot().get("lineage_tasks", [])),
+-            "no live tracked actor task",
+-        )
++        assert 0 < len(first) <= FIRST_ROWS and first.equals(expected.slice(0, len(first)))
++        assert [node for node, _ in ray.get(attempts.entries_now.remote(), timeout=5)] == [producer.node_id]
++        wait_until(lambda: snapshot().get("plans") == 0 and any(snapshot().get("lineage_tasks", [])),
++                   "no live tracked actor task")
+@@ -196,4 +168 @@
+-        assert (
+-            len(terminals) == 1
+-            and not ray.wait(terminals, timeout=0, fetch_local=False)[0]
+-        )
++        assert len(terminals) == 1 and not ray.wait(terminals, timeout=0, fetch_local=False)[0]
+@@ -201,4 +170,5 @@
+-        wait_until(
+-            lambda: snapshot().get("zero_budget_polls", 0) > 0,
+-            "map did not see zero read budget",
+-        )
++        wait_until(lambda: snapshot().get("zero_budget_polls", 0) > 0, "map did not see zero read budget")
++        if consumer_waiting:
++            reader_thread = threading.Thread(target=consume_while_waiting, daemon=True)
++            reader_thread.start()
++            wait_until(lambda: probe["guard_offers"] > 0, "the default guard did not observe a waiting consumer")
+@@ -206,6 +176,2 @@
+-        assert before["fetcher"] == (
+-            "ThreadedMetadataFetcher" if threaded else "InlineMetadataFetcher"
+-        ), before
+-        backup = cluster.add_node(
+-            num_cpus=1, resources={"producer": 1}, object_store_memory=96 << 20
+-        )
++        assert before["fetcher"] == ("ThreadedMetadataFetcher" if threaded else "InlineMetadataFetcher"), before
++        backup = cluster.add_node(num_cpus=1, resources={"producer": 1}, object_store_memory=96 << 20)
+@@ -221 +187 @@
+-        assert at_zero["plans"] == int(variant == "candidate"), at_zero
++        guard = {key: probe[key] for key in ("guard_offers", "guard_denials", "guard_emissions")}
+@@ -223 +189 @@
+-        print(f"terminal ready; paused scheduler observation {at_zero}", flush=True)
++        print(f"terminal ready; scheduler observation {at_zero}; guard {guard}", flush=True)
+@@ -234 +200,7 @@
+-        remaining = list(batches)
++        if reader_thread is None:
++            remaining = list(batches)
++        else:
++            remaining, error = waiting_result.get(timeout=30)
++            reader_thread.join(timeout=2)
++            if error is not None:
++                raise error
+@@ -236,3 +208 @@
+-        assert recovered.equals(
+-            expected
+-        ), f"output replay changed the retained rows: {len(recovered)}"
++        assert recovered.equals(expected), f"output replay changed the retained rows: {len(recovered)}"
+@@ -245,0 +216,2 @@
++            "consumer": "waiting" if consumer_waiting else "paused",
++            "default_guard": guard,
+@@ -251,4 +223,2 @@
+-            "replacement_actor_s_after_terminal_ready": placements[1][1]
+-            - terminal_ready,
+-            "replacement_actor_started_before_reads_reopened": placements[1][1]
+-            < reopened,
++            "replacement_actor_s_after_terminal_ready": placements[1][1] - terminal_ready,
++            "replacement_actor_started_before_reads_reopened": placements[1][1] < reopened,
+@@ -256,4 +226 @@
+-            "queue_bytes_before_and_at_failure": [
+-                before["queued_output_bytes"],
+-                at_zero["queued_output_bytes"],
+-            ],
++            "queue_bytes_before_and_at_failure": [before["queued_output_bytes"], at_zero["queued_output_bytes"]],
+@@ -263,3 +230 @@
+-            "output_sha256": hashlib.sha256(
+-                json.dumps(recovered.to_pylist(), ensure_ascii=False).encode()
+-            ).hexdigest(),
++            "output_sha256": hashlib.sha256(json.dumps(recovered.to_pylist(), ensure_ascii=False).encode()).hexdigest(),
+@@ -266,0 +232,3 @@
++    except BaseException:
++        traceback.print_exc()
++        raise
+@@ -270 +238,2 @@
+-        batches.close()
++        if reader_thread is None or not reader_thread.is_alive():
++            batches.close()
+@@ -277,3 +246 @@
+-    operator_hash = hashlib.sha256(
+-        Path(physical_operator.__file__).read_bytes()
+-    ).hexdigest()
++    operator_hash = hashlib.sha256(Path(physical_operator.__file__).read_bytes()).hexdigest()
+@@ -282,9 +249,3 @@
+-    table = pa.Table.from_batches(
+-        [
+-            next(
+-                pq.ParquetFile(args.shard).iter_batches(
+-                    batch_size=SOURCE_ROWS, columns=["row_id", "text"]
+-                )
+-            )
+-        ]
+-    )
++    table = pa.Table.from_batches([next(pq.ParquetFile(args.shard).iter_batches(
++        batch_size=SOURCE_ROWS, columns=["row_id", "text"]
++    ))])
+@@ -296,11 +257,4 @@
+-        head = cluster.add_node(
+-            num_cpus=2, include_dashboard=False, object_store_memory=96 << 20
+-        )
+-        ray.init(
+-            address=cluster.address,
+-            log_to_driver=False,
+-            job_config=JobConfig(_disable_job_level_lineage_reconstruction=True),
+-        )
+-        producer = cluster.add_node(
+-            num_cpus=1, resources={"producer": 1}, object_store_memory=96 << 20
+-        )
++        head = cluster.add_node(num_cpus=2, include_dashboard=False, object_store_memory=96 << 20)
++        ray.init(address=cluster.address, log_to_driver=False,
++                 job_config=JobConfig(_disable_job_level_lineage_reconstruction=True))
++        producer = cluster.add_node(num_cpus=1, resources={"producer": 1}, object_store_memory=96 << 20)
+@@ -308,2 +262,4 @@
+-
+-        def hold_target(operator_guard, operator):
++        original_notify = OutputBackpressureGuard.notify_release_emitted
++
++        def observe_unblock(operator_guard, operator):
++            allowed = original_guard(operator_guard, operator)
+@@ -312,18 +268,14 @@
+-                return False
+-            return original_guard(operator_guard, operator)
+-
+-        with patch.object(OutputBackpressureGuard, "should_unblock", hold_target):
+-            result = run(
+-                cluster,
+-                head,
+-                producer,
+-                fixture,
+-                transform(table),
+-                variant=args.variant,
+-                threaded=args.threaded,
+-            )
+-        result.update(
+-            source_sha256=input_hash,
+-            operator_sha256=operator_hash,
+-            ray_commit=ray.__commit__,
+-        )
++                probe["guard_offers" if allowed else "guard_denials"] += 1
++            return allowed
++
++        def observe_emission(operator_guard, operator):
++            original_notify(operator_guard, operator)
++            probe = getattr(builtins, PROBE, None)
++            if probe and probe["closed"].is_set() and is_target(operator):
++                probe["guard_emissions"] += 1
++
++        with (patch.object(OutputBackpressureGuard, "should_unblock", observe_unblock),
++              patch.object(OutputBackpressureGuard, "notify_release_emitted", observe_emission)):
++            result = run(cluster, head, producer, fixture, transform(table), variant=args.variant,
++                         threaded=args.threaded, consumer_waiting=args.consumer_waiting)
++        result.update(source_sha256=input_hash, operator_sha256=operator_hash, ray_commit=ray.__commit__)
+@@ -340,0 +293 @@
++    parser.add_argument("--consumer-waiting", action="store_true")

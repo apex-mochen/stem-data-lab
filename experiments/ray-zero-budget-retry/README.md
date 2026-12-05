@@ -416,3 +416,61 @@ For threaded mode, set `RAY_DATA_METADATA_PREFETCH_ON_THREAD=1`, add
 actor recovery while the executor cannot consume stream output. It leaves
 default guard timing, cross-host fault detection and production throughput
 outside the comparison.
+
+
+## Actor lineage recovery with the default output guard
+
+The same 64-row Parquet workload was replayed with the default liveness
+guard active. The test policy asks for zero output bytes for the target
+map after the application receives 21 rows. The guard can override that
+request. The replay counts both granted reads and releases that yield
+output. One application pauses before its next request; the other
+starts draining in a background thread. The producer Raylet is stopped
+in both cases with a spare Raylet available.
+
+Each operator version builds a reconstruction plan in the six-second
+observation window in all four comparisons. The guard granted reads
+in all eight runs. In the application-paused runs it also let output
+through and both versions started the replacement actor before the
+test policy was removed.
+
+| Application consumer | Metadata mode | Plans before policy removal, baseline → candidate | Replacement actor starts after terminal is ready, baseline → candidate |
+| --- | --- | ---: | ---: |
+| Paused | Inline | 1 → 1 | 2.00 → 4.00 s |
+| Paused | Threaded | 1 → 1 | 4.29 → 2.18 s |
+| Waiting | Inline | 1 → 1 | 2.68 → 9.15 s |
+| Waiting | Threaded | 1 → 1 | 6.32 → 5.96 s |
+
+The four pairs point in both directions for replacement startup time.
+The earlier test enforced a zero budget by holding the guard closed.
+Here the default guard let the baseline make progress too. Each run
+kept the already consumed prefix and returned all 64 expected rows,
+with matching source, output ordering, text and character counts.
+The scope is the pinned Linux nightly with the exact PR operator,
+running three Raylets in one four-vCPU Ubuntu VM. The read policy is
+controlled, so the timing describes this specific fault replay.
+
+The raw receipt's `plans_at_zero` field counts plans during the window
+when the test policy asks for zero. `guard_offers` and `guard_emissions`
+record the overrides and resulting output separately.
+
+### Reproduce the default-guard control
+
+Use the same Linux installs and shard from the previous section. Set
+`EXP` to the absolute path of this directory. Reconstruct the variant
+of the actor replay in a scratch directory:
+
+```bash
+WORK=$(mktemp -d)
+cp "$EXP/actor_lineage_pipeline.py" "$WORK/default_guard.py"
+cp "$EXP/retry_backpressure.py" "$WORK/"
+(cd "$WORK" && git apply --unidiff-zero "$EXP/default-guard-replay.patch")
+RAY_DATA_METADATA_PREFETCH_ON_THREAD=0 "$BASELINE_PYTHON" "$WORK/default_guard.py" \
+  --variant baseline --shard "$SHARDS/00.parquet" --output "$WORK/paused-baseline.json"
+```
+
+Use `--consumer-waiting` for the background consumer. For the second
+metadata mode set `RAY_DATA_METADATA_PREFETCH_ON_THREAD=1` and pass
+`--threaded`. Repeat with the candidate install and `--variant candidate`.
+
+[Per-run receipts](actor-lineage-default-guard-ubuntu.json)
