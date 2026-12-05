@@ -1,0 +1,138 @@
+{
+  "source_revision": "f96eccf6cff45f30d54edfe5f74bde85618a50d8",
+  "platform": "Linux",
+  "python": "3.12.3",
+  "datasets": "4.8.4",
+  "multiprocess": "0.70.19",
+  "input_rows": 32,
+  "mode": "candidate",
+  "mp_start_method": "spawn",
+  "cases": [
+    {
+      "case": "healthy-one",
+      "workers_requested": 1,
+      "skip_op_error": false,
+      "exit_code": 0,
+      "missing_custom_module": false,
+      "python_error_visible": false,
+      "worker_exit_marker_visible": false,
+      "abrupt_pool_error_visible": false,
+      "worker_pids_at_service": 1,
+      "worker_start_methods": [
+        "spawn"
+      ],
+      "peak_concurrent_requests": 1,
+      "output_rows": 32,
+      "output_sha256": "474617d1705ae9ab06db9f1f58b91ed73bacf8c8b20e9716420721514c4b3864",
+      "cli_wall_seconds": 6.353
+    },
+    {
+      "case": "healthy-two",
+      "workers_requested": 2,
+      "skip_op_error": false,
+      "exit_code": 0,
+      "missing_custom_module": false,
+      "python_error_visible": false,
+      "worker_exit_marker_visible": false,
+      "abrupt_pool_error_visible": false,
+      "worker_pids_at_service": 2,
+      "worker_start_methods": [
+        "spawn"
+      ],
+      "peak_concurrent_requests": 2,
+      "output_rows": 32,
+      "output_sha256": "474617d1705ae9ab06db9f1f58b91ed73bacf8c8b20e9716420721514c4b3864",
+      "cli_wall_seconds": 5.933
+    },
+    {
+      "case": "healthy-package-two",
+      "workers_requested": 2,
+      "skip_op_error": false,
+      "exit_code": 0,
+      "missing_custom_module": false,
+      "python_error_visible": false,
+      "worker_exit_marker_visible": false,
+      "abrupt_pool_error_visible": false,
+      "worker_pids_at_service": 2,
+      "worker_start_methods": [
+        "spawn"
+      ],
+      "peak_concurrent_requests": 2,
+      "output_rows": 32,
+      "output_sha256": "474617d1705ae9ab06db9f1f58b91ed73bacf8c8b20e9716420721514c4b3864",
+      "cli_wall_seconds": 5.824
+    },
+    {
+      "case": "exception-one",
+      "workers_requested": 1,
+      "skip_op_error": false,
+      "exit_code": 1,
+      "missing_custom_module": false,
+      "python_error_visible": true,
+      "worker_exit_marker_visible": false,
+      "abrupt_pool_error_visible": false,
+      "worker_pids_at_service": 1,
+      "worker_start_methods": [
+        "spawn"
+      ],
+      "peak_concurrent_requests": 1,
+      "output_rows": 0,
+      "output_sha256": null,
+      "cli_wall_seconds": 4.362
+    },
+    {
+      "case": "exception-two",
+      "workers_requested": 2,
+      "skip_op_error": false,
+      "exit_code": 1,
+      "missing_custom_module": false,
+      "python_error_visible": true,
+      "worker_exit_marker_visible": false,
+      "abrupt_pool_error_visible": false,
+      "worker_pids_at_service": 2,
+      "worker_start_methods": [
+        "spawn"
+      ],
+      "peak_concurrent_requests": 2,
+      "output_rows": 0,
+      "output_sha256": null,
+      "cli_wall_seconds": 6.061
+    },
+    {
+      "case": "exception-skip",
+      "workers_requested": 2,
+      "skip_op_error": true,
+      "exit_code": 0,
+      "missing_custom_module": false,
+      "python_error_visible": true,
+      "worker_exit_marker_visible": false,
+      "abrupt_pool_error_visible": false,
+      "worker_pids_at_service": 2,
+      "worker_start_methods": [
+        "spawn"
+      ],
+      "peak_concurrent_requests": 2,
+      "output_rows": 31,
+      "output_sha256": "94b8be09bfcd1eaee25ee7b3b7a302ae5b90bb676b976b0aaf3e5182bc953686",
+      "cli_wall_seconds": 5.999
+    },
+    {
+      "case": "worker-exit",
+      "workers_requested": 2,
+      "skip_op_error": true,
+      "exit_code": 1,
+      "missing_custom_module": false,
+      "python_error_visible": false,
+      "worker_exit_marker_visible": true,
+      "abrupt_pool_error_visible": true,
+      "worker_pids_at_service": 2,
+      "worker_start_methods": [
+        "spawn"
+      ],
+      "peak_concurrent_requests": 2,
+      "output_rows": 0,
+      "output_sha256": null,
+      "cli_wall_seconds": 5.082
+    }
+  ]
+}

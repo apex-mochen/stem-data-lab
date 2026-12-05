@@ -1,0 +1,60 @@
+{
+  "source_revision": "66797faf55b76a1e1ac7531a303fbd65883c98c2",
+  "platform": "Linux",
+  "python": "3.12.3",
+  "datasets": "4.8.4",
+  "multiprocess": "0.70.19",
+  "input_rows": 32,
+  "mode": "original",
+  "mp_start_method": "spawn",
+  "cases": [
+    {
+      "case": "healthy-one",
+      "workers_requested": 1,
+      "skip_op_error": false,
+      "exit_code": 1,
+      "missing_custom_module": true,
+      "python_error_visible": false,
+      "worker_exit_marker_visible": false,
+      "abrupt_pool_error_visible": true,
+      "worker_pids_at_service": 0,
+      "worker_start_methods": [],
+      "peak_concurrent_requests": 0,
+      "output_rows": 0,
+      "output_sha256": null,
+      "cli_wall_seconds": 4.327
+    },
+    {
+      "case": "healthy-two",
+      "workers_requested": 2,
+      "skip_op_error": false,
+      "exit_code": 1,
+      "missing_custom_module": true,
+      "python_error_visible": false,
+      "worker_exit_marker_visible": false,
+      "abrupt_pool_error_visible": true,
+      "worker_pids_at_service": 0,
+      "worker_start_methods": [],
+      "peak_concurrent_requests": 0,
+      "output_rows": 0,
+      "output_sha256": null,
+      "cli_wall_seconds": 5.519
+    },
+    {
+      "case": "healthy-package-two",
+      "workers_requested": 2,
+      "skip_op_error": false,
+      "exit_code": 1,
+      "missing_custom_module": true,
+      "python_error_visible": false,
+      "worker_exit_marker_visible": false,
+      "abrupt_pool_error_visible": true,
+      "worker_pids_at_service": 0,
+      "worker_start_methods": [],
+      "peak_concurrent_requests": 0,
+      "output_rows": 0,
+      "output_sha256": null,
+      "cli_wall_seconds": 5.277
+    }
+  ]
+}
