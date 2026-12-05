@@ -1,0 +1,236 @@
+diff --git a/data_juicer/config/config.py b/data_juicer/config/config.py
+index f8cc140..4e4d29d 100644
+--- a/data_juicer/config/config.py
++++ b/data_juicer/config/config.py
+@@ -464,6 +464,12 @@ def build_base_parser() -> ArgumentParser:
+         help="Checkpoint strategy: every_op commits each Mapper/Filter batch before passing it on; "
+         "disabled skips checkpointing",
+     )
++    parser.add_argument(
++        "--checkpoint.output_order_by",
++        type=List[str],
++        default=[],
++        help="Order the checkpoint prefix output using stable unique columns before running any suffix operations.",
++    )
+     # Event logging configuration
+     parser.add_argument(
+         "--event_logging.enabled",
+@@ -1509,7 +1515,7 @@ def validate_config_for_resumption(cfg: Namespace, work_dir: str, original_args:
+     """Validate that the current config matches the job's saved config for safe resumption.
+ 
+     Does verbatim comparison between:
+-    1. Original config.yaml + cli.yaml (saved during job creation)
++    1. The original recipe and cli.yaml saved during job creation
+     2. Current config (from current command)
+ 
+     Sets cfg._same_yaml_config = True/False for the executor to use.
+@@ -1517,21 +1523,28 @@ def validate_config_for_resumption(cfg: Namespace, work_dir: str, original_args:
+     try:
+         from pathlib import Path
+ 
+-        # Find the original config file in the work directory
+-        config_files = list(Path(work_dir).glob("*.yaml")) + list(Path(work_dir).glob("*.yml"))
+-        if not config_files:
+-            logger.warning(f"No config file found in work directory: {work_dir}")
+-            cfg._same_yaml_config = False
+-            return False
++        job_dir = Path(work_dir)
++        cli_file = job_dir / "cli.yaml"
++        saved_args = []
++        if cli_file.is_file():
++            with cli_file.open() as f:
++                saved_args = yaml.safe_load(f).get("arguments", [])
+ 
+-        # Find the original config.yaml (not cli.yaml)
++        # The backup keeps the original recipe's basename, including its suffix.
+         original_config_file = None
+-        for config_file in config_files:
+-            if config_file.name != "cli.yaml":
+-                original_config_file = config_file
++        for index, arg in enumerate(saved_args):
++            option, separator, value = arg.partition("=")
++            if option == "--config":
++                if not separator:
++                    value = saved_args[index + 1]
++                original_config_file = job_dir / Path(value).name
+                 break
++        else:
++            # Older jobs may have CLI overrides without a recorded recipe path.
++            candidates = list(job_dir.glob("*.yaml")) + list(job_dir.glob("*.yml"))
++            original_config_file = next((path for path in candidates if path.name != "cli.yaml"), None)
+ 
+-        if not original_config_file:
++        if original_config_file is None or original_config_file == cli_file or not original_config_file.is_file():
+             logger.warning(f"No original config file found in work directory: {work_dir}")
+             cfg._same_yaml_config = False
+             return False
+@@ -1551,12 +1564,7 @@ def validate_config_for_resumption(cfg: Namespace, work_dir: str, original_args:
+         config_match = original_config_content.strip() == current_config_content.strip()
+ 
+         # 2. Per-key comparison for CLI arguments
+-        cli_file = Path(work_dir) / "cli.yaml"
+-        cli_config = {}
+-        if cli_file.exists():
+-            with open(cli_file, "r") as f:
+-                cli_data = yaml.safe_load(f)
+-                cli_config = _parse_cli_to_config(cli_data.get("arguments", []))
++        cli_config = _parse_cli_to_config(saved_args)
+ 
+         # Get current CLI arguments from the original args passed to init_configs
+         current_cli_args = original_args
+diff --git a/data_juicer/core/data/ray_batch_adapter.py b/data_juicer/core/data/ray_batch_adapter.py
+index 7b6311b..318d9d5 100644
+--- a/data_juicer/core/data/ray_batch_adapter.py
++++ b/data_juicer/core/data/ray_batch_adapter.py
+@@ -16,7 +16,9 @@ from ray.data.block import BlockAccessor
+ 
+ def map_whole_blocks(dataset, function, **options):
+     """Schedule one checkpoint wrapper per block, without Ray's row bundling."""
+-    method = dataset._map_batches_without_batch_size_validation
++    method = getattr(dataset, "map_batches_internal", None)
++    if method is None:
++        method = dataset._map_batches_without_batch_size_validation
+     accepted = inspect.signature(method).parameters
+     defaults = {
+         name: parameter.default
+diff --git a/data_juicer/core/executor/ray_executor_partitioned.py b/data_juicer/core/executor/ray_executor_partitioned.py
+index 597e0b9..2be18aa 100644
+--- a/data_juicer/core/executor/ray_executor_partitioned.py
++++ b/data_juicer/core/executor/ray_executor_partitioned.py
+@@ -788,6 +788,8 @@ class PartitionedRayExecutor(ExecutorBase, DAGExecutionMixin, EventLoggingMixin)
+         self._configure_pre_partition_resources(dataset, ops)
+ 
+         checkpointed_ops = self._checkpoint_prefix_length(ops)
++        if not checkpointed_ops and ConfigAccessor.get(getattr(self.cfg, "checkpoint", None), "output_order_by"):
++            raise ValueError("checkpoint.output_order_by requires a checkpointed operator prefix")
+         if resume_requested and not checkpointed_ops:
+             logger.warning("No operator of this pipeline is checkpointed; the resumed job recomputes everything.")
+ 
+@@ -1036,7 +1038,14 @@ class PartitionedRayExecutor(ExecutorBase, DAGExecutionMixin, EventLoggingMixin)
+             f"Checkpointing {len(ops)} operator(s) over {source_rows} input rows in commits of up to "
+             f"{partition_size} rows (store={store}, resuming={resuming})"
+         )
+-        recovery = PartitionRecovery(store, source, source_rows, len(ops), partition_size)
++        recovery = PartitionRecovery(
++            store,
++            source,
++            source_rows,
++            len(ops),
++            partition_size,
++            output_order_by=ConfigAccessor.get(getattr(self.cfg, "checkpoint", None), "output_order_by", []),
++        )
+         runner = self._wrap_with_precomputed_parallelism(source)
+         dataset.data = None
+         del source
+diff --git a/data_juicer/core/executor/ray_partition_runner.py b/data_juicer/core/executor/ray_partition_runner.py
+index 7e545b1..6d2d142 100644
+--- a/data_juicer/core/executor/ray_partition_runner.py
++++ b/data_juicer/core/executor/ray_partition_runner.py
+@@ -244,7 +244,7 @@ class PartitionRecovery:
+     committed stage ``k - 1`` rows that stage ``k`` never consumed.
+     """
+ 
+-    def __init__(self, store, source, source_rows, stage_count, partition_size):
++    def __init__(self, store, source, source_rows, stage_count, partition_size, *, output_order_by=()):
+         if partition_size < 1:
+             raise ValueError("partition.size must be positive")
+         self.store = store
+@@ -252,6 +252,9 @@ class PartitionRecovery:
+         self.source_rows = source_rows
+         self.stage_count = stage_count
+         self.partition_size = partition_size
++        self.output_order_by = tuple(output_order_by)
++        if set(self.output_order_by) & set(KEY_COLUMNS):
++            raise ValueError("checkpoint.output_order_by must use user data columns")
+         self.coordinator = None
+         self.plan = None
+         self.stats_exports = {}
+@@ -285,10 +288,15 @@ class PartitionRecovery:
+     def stage(self, index):
+         return RecoveryStage(self, index)
+ 
++    def _ordered_output(self, dataset):
++        if not self.output_order_by or dataset is None:
++            return dataset
++        return dataset.sort(list(self.output_order_by))
++
+     def output(self, upstream):
+         """Strip lineage keys after recording that every final row went downstream."""
+         final = _stored_dataset(self.store, [(commit.files, commit.seq, None) for commit in self.plan.final])
+-        data = _union(upstream, final)
++        data = self._ordered_output(_union(upstream, final))
+         if data is None:
+             return ray.data.from_items([])
+         return data.map_batches(
+@@ -323,7 +331,7 @@ class PartitionRecovery:
+     def committed_output(self):
+         """Read the complete committed output without the coordinator, for re-execution."""
+         final = ray.get(self.coordinator.plan.remote()).final
+-        data = _stored_dataset(self.store, [(commit.files, None, None) for commit in final])
++        data = self._ordered_output(_stored_dataset(self.store, [(commit.files, None, None) for commit in final]))
+         return ray.data.from_items([]) if data is None else data
+ 
+     def close(self):
+diff --git a/docs/RecoveryPartitionProtocol.md b/docs/RecoveryPartitionProtocol.md
+index 56ef9bd..8f2df16 100644
+--- a/docs/RecoveryPartitionProtocol.md
++++ b/docs/RecoveryPartitionProtocol.md
+@@ -124,6 +124,15 @@ verifies that every stage consumed all rows produced by its predecessor and
+ that every final row was delivered. Statistics are published only after that
+ check.
+ 
++The default resume stream can deliver committed blocks in a different order
++from a fresh run. For recipes with an order-sensitive suffix, set
++`checkpoint.output_order_by` to a stable key such as `[row_id]`. The checkpoint
++prefix must retain those columns, and their combined values must be unique
++across its output rows. Ray performs a global sort of the prefix output in both
++fresh and resumed runs. This adds a shuffle before the suffix. A stateful suffix
++whose side effects race across concurrent workers still needs its own stable
++selection policy.
++
+ ## Export
+ 
+ The export streams with the operators, so an interrupted run usually leaves part
+diff --git a/tests/core/executor/test_partition_recovery_integration.py b/tests/core/executor/test_partition_recovery_integration.py
+index 3ecfa2d..9b5f90d 100644
+--- a/tests/core/executor/test_partition_recovery_integration.py
++++ b/tests/core/executor/test_partition_recovery_integration.py
+@@ -481,6 +481,38 @@ class PartitionRecoveryIntegrationTest(unittest.TestCase):
+         self.assertEqual(_run(_executor(self.tmp_path, resume=True), ops), [])
+         self.assertEqual(_commits(self.tmp_path), commits)
+ 
++    @TEST_TAG("ray")
++    def test_ordered_output_keeps_an_empty_prefix_resumable(self):
++        ops = [TextLengthFilter(min_len=100, num_proc=1)]
++        for resume in (False, True):
++            executor = _executor(self.tmp_path, resume=resume)
++            executor.cfg.checkpoint = Namespace(output_order_by=["id"])
++            self.assertEqual(_run(executor, ops), [])
++
++    @TEST_TAG("ray")
++    def test_ordered_output_sorts_committed_and_pending_rows_together(self):
++        calls = str(self.tmp_path / "calls.jsonl")
++        options = {"batch_size": 1, "num_proc": 1, "ray_execution_mode": "actor"}
++        ops = [LoggingMapper(calls, **options), LoggingMapper(calls + ".second", fail_id=3, **options)]
++        first = _executor(self.tmp_path)
++        first.cfg.checkpoint = Namespace(output_order_by=["id"])
++        with self.assertRaisesRegex(Exception, "injected mapper failure"):
++            _run(first, ops)
++        committed = {item.seq: item.to_bytes() for item in _commits(self.tmp_path)}
++        self.assertTrue(committed)
++        resumed = _executor(self.tmp_path, resume=True)
++        resumed.cfg.checkpoint = Namespace(output_order_by=["id"])
++        dataset, recovery = resumed._process_with_partition_recovery(_source(resumed), ops)
++        try:
++            self.assertEqual([row["id"] for row in dataset.data.take_all()], [0, 1, 2, 3])
++            recovery.finish()
++            restored = recovery.committed_output()
++        finally:
++            recovery.close()
++        self.assertEqual([row["id"] for row in restored.take_all()], [0, 1, 2, 3])
++        final = {item.seq: item.to_bytes() for item in _commits(self.tmp_path)}
++        self.assertEqual({seq: final[seq] for seq in committed}, committed)
++
+     def _check_native_output_formats_survive_checkpoint(self, output_format):
+         import numpy as np
+ 
