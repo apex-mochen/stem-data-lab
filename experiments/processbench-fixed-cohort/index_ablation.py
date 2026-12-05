@@ -8,7 +8,7 @@ import time
 
 from replay import (
     MODEL, canonical, contextual_rows, digest, file_digest, load_tokenizer, local_parse,
-    official_protocol, paired_results, post, verified_group, write_json,
+    official_protocol, paired_results, post, verified_group,
 )
 
 
@@ -20,6 +20,19 @@ STEP_TASK = (
     "Mark ERROR if the final paragraph makes a new mathematical or logical mistake. "
     "Mark OK if it is valid as written. Return only OK or ERROR."
 )
+
+
+def text_digest(path):
+    return digest(path.read_bytes().replace(b"\r\n", b"\n"))
+
+
+def write_json(path, value):
+    path.write_bytes((json.dumps(value, indent=2, ensure_ascii=False) + "\n").encode("utf-8"))
+
+
+def journal_identity(args, methods):
+    return {"partition": args.partition, "methods": list(methods), "manifest_sha256": text_digest(args.manifest),
+            "ablation_code_sha256": text_digest(Path(__file__)), "model": MODEL}
 
 
 def grammar(alternatives):
@@ -93,10 +106,17 @@ def summarize(case, task, method, calls, api):
 
 
 def freeze_lock(args, dev):
+    manifest = json.loads(args.manifest.read_bytes())
+    development_ids = [row["id"] for row in manifest["rows"] if row["partition"] == "development"]
+    if dev["partition"] != "development" or set(dev["methods"]) != set(METHODS):
+        raise ValueError("Selection requires all development methods")
+    for method in METHODS:
+        if [row["id"] for row in dev["methods"][method]["records"]] != development_ids:
+            raise ValueError(f"Development cases do not match the manifest for {method}")
     selected = max(METHODS, key=lambda method: (dev["methods"][method]["metrics"]["f1"],
                                                dev["methods"][method]["metrics"]["earliest_error_acc"]))
-    return {"selected": selected, "methods": list(METHODS), "manifest_sha256": file_digest(args.manifest),
-            "ablation_code_sha256": file_digest(Path(__file__)), "development_sha256": file_digest(args.development),
+    return {"selected": selected, "methods": list(METHODS), "manifest_sha256": text_digest(args.manifest),
+            "ablation_code_sha256": text_digest(Path(__file__)), "development_sha256": text_digest(args.development),
             "criterion": "harmonic mean, earliest-error accuracy, then method order",
             "model": MODEL, "maximum_generation_tokens": MAX_TOKENS}
 
@@ -118,8 +138,7 @@ def run(args):
     if manifest["template_sha256"] != template_sha:
         raise ValueError("Official prompt changed")
     cases = [row for row in manifest["rows"] if row["partition"] == args.partition]
-    identity = {"partition": args.partition, "methods": list(methods), "manifest_sha256": file_digest(args.manifest),
-                "ablation_code_sha256": file_digest(Path(__file__)), "model": MODEL}
+    identity = journal_identity(args, methods)
     if args.raw.exists():
         previous = json.loads(args.raw.read_bytes())
         if previous["identity"] != identity:

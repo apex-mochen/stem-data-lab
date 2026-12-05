@@ -6,8 +6,8 @@
       "index_grammar",
       "step_prefix"
     ],
-    "manifest_sha256": "4c643ad610a25a2993beda4119888b05b369b01b7da2c0e26fbe9fc779ea0c7f",
-    "ablation_code_sha256": "101c10073126cdf30e091fb8f5b5e1e6cb196b4bc189c44c67db0c5ad3e36964",
+    "manifest_sha256": "3a30114ffbad724ff7e2d88bafdede8b8e444ef81a2f94d74c38afc38a1a95c7",
+    "ablation_code_sha256": "2c4ad513ee96f03c320d98eab2adb7a250bbb59a2f72fdf9b06aa776aa92c40c",
     "model": "qwen2.5-7b-instruct-q4-k-m"
   },
   "results": {
@@ -1907,5 +1907,16 @@
         }
       ]
     }
+  },
+  "captured_identity": {
+    "partition": "development",
+    "methods": [
+      "index_only",
+      "index_grammar",
+      "step_prefix"
+    ],
+    "manifest_sha256": "4c643ad610a25a2993beda4119888b05b369b01b7da2c0e26fbe9fc779ea0c7f",
+    "ablation_code_sha256": "101c10073126cdf30e091fb8f5b5e1e6cb196b4bc189c44c67db0c5ad3e36964",
+    "model": "qwen2.5-7b-instruct-q4-k-m"
   }
 }

@@ -5,9 +5,9 @@
     "index_grammar",
     "step_prefix"
   ],
-  "manifest_sha256": "4c643ad610a25a2993beda4119888b05b369b01b7da2c0e26fbe9fc779ea0c7f",
-  "ablation_code_sha256": "101c10073126cdf30e091fb8f5b5e1e6cb196b4bc189c44c67db0c5ad3e36964",
-  "development_sha256": "687a9c13da79c89747369cfe333bd36073f3042cc79cbad5ab2b78b12bc2afe1",
+  "manifest_sha256": "3a30114ffbad724ff7e2d88bafdede8b8e444ef81a2f94d74c38afc38a1a95c7",
+  "ablation_code_sha256": "2c4ad513ee96f03c320d98eab2adb7a250bbb59a2f72fdf9b06aa776aa92c40c",
+  "development_sha256": "13408d8192620006b01fc3f2779273032e8d26176f8f046f81a7954f5cb33867",
   "criterion": "harmonic mean, earliest-error accuracy, then method order",
   "model": "qwen2.5-7b-instruct-q4-k-m",
   "maximum_generation_tokens": 24
