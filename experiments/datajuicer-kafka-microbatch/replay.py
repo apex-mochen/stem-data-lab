@@ -1,14 +1,16 @@
-"""Process a bounded Kafka offset range through the normal Data-Juicer CLI."""
+"""Run Data-Juicer on bounded Kafka ranges or follow a partition."""
 
 import argparse
+from contextlib import redirect_stdout
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
-from time import monotonic
+from time import monotonic, sleep
 
 from confluent_kafka import Consumer, TopicCollection, TopicPartition
 from confluent_kafka.admin import AdminClient
@@ -28,13 +30,19 @@ def read_json(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
-def run_data_juicer(repo, recipe, source, destination, work):
-    config = recipe | {
+def batch_config(recipe, source, destination, work):
+    return recipe | {
         "dataset_path": "",
         "dataset": {"configs": [{"type": "local", "path": source.as_posix()}]},
-        "export_path": destination.relative_to(work.parent).as_posix(),
-        "work_dir": work.name,
+        "export_path": destination.as_posix(),
+        "work_dir": work.as_posix(),
     }
+
+
+def run_data_juicer(repo, recipe, source, destination, work):
+    config = batch_config(recipe, source, destination, work)
+    config["export_path"] = destination.relative_to(work.parent).as_posix()
+    config["work_dir"] = work.name
     config_path = work.parent / "recipe.json"
     write_json(config_path, config)
     env = os.environ | {"PYTHONPATH": os.pathsep.join(filter(None, [str(repo), os.getenv("PYTHONPATH")]))}
@@ -44,6 +52,24 @@ def run_data_juicer(repo, recipe, source, destination, work):
     if result.returncode:
         diagnostics = (work.parent / "dj.log").read_text(encoding="utf-8", errors="replace")
         raise RuntimeError(f"Data-Juicer exited with {result.returncode}\n{diagnostics[-5000:]}")
+
+
+def run_embedded(repo, recipe, source, destination, work):
+    # Each batch owns its executor and configuration. Only the interpreter
+    # and module imports are reused across partition-local batches.
+    config = batch_config(recipe, source, destination, work)
+    config_file = work.parent / "recipe.json"
+    write_json(config_file, config)
+    if str(repo) not in sys.path:
+        sys.path.insert(0, str(repo))
+    with redirect_stdout(sys.stderr):
+        from data_juicer.config import init_configs
+        from data_juicer.core import DefaultExecutor
+
+        cfg = init_configs(args=["--config", str(config_file)], load_configs_only=True)
+        if cfg.executor_type != "default":
+            raise ValueError("The embedded replay uses Data-Juicer's default executor")
+        DefaultExecutor(cfg).run()
 
 
 def write_input(consumer, path, start, stop):
@@ -67,6 +93,26 @@ def verify_batch(path, start, stop):
     if receipt["output_sha256"] != digest(path / "rows.jsonl"):
         raise RuntimeError(f"Output digest differs in {path}")
     return receipt
+
+
+def follow_end(consumer, partition, offset, args):
+    idle_since = monotonic()
+    first_available = None
+    while True:
+        low, high = consumer.get_watermark_offsets(partition, timeout=15)
+        if not low <= offset <= high:
+            raise RuntimeError(f"Cannot follow offset {offset} within Kafka {low}:{high}")
+        now = monotonic()
+        if high - offset >= args.batch_size:
+            return offset + args.batch_size
+        if high > offset:
+            if first_available is None:
+                first_available = now
+            if now - first_available >= args.linger_seconds:
+                return high
+        elif args.idle_exit_seconds is not None and now - idle_since >= args.idle_exit_seconds:
+            return offset
+        sleep(0.1)
 
 
 def process(args, consumer):
@@ -99,8 +145,9 @@ def process(args, consumer):
         write_json(pending, plan)
         pending.replace(manifest)
     offset = plan["start"] if committed < 0 else committed
-    if not low <= offset <= args.until_offset <= high or offset < plan["start"]:
-        raise RuntimeError(f"Cannot replay offsets {offset}:{args.until_offset} within Kafka {low}:{high}")
+    requested_end = high if args.follow else args.until_offset
+    if not low <= offset <= requested_end <= high or offset < plan["start"]:
+        raise RuntimeError(f"Cannot replay offsets {offset}:{requested_end} within Kafka {low}:{high}")
 
     # Verify local output through the broker's committed boundary.
     local = plan["start"]
@@ -117,16 +164,23 @@ def process(args, consumer):
     recipe = read_json(args.recipe)
     if recipe.get("export_shard_size", 0) != 0:
         raise ValueError("The pilot expects a single JSONL export per microbatch")
+    runner = run_embedded if args.backend == "embedded" else run_data_juicer
     batches = []
-    while offset < args.until_offset:
+    while args.follow or offset < args.until_offset:
         path = out / f"{offset:020d}"
-        stop = min(offset + args.batch_size, args.until_offset)
         started = monotonic()
-        if path.exists():
-            stop = read_json(path / "receipt.json")["stop"]
-            if not offset < stop <= min(offset + args.batch_size, args.until_offset):
-                raise RuntimeError(f"Previously published batch is outside the requested range: {path}")
         reused = path.exists()
+        if reused:
+            stop = read_json(path / "receipt.json")["stop"]
+            limit = offset + args.batch_size if args.follow else min(offset + args.batch_size, args.until_offset)
+            if not offset < stop <= limit:
+                raise RuntimeError(f"Previously published batch is outside the requested range: {path}")
+        elif args.follow:
+            stop = follow_end(consumer, partition, offset, args)
+            if stop == offset:
+                break
+        else:
+            stop = min(offset + args.batch_size, args.until_offset)
         with TemporaryDirectory(dir=out, prefix=".work-") as temp:
             workspace = Path(temp)
             source = workspace / "input.jsonl"
@@ -139,7 +193,7 @@ def process(args, consumer):
                 publish = workspace / "publish"
                 publish.mkdir()
                 destination = publish / "rows.jsonl"
-                run_data_juicer(args.repo, recipe, source, destination, workspace / "dj")
+                runner(args.repo, recipe, source, destination, workspace / "dj")
                 receipt = {
                     "start": offset, "stop": stop, "input_sha256": digest(source),
                     "output_sha256": digest(destination),
@@ -153,9 +207,14 @@ def process(args, consumer):
         )
         if len(commit) != 1 or commit[0].error is not None or commit[0].offset != stop:
             raise RuntimeError(f"Offset commit failed at {stop}: {commit}")
-        batches.append({"start": offset, "stop": stop, "reused": reused, "seconds": monotonic() - started})
+        batch = {"start": offset, "stop": stop, "reused": reused, "seconds": monotonic() - started}
+        if args.follow:
+            print(json.dumps(batch), flush=True)
+        else:
+            batches.append(batch)
         offset = stop
-    print(json.dumps(batches))
+    if not args.follow:
+        print(json.dumps(batches))
 
 
 def main():
@@ -168,11 +227,21 @@ def main():
     parser.add_argument("--recipe", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--batch-size", type=int, default=1024)
-    parser.add_argument("--until-offset", type=int, required=True)
+    mode = parser.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--until-offset", type=int)
+    mode.add_argument("--follow", action="store_true")
+    parser.add_argument("--linger-seconds", type=float, default=1.0, help="Delay before flushing a partial live batch")
+    parser.add_argument("--idle-exit-seconds", type=float, help="Stop following after this many idle seconds")
+    parser.add_argument("--backend", choices=("cli", "embedded"), default="cli")
     parser.add_argument("--exit-after-publish", action="store_true", help="Simulate death before committing the offset")
     args = parser.parse_args()
-    if args.batch_size < 1 or args.until_offset < 0:
+    if args.batch_size < 1 or (args.until_offset is not None and args.until_offset < 0):
         parser.error("Require a positive batch size and a nonnegative end offset")
+    if not math.isfinite(args.linger_seconds) or args.linger_seconds < 0:
+        parser.error("Require a finite nonnegative linger")
+    idle = args.idle_exit_seconds
+    if idle is not None and (not math.isfinite(idle) or idle <= 0):
+        parser.error("Require a finite positive idle exit timeout")
     args.output = args.output.resolve()
     args.repo = args.repo.resolve()
     args.recipe = args.recipe.resolve()

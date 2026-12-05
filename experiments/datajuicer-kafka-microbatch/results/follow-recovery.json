@@ -1,0 +1,1 @@
+{"bounded_replay_processed_batches": 0, "events": [{"reused": true, "seconds": 0.014999999984866008, "start": 0, "stop": 3}, {"reused": false, "seconds": 12.14100000000326, "start": 3, "stop": 8}], "final_offset": 8, "initial_offset": -1001, "matching_bulk_rows": 8}
