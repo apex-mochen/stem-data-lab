@@ -1,0 +1,60 @@
+{
+  "runs": {
+    "explicit-ray": {
+      "policy": "00.parquet",
+      "auto_op_parallelism": false,
+      "explicit_cap": 2,
+      "executor": "ray",
+      "export_rows": 97,
+      "output_sorted_sha256": "cf1f9a1220d8fa34af4dad3156b8eaa978bc277fc72325f0e23c98ddfd6533d3",
+      "seconds": 2.800842600001488
+    },
+    "fixed-ray": {
+      "policy": "00.parquet",
+      "auto_op_parallelism": false,
+      "explicit_cap": null,
+      "executor": "ray",
+      "export_rows": 97,
+      "output_sorted_sha256": "cf1f9a1220d8fa34af4dad3156b8eaa978bc277fc72325f0e23c98ddfd6533d3",
+      "seconds": 2.9061231999949086
+    },
+    "explicit-standalone-1": {
+      "policy": "00.parquet",
+      "auto_op_parallelism": false,
+      "explicit_cap": 1,
+      "executor": "default",
+      "export_rows": 97,
+      "output_sorted_sha256": "cf1f9a1220d8fa34af4dad3156b8eaa978bc277fc72325f0e23c98ddfd6533d3",
+      "seconds": 22.0903135999979
+    },
+    "fixed-standalone-d": {
+      "policy": "00.parquet",
+      "auto_op_parallelism": false,
+      "explicit_cap": null,
+      "executor": "default",
+      "export_rows": 97,
+      "output_sorted_sha256": "cf1f9a1220d8fa34af4dad3156b8eaa978bc277fc72325f0e23c98ddfd6533d3",
+      "seconds": 24.394535300001735
+    },
+    "full-explicit": {
+      "policy": "shards",
+      "auto_op_parallelism": false,
+      "explicit_cap": 4,
+      "executor": "ray",
+      "export_rows": 3672,
+      "output_sorted_sha256": "2e71c67bcef68588c7e7db97b7ed6f6addb1e6fcb8184f2899f680ac1cf2bd48",
+      "seconds": 53.78726040000038
+    },
+    "full-fixed-retry": {
+      "policy": "shards",
+      "auto_op_parallelism": false,
+      "explicit_cap": null,
+      "executor": "ray",
+      "export_rows": 3672,
+      "output_sorted_sha256": "2e71c67bcef68588c7e7db97b7ed6f6addb1e6fcb8184f2899f680ac1cf2bd48",
+      "seconds": 45.09316010000475
+    }
+  },
+  "linux_unit_tests_passed": 47,
+  "main_reproduction": "TypeError comparing NoneType while constructing FusedFilter"
+}
