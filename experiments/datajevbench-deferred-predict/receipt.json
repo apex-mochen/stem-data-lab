@@ -1,0 +1,387 @@
+{
+  "capture_sha256": "9151f4fa0907b13e3875969d6ad9b86b0468d743b0cedd70be89198f8907aabe",
+  "suites": {
+    "official": {
+      "baseline": {
+        "completed_resume": {
+          "error": "RuntimeError: probe model unavailable",
+          "exit_code": 1,
+          "initializations": 1,
+          "journal_unchanged": true,
+          "predictions": 0
+        },
+        "fresh": {
+          "exit_code": 0,
+          "initializations": 1,
+          "predictions": 500
+        },
+        "invalid_resume": {
+          "error": "ValueError: Request hash differs for D1-023dca27c06a775b",
+          "exit_code": 1,
+          "initializations": 1,
+          "journal_unchanged": true,
+          "predictions": 0
+        },
+        "matches_fresh_score": true,
+        "ordered_predictions_sha256": "2c4d32071bd436c962ab4f6c730111455388a9f75e705ab513223913f12f4464",
+        "partial_resume": {
+          "exit_code": 0,
+          "initializations": 1,
+          "predictions": 250
+        },
+        "partial_startup_failure": {
+          "error": "RuntimeError: probe model unavailable",
+          "exit_code": 1,
+          "initializations": 1,
+          "journal_unchanged": true,
+          "predictions": 0
+        },
+        "score": {
+          "attempted": 500,
+          "by_subset": {
+            "D1": {
+              "accuracy": 0.5,
+              "brier": null,
+              "correct": 45,
+              "ece": null,
+              "missing": 0,
+              "probabilistic": 0,
+              "total": 90,
+              "valid": 90
+            },
+            "D2": {
+              "accuracy": 0.011111111111111112,
+              "brier": null,
+              "correct": 1,
+              "ece": null,
+              "missing": 0,
+              "probabilistic": 0,
+              "total": 90,
+              "valid": 90
+            },
+            "D3": {
+              "accuracy": 0.425,
+              "brier": null,
+              "correct": 34,
+              "ece": null,
+              "missing": 0,
+              "probabilistic": 0,
+              "total": 80,
+              "valid": 80
+            },
+            "D4": {
+              "accuracy": 0.51,
+              "brier": null,
+              "correct": 51,
+              "ece": null,
+              "missing": 0,
+              "probabilistic": 0,
+              "total": 100,
+              "valid": 100
+            },
+            "D5": {
+              "accuracy": 0.3125,
+              "brier": null,
+              "correct": 25,
+              "ece": null,
+              "missing": 0,
+              "probabilistic": 0,
+              "total": 80,
+              "valid": 80
+            },
+            "D6": {
+              "accuracy": 0.18333333333333332,
+              "brier": null,
+              "correct": 11,
+              "ece": null,
+              "missing": 0,
+              "probabilistic": 0,
+              "total": 60,
+              "valid": 60
+            }
+          },
+          "overall": {
+            "accuracy": 0.334,
+            "brier": null,
+            "correct": 167,
+            "ece": null,
+            "missing": 0,
+            "probabilistic": 0,
+            "total": 500,
+            "valid": 500
+          }
+        }
+      },
+      "candidate": {
+        "completed_resume": {
+          "exit_code": 0,
+          "initializations": 0,
+          "journal_unchanged": true,
+          "predictions": 0
+        },
+        "fresh": {
+          "exit_code": 0,
+          "initializations": 1,
+          "predictions": 500
+        },
+        "invalid_resume": {
+          "error": "ValueError: Request hash differs for D1-023dca27c06a775b",
+          "exit_code": 1,
+          "initializations": 0,
+          "journal_unchanged": true,
+          "predictions": 0
+        },
+        "matches_fresh_score": true,
+        "ordered_predictions_sha256": "2c4d32071bd436c962ab4f6c730111455388a9f75e705ab513223913f12f4464",
+        "partial_resume": {
+          "exit_code": 0,
+          "initializations": 1,
+          "predictions": 250
+        },
+        "partial_startup_failure": {
+          "error": "RuntimeError: probe model unavailable",
+          "exit_code": 1,
+          "initializations": 1,
+          "journal_unchanged": true,
+          "predictions": 0
+        },
+        "score": {
+          "attempted": 500,
+          "by_subset": {
+            "D1": {
+              "accuracy": 0.5,
+              "brier": null,
+              "correct": 45,
+              "ece": null,
+              "missing": 0,
+              "probabilistic": 0,
+              "total": 90,
+              "valid": 90
+            },
+            "D2": {
+              "accuracy": 0.011111111111111112,
+              "brier": null,
+              "correct": 1,
+              "ece": null,
+              "missing": 0,
+              "probabilistic": 0,
+              "total": 90,
+              "valid": 90
+            },
+            "D3": {
+              "accuracy": 0.425,
+              "brier": null,
+              "correct": 34,
+              "ece": null,
+              "missing": 0,
+              "probabilistic": 0,
+              "total": 80,
+              "valid": 80
+            },
+            "D4": {
+              "accuracy": 0.51,
+              "brier": null,
+              "correct": 51,
+              "ece": null,
+              "missing": 0,
+              "probabilistic": 0,
+              "total": 100,
+              "valid": 100
+            },
+            "D5": {
+              "accuracy": 0.3125,
+              "brier": null,
+              "correct": 25,
+              "ece": null,
+              "missing": 0,
+              "probabilistic": 0,
+              "total": 80,
+              "valid": 80
+            },
+            "D6": {
+              "accuracy": 0.18333333333333332,
+              "brier": null,
+              "correct": 11,
+              "ece": null,
+              "missing": 0,
+              "probabilistic": 0,
+              "total": 60,
+              "valid": 60
+            }
+          },
+          "overall": {
+            "accuracy": 0.334,
+            "brier": null,
+            "correct": 167,
+            "ece": null,
+            "missing": 0,
+            "probabilistic": 0,
+            "total": 500,
+            "valid": 500
+          }
+        }
+      }
+    },
+    "piccolo": {
+      "baseline": {
+        "completed_resume": {
+          "error": "RuntimeError: probe model unavailable",
+          "exit_code": 1,
+          "initializations": 1,
+          "journal_unchanged": true,
+          "predictions": 0
+        },
+        "fresh": {
+          "exit_code": 0,
+          "initializations": 1,
+          "predictions": 18
+        },
+        "invalid_resume": {
+          "error": "ValueError: Request hash differs for D1-065ada1d440d9eee",
+          "exit_code": 1,
+          "initializations": 1,
+          "journal_unchanged": true,
+          "predictions": 0
+        },
+        "matches_fresh_score": true,
+        "ordered_predictions_sha256": "798742ce199ccc8ad94e6f2b281219f381233acd1a4cfc682c5328a4653a028c",
+        "partial_resume": {
+          "exit_code": 0,
+          "initializations": 1,
+          "predictions": 9
+        },
+        "partial_startup_failure": {
+          "error": "RuntimeError: probe model unavailable",
+          "exit_code": 1,
+          "initializations": 1,
+          "journal_unchanged": true,
+          "predictions": 0
+        },
+        "score": {
+          "attempted": 18,
+          "by_subset": {
+            "D1": {
+              "accuracy": 1.0,
+              "brier": 0.01082495008791883,
+              "correct": 6,
+              "ece": 0.03590316692672189,
+              "missing": 0,
+              "probabilistic": 6,
+              "total": 6,
+              "valid": 6
+            },
+            "D3": {
+              "accuracy": 0.5,
+              "brier": 0.5325002315528335,
+              "correct": 3,
+              "ece": 0.31830940642389355,
+              "missing": 0,
+              "probabilistic": 6,
+              "total": 6,
+              "valid": 6
+            },
+            "D4": {
+              "accuracy": 0.5,
+              "brier": 0.5639873194380639,
+              "correct": 3,
+              "ece": 0.3382544112348434,
+              "missing": 0,
+              "probabilistic": 6,
+              "total": 6,
+              "valid": 6
+            }
+          },
+          "overall": {
+            "accuracy": 0.6666666666666666,
+            "brier": 0.369104167026272,
+            "correct": 12,
+            "ece": 0.2308223281951529,
+            "missing": 0,
+            "probabilistic": 18,
+            "total": 18,
+            "valid": 18
+          }
+        }
+      },
+      "candidate": {
+        "completed_resume": {
+          "exit_code": 0,
+          "initializations": 0,
+          "journal_unchanged": true,
+          "predictions": 0
+        },
+        "fresh": {
+          "exit_code": 0,
+          "initializations": 1,
+          "predictions": 18
+        },
+        "invalid_resume": {
+          "error": "ValueError: Request hash differs for D1-065ada1d440d9eee",
+          "exit_code": 1,
+          "initializations": 0,
+          "journal_unchanged": true,
+          "predictions": 0
+        },
+        "matches_fresh_score": true,
+        "ordered_predictions_sha256": "798742ce199ccc8ad94e6f2b281219f381233acd1a4cfc682c5328a4653a028c",
+        "partial_resume": {
+          "exit_code": 0,
+          "initializations": 1,
+          "predictions": 9
+        },
+        "partial_startup_failure": {
+          "error": "RuntimeError: probe model unavailable",
+          "exit_code": 1,
+          "initializations": 1,
+          "journal_unchanged": true,
+          "predictions": 0
+        },
+        "score": {
+          "attempted": 18,
+          "by_subset": {
+            "D1": {
+              "accuracy": 1.0,
+              "brier": 0.01082495008791883,
+              "correct": 6,
+              "ece": 0.03590316692672189,
+              "missing": 0,
+              "probabilistic": 6,
+              "total": 6,
+              "valid": 6
+            },
+            "D3": {
+              "accuracy": 0.5,
+              "brier": 0.5325002315528335,
+              "correct": 3,
+              "ece": 0.31830940642389355,
+              "missing": 0,
+              "probabilistic": 6,
+              "total": 6,
+              "valid": 6
+            },
+            "D4": {
+              "accuracy": 0.5,
+              "brier": 0.5639873194380639,
+              "correct": 3,
+              "ece": 0.3382544112348434,
+              "missing": 0,
+              "probabilistic": 6,
+              "total": 6,
+              "valid": 6
+            }
+          },
+          "overall": {
+            "accuracy": 0.6666666666666666,
+            "brier": 0.369104167026272,
+            "correct": 12,
+            "ece": 0.2308223281951529,
+            "missing": 0,
+            "probabilistic": 18,
+            "total": 18,
+            "valid": 18
+          }
+        }
+      }
+    }
+  }
+}
