@@ -22,3 +22,5 @@ The table uses three independently started, warmed clusters per policy. Policy a
 3. Run `bash run_matrix.sh source-shards wide-shards results`. The script writes the per-run logs, input and output digests, timing and summary to `results`.
 
 [Summary](report.json) · [Nine raw receipts](matrix/)
+
+[Follow-up on ready batch size and uneven task lengths](quorum/)

@@ -1,0 +1,49 @@
+{
+  "ray_commit": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+  "workloads": {
+    "skew4": {
+      "output_sha256": "4fdd7985d01899c071810cc6b0c4edd059f1a741c95961cd248bb8652ca8f0fc",
+      "policies": {
+        "all": {
+          "rows": 240,
+          "median_wall_s": 12.260788460999947,
+          "median_steps": 210,
+          "median_thread_cpu_s": 0.4642147000000001,
+          "late_completions": 4,
+          "observed_completions": 720,
+          "paired_wall_pct": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "any": {
+          "rows": 240,
+          "median_wall_s": 7.072168427999941,
+          "median_steps": 386,
+          "median_thread_cpu_s": 0.6678209999999994,
+          "late_completions": 4,
+          "observed_completions": 720,
+          "paired_wall_pct": [
+            -42.110761884711856,
+            -42.88572238093834,
+            -40.88755495743148
+          ]
+        },
+        "half": {
+          "rows": 240,
+          "median_wall_s": 6.0513546749999705,
+          "median_steps": 454,
+          "median_thread_cpu_s": 0.5231855000000005,
+          "late_completions": 6,
+          "observed_completions": 720,
+          "paired_wall_pct": [
+            -50.500131901753306,
+            -51.059683802674385,
+            -53.45234553036774
+          ]
+        }
+      }
+    }
+  }
+}

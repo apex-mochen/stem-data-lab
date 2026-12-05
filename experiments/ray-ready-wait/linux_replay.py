@@ -47,6 +47,12 @@ def short_map(batch):
     return batch.append_column("worker", pa.array([ray.get_runtime_context().get_node_id()] * batch.num_rows))
 
 
+def skew_map(batch):
+    row_id = batch["id"][0].as_py()
+    sleep(0.17 if row_id % 4 == 0 else 0.01)
+    return batch.append_column("worker", pa.array([ray.get_runtime_context().get_node_id()] * batch.num_rows))
+
+
 def wide_reference(shards):
     keys = ["row_id", "text"]
     table = pa.concat_tables([pq.read_table(path, columns=keys) for path in shards]).combine_chunks()
@@ -118,8 +124,9 @@ def instrument():
 
 def profile(profile_name, paths, expected, workers, *, warm=False):
     context = ray.data.DataContext.get_current()
-    short = profile_name == "short"
-    context.execution_options.resource_limits = ExecutionResources.for_limits(cpu=4 if short else 6)
+    short = profile_name != "wide"
+    cpus = 6 if profile_name in ("short6", "wide") else 4
+    context.execution_options.resource_limits = ExecutionResources.for_limits(cpu=cpus)
     context.execution_options.preserve_order = True
     if short:
         count = 48 if warm else TASKS
@@ -132,7 +139,8 @@ def profile(profile_name, paths, expected, workers, *, warm=False):
         start = perf_counter()
         if short:
             dataset = ray.data.range(count, override_num_blocks=count).map_batches(
-                short_map, batch_format="pyarrow", batch_size=None, num_cpus=1
+                skew_map if profile_name == "skew4" else short_map,
+                batch_format="pyarrow", batch_size=None, num_cpus=1
             )
         else:
             dataset = ray.data.read_parquet(paths, override_num_blocks=256).map_batches(
@@ -216,9 +224,12 @@ def main(args):
 
 if __name__ == "__main__":
     cli = argparse.ArgumentParser(description=__doc__)
-    cli.add_argument("--variant", choices=("all", "any", "collect"), required=True)
+    cli.add_argument("--variant", choices=("all", "any", "collect", "tail", "half"), required=True)
     cli.add_argument("--module-sha256", required=True)
     for name in ("fixture", "shards", "out"):
         cli.add_argument(f"--{name}", required=True, type=Path)
-    cli.add_argument("--profiles", nargs="+", choices=("short", "wide"), default=("short", "wide"))
+    cli.add_argument(
+        "--profiles", nargs="+", choices=("short", "short4", "short6", "wide", "skew4"),
+        default=("short", "wide"),
+    )
     main(cli.parse_args())
