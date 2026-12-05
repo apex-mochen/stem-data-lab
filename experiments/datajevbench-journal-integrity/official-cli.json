@@ -1,0 +1,78 @@
+{
+  "total": 500,
+  "inputs_sha256": "5360d9f2992558fb30729c81ecbeb9e4f55bc1b0b21b3787ad96ae98631b4c0f",
+  "scorer_sha256": "4286dd5aae0c01949b2dc75052733cf5ee0bb70c5df4142be2817fc5f8070181",
+  "overall": {
+    "accuracy": 0.334,
+    "brier": null,
+    "correct": 167,
+    "ece": null,
+    "missing": 0,
+    "probabilistic": 0,
+    "total": 500,
+    "valid": 500
+  },
+  "by_subset": {
+    "D1": {
+      "accuracy": 0.5,
+      "brier": null,
+      "correct": 45,
+      "ece": null,
+      "missing": 0,
+      "probabilistic": 0,
+      "total": 90,
+      "valid": 90
+    },
+    "D2": {
+      "accuracy": 0.011111111111111112,
+      "brier": null,
+      "correct": 1,
+      "ece": null,
+      "missing": 0,
+      "probabilistic": 0,
+      "total": 90,
+      "valid": 90
+    },
+    "D3": {
+      "accuracy": 0.425,
+      "brier": null,
+      "correct": 34,
+      "ece": null,
+      "missing": 0,
+      "probabilistic": 0,
+      "total": 80,
+      "valid": 80
+    },
+    "D4": {
+      "accuracy": 0.51,
+      "brier": null,
+      "correct": 51,
+      "ece": null,
+      "missing": 0,
+      "probabilistic": 0,
+      "total": 100,
+      "valid": 100
+    },
+    "D5": {
+      "accuracy": 0.3125,
+      "brier": null,
+      "correct": 25,
+      "ece": null,
+      "missing": 0,
+      "probabilistic": 0,
+      "total": 80,
+      "valid": 80
+    },
+    "D6": {
+      "accuracy": 0.18333333333333332,
+      "brier": null,
+      "correct": 11,
+      "ece": null,
+      "missing": 0,
+      "probabilistic": 0,
+      "total": 60,
+      "valid": 60
+    }
+  },
+  "ordered_prediction_sha256": "2c4d32071bd436c962ab4f6c730111455388a9f75e705ab513223913f12f4464"
+}

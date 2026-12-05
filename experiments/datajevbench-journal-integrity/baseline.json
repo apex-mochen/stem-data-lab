@@ -1,0 +1,131 @@
+{
+  "official_tasks": 500,
+  "input_sha256": "5360d9f2992558fb30729c81ecbeb9e4f55bc1b0b21b3787ad96ae98631b4c0f",
+  "recording_sha256": "9151f4fa0907b13e3875969d6ad9b86b0468d743b0cedd70be89198f8907aabe",
+  "capture_sha256": "6298f9526b00d48d74d91a57768f0229123f00e86261e32e5851a7fe047e97dd",
+  "capture_responses": 18,
+  "replayed_responses": 9,
+  "remote_model_calls": 0,
+  "committed_input_prefix_sha256": "eaf00a478cbbcfeda9fd48e0ea859c98adff42466621ac6ef2d425300ea6b337",
+  "prediction_sha256": "21b9946c462c5b61eae918505701202b455c6335bed53f904760b24ade26337c",
+  "overall": {
+    "total": 500,
+    "valid": 18,
+    "missing": 482,
+    "correct": 12,
+    "accuracy": 0.024,
+    "probabilistic": 18,
+    "ece": null,
+    "brier": null
+  },
+  "by_subset": {
+    "D1": {
+      "total": 90,
+      "valid": 6,
+      "missing": 84,
+      "correct": 6,
+      "accuracy": 0.06666666666666667,
+      "probabilistic": 6,
+      "ece": null,
+      "brier": null
+    },
+    "D2": {
+      "total": 90,
+      "valid": 0,
+      "missing": 90,
+      "correct": 0,
+      "accuracy": 0.0,
+      "probabilistic": 0,
+      "ece": null,
+      "brier": null
+    },
+    "D3": {
+      "total": 80,
+      "valid": 6,
+      "missing": 74,
+      "correct": 3,
+      "accuracy": 0.0375,
+      "probabilistic": 6,
+      "ece": null,
+      "brier": null
+    },
+    "D4": {
+      "total": 100,
+      "valid": 6,
+      "missing": 94,
+      "correct": 3,
+      "accuracy": 0.03,
+      "probabilistic": 6,
+      "ece": null,
+      "brier": null
+    },
+    "D5": {
+      "total": 80,
+      "valid": 0,
+      "missing": 80,
+      "correct": 0,
+      "accuracy": 0.0,
+      "probabilistic": 0,
+      "ece": null,
+      "brier": null
+    },
+    "D6": {
+      "total": 60,
+      "valid": 0,
+      "missing": 60,
+      "correct": 0,
+      "accuracy": 0.0,
+      "probabilistic": 0,
+      "ece": null,
+      "brier": null
+    }
+  },
+  "checks": {
+    "attempt-after-success": {
+      "resume": {
+        "accepted": true,
+        "valid": 18,
+        "callbacks": 1,
+        "log_unchanged": false,
+        "scores_written": false
+      },
+      "score": {
+        "accepted": true,
+        "valid": 17,
+        "callbacks": 0,
+        "log_unchanged": true,
+        "scores_written": true
+      },
+      "read-only-score": {
+        "accepted": true,
+        "valid": 17,
+        "callbacks": 0,
+        "log_unchanged": true,
+        "scores_written": false
+      }
+    },
+    "invalid-retry-history": {
+      "resume": {
+        "accepted": false,
+        "reason": "Request hash differs",
+        "callbacks": 0,
+        "log_unchanged": true,
+        "scores_written": false
+      },
+      "score": {
+        "accepted": true,
+        "valid": 18,
+        "callbacks": 0,
+        "log_unchanged": true,
+        "scores_written": true
+      },
+      "read-only-score": {
+        "accepted": true,
+        "valid": 18,
+        "callbacks": 0,
+        "log_unchanged": true,
+        "scores_written": false
+      }
+    }
+  }
+}
