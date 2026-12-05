@@ -1,0 +1,3 @@
+baseline-manifest.json -text whitespace=cr-at-eol
+baseline-scores.json -text whitespace=cr-at-eol
+correct-answer-manifest.json -text

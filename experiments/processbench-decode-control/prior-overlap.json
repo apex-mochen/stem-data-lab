@@ -1,0 +1,29 @@
+{
+  "partitions": {
+    "all": {
+      "current_correct": 3,
+      "earlier_correct": 2,
+      "identical_case_ids": 31,
+      "question_groups": 16,
+      "same_step_prediction": 17,
+      "shared_question_groups": 16
+    },
+    "development": {
+      "current_correct": 0,
+      "earlier_correct": 0,
+      "identical_case_ids": 8,
+      "question_groups": 4,
+      "same_step_prediction": 6,
+      "shared_question_groups": 4
+    },
+    "heldout": {
+      "current_correct": 3,
+      "earlier_correct": 2,
+      "identical_case_ids": 23,
+      "question_groups": 12,
+      "same_step_prediction": 11,
+      "shared_question_groups": 12
+    }
+  },
+  "prior_scores_sha256": "c19eaee3dc7c3c97ce195da8509369b591f7d7d57774525cb8210fd578f1c01c"
+}
