@@ -474,3 +474,35 @@ metadata mode set `RAY_DATA_METADATA_PREFETCH_ON_THREAD=1` and pass
 `--threaded`. Repeat with the candidate install and `--variant candidate`.
 
 [Per-run receipts](actor-lineage-default-guard-ubuntu.json)
+
+## Closing a public consumer while output reads are paused
+
+This control closes the `iter_batches()` generator after one eight-row batch, while the same Parquet pipeline still has six queued output blocks and the test backpressure policy returns zero. It finishes one running map task while the consumer is not waiting. The candidate has already admitted a third task by the time of close. The baseline still reports the finished task in its active set. The outstanding tasks keep their UDF gates closed throughout the independent subsequent read.
+
+The replay uses the `558a8ca` Windows nightly and the exact `73599fff` operator from [Ray #68782](https://github.com/ray-project/ray/pull/68782). It covers ordered and unordered iteration and both inline and threaded metadata, with two CPUs and a 96 MiB object store. The second round reversed the arm and metadata order and added a final observation after dropping references held by the probe.
+
+| Check | Baseline | Candidate |
+| --- | ---: | ---: |
+| Third task starts while reads remain closed | 0/8 within the observation window | 8/8 |
+| Scheduler stopped and old queues empty on return from close | 8/8 | 8/8 |
+| Fresh Parquet pipeline returns all 96 rows | 8/8 | 8/8 |
+| Map worker processes exited due to force cancellation per close | 1 | 2 |
+| Fresh read wall time, median across cases | 1.89 s | 5.15 s |
+
+Both CPU slots were available within 17 ms of calling `close()` in all 16 cases. The fresh pipeline matched all 96 rows across both arms and used source order in the ordered cases. The local Windows worker logs show one more force-cancelled worker per candidate case. The Raylet started more worker processes during seven of the eight paired fresh reads. The extra cancellation is consistent with the startup cost seen in this early-exit workload. This comparison does not isolate each component of the fresh-read time.
+
+The test kept the old executor alive briefly to inspect its reference counter. Some cases still showed up to 1,248 attributed bytes after the fresh read and a three-second grace period. In all eight second-round cases, those bytes reached zero after dropping the probe's references to the stopped execution and its dataset and collecting garbage. Windows Raylet stderr contained access-violation messages in both arms. All eight driver invocations exited successfully and completed their receipts. The replay covers a single local Windows cluster and the controlled consumer-close case.
+
+### Reproduce the consumer-close control
+
+Use the pinned base wheel and exact candidate operator described above. From this directory and with the matching package on `PYTHONPATH`, run:
+
+```powershell
+$env:RAY_USAGE_STATS_ENABLED = '0'
+$env:RAY_DATA_METADATA_PREFETCH_ON_THREAD = '1'
+python public_consumer_close.py baseline D:/ray-close-baseline-threaded
+```
+
+Repeat with the candidate package and `candidate`. Set `RAY_DATA_METADATA_PREFETCH_ON_THREAD` to `0` for inline metadata. Use fresh output directories with enough room for Ray's local data. To extract the worker counts from the local logs, pass the output directories to `public_consumer_close_report.py --output combined.json`.
+
+[Per-run receipts and local worker log counts](public-consumer-close-windows.json)
