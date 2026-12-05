@@ -1,0 +1,1076 @@
+{
+  "inspect_git_revision": "987f9fa436f64ffb04e986fc805584c29204acd8",
+  "python_version": "3.12.14",
+  "cases": {
+    "control": {
+      "input_sha256": "0dbf8c8d8971c6897d595979f72a75247c3c2448073e5445b7e95721f000af6d",
+      "input_unchanged": true,
+      "identical_log_control": true,
+      "runs": {
+        "python_append": {
+          "scores_matched": 20,
+          "samples_checked": 20,
+          "events_checked": 244,
+          "samples_reordered": 5,
+          "samples_with_event_changes": 0,
+          "preserved": false,
+          "missing_samples": [],
+          "added_samples": [],
+          "differences": [
+            {
+              "id": "gsm8k-test:1081",
+              "epoch": 1,
+              "before_events": 12,
+              "after_events": 12,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:FMzjusmTFUAsow6JdTaGMT",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "7eb3e99fed043f730ddd0c5d236e85109fa98f168f72fac9be23215f9794451f"
+                },
+                "observed": {
+                  "id": "uuid:2uup6hhNGLWxkFnuzFxMxY",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "019c33e09234863d39917bae9bb61e403264a258641b2f0d54da0c25245d3a70"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1230",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:TDtpWoJdqLacaJ6X7d2M5h",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "db09d7d999a5882281398a609569fc36703828b9f5c1070d38827ea0059c7c0c"
+                },
+                "observed": {
+                  "id": "uuid:bQiHZDMZoFxYwatxtzy6Ww",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "b2b16ec1319ccf38d37a377cbafce5cf76015f960ce3757e748ddddc8c433107"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1265",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:YYS8B4GToMiuM85FGEohfo",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "07af96c7e12666894b2779b57195fe29a068f402acc6e90039c617029c36c5f8"
+                },
+                "observed": {
+                  "id": "uuid:BFWgqFHKyRqch4xdVu7ciX",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "bdabce84a706b9dd8f6f40f290c1eed94553211584c5edb1188563a878acad45"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:295",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:mtoY5yfkCa2VhEGDQE5tRD",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "f99348df954ecf44442583bf1377d7ad00ed15bf9c8421ad785bc5ad622aecdc"
+                },
+                "observed": {
+                  "id": "uuid:Ua2ZwVrMaGaUzH2J92guQV",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "fe3a3c33a7dfe6c0c6e88fc5c79036df8adbc5d2d21816ef1be421a7f9cffdd7"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:866",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:aoYSVzFPvbGx6pQggGRjrd",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "b4c41ee48c63f9f4d006a8930f18da56a95e1644b9cd5ccc569f7293faffc4f3"
+                },
+                "observed": {
+                  "id": "uuid:K4JpYsSbNtfwdnZEi2seHR",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "8ad05d68c19fbde38f7bbd39be3d41256202eedf7f9d78bb912de413683ec2b2"
+                }
+              }
+            }
+          ]
+        },
+        "python_overwrite": {
+          "scores_matched": 20,
+          "samples_checked": 20,
+          "events_checked": 244,
+          "samples_reordered": 5,
+          "samples_with_event_changes": 0,
+          "preserved": false,
+          "missing_samples": [],
+          "added_samples": [],
+          "differences": [
+            {
+              "id": "gsm8k-test:1081",
+              "epoch": 1,
+              "before_events": 12,
+              "after_events": 12,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:FMzjusmTFUAsow6JdTaGMT",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "7eb3e99fed043f730ddd0c5d236e85109fa98f168f72fac9be23215f9794451f"
+                },
+                "observed": {
+                  "id": "uuid:2uup6hhNGLWxkFnuzFxMxY",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "019c33e09234863d39917bae9bb61e403264a258641b2f0d54da0c25245d3a70"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1230",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:TDtpWoJdqLacaJ6X7d2M5h",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "db09d7d999a5882281398a609569fc36703828b9f5c1070d38827ea0059c7c0c"
+                },
+                "observed": {
+                  "id": "uuid:bQiHZDMZoFxYwatxtzy6Ww",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "b2b16ec1319ccf38d37a377cbafce5cf76015f960ce3757e748ddddc8c433107"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1265",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:YYS8B4GToMiuM85FGEohfo",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "07af96c7e12666894b2779b57195fe29a068f402acc6e90039c617029c36c5f8"
+                },
+                "observed": {
+                  "id": "uuid:BFWgqFHKyRqch4xdVu7ciX",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "bdabce84a706b9dd8f6f40f290c1eed94553211584c5edb1188563a878acad45"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:295",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:mtoY5yfkCa2VhEGDQE5tRD",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "f99348df954ecf44442583bf1377d7ad00ed15bf9c8421ad785bc5ad622aecdc"
+                },
+                "observed": {
+                  "id": "uuid:Ua2ZwVrMaGaUzH2J92guQV",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "fe3a3c33a7dfe6c0c6e88fc5c79036df8adbc5d2d21816ef1be421a7f9cffdd7"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:866",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:aoYSVzFPvbGx6pQggGRjrd",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "b4c41ee48c63f9f4d006a8930f18da56a95e1644b9cd5ccc569f7293faffc4f3"
+                },
+                "observed": {
+                  "id": "uuid:K4JpYsSbNtfwdnZEi2seHR",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "8ad05d68c19fbde38f7bbd39be3d41256202eedf7f9d78bb912de413683ec2b2"
+                }
+              }
+            }
+          ]
+        },
+        "streaming_cli_append": {
+          "scores_matched": 20,
+          "samples_checked": 20,
+          "events_checked": 244,
+          "samples_reordered": 5,
+          "samples_with_event_changes": 0,
+          "preserved": false,
+          "missing_samples": [],
+          "added_samples": [],
+          "differences": [
+            {
+              "id": "gsm8k-test:1081",
+              "epoch": 1,
+              "before_events": 12,
+              "after_events": 12,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:FMzjusmTFUAsow6JdTaGMT",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "7eb3e99fed043f730ddd0c5d236e85109fa98f168f72fac9be23215f9794451f"
+                },
+                "observed": {
+                  "id": "uuid:2uup6hhNGLWxkFnuzFxMxY",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "019c33e09234863d39917bae9bb61e403264a258641b2f0d54da0c25245d3a70"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1230",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:TDtpWoJdqLacaJ6X7d2M5h",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "db09d7d999a5882281398a609569fc36703828b9f5c1070d38827ea0059c7c0c"
+                },
+                "observed": {
+                  "id": "uuid:bQiHZDMZoFxYwatxtzy6Ww",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "b2b16ec1319ccf38d37a377cbafce5cf76015f960ce3757e748ddddc8c433107"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1265",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:YYS8B4GToMiuM85FGEohfo",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "07af96c7e12666894b2779b57195fe29a068f402acc6e90039c617029c36c5f8"
+                },
+                "observed": {
+                  "id": "uuid:BFWgqFHKyRqch4xdVu7ciX",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "bdabce84a706b9dd8f6f40f290c1eed94553211584c5edb1188563a878acad45"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:295",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:mtoY5yfkCa2VhEGDQE5tRD",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "f99348df954ecf44442583bf1377d7ad00ed15bf9c8421ad785bc5ad622aecdc"
+                },
+                "observed": {
+                  "id": "uuid:Ua2ZwVrMaGaUzH2J92guQV",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "fe3a3c33a7dfe6c0c6e88fc5c79036df8adbc5d2d21816ef1be421a7f9cffdd7"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:866",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:aoYSVzFPvbGx6pQggGRjrd",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "b4c41ee48c63f9f4d006a8930f18da56a95e1644b9cd5ccc569f7293faffc4f3"
+                },
+                "observed": {
+                  "id": "uuid:K4JpYsSbNtfwdnZEi2seHR",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "8ad05d68c19fbde38f7bbd39be3d41256202eedf7f9d78bb912de413683ec2b2"
+                }
+              }
+            }
+          ]
+        },
+        "streaming_cli_overwrite": {
+          "scores_matched": 20,
+          "samples_checked": 20,
+          "events_checked": 244,
+          "samples_reordered": 5,
+          "samples_with_event_changes": 0,
+          "preserved": false,
+          "missing_samples": [],
+          "added_samples": [],
+          "differences": [
+            {
+              "id": "gsm8k-test:1081",
+              "epoch": 1,
+              "before_events": 12,
+              "after_events": 12,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:FMzjusmTFUAsow6JdTaGMT",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "7eb3e99fed043f730ddd0c5d236e85109fa98f168f72fac9be23215f9794451f"
+                },
+                "observed": {
+                  "id": "uuid:2uup6hhNGLWxkFnuzFxMxY",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "019c33e09234863d39917bae9bb61e403264a258641b2f0d54da0c25245d3a70"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1230",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:TDtpWoJdqLacaJ6X7d2M5h",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "db09d7d999a5882281398a609569fc36703828b9f5c1070d38827ea0059c7c0c"
+                },
+                "observed": {
+                  "id": "uuid:bQiHZDMZoFxYwatxtzy6Ww",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "b2b16ec1319ccf38d37a377cbafce5cf76015f960ce3757e748ddddc8c433107"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1265",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:YYS8B4GToMiuM85FGEohfo",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "07af96c7e12666894b2779b57195fe29a068f402acc6e90039c617029c36c5f8"
+                },
+                "observed": {
+                  "id": "uuid:BFWgqFHKyRqch4xdVu7ciX",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "bdabce84a706b9dd8f6f40f290c1eed94553211584c5edb1188563a878acad45"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:295",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:mtoY5yfkCa2VhEGDQE5tRD",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "f99348df954ecf44442583bf1377d7ad00ed15bf9c8421ad785bc5ad622aecdc"
+                },
+                "observed": {
+                  "id": "uuid:Ua2ZwVrMaGaUzH2J92guQV",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "fe3a3c33a7dfe6c0c6e88fc5c79036df8adbc5d2d21816ef1be421a7f9cffdd7"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:866",
+              "epoch": 1,
+              "before_events": 28,
+              "after_events": 28,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:aoYSVzFPvbGx6pQggGRjrd",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "b4c41ee48c63f9f4d006a8930f18da56a95e1644b9cd5ccc569f7293faffc4f3"
+                },
+                "observed": {
+                  "id": "uuid:K4JpYsSbNtfwdnZEi2seHR",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "8ad05d68c19fbde38f7bbd39be3d41256202eedf7f9d78bb912de413683ec2b2"
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    "injected_retry": {
+      "input_sha256": "400fdf95fcd75a89af109766d6f29cc4d8838fa018069743d60dc95db475aa07",
+      "input_unchanged": true,
+      "identical_log_control": true,
+      "runs": {
+        "python_append": {
+          "scores_matched": 20,
+          "samples_checked": 20,
+          "events_checked": 264,
+          "samples_reordered": 5,
+          "samples_with_event_changes": 0,
+          "preserved": false,
+          "missing_samples": [],
+          "added_samples": [],
+          "differences": [
+            {
+              "id": "gsm8k-test:1081",
+              "epoch": 1,
+              "before_events": 16,
+              "after_events": 16,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:ZM24HKW2ZKxcNvodzrJWGc",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "ccd8f953af6221687dff235597311a7149ed55c0a8f944c4990128a22eb20847"
+                },
+                "observed": {
+                  "id": "uuid:9LJACF2KXwwexcLLSeF5vM",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "3068b4254f1835f549266244695927e58e1b3b385899207fc0415d147d1aec21"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1230",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:TVqDnjy6dD8nr7zxH997rj",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "f4098a9ef4b2f10b72ff647c9ba68d2f95013f9e6bbc8f5bc3e64fd041bf6854"
+                },
+                "observed": {
+                  "id": "uuid:LdwTDHujhVwVTrjpxhKs7T",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "6ce65d0a9b5dec660f85c4bab2fa349eff57b50ddf96fed54f151f5a9fa1e8c4"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1265",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:oEthJG8SNp6Wev78WhpfMh",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "015c680a118f780298a80e64ca5b38ddaf7dcf509c2ef14b292742bd1792e71b"
+                },
+                "observed": {
+                  "id": "uuid:d3y7jw4XEHzPhSnrVQnqRT",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "fc5d691c29386c84c4acada0d143b7aefccf74564c354260bc8682af32c02955"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:295",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:8SPZWqwooQpUxACVoTVYry",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "ebda768aa4d2d1b0c57a1b5c6de28ad483b5cbe6f9cae0c0be4a000720dce0d1"
+                },
+                "observed": {
+                  "id": "uuid:afLjVYPhKYFoVFxiYFm72y",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "676c399ee5970c2c113d4baa68bc0f14fdb848a97586a501a160602d8f85bec9"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:866",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:LemRtu2P43fCNd7LB3BK62",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "d7b9d3fb1e85b88da2ca0fbb394494599fedef2595d20b56e9ec05840475e570"
+                },
+                "observed": {
+                  "id": "uuid:CRTtWxV2jAv9Jg9gQitQM4",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "7f7445b4d3aecfa38c09fe97ddc90830c9bd4f99c204e5a4fefdde3e9a280bcf"
+                }
+              }
+            }
+          ]
+        },
+        "python_overwrite": {
+          "scores_matched": 20,
+          "samples_checked": 20,
+          "events_checked": 264,
+          "samples_reordered": 5,
+          "samples_with_event_changes": 0,
+          "preserved": false,
+          "missing_samples": [],
+          "added_samples": [],
+          "differences": [
+            {
+              "id": "gsm8k-test:1081",
+              "epoch": 1,
+              "before_events": 16,
+              "after_events": 16,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:ZM24HKW2ZKxcNvodzrJWGc",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "ccd8f953af6221687dff235597311a7149ed55c0a8f944c4990128a22eb20847"
+                },
+                "observed": {
+                  "id": "uuid:9LJACF2KXwwexcLLSeF5vM",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "3068b4254f1835f549266244695927e58e1b3b385899207fc0415d147d1aec21"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1230",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:TVqDnjy6dD8nr7zxH997rj",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "f4098a9ef4b2f10b72ff647c9ba68d2f95013f9e6bbc8f5bc3e64fd041bf6854"
+                },
+                "observed": {
+                  "id": "uuid:LdwTDHujhVwVTrjpxhKs7T",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "6ce65d0a9b5dec660f85c4bab2fa349eff57b50ddf96fed54f151f5a9fa1e8c4"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1265",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:oEthJG8SNp6Wev78WhpfMh",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "015c680a118f780298a80e64ca5b38ddaf7dcf509c2ef14b292742bd1792e71b"
+                },
+                "observed": {
+                  "id": "uuid:d3y7jw4XEHzPhSnrVQnqRT",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "fc5d691c29386c84c4acada0d143b7aefccf74564c354260bc8682af32c02955"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:295",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:8SPZWqwooQpUxACVoTVYry",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "ebda768aa4d2d1b0c57a1b5c6de28ad483b5cbe6f9cae0c0be4a000720dce0d1"
+                },
+                "observed": {
+                  "id": "uuid:afLjVYPhKYFoVFxiYFm72y",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "676c399ee5970c2c113d4baa68bc0f14fdb848a97586a501a160602d8f85bec9"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:866",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:LemRtu2P43fCNd7LB3BK62",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "d7b9d3fb1e85b88da2ca0fbb394494599fedef2595d20b56e9ec05840475e570"
+                },
+                "observed": {
+                  "id": "uuid:CRTtWxV2jAv9Jg9gQitQM4",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "7f7445b4d3aecfa38c09fe97ddc90830c9bd4f99c204e5a4fefdde3e9a280bcf"
+                }
+              }
+            }
+          ]
+        },
+        "streaming_cli_append": {
+          "scores_matched": 20,
+          "samples_checked": 20,
+          "events_checked": 264,
+          "samples_reordered": 5,
+          "samples_with_event_changes": 0,
+          "preserved": false,
+          "missing_samples": [],
+          "added_samples": [],
+          "differences": [
+            {
+              "id": "gsm8k-test:1081",
+              "epoch": 1,
+              "before_events": 16,
+              "after_events": 16,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:ZM24HKW2ZKxcNvodzrJWGc",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "ccd8f953af6221687dff235597311a7149ed55c0a8f944c4990128a22eb20847"
+                },
+                "observed": {
+                  "id": "uuid:9LJACF2KXwwexcLLSeF5vM",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "3068b4254f1835f549266244695927e58e1b3b385899207fc0415d147d1aec21"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1230",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:TVqDnjy6dD8nr7zxH997rj",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "f4098a9ef4b2f10b72ff647c9ba68d2f95013f9e6bbc8f5bc3e64fd041bf6854"
+                },
+                "observed": {
+                  "id": "uuid:LdwTDHujhVwVTrjpxhKs7T",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "6ce65d0a9b5dec660f85c4bab2fa349eff57b50ddf96fed54f151f5a9fa1e8c4"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1265",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:oEthJG8SNp6Wev78WhpfMh",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "015c680a118f780298a80e64ca5b38ddaf7dcf509c2ef14b292742bd1792e71b"
+                },
+                "observed": {
+                  "id": "uuid:d3y7jw4XEHzPhSnrVQnqRT",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "fc5d691c29386c84c4acada0d143b7aefccf74564c354260bc8682af32c02955"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:295",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:8SPZWqwooQpUxACVoTVYry",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "ebda768aa4d2d1b0c57a1b5c6de28ad483b5cbe6f9cae0c0be4a000720dce0d1"
+                },
+                "observed": {
+                  "id": "uuid:afLjVYPhKYFoVFxiYFm72y",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "676c399ee5970c2c113d4baa68bc0f14fdb848a97586a501a160602d8f85bec9"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:866",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:LemRtu2P43fCNd7LB3BK62",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "d7b9d3fb1e85b88da2ca0fbb394494599fedef2595d20b56e9ec05840475e570"
+                },
+                "observed": {
+                  "id": "uuid:CRTtWxV2jAv9Jg9gQitQM4",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "7f7445b4d3aecfa38c09fe97ddc90830c9bd4f99c204e5a4fefdde3e9a280bcf"
+                }
+              }
+            }
+          ]
+        },
+        "streaming_cli_overwrite": {
+          "scores_matched": 20,
+          "samples_checked": 20,
+          "events_checked": 264,
+          "samples_reordered": 5,
+          "samples_with_event_changes": 0,
+          "preserved": false,
+          "missing_samples": [],
+          "added_samples": [],
+          "differences": [
+            {
+              "id": "gsm8k-test:1081",
+              "epoch": 1,
+              "before_events": 16,
+              "after_events": 16,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:ZM24HKW2ZKxcNvodzrJWGc",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "ccd8f953af6221687dff235597311a7149ed55c0a8f944c4990128a22eb20847"
+                },
+                "observed": {
+                  "id": "uuid:9LJACF2KXwwexcLLSeF5vM",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "3068b4254f1835f549266244695927e58e1b3b385899207fc0415d147d1aec21"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1230",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:TVqDnjy6dD8nr7zxH997rj",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "f4098a9ef4b2f10b72ff647c9ba68d2f95013f9e6bbc8f5bc3e64fd041bf6854"
+                },
+                "observed": {
+                  "id": "uuid:LdwTDHujhVwVTrjpxhKs7T",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "6ce65d0a9b5dec660f85c4bab2fa349eff57b50ddf96fed54f151f5a9fa1e8c4"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:1265",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:oEthJG8SNp6Wev78WhpfMh",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "015c680a118f780298a80e64ca5b38ddaf7dcf509c2ef14b292742bd1792e71b"
+                },
+                "observed": {
+                  "id": "uuid:d3y7jw4XEHzPhSnrVQnqRT",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "fc5d691c29386c84c4acada0d143b7aefccf74564c354260bc8682af32c02955"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:295",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:8SPZWqwooQpUxACVoTVYry",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "ebda768aa4d2d1b0c57a1b5c6de28ad483b5cbe6f9cae0c0be4a000720dce0d1"
+                },
+                "observed": {
+                  "id": "uuid:afLjVYPhKYFoVFxiYFm72y",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "676c399ee5970c2c113d4baa68bc0f14fdb848a97586a501a160602d8f85bec9"
+                }
+              }
+            },
+            {
+              "id": "gsm8k-test:866",
+              "epoch": 1,
+              "before_events": 32,
+              "after_events": 32,
+              "removed": [],
+              "added": [],
+              "changed_payloads": [],
+              "first_reorder": {
+                "retained_rank": 7,
+                "expected": {
+                  "id": "uuid:LemRtu2P43fCNd7LB3BK62",
+                  "position": 7,
+                  "event": "tool",
+                  "sha256": "d7b9d3fb1e85b88da2ca0fbb394494599fedef2595d20b56e9ec05840475e570"
+                },
+                "observed": {
+                  "id": "uuid:CRTtWxV2jAv9Jg9gQitQM4",
+                  "position": 7,
+                  "event": "span_end",
+                  "sha256": "7f7445b4d3aecfa38c09fe97ddc90830c9bd4f99c204e5a4fefdde3e9a280bcf"
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  }
+}

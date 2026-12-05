@@ -110,3 +110,37 @@ Arrow schema handling. One- and two-worker outputs produced byte-identical
 receipts containing the normalized text and history digests, source
 positions and event IDs. This audit uses text-only calculator traces.
 [Replay receipt](../results/gsm8k-tool-rollouts/inspect-datajuicer-lineage.json)
+
+## Check transcript order after rescoring
+
+Compare the original and rescored logs before using the latter for transcript
+review or lineage export. The audit pairs samples by ID and epoch and checks
+the relative order and payload of their events after excluding final scorer
+work in both logs. Intermediate scoring events remain part of the transcript.
+For older logs without event UUIDs, the audit pairs identical payloads by
+occurrence. The JSON report contains event positions, identifiers and digests.
+
+~~~bash
+python -m stem_trajectory.rescore_audit original.eval rescored.eval --require-preserved
+~~~
+
+Exit status `1` indicates a transcript difference. Use the original log for
+the review queue when this check fails.
+
+Generate the control and injected-retry logs with the approval replay above.
+In an environment with the extension installed, run the rescoring matrix
+against one original `.eval` from each arm.
+
+~~~bash
+python inspect_extension/replay_rescore_audit.py control.eval injected-retry.eval runs/rescore-audit --streaming-cli
+~~~
+
+On Inspect `987f9fa`, the Python API and CLI streaming path each reproduce
+[Inspect AI #6622](https://github.com/UKGovernmentBEIS/inspect_ai/issues/6622)
+in append and overwrite mode. In each mode, 5 of 20 samples in each arm have a
+different transcript order. All 244 control events and 264 injected-retry
+events outside final scorer work retain their payloads. All scores and
+oversight references match in both arms. This offline replay uses no additional
+model tokens. The approval events are from Inspect's automatic approver.
+
+[Recorded comparison](../results/gsm8k-tool-rollouts/inspect-rescore-transcript-audit.json)
