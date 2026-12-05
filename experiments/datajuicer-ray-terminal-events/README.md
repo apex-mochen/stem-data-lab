@@ -32,3 +32,24 @@ checks the terminal events and the output content digest. It does not measure
 production throughput or exercise recovery after a driver is forcibly stopped.
 
 [Paired receipts](results.json)
+
+## Partitioned execution and recovery
+
+The same terminal-event gap occurs in `ray_partitioned` when a worker raises
+or the Parquet destination is occupied. Replay the same input with two manual
+partitions and a checkpoint after each operator.
+
+```text
+python replay_partitioned.py INPUT.parquet MAIN_PARTITIONED_RESULTS
+python replay_partitioned.py INPUT.parquet CANDIDATE_PARTITIONED_RESULTS --expect-failure-event
+```
+
+The replay removes the fixture blocking the export and resubmits the original
+recipe with `--resume job`. It checks that the two partitions actually load
+their saved checkpoints, compares SHA-256 values for the checkpoint files, and
+checks the exported rows and their order against a fresh run. The baseline
+records only the successful attempt. The candidate records the failure and the
+later completion in order. The unit tests also verify that a rejected explicit
+resume leaves the historical event stream intact.
+
+[Partitioned execution receipts](partitioned-results.json)

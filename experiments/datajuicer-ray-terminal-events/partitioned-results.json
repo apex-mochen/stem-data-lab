@@ -1,0 +1,93 @@
+{
+  "baseline": {
+    "input_sha256": "cd3c6aacca98d43f46e1d5b4a6c4838e06a1124b35fa09f866b581b40c7b0643",
+    "input_rows": 8192,
+    "ray_version": "2.52.0",
+    "python_version": "3.12.14",
+    "revision": "66797faf55b76a1e1ac7531a303fbd65883c98c2",
+    "cases": {
+      "success": {
+        "ray_status": "SUCCEEDED",
+        "terminal_events": [
+          "job_complete"
+        ],
+        "terminal_error_type": null,
+        "output": {
+          "rows": 7217,
+          "ordered_sha256": "475c2bf125acf979a6d262f0dd6e739185265732a65441199c1e0e059c107357"
+        }
+      },
+      "operator-failure": {
+        "ray_status": "FAILED",
+        "terminal_events": [],
+        "terminal_error_type": null
+      },
+      "export-failure": {
+        "ray_status": "FAILED",
+        "terminal_events": [],
+        "terminal_error_type": null,
+        "resume": {
+          "ray_status": "SUCCEEDED",
+          "terminal_events_across_attempts": [
+            "job_complete"
+          ],
+          "unchanged_checkpoint_files": 16,
+          "output": {
+            "rows": 7217,
+            "ordered_sha256": "475c2bf125acf979a6d262f0dd6e739185265732a65441199c1e0e059c107357"
+          },
+          "reused_partitions": 2
+        }
+      }
+    }
+  },
+  "candidate": {
+    "input_sha256": "cd3c6aacca98d43f46e1d5b4a6c4838e06a1124b35fa09f866b581b40c7b0643",
+    "input_rows": 8192,
+    "ray_version": "2.52.0",
+    "python_version": "3.12.14",
+    "revision": "4fd91a029b98a6fda7f20bd9d9b9d9e9a12981b5",
+    "cases": {
+      "success": {
+        "ray_status": "SUCCEEDED",
+        "terminal_events": [
+          "job_complete"
+        ],
+        "terminal_error_type": null,
+        "output": {
+          "rows": 7217,
+          "ordered_sha256": "475c2bf125acf979a6d262f0dd6e739185265732a65441199c1e0e059c107357"
+        }
+      },
+      "operator-failure": {
+        "ray_status": "FAILED",
+        "terminal_events": [
+          "job_failed"
+        ],
+        "terminal_error_type": "RayTaskError(UserCodeException)"
+      },
+      "export-failure": {
+        "ray_status": "FAILED",
+        "terminal_events": [
+          "job_failed"
+        ],
+        "terminal_error_type": "FileExistsError",
+        "resume": {
+          "ray_status": "SUCCEEDED",
+          "terminal_events_across_attempts": [
+            "job_failed",
+            "job_complete"
+          ],
+          "reused_partitions": 2,
+          "unchanged_checkpoint_files": 16,
+          "output": {
+            "rows": 7217,
+            "ordered_sha256": "475c2bf125acf979a6d262f0dd6e739185265732a65441199c1e0e059c107357"
+          }
+        }
+      }
+    }
+  },
+  "focused_tests_passed": 53,
+  "standalone_runner_new_tests_passed": 2
+}
