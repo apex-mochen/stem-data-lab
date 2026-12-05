@@ -1,0 +1,68 @@
+{
+  "cohort_sha256": "b04f1903be5fa6384c9019596db90e3943774b6fa0e12eda0b379e657aeb6141",
+  "cohort_size": 20,
+  "reports": {
+    "serial_siblings": {
+      "counts": {
+        "samples": 5,
+        "executions": 10,
+        "errors": 5,
+        "approval_links": 10,
+        "retry_links": 0,
+        "within_proposal_links": 0,
+        "fanout_links": 0
+      },
+      "edges": []
+    },
+    "distinct_retry": {
+      "counts": {
+        "samples": 5,
+        "executions": 10,
+        "errors": 5,
+        "approval_links": 10,
+        "retry_links": 5,
+        "within_proposal_links": 0,
+        "fanout_links": 0
+      },
+      "edges": [
+        {
+          "sample": "gsm8k-test:1081",
+          "prior": "0:0",
+          "current": "1:0"
+        },
+        {
+          "sample": "gsm8k-test:1230",
+          "prior": "0:0",
+          "current": "1:0"
+        },
+        {
+          "sample": "gsm8k-test:1265",
+          "prior": "0:0",
+          "current": "1:0"
+        },
+        {
+          "sample": "gsm8k-test:295",
+          "prior": "0:0",
+          "current": "1:0"
+        },
+        {
+          "sample": "gsm8k-test:866",
+          "prior": "0:0",
+          "current": "1:0"
+        }
+      ]
+    },
+    "fanout_after_failure": {
+      "counts": {
+        "samples": 5,
+        "executions": 15,
+        "errors": 5,
+        "approval_links": 15,
+        "retry_links": 0,
+        "within_proposal_links": 0,
+        "fanout_links": 0
+      },
+      "edges": []
+    }
+  }
+}

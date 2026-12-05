@@ -206,3 +206,67 @@ bundle produced identical snapshot digests. Verdicts tied to the earlier
 queue could not be applied to the new queue.
 
 [Guarded review and repair receipt](../results/gsm8k-tool-rollouts/inspect-guarded-review-release.json)
+
+## Audit retries across tool proposals
+
+Inspect may execute two calls from the same message in separate serial stages.
+A later start time alone can turn the second predeclared call into a false
+retry. A later message containing multiple identical calls also leaves the
+attribution ambiguous. The scorer now requires a known retry proposal to
+differ from the failed proposal and contain a single matching action. Logs
+without proposal IDs continue to use the available timing evidence.
+
+The replay uses the first recorded calculator action from each applicable
+trajectory in the fixed 20-sample Qwen2.5 GSM8K cohort. Five trajectories have
+an applicable action. Each mode replays those arithmetic expressions, injects
+one failure per applicable trajectory and records Inspect's automatic
+approvals. The tool schedules are controlled fixtures. The replay makes no
+new model calls.
+
+| Mode | Executions checked | Retry links before | Retry links after |
+| --- | ---: | ---: | ---: |
+| Two serial calls from one message | 10 | 5 | 0 |
+| One call and one retry from distinct messages | 10 | 5 | 5 |
+| Failure followed by a two-call parallel proposal | 15 | 10 | 0 |
+
+All 35 execution-to-approval links survived. An independent replay of the
+earlier 40 saved control and retry trajectories preserved all previous
+execution and oversight records. The two new regressions fail on the old
+classifier. All 19 tests pass on Inspect 0.3.292 and upstream `53e2ed5`, which
+also agree on the report when re-scoring the same persisted logs.
+
+Start with the checked-in [native logs and receipts](../results/gsm8k-tool-rollouts/proposal-retries).
+Using the new classifier, run the replay from the repository root.
+
+~~~bash
+export PYTHONPATH=".:inspect_extension"
+logs=results/gsm8k-tool-rollouts/proposal-retries/logs
+data=results/gsm8k-tool-rollouts/rollouts.jsonl
+python inspect_extension/replay_proposal_retries.py audit --verify-rescore \
+  --data "$data" --logs "$logs" --output verified.json --lineage-output bridge.json
+python inspect_extension/replay_datajuicer_lineage.py prepare-mapper-input bridge.json mapper-input.jsonl
+~~~
+
+Use the Data-Juicer Ray recipe above on `mapper-input.jsonl`, then run the
+lineage audit for the baseline and patched bridge files against the same
+Parquet. The two bridge exports produce byte-identical mapper input. Two
+fresh Ray processes on Data-Juicer `cddfa57` emitted matching audit receipts
+for 62 rows including two empty controls, 35 execution links and five retries.
+The classifier changes the retry metadata while preserving normalized rows
+and original approval identities.
+
+To verify the released pair of versions directly, add
+[Curation Lab `68b7e00`](https://github.com/apex-mochen/llm-data-curation-lab/tree/68b7e0055856977b27a6f5df99d6e9acca925537)
+to `PYTHONPATH` and publish from the checked-in audits.
+
+~~~bash
+artifacts=results/gsm8k-tool-rollouts/proposal-retries
+python inspect_extension/publish_retry_repair.py \
+  --before "$artifacts/baseline-normalized.json" \
+  --after "$artifacts/repaired-normalized.json" --output verified-versions
+~~~
+
+Repeated publication produced the same version digests and a deliberately
+altered approval was rejected before publication. This is a repair of
+automatically derived retry metadata. The receipt records zero independent
+human annotations.

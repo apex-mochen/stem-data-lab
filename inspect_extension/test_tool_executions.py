@@ -72,6 +72,30 @@ def test_simultaneous_terminal_attempts_do_not_select_an_arbitrary_retry():
     assert entries[3]["retry_of"] is None
 
 
+def test_serial_siblings_are_not_retries_after_an_earlier_sibling_fails():
+    failed = call("failed", 0, 1, failed=True, call_message_id="batch")
+    sibling = call("sibling", 2, 3, failed=True, call_message_id="batch")
+    next_turn = call("retry", 4, 5, call_message_id="next-turn")
+    rows = analyze_executions([next_turn, sibling, failed])
+    assert rows[1]["retry_of"] is None
+    assert rows[2]["retry_of"]["event_uuid"] == "sibling"
+
+
+def test_fanout_does_not_attribute_one_failure_to_multiple_matching_calls():
+    failed = call("failed", 0, 1, failed=True, call_message_id="earlier")
+    first = call("first", 2, 4, call_message_id="fanout")
+    second = call("second", 2, 3, call_message_id="fanout")
+    unrelated = call("unrelated", 2, 3, call_message_id="fanout").model_copy(
+        update={"arguments": {"expression": "3+3"}}
+    )
+    assert all(
+        row["retry_of"] is None
+        for row in analyze_executions([failed, first, second, unrelated])
+    )
+    rows = analyze_executions([failed, first, unrelated])
+    assert [row["event_uuid"] for row in rows if row["retry_of"]] == ["first"]
+
+
 def test_scorer_spans_and_child_spans_are_excluded_from_model_call_counts():
     scoring = SpanBeginEvent(id="scoring", type="scorer", name="grader")
     nested = SpanBeginEvent(id="nested", parent_id="scoring", type="tool", name="grade")

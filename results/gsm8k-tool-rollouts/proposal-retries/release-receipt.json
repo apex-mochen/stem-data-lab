@@ -1,0 +1,14 @@
+{
+  "before_snapshot_sha256": "beb8d53bbb706cf082773f62582a954b37c3a365861496e42ab8e9dff4602101",
+  "after_snapshot_sha256": "1270aecc9f473938464ef456e2eb5b082019df1cdca2a73e1e3c86ed6ae238d4",
+  "rows": 62,
+  "executions": 35,
+  "removed_retries": {
+    "serial_siblings": 5,
+    "fanout_after_failure": 10
+  },
+  "retained_retries": {
+    "distinct_retry": 5
+  },
+  "independent_annotations": 0
+}

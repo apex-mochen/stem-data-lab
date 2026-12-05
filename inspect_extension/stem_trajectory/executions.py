@@ -128,16 +128,22 @@ def analyze_executions(
     """Classify recorded executions and link sequential retries within one span.
 
     A retry follows the latest uniquely identified completed failure for the
-    same span, bridge server, function and arguments. A repeat is an identical
-    successful result observed before a later call began. Interleaved calls and
-    truncated results do not supply repetition evidence. Calls made by scorers
-    are excluded so re-scoring cannot count grader work as model work.
+    same span, bridge server, function and arguments. A known proposal must
+    differ from the failed proposal and identify a single matching call.
+    A repeat is an identical successful result observed before a later call
+    began. Interleaved calls and truncated results do not supply repetition
+    evidence. Calls made by scorers are excluded from the audit.
     """
     return _classify(_tool_events(events, _scoring_spans(events), tool))
 
 
 def _classify(executions: Sequence[ToolEvent]) -> list[Execution]:
     entries = [_observed(event) for event in executions]
+    proposal_counts = Counter(
+        (entry.key, proposal)
+        for entry in entries
+        if (proposal := getattr(entry.event, "call_message_id", None)) is not None
+    )
     completed = sorted(
         (
             (item.event.completed, item)
@@ -166,12 +172,22 @@ def _classify(executions: Sequence[ToolEvent]) -> list[Execution]:
             cursor += 1
         previous = latest.get(entry.key)
         predecessor = previous[1] if previous is not None else None
+        proposal = getattr(event, "call_message_id", None)
+        if (
+            predecessor is not None
+            and proposal is not None
+            and (
+                proposal_counts[entry.key, proposal] > 1
+                or proposal == getattr(predecessor.event, "call_message_id", None)
+            )
+        ):
+            predecessor = None
         output.append(
             Execution(
                 **_reference(event),
                 tool=event.function,
                 span_id=event.span_id,
-                proposal_message_id=getattr(event, "call_message_id", None),
+                proposal_message_id=proposal,
                 result_message_id=event.message_id,
                 status=entry.status,
                 error_type=event.error.type if event.error is not None else None,
