@@ -1,0 +1,332 @@
+{
+  "changed_candidate_ids": [
+    "openthoughts-1599",
+    "openthoughts-3431",
+    "openthoughts-6789",
+    "openthoughts-2311",
+    "openthoughts-0713"
+  ],
+  "first": {
+    "baseline_sha256": "b19862e71ab2d0c3d0eff9b99695d53e535b29c48d9b1a909d908b4504d99876",
+    "queue_sha256": "bec92aa672d28012c73ef06a38fde405d74dccbccea7f2c03b802a5dfd89437f",
+    "review_counts": {
+      "helpful": 2,
+      "pending": 8,
+      "uncertain": 1,
+      "unhelpful": 1
+    },
+    "reviewed_sha256": "80b3375cc403c51af650ca1c88113caa95e7f44ebb3480a4618cca5c87a48baa"
+  },
+  "gsm8k_train_sha256": "17f347dc51477c50d4efb83959dbb7c56297aba886e5544ee2aaed3024813465",
+  "identical_independent_stage": true,
+  "model_training": false,
+  "original_gsm8k_sources": [
+    {
+      "id": "openthoughts-1599",
+      "source_row": 1599,
+      "source_row_sha256": "5c49b96b55c1d96d49bf8826b7a6290ea4f43d7069e1c09515d066f509166ba0"
+    },
+    {
+      "id": "openthoughts-3431",
+      "source_row": 3431,
+      "source_row_sha256": "711d86345f30e5a219a1ec2393638950b772eeabb6fc66f1c34b60a1dd686795"
+    },
+    {
+      "id": "openthoughts-1456",
+      "source_row": 1456,
+      "source_row_sha256": "ad9fb496ad58d4e0fe237ddfdabf05f66ccd2d6476f426182d627116ecb207c3"
+    },
+    {
+      "id": "openthoughts-1491",
+      "source_row": 1491,
+      "source_row_sha256": "71464fe81b4ab13ff9408e6f4a4dfc80e9a1f8572dcf5e37afcf71d913bb6f10"
+    },
+    {
+      "id": "openthoughts-6789",
+      "source_row": 6789,
+      "source_row_sha256": "393933e07b8ea148b2dc5e802bdede456e832cdbed7fda8cad78bc7da4da4932"
+    },
+    {
+      "id": "openthoughts-4814",
+      "source_row": 4814,
+      "source_row_sha256": "0e108d1e0b34ba66a8cdc93cc505614681b0f151389cc3a0e0e2ed2c4f944e23"
+    },
+    {
+      "id": "openthoughts-5461",
+      "source_row": 5461,
+      "source_row_sha256": "1a393274b1d774bcc584420d97f5573f5f04a559fbbb22d9bde1d48ec3e3c306"
+    },
+    {
+      "id": "openthoughts-0204",
+      "source_row": 204,
+      "source_row_sha256": "fa4d4e884109cd975a953ebc77cbe28f75e82acf4726b99f7ceb63c54a1b79d5"
+    },
+    {
+      "id": "openthoughts-2311",
+      "source_row": 2311,
+      "source_row_sha256": "53691886463fedbe6ed4e1438c0ba9c8bf2b34c38a3cf6419c63a8acddb2fc10"
+    },
+    {
+      "id": "openthoughts-7299",
+      "source_row": 7299,
+      "source_row_sha256": "fddfa405d7e8459d2d85d578167b25b3397642ddd13af5a21824eb2144a48e7f"
+    },
+    {
+      "id": "openthoughts-5397",
+      "source_row": 5397,
+      "source_row_sha256": "3ffe53bf7403f7b2a7e6aa5b4e184a7b93b2d467ae50b99023ee5bbdbbcce8df"
+    },
+    {
+      "id": "openthoughts-0713",
+      "source_row": 713,
+      "source_row_sha256": "650cd4d3b6976104d7ead6cfeb6b0acfff1461b4d59ddb7e727c4987bbee7b92"
+    }
+  ],
+  "rejected": [
+    "changed reviewer response",
+    "stale parent",
+    "conflicting verdict",
+    "different Analyzer manifest",
+    "same-size candidate corruption"
+  ],
+  "relocation_preserved_receipt": true,
+  "review_provenance": "simulation",
+  "second": {
+    "baseline_sha256": "b19862e71ab2d0c3d0eff9b99695d53e535b29c48d9b1a909d908b4504d99876",
+    "queue_sha256": "bec92aa672d28012c73ef06a38fde405d74dccbccea7f2c03b802a5dfd89437f",
+    "review_counts": {
+      "helpful": 3,
+      "pending": 5,
+      "uncertain": 2,
+      "unhelpful": 2
+    },
+    "reviewed_sha256": "e8bf891e55e5268efef07573b1bffc968a558b3455246d6b4ae0e615f1714904"
+  },
+  "source_trace": [
+    {
+      "candidate_pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+      "candidate_sha256": "12e6da64e9cb0355804413f81708671e9a29c6966fe72b2b62bd7843317fd39c",
+      "catalog_sha256": "327a30fa3e27ea4737a3ed46637c3b95f54a56ef77c805b756741c7be383885b",
+      "id": "openthoughts-1599",
+      "manifest_sha256": "c2ad5b8bb5926c9edc9eea4f83765d94177b2538990959d92340e573b4adb9e3",
+      "scope": {
+        "coordinator_id": "sft",
+        "plan_id": "p000",
+        "run_id": "lookup-replay",
+        "trial_id": "t001"
+      },
+      "selected_relation": {
+        "candidate_record_id": "openthoughts-1599",
+        "source_artifact_id": "sft-selected-examples",
+        "source_record_id": "openthoughts-1599"
+      }
+    },
+    {
+      "candidate_pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+      "candidate_sha256": "776826660fd564b387d2d2f4c168120be7fd686f6f8865ad157c29e8c4bf60a1",
+      "catalog_sha256": "327a30fa3e27ea4737a3ed46637c3b95f54a56ef77c805b756741c7be383885b",
+      "id": "openthoughts-3431",
+      "manifest_sha256": "c2ad5b8bb5926c9edc9eea4f83765d94177b2538990959d92340e573b4adb9e3",
+      "scope": {
+        "coordinator_id": "sft",
+        "plan_id": "p000",
+        "run_id": "lookup-replay",
+        "trial_id": "t001"
+      },
+      "selected_relation": {
+        "candidate_record_id": "openthoughts-3431",
+        "source_artifact_id": "sft-selected-examples",
+        "source_record_id": "openthoughts-3431"
+      }
+    },
+    {
+      "candidate_pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+      "candidate_sha256": "5ae20135d34cfcd49706388405729280bb8317043bf57d59d5b53cb3bcd7e956",
+      "catalog_sha256": "327a30fa3e27ea4737a3ed46637c3b95f54a56ef77c805b756741c7be383885b",
+      "id": "openthoughts-1456",
+      "manifest_sha256": "c2ad5b8bb5926c9edc9eea4f83765d94177b2538990959d92340e573b4adb9e3",
+      "scope": {
+        "coordinator_id": "sft",
+        "plan_id": "p000",
+        "run_id": "lookup-replay",
+        "trial_id": "t001"
+      },
+      "selected_relation": {
+        "candidate_record_id": "openthoughts-1456",
+        "source_artifact_id": "sft-selected-examples",
+        "source_record_id": "openthoughts-1456"
+      }
+    },
+    {
+      "candidate_pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+      "candidate_sha256": "4b8fb1fc077e16d55522fe66ba06243ed938530e38fb0ec2d2dc39b811620f81",
+      "catalog_sha256": "327a30fa3e27ea4737a3ed46637c3b95f54a56ef77c805b756741c7be383885b",
+      "id": "openthoughts-1491",
+      "manifest_sha256": "c2ad5b8bb5926c9edc9eea4f83765d94177b2538990959d92340e573b4adb9e3",
+      "scope": {
+        "coordinator_id": "sft",
+        "plan_id": "p000",
+        "run_id": "lookup-replay",
+        "trial_id": "t001"
+      },
+      "selected_relation": {
+        "candidate_record_id": "openthoughts-1491",
+        "source_artifact_id": "sft-selected-examples",
+        "source_record_id": "openthoughts-1491"
+      }
+    },
+    {
+      "candidate_pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+      "candidate_sha256": "6f147e439f0ce79add94f2e22186039166ba617c60a85e7384f81c858f84683c",
+      "catalog_sha256": "327a30fa3e27ea4737a3ed46637c3b95f54a56ef77c805b756741c7be383885b",
+      "id": "openthoughts-6789",
+      "manifest_sha256": "c2ad5b8bb5926c9edc9eea4f83765d94177b2538990959d92340e573b4adb9e3",
+      "scope": {
+        "coordinator_id": "sft",
+        "plan_id": "p000",
+        "run_id": "lookup-replay",
+        "trial_id": "t001"
+      },
+      "selected_relation": {
+        "candidate_record_id": "openthoughts-6789",
+        "source_artifact_id": "sft-selected-examples",
+        "source_record_id": "openthoughts-6789"
+      }
+    },
+    {
+      "candidate_pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+      "candidate_sha256": "0b563a0094a99561b6b771d38fd803c4c4654ff7dc2fe66dc12e7051df1d63e1",
+      "catalog_sha256": "327a30fa3e27ea4737a3ed46637c3b95f54a56ef77c805b756741c7be383885b",
+      "id": "openthoughts-4814",
+      "manifest_sha256": "c2ad5b8bb5926c9edc9eea4f83765d94177b2538990959d92340e573b4adb9e3",
+      "scope": {
+        "coordinator_id": "sft",
+        "plan_id": "p000",
+        "run_id": "lookup-replay",
+        "trial_id": "t001"
+      },
+      "selected_relation": {
+        "candidate_record_id": "openthoughts-4814",
+        "source_artifact_id": "sft-selected-examples",
+        "source_record_id": "openthoughts-4814"
+      }
+    },
+    {
+      "candidate_pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+      "candidate_sha256": "31c967a3d380f148c0d56c496409e09e0a5a182c6b135f012e2824b679bd83bb",
+      "catalog_sha256": "327a30fa3e27ea4737a3ed46637c3b95f54a56ef77c805b756741c7be383885b",
+      "id": "openthoughts-5461",
+      "manifest_sha256": "c2ad5b8bb5926c9edc9eea4f83765d94177b2538990959d92340e573b4adb9e3",
+      "scope": {
+        "coordinator_id": "sft",
+        "plan_id": "p000",
+        "run_id": "lookup-replay",
+        "trial_id": "t001"
+      },
+      "selected_relation": {
+        "candidate_record_id": "openthoughts-5461",
+        "source_artifact_id": "sft-selected-examples",
+        "source_record_id": "openthoughts-5461"
+      }
+    },
+    {
+      "candidate_pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+      "candidate_sha256": "b08911509cf85c95cea2a7515a85611f2aa9324f368b748dd67220ec0d18ff1d",
+      "catalog_sha256": "327a30fa3e27ea4737a3ed46637c3b95f54a56ef77c805b756741c7be383885b",
+      "id": "openthoughts-0204",
+      "manifest_sha256": "c2ad5b8bb5926c9edc9eea4f83765d94177b2538990959d92340e573b4adb9e3",
+      "scope": {
+        "coordinator_id": "sft",
+        "plan_id": "p000",
+        "run_id": "lookup-replay",
+        "trial_id": "t001"
+      },
+      "selected_relation": {
+        "candidate_record_id": "openthoughts-0204",
+        "source_artifact_id": "sft-selected-examples",
+        "source_record_id": "openthoughts-0204"
+      }
+    },
+    {
+      "candidate_pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+      "candidate_sha256": "7448a955514c7e93729dacd83c42b63381d0fe5576d23ba0e3eab8317604af45",
+      "catalog_sha256": "327a30fa3e27ea4737a3ed46637c3b95f54a56ef77c805b756741c7be383885b",
+      "id": "openthoughts-2311",
+      "manifest_sha256": "c2ad5b8bb5926c9edc9eea4f83765d94177b2538990959d92340e573b4adb9e3",
+      "scope": {
+        "coordinator_id": "sft",
+        "plan_id": "p000",
+        "run_id": "lookup-replay",
+        "trial_id": "t001"
+      },
+      "selected_relation": {
+        "candidate_record_id": "openthoughts-2311",
+        "source_artifact_id": "sft-selected-examples",
+        "source_record_id": "openthoughts-2311"
+      }
+    },
+    {
+      "candidate_pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+      "candidate_sha256": "c6abed24f80d137498f15ed32a78b844af13c7c7de527d1dd2bbd1bb909cedd3",
+      "catalog_sha256": "327a30fa3e27ea4737a3ed46637c3b95f54a56ef77c805b756741c7be383885b",
+      "id": "openthoughts-7299",
+      "manifest_sha256": "c2ad5b8bb5926c9edc9eea4f83765d94177b2538990959d92340e573b4adb9e3",
+      "scope": {
+        "coordinator_id": "sft",
+        "plan_id": "p000",
+        "run_id": "lookup-replay",
+        "trial_id": "t001"
+      },
+      "selected_relation": {
+        "candidate_record_id": "openthoughts-7299",
+        "source_artifact_id": "sft-selected-examples",
+        "source_record_id": "openthoughts-7299"
+      }
+    },
+    {
+      "candidate_pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+      "candidate_sha256": "51b72de94bdb565688e4ee4a6f4d9555f1d203b24a351def04049068fa2b9596",
+      "catalog_sha256": "327a30fa3e27ea4737a3ed46637c3b95f54a56ef77c805b756741c7be383885b",
+      "id": "openthoughts-5397",
+      "manifest_sha256": "c2ad5b8bb5926c9edc9eea4f83765d94177b2538990959d92340e573b4adb9e3",
+      "scope": {
+        "coordinator_id": "sft",
+        "plan_id": "p000",
+        "run_id": "lookup-replay",
+        "trial_id": "t001"
+      },
+      "selected_relation": {
+        "candidate_record_id": "openthoughts-5397",
+        "source_artifact_id": "sft-selected-examples",
+        "source_record_id": "openthoughts-5397"
+      }
+    },
+    {
+      "candidate_pool_sha256": "14c84ccbb2846207f7e1ba879a9c4f82f9b300fcef83ab15affa31f69e330272",
+      "candidate_sha256": "9f19920f12b64f3dc01b57117b7d8461e3b2b935a446d65cbaf8503769ce6b8d",
+      "catalog_sha256": "327a30fa3e27ea4737a3ed46637c3b95f54a56ef77c805b756741c7be383885b",
+      "id": "openthoughts-0713",
+      "manifest_sha256": "c2ad5b8bb5926c9edc9eea4f83765d94177b2538990959d92340e573b4adb9e3",
+      "scope": {
+        "coordinator_id": "sft",
+        "plan_id": "p000",
+        "run_id": "lookup-replay",
+        "trial_id": "t001"
+      },
+      "selected_relation": {
+        "candidate_record_id": "openthoughts-0713",
+        "source_artifact_id": "sft-selected-examples",
+        "source_record_id": "openthoughts-0713"
+      }
+    }
+  ],
+  "staged": {
+    "assigned": 12,
+    "baseline_sha256": "b19862e71ab2d0c3d0eff9b99695d53e535b29c48d9b1a909d908b4504d99876",
+    "queue_sha256": "bec92aa672d28012c73ef06a38fde405d74dccbccea7f2c03b802a5dfd89437f"
+  },
+  "verified_history": [
+    "80b3375cc403c51af650ca1c88113caa95e7f44ebb3480a4618cca5c87a48baa",
+    "e8bf891e55e5268efef07573b1bffc968a558b3455246d6b4ae0e615f1714904"
+  ]
+}

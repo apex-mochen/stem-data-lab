@@ -17,6 +17,10 @@ Open `runs/repair-demo/summary.json` for the model verdicts, source rows, repair
 
 For the first-error experiment, see the [ProcessBench replay](https://github.com/apex-mochen/stem-data-lab/tree/c880393a14d257e99766fffa53a8fd5a5d029022/experiments/processbench-decode-control). Constrained decoding eliminated invalid indices. In the case where both answers were correct, all 12 valid holdout solutions were still flagged, so this score is used for review triage.
 
+## Trace ADE candidate reviews to their source
+
+The [ADE candidate review replay](experiments/ade-candidate-review) turns 12 real selected GSM8K trajectories into a blind review packet. It imports two simulated batches, keeps both reviewed versions readable, and verifies every candidate against its original training row. The replay links the decision ledger, Analyzer package and verified candidate records. [Example receipt](experiments/ade-candidate-review/results.json)
+
 ## Do calculator annotations earn their training tokens?
 
 GSM8K solutions often write an equation twice. In `<<20+3=23>>23`, the marked calculation is followed by the answer in ordinary prose. We compared keeping the original markup with removing only the double-angle-bracket spans. Both models saw the same seeded document order and exactly **1,048,576 next-token targets**. The shorter format reached 2,057–2,095 distinct documents across three seeds, compared with 1,903–1,939 for the original. This experiment measures the whole recipe, including that extra document exposure.
