@@ -1,0 +1,834 @@
+{
+  "independent_index": [
+    {
+      "question_sha256": "0e88e2aeb8013b57a233c698112f6214a9dbd5e047371bc1a2b70b7f01b4a3db",
+      "candidate_ids": [
+        "olympiadbench-935",
+        "olympiadbench-687"
+      ],
+      "review_id": "olympiadbench-687",
+      "priority": 1
+    },
+    {
+      "question_sha256": "a258d2afbfd043b5b20c85ab39f85463fbf787635630107ac25f8096e409daea",
+      "candidate_ids": [
+        "olympiadbench-936",
+        "olympiadbench-688"
+      ],
+      "review_id": "olympiadbench-688",
+      "priority": 1
+    },
+    {
+      "question_sha256": "63827ac5aeca370d11773fa7070a175bb56288a80b9e399efe7e1b4f05be8b9c",
+      "candidate_ids": [
+        "olympiadbench-764",
+        "olympiadbench-963"
+      ],
+      "review_id": "olympiadbench-764",
+      "priority": 1
+    },
+    {
+      "question_sha256": "b526aeac29754f552b82016a982adcba1a532ac120bae24dc0d4bb1ffdd46654",
+      "candidate_ids": [
+        "olympiadbench-947",
+        "olympiadbench-723"
+      ],
+      "review_id": "olympiadbench-947",
+      "priority": 1
+    },
+    {
+      "question_sha256": "2ac2621843197e92b197402a741d659366d3cae0dda5b756f5ee6192b5c0fb09",
+      "candidate_ids": [
+        "olympiadbench-526",
+        "olympiadbench-875"
+      ],
+      "review_id": "olympiadbench-875",
+      "priority": 1
+    },
+    {
+      "question_sha256": "cdbfe62a9ff523a51130f2dc6723037ae48dfe4462a0c2e40a04f6e4c2116d24",
+      "candidate_ids": [
+        "olympiadbench-881",
+        "olympiadbench-547"
+      ],
+      "review_id": "olympiadbench-547",
+      "priority": 1
+    },
+    {
+      "question_sha256": "04c0a9ed0bdf93ff370eca006038015ea32ff41917c1829a40babfdfedc4b29f",
+      "candidate_ids": [
+        "olympiadbench-939",
+        "olympiadbench-692"
+      ],
+      "review_id": "olympiadbench-692",
+      "priority": 1
+    },
+    {
+      "question_sha256": "bf15bd19886137f0fbfa9861b066fbf30bc7caeadc40fd953f2f4ab386a7cd66",
+      "candidate_ids": [
+        "olympiadbench-828",
+        "olympiadbench-978"
+      ],
+      "review_id": "olympiadbench-978",
+      "priority": 1
+    },
+    {
+      "question_sha256": "8b5792f042649c495f05c9e0bad4514f608f480d9e93f205fbefd21716e16461",
+      "candidate_ids": [
+        "olympiadbench-553",
+        "olympiadbench-998"
+      ],
+      "review_id": "olympiadbench-553",
+      "priority": 0
+    },
+    {
+      "question_sha256": "a863e250d32718720469a987ccd0912667e0df379c5472d512fd938a6e5a6ade",
+      "candidate_ids": [
+        "olympiadbench-971",
+        "olympiadbench-789"
+      ],
+      "review_id": "olympiadbench-971",
+      "priority": 0
+    },
+    {
+      "question_sha256": "f4e3aa449abb807dc732deb02093f52e92b491d5f2a17b4ab8ccd186641f65ea",
+      "candidate_ids": [
+        "olympiadbench-623",
+        "olympiadbench-915"
+      ],
+      "review_id": "olympiadbench-623",
+      "priority": 0
+    },
+    {
+      "question_sha256": "de2a987e8d1ab414c22d9a7fde675a18101541e0f471dc93405cd19185eee560",
+      "candidate_ids": [
+        "olympiadbench-970",
+        "olympiadbench-788"
+      ],
+      "review_id": "olympiadbench-970",
+      "priority": 0
+    },
+    {
+      "question_sha256": "9f49eca88fcc8dcc88820a3eef647c7f104c8442f4e656a6574552f140d8808f",
+      "candidate_ids": [
+        "olympiadbench-590",
+        "olympiadbench-903"
+      ],
+      "review_id": "olympiadbench-590",
+      "priority": 0
+    },
+    {
+      "question_sha256": "27fb9ea0d47d215bfe6a6d12b826f0143f7b934f73d2ef38542187c8cf49aa01",
+      "candidate_ids": [
+        "olympiadbench-878",
+        "olympiadbench-540"
+      ],
+      "review_id": "olympiadbench-878",
+      "priority": 0
+    },
+    {
+      "question_sha256": "523030cb005b358e08aa738c403d9945d9fb7647786a4187b6374b9f199ccd72",
+      "candidate_ids": [
+        "olympiadbench-981",
+        "olympiadbench-835"
+      ],
+      "review_id": "olympiadbench-981",
+      "priority": 0
+    },
+    {
+      "question_sha256": "05a02a039eac8c4eba6ffc3f24c33e7a3731b4f6bbd865dfb3cbe736d82c9810",
+      "candidate_ids": [
+        "olympiadbench-990",
+        "olympiadbench-856"
+      ],
+      "review_id": "olympiadbench-990",
+      "priority": 0
+    },
+    {
+      "question_sha256": "2536414afc764574419d5805e72531c01274ab033cc06875a9850c2e5557f22b",
+      "candidate_ids": [
+        "olympiadbench-836",
+        "olympiadbench-982"
+      ],
+      "review_id": "olympiadbench-836",
+      "priority": 0
+    },
+    {
+      "question_sha256": "3b5410dcd4c3c0605475e0b44fb341406c4c47cfcb76aa0741762a7111cd2eaf",
+      "candidate_ids": [
+        "olympiadbench-518",
+        "olympiadbench-873"
+      ],
+      "review_id": "olympiadbench-518",
+      "priority": 0
+    },
+    {
+      "question_sha256": "befc8e0f3e0f4dd009ad6d1161471051eb1c3c728d2a68dd90738bab87da9ece",
+      "candidate_ids": [
+        "olympiadbench-999",
+        "olympiadbench-559"
+      ],
+      "review_id": "olympiadbench-999",
+      "priority": 0
+    },
+    {
+      "question_sha256": "84051342754f8d51cf9cd8f07da9eb609ce636262f53229a520ae1e8a0e795b8",
+      "candidate_ids": [
+        "olympiadbench-673",
+        "olympiadbench-931"
+      ],
+      "review_id": "olympiadbench-673",
+      "priority": 0
+    },
+    {
+      "question_sha256": "6f70c37466aa59ce925f57a121991da4af694c2802fefb51bc63c85214e39169",
+      "candidate_ids": [
+        "olympiadbench-914",
+        "olympiadbench-622"
+      ],
+      "review_id": "olympiadbench-914",
+      "priority": 0
+    },
+    {
+      "question_sha256": "1d52c04e7a50a7ac5977af43e5eb3140b77e3e4588ae28628b0c2e54f7f0a3cc",
+      "candidate_ids": [
+        "olympiadbench-929",
+        "olympiadbench-664"
+      ],
+      "review_id": "olympiadbench-929",
+      "priority": 0
+    },
+    {
+      "question_sha256": "824db43e70938b50596dbfe81092bbc126fe7504a19181b6829c536da69763aa",
+      "candidate_ids": [
+        "olympiadbench-581",
+        "olympiadbench-899"
+      ],
+      "review_id": "olympiadbench-581",
+      "priority": 0
+    },
+    {
+      "question_sha256": "417267d9e3152d42b48d759512c84978bc87964ac603936e8290659554c4b4ef",
+      "candidate_ids": [
+        "olympiadbench-607",
+        "olympiadbench-912"
+      ],
+      "review_id": "olympiadbench-607",
+      "priority": 0
+    },
+    {
+      "question_sha256": "35c2a69cd7db54ddd99a5dfe442e630cbae3111302de4123f6e3af7dffa4d1df",
+      "candidate_ids": [
+        "olympiadbench-786",
+        "olympiadbench-969"
+      ],
+      "review_id": "olympiadbench-786",
+      "priority": 0
+    },
+    {
+      "question_sha256": "78d06f665f005e8bad7e8820089131c09949c7633017d2fe42ee0b0d885fbd82",
+      "candidate_ids": [
+        "olympiadbench-636",
+        "olympiadbench-921"
+      ],
+      "review_id": "olympiadbench-636",
+      "priority": 0
+    },
+    {
+      "question_sha256": "e91b9ce2ba88efebdb89c3d156bbaada19dcb55ca6f5c5bb1fb3ede45f4872d3",
+      "candidate_ids": [
+        "olympiadbench-572",
+        "olympiadbench-894"
+      ],
+      "review_id": "olympiadbench-572",
+      "priority": 0
+    },
+    {
+      "question_sha256": "48ecb03107083672583a38f4e0b1051990ecc2d869964a7966ad4d356dfee806",
+      "candidate_ids": [
+        "olympiadbench-890",
+        "olympiadbench-564"
+      ],
+      "review_id": "olympiadbench-890",
+      "priority": 0
+    },
+    {
+      "question_sha256": "d59bf90efdd85015f94168c029c44a8d911094751c39fa0b71fdb56c9fefdbf5",
+      "candidate_ids": [
+        "olympiadbench-909",
+        "olympiadbench-601"
+      ],
+      "review_id": "olympiadbench-909",
+      "priority": 0
+    },
+    {
+      "question_sha256": "7bc5c4dad7299f7904760efe8ba03bc37526c09cd1144c2bc692693894f3e3e2",
+      "candidate_ids": [
+        "olympiadbench-736",
+        "olympiadbench-953"
+      ],
+      "review_id": "olympiadbench-736",
+      "priority": 0
+    },
+    {
+      "question_sha256": "35d69aaada689382335a4cb3695092fc870c42db82700ff7c2197114ba868a50",
+      "candidate_ids": [
+        "olympiadbench-952",
+        "olympiadbench-734"
+      ],
+      "review_id": "olympiadbench-952",
+      "priority": 0
+    },
+    {
+      "question_sha256": "39331fd041e577535b2dea8d4cb9e5e0fffba75dbc287a02d72d31d1a325fc80",
+      "candidate_ids": [
+        "olympiadbench-503",
+        "olympiadbench-867"
+      ],
+      "review_id": "olympiadbench-503",
+      "priority": 0
+    },
+    {
+      "question_sha256": "428c84c6037a49fe1e5d555efd96b359156ccd5baa5fd1623cf20eb9f497739f",
+      "candidate_ids": [
+        "olympiadbench-922",
+        "olympiadbench-639"
+      ],
+      "review_id": "olympiadbench-922",
+      "priority": 0
+    },
+    {
+      "question_sha256": "a6d7097243a07bfd42c8eb7130dc3f3ad09a0923ec1990c70606f5c680c21095",
+      "candidate_ids": [
+        "olympiadbench-994",
+        "olympiadbench-864"
+      ],
+      "review_id": "olympiadbench-994",
+      "priority": 0
+    },
+    {
+      "question_sha256": "72a67e8214c0c2da9b68c39d28bc3d56ced5d52109dfb419dea03af30a59bebc",
+      "candidate_ids": [
+        "olympiadbench-893",
+        "olympiadbench-568"
+      ],
+      "review_id": "olympiadbench-893",
+      "priority": 0
+    },
+    {
+      "question_sha256": "39d9af5b0dddac2335c60a7383c182703ce9822d7fe7b7946fe5d5a7c47cae42",
+      "candidate_ids": [
+        "olympiadbench-905",
+        "olympiadbench-592"
+      ],
+      "review_id": "olympiadbench-905",
+      "priority": 0
+    }
+  ],
+  "counterbalanced_pair": [
+    {
+      "question_sha256": "523030cb005b358e08aa738c403d9945d9fb7647786a4187b6374b9f199ccd72",
+      "candidate_ids": [
+        "olympiadbench-981",
+        "olympiadbench-835"
+      ],
+      "review_id": "olympiadbench-835",
+      "priority": 2,
+      "position_agreement": true,
+      "votes": [
+        "olympiadbench-835",
+        "olympiadbench-835"
+      ]
+    },
+    {
+      "question_sha256": "3b5410dcd4c3c0605475e0b44fb341406c4c47cfcb76aa0741762a7111cd2eaf",
+      "candidate_ids": [
+        "olympiadbench-518",
+        "olympiadbench-873"
+      ],
+      "review_id": "olympiadbench-873",
+      "priority": 2,
+      "position_agreement": true,
+      "votes": [
+        "olympiadbench-873",
+        "olympiadbench-873"
+      ]
+    },
+    {
+      "question_sha256": "befc8e0f3e0f4dd009ad6d1161471051eb1c3c728d2a68dd90738bab87da9ece",
+      "candidate_ids": [
+        "olympiadbench-999",
+        "olympiadbench-559"
+      ],
+      "review_id": "olympiadbench-559",
+      "priority": 2,
+      "position_agreement": true,
+      "votes": [
+        "olympiadbench-559",
+        "olympiadbench-559"
+      ]
+    },
+    {
+      "question_sha256": "2ac2621843197e92b197402a741d659366d3cae0dda5b756f5ee6192b5c0fb09",
+      "candidate_ids": [
+        "olympiadbench-526",
+        "olympiadbench-875"
+      ],
+      "review_id": "olympiadbench-526",
+      "priority": 2,
+      "position_agreement": true,
+      "votes": [
+        "olympiadbench-526",
+        "olympiadbench-526"
+      ]
+    },
+    {
+      "question_sha256": "cdbfe62a9ff523a51130f2dc6723037ae48dfe4462a0c2e40a04f6e4c2116d24",
+      "candidate_ids": [
+        "olympiadbench-881",
+        "olympiadbench-547"
+      ],
+      "review_id": "olympiadbench-881",
+      "priority": 2,
+      "position_agreement": true,
+      "votes": [
+        "olympiadbench-881",
+        "olympiadbench-881"
+      ]
+    },
+    {
+      "question_sha256": "824db43e70938b50596dbfe81092bbc126fe7504a19181b6829c536da69763aa",
+      "candidate_ids": [
+        "olympiadbench-581",
+        "olympiadbench-899"
+      ],
+      "review_id": "olympiadbench-899",
+      "priority": 2,
+      "position_agreement": true,
+      "votes": [
+        "olympiadbench-899",
+        "olympiadbench-899"
+      ]
+    },
+    {
+      "question_sha256": "d59bf90efdd85015f94168c029c44a8d911094751c39fa0b71fdb56c9fefdbf5",
+      "candidate_ids": [
+        "olympiadbench-909",
+        "olympiadbench-601"
+      ],
+      "review_id": "olympiadbench-909",
+      "priority": 2,
+      "position_agreement": true,
+      "votes": [
+        "olympiadbench-909",
+        "olympiadbench-909"
+      ]
+    },
+    {
+      "question_sha256": "35d69aaada689382335a4cb3695092fc870c42db82700ff7c2197114ba868a50",
+      "candidate_ids": [
+        "olympiadbench-952",
+        "olympiadbench-734"
+      ],
+      "review_id": "olympiadbench-734",
+      "priority": 2,
+      "position_agreement": true,
+      "votes": [
+        "olympiadbench-734",
+        "olympiadbench-734"
+      ]
+    },
+    {
+      "question_sha256": "428c84c6037a49fe1e5d555efd96b359156ccd5baa5fd1623cf20eb9f497739f",
+      "candidate_ids": [
+        "olympiadbench-922",
+        "olympiadbench-639"
+      ],
+      "review_id": "olympiadbench-639",
+      "priority": 2,
+      "position_agreement": true,
+      "votes": [
+        "olympiadbench-639",
+        "olympiadbench-639"
+      ]
+    },
+    {
+      "question_sha256": "a6d7097243a07bfd42c8eb7130dc3f3ad09a0923ec1990c70606f5c680c21095",
+      "candidate_ids": [
+        "olympiadbench-994",
+        "olympiadbench-864"
+      ],
+      "review_id": "olympiadbench-864",
+      "priority": 2,
+      "position_agreement": true,
+      "votes": [
+        "olympiadbench-864",
+        "olympiadbench-864"
+      ]
+    },
+    {
+      "question_sha256": "bf15bd19886137f0fbfa9861b066fbf30bc7caeadc40fd953f2f4ab386a7cd66",
+      "candidate_ids": [
+        "olympiadbench-828",
+        "olympiadbench-978"
+      ],
+      "review_id": "olympiadbench-828",
+      "priority": 2,
+      "position_agreement": true,
+      "votes": [
+        "olympiadbench-828",
+        "olympiadbench-828"
+      ]
+    },
+    {
+      "question_sha256": "72a67e8214c0c2da9b68c39d28bc3d56ced5d52109dfb419dea03af30a59bebc",
+      "candidate_ids": [
+        "olympiadbench-893",
+        "olympiadbench-568"
+      ],
+      "review_id": "olympiadbench-568",
+      "priority": 2,
+      "position_agreement": true,
+      "votes": [
+        "olympiadbench-568",
+        "olympiadbench-568"
+      ]
+    },
+    {
+      "question_sha256": "39d9af5b0dddac2335c60a7383c182703ce9822d7fe7b7946fe5d5a7c47cae42",
+      "candidate_ids": [
+        "olympiadbench-905",
+        "olympiadbench-592"
+      ],
+      "review_id": "olympiadbench-592",
+      "priority": 2,
+      "position_agreement": true,
+      "votes": [
+        "olympiadbench-592",
+        "olympiadbench-592"
+      ]
+    },
+    {
+      "question_sha256": "0e88e2aeb8013b57a233c698112f6214a9dbd5e047371bc1a2b70b7f01b4a3db",
+      "candidate_ids": [
+        "olympiadbench-935",
+        "olympiadbench-687"
+      ],
+      "review_id": "olympiadbench-687",
+      "priority": 1,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-935",
+        "olympiadbench-687"
+      ]
+    },
+    {
+      "question_sha256": "a258d2afbfd043b5b20c85ab39f85463fbf787635630107ac25f8096e409daea",
+      "candidate_ids": [
+        "olympiadbench-936",
+        "olympiadbench-688"
+      ],
+      "review_id": "olympiadbench-688",
+      "priority": 1,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-936",
+        "olympiadbench-688"
+      ]
+    },
+    {
+      "question_sha256": "63827ac5aeca370d11773fa7070a175bb56288a80b9e399efe7e1b4f05be8b9c",
+      "candidate_ids": [
+        "olympiadbench-764",
+        "olympiadbench-963"
+      ],
+      "review_id": "olympiadbench-764",
+      "priority": 1,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-764",
+        "olympiadbench-963"
+      ]
+    },
+    {
+      "question_sha256": "b526aeac29754f552b82016a982adcba1a532ac120bae24dc0d4bb1ffdd46654",
+      "candidate_ids": [
+        "olympiadbench-947",
+        "olympiadbench-723"
+      ],
+      "review_id": "olympiadbench-947",
+      "priority": 1,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-947",
+        "olympiadbench-723"
+      ]
+    },
+    {
+      "question_sha256": "04c0a9ed0bdf93ff370eca006038015ea32ff41917c1829a40babfdfedc4b29f",
+      "candidate_ids": [
+        "olympiadbench-939",
+        "olympiadbench-692"
+      ],
+      "review_id": "olympiadbench-692",
+      "priority": 1,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-939",
+        "olympiadbench-692"
+      ]
+    },
+    {
+      "question_sha256": "8b5792f042649c495f05c9e0bad4514f608f480d9e93f205fbefd21716e16461",
+      "candidate_ids": [
+        "olympiadbench-553",
+        "olympiadbench-998"
+      ],
+      "review_id": "olympiadbench-553",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-998",
+        "olympiadbench-553"
+      ]
+    },
+    {
+      "question_sha256": "a863e250d32718720469a987ccd0912667e0df379c5472d512fd938a6e5a6ade",
+      "candidate_ids": [
+        "olympiadbench-971",
+        "olympiadbench-789"
+      ],
+      "review_id": "olympiadbench-971",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-789",
+        "olympiadbench-971"
+      ]
+    },
+    {
+      "question_sha256": "f4e3aa449abb807dc732deb02093f52e92b491d5f2a17b4ab8ccd186641f65ea",
+      "candidate_ids": [
+        "olympiadbench-623",
+        "olympiadbench-915"
+      ],
+      "review_id": "olympiadbench-623",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-623",
+        "olympiadbench-915"
+      ]
+    },
+    {
+      "question_sha256": "de2a987e8d1ab414c22d9a7fde675a18101541e0f471dc93405cd19185eee560",
+      "candidate_ids": [
+        "olympiadbench-970",
+        "olympiadbench-788"
+      ],
+      "review_id": "olympiadbench-970",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-970",
+        "olympiadbench-788"
+      ]
+    },
+    {
+      "question_sha256": "9f49eca88fcc8dcc88820a3eef647c7f104c8442f4e656a6574552f140d8808f",
+      "candidate_ids": [
+        "olympiadbench-590",
+        "olympiadbench-903"
+      ],
+      "review_id": "olympiadbench-590",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-590",
+        "olympiadbench-903"
+      ]
+    },
+    {
+      "question_sha256": "27fb9ea0d47d215bfe6a6d12b826f0143f7b934f73d2ef38542187c8cf49aa01",
+      "candidate_ids": [
+        "olympiadbench-878",
+        "olympiadbench-540"
+      ],
+      "review_id": "olympiadbench-878",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-878",
+        "olympiadbench-540"
+      ]
+    },
+    {
+      "question_sha256": "05a02a039eac8c4eba6ffc3f24c33e7a3731b4f6bbd865dfb3cbe736d82c9810",
+      "candidate_ids": [
+        "olympiadbench-990",
+        "olympiadbench-856"
+      ],
+      "review_id": "olympiadbench-990",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-856",
+        "olympiadbench-990"
+      ]
+    },
+    {
+      "question_sha256": "2536414afc764574419d5805e72531c01274ab033cc06875a9850c2e5557f22b",
+      "candidate_ids": [
+        "olympiadbench-836",
+        "olympiadbench-982"
+      ],
+      "review_id": "olympiadbench-836",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-836",
+        "olympiadbench-982"
+      ]
+    },
+    {
+      "question_sha256": "84051342754f8d51cf9cd8f07da9eb609ce636262f53229a520ae1e8a0e795b8",
+      "candidate_ids": [
+        "olympiadbench-673",
+        "olympiadbench-931"
+      ],
+      "review_id": "olympiadbench-673",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-673",
+        "olympiadbench-931"
+      ]
+    },
+    {
+      "question_sha256": "6f70c37466aa59ce925f57a121991da4af694c2802fefb51bc63c85214e39169",
+      "candidate_ids": [
+        "olympiadbench-914",
+        "olympiadbench-622"
+      ],
+      "review_id": "olympiadbench-914",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-914",
+        "olympiadbench-622"
+      ]
+    },
+    {
+      "question_sha256": "1d52c04e7a50a7ac5977af43e5eb3140b77e3e4588ae28628b0c2e54f7f0a3cc",
+      "candidate_ids": [
+        "olympiadbench-929",
+        "olympiadbench-664"
+      ],
+      "review_id": "olympiadbench-929",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-929",
+        "olympiadbench-664"
+      ]
+    },
+    {
+      "question_sha256": "417267d9e3152d42b48d759512c84978bc87964ac603936e8290659554c4b4ef",
+      "candidate_ids": [
+        "olympiadbench-607",
+        "olympiadbench-912"
+      ],
+      "review_id": "olympiadbench-607",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-607",
+        "olympiadbench-912"
+      ]
+    },
+    {
+      "question_sha256": "35c2a69cd7db54ddd99a5dfe442e630cbae3111302de4123f6e3af7dffa4d1df",
+      "candidate_ids": [
+        "olympiadbench-786",
+        "olympiadbench-969"
+      ],
+      "review_id": "olympiadbench-786",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-786",
+        "olympiadbench-969"
+      ]
+    },
+    {
+      "question_sha256": "78d06f665f005e8bad7e8820089131c09949c7633017d2fe42ee0b0d885fbd82",
+      "candidate_ids": [
+        "olympiadbench-636",
+        "olympiadbench-921"
+      ],
+      "review_id": "olympiadbench-636",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-921",
+        "olympiadbench-636"
+      ]
+    },
+    {
+      "question_sha256": "e91b9ce2ba88efebdb89c3d156bbaada19dcb55ca6f5c5bb1fb3ede45f4872d3",
+      "candidate_ids": [
+        "olympiadbench-572",
+        "olympiadbench-894"
+      ],
+      "review_id": "olympiadbench-572",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-572",
+        "olympiadbench-894"
+      ]
+    },
+    {
+      "question_sha256": "48ecb03107083672583a38f4e0b1051990ecc2d869964a7966ad4d356dfee806",
+      "candidate_ids": [
+        "olympiadbench-890",
+        "olympiadbench-564"
+      ],
+      "review_id": "olympiadbench-890",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-890",
+        "olympiadbench-564"
+      ]
+    },
+    {
+      "question_sha256": "7bc5c4dad7299f7904760efe8ba03bc37526c09cd1144c2bc692693894f3e3e2",
+      "candidate_ids": [
+        "olympiadbench-736",
+        "olympiadbench-953"
+      ],
+      "review_id": "olympiadbench-736",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-736",
+        "olympiadbench-953"
+      ]
+    },
+    {
+      "question_sha256": "39331fd041e577535b2dea8d4cb9e5e0fffba75dbc287a02d72d31d1a325fc80",
+      "candidate_ids": [
+        "olympiadbench-503",
+        "olympiadbench-867"
+      ],
+      "review_id": "olympiadbench-503",
+      "priority": 0,
+      "position_agreement": false,
+      "votes": [
+        "olympiadbench-503",
+        "olympiadbench-867"
+      ]
+    }
+  ]
+}

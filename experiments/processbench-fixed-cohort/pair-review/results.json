@@ -1,0 +1,59 @@
+{
+  "review": {
+    "independent_index": [
+      {
+        "budget": 12,
+        "true_flags": 4,
+        "false_flags": 8,
+        "error_recall": 0.1111111111111111,
+        "review_precision": 0.3333333333333333
+      },
+      {
+        "budget": 24,
+        "true_flags": 8,
+        "false_flags": 16,
+        "error_recall": 0.2222222222222222,
+        "review_precision": 0.3333333333333333
+      },
+      {
+        "budget": 36,
+        "true_flags": 12,
+        "false_flags": 24,
+        "error_recall": 0.3333333333333333,
+        "review_precision": 0.3333333333333333
+      }
+    ],
+    "counterbalanced_pair": [
+      {
+        "budget": 12,
+        "true_flags": 7,
+        "false_flags": 5,
+        "error_recall": 0.19444444444444445,
+        "review_precision": 0.5833333333333334
+      },
+      {
+        "budget": 24,
+        "true_flags": 10,
+        "false_flags": 14,
+        "error_recall": 0.2777777777777778,
+        "review_precision": 0.4166666666666667
+      },
+      {
+        "budget": 36,
+        "true_flags": 14,
+        "false_flags": 22,
+        "error_recall": 0.3888888888888889,
+        "review_precision": 0.3888888888888889
+      }
+    ]
+  },
+  "paired_delta_full_budget": {
+    "wins": 7,
+    "losses": 5,
+    "exact_p": 0.7744140625
+  },
+  "position_agreement": 13,
+  "correct_on_agreement": 7,
+  "model_calls": 72,
+  "total_prompt_tokens": 130138
+}

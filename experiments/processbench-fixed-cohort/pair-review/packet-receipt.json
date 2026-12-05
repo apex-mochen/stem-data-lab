@@ -1,0 +1,11 @@
+{
+  "purpose": "evaluation-only",
+  "cohort_sha256": "ab91e0c2050f80f6eaff6e599b77f4ea917a4d3832c19a918571c52af36dca45",
+  "protocol_sha256": "2eb2300768d417725ffd409abfd06e5621ba6720cab9e67c11b77826d8e0ba05",
+  "queue_sha256": "ba96ae6bf567f381c0b78d238dfdd617e5e257246e0e7040f59fdff3f8fc366e",
+  "journal_sha256": "945f35fd81b82ba281a249940083830a067213947c41ac006e138d42d5fb7446",
+  "packet_sha256": "1bd4790c2bc9fb0e52486d5842612ed01e90cb9532645c72f7df77687554f759",
+  "budget": 12,
+  "blind_snapshot_sha256": "2de11f271300ce4afa4c2adece612cb018e5d6bc75bea95c230ceb2713c2ff1d",
+  "independent_annotations": 0
+}
