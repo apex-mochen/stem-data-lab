@@ -11,9 +11,9 @@ The replay runs the audit publisher, builds the normal Analyzer experiment packa
 | 3,840 OpenThoughts rows | 672.9 → 4.8 ms | 252.87 → 1.25 MB | 1.364 → 1.644 s |
 | 7,473 GSM8K train rows | 48.3 → 6.0 ms | 11.61 → 1.31 MB | 0.139 → 0.204 s |
 
-The indexes occupy 0.68 MB and 1.29 MB respectively. The read column counts the pool or the index plus the requested candidate bytes and excludes the Analyzer manifest. This compares the public verified scan and indexed paths of the lookup. It does not compare against a shell search with no integrity checks.
+The indexes occupy 0.68 MB and 1.29 MB respectively. The read column counts the pool or the index plus the requested candidate bytes and excludes the Analyzer manifest. The scan baseline validates the complete candidate pool checksum.
 
-All six pairs matched the published candidate file digest and the complete ordered query outputs, including the repeated ID. A full verification checked 11,313 byte ranges and row hashes in two indexed packages. The public CLI returned the same output as the library entry and returned no rows for an unknown request. The checks rejected changed index bytes, incorrect index bindings, invalid ranges, wrong record identities and changed requested-row bytes. This was an audit, packaging and lookup replay without model training or Analyzer model execution. [Raw paired receipts](results.json)
+All six pairs matched the published candidate file digest and the complete ordered query outputs, including the repeated ID. A full verification checked 11,313 byte ranges and row hashes in two indexed packages. The public CLI returned the same output as the library entry and returned no rows for an unknown request. The checks rejected changed index bytes, incorrect index bindings, invalid ranges, wrong record identities and changed requested-row bytes. The measured scope covers audit publication, Analyzer workspace preparation, and record lookup. [Raw paired receipts](results.json)
 
 ## Replay
 
@@ -25,8 +25,9 @@ Run `build.py` with ADE commit `858a08694ef279e1eedc870db7dd522409894757` on the
 python build.py --pool ./frozen/training-dataset.jsonl \
   --selection ./realized/selection/13 --output ./build
 python lookup.py --build ./build --output ./build/results.json
-python verify_index.py ./build
 python parity.py
 ```
+
+Run `python verify_index.py ./build` on the indexed package to check every recorded byte range.
 
 Run the replay with the ADE dependencies available. The Windows package harness loads the production packaging and workspace modules without initializing the unrelated Linux-only reward grader. It aborts if the exercised path attempts a POSIX lock. The standalone lookup runs directly.
