@@ -1,0 +1,16 @@
+[
+  {
+    "input_rows": 768,
+    "output_sha256": "2e7358071b042dddf622796936364265e471d943cb59371b49feeb87be5a52b3",
+    "retained": 744,
+    "seconds_including_ray_start_and_shutdown": 14.85899999999674,
+    "side": "baseline"
+  },
+  {
+    "input_rows": 768,
+    "output_sha256": "2e7358071b042dddf622796936364265e471d943cb59371b49feeb87be5a52b3",
+    "retained": 744,
+    "seconds_including_ray_start_and_shutdown": 13.937999999994645,
+    "side": "candidate"
+  }
+]

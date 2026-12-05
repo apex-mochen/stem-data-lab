@@ -1,0 +1,154 @@
+{
+  "mixed": {
+    "cli_median": {
+      "baseline": {
+        "rss_peak_mib": 897.0625,
+        "seconds": 6.967999999993481
+      },
+      "candidate": {
+        "rss_peak_mib": 673.0234375,
+        "seconds": 6.875
+      }
+    },
+    "cli_pairs": [
+      {
+        "output_sha256": "2e7358071b042dddf622796936364265e471d943cb59371b49feeb87be5a52b3",
+        "pair": 1,
+        "retained": 744,
+        "rss_peak_mib": 863.00390625,
+        "seconds": 7.14000000001397,
+        "side": "baseline"
+      },
+      {
+        "output_sha256": "2e7358071b042dddf622796936364265e471d943cb59371b49feeb87be5a52b3",
+        "pair": 1,
+        "retained": 744,
+        "rss_peak_mib": 668.23828125,
+        "seconds": 6.60899999999674,
+        "side": "candidate"
+      },
+      {
+        "output_sha256": "2e7358071b042dddf622796936364265e471d943cb59371b49feeb87be5a52b3",
+        "pair": 2,
+        "retained": 744,
+        "rss_peak_mib": 673.0234375,
+        "seconds": 7.10899999999674,
+        "side": "candidate"
+      },
+      {
+        "output_sha256": "2e7358071b042dddf622796936364265e471d943cb59371b49feeb87be5a52b3",
+        "pair": 2,
+        "retained": 744,
+        "rss_peak_mib": 901.45703125,
+        "seconds": 6.967999999993481,
+        "side": "baseline"
+      },
+      {
+        "output_sha256": "2e7358071b042dddf622796936364265e471d943cb59371b49feeb87be5a52b3",
+        "pair": 3,
+        "retained": 744,
+        "rss_peak_mib": 897.0625,
+        "seconds": 6.8289999999979045,
+        "side": "baseline"
+      },
+      {
+        "output_sha256": "2e7358071b042dddf622796936364265e471d943cb59371b49feeb87be5a52b3",
+        "pair": 3,
+        "retained": 744,
+        "rss_peak_mib": 676.31640625,
+        "seconds": 6.875,
+        "side": "candidate"
+      }
+    ],
+    "direct": {
+      "baseline": {
+        "counts_sha256": "d5d1ff7c76f5baed2aa39d6fbfcdf2932d010d22d3cec35a97c1516e5def677b",
+        "rss_peak_mib": 810.80078125,
+        "seconds": 6.14100000000326
+      },
+      "candidate": {
+        "counts_sha256": "d5d1ff7c76f5baed2aa39d6fbfcdf2932d010d22d3cec35a97c1516e5def677b",
+        "rss_peak_mib": 574.12109375,
+        "seconds": 6.171999999991385
+      }
+    },
+    "input_rows": 768,
+    "input_sha256": "4e15d19695fbfeea528cafac1915aff6d1848673b6b17f546279d22e81464900"
+  },
+  "natural": {
+    "cli_median": {
+      "baseline": {
+        "rss_peak_mib": 575.81640625,
+        "seconds": 7.280999999988126
+      },
+      "candidate": {
+        "rss_peak_mib": 569.984375,
+        "seconds": 7.296999999991385
+      }
+    },
+    "cli_pairs": [
+      {
+        "output_sha256": "0166210561185ad8f9393230a738e4b3a337c0026e77f3ab9ab8467ded7b0864",
+        "pair": 1,
+        "retained": 8192,
+        "rss_peak_mib": 575.81640625,
+        "seconds": 7.280999999988126,
+        "side": "baseline"
+      },
+      {
+        "output_sha256": "0166210561185ad8f9393230a738e4b3a337c0026e77f3ab9ab8467ded7b0864",
+        "pair": 1,
+        "retained": 8192,
+        "rss_peak_mib": 569.984375,
+        "seconds": 7.296999999991385,
+        "side": "candidate"
+      },
+      {
+        "output_sha256": "0166210561185ad8f9393230a738e4b3a337c0026e77f3ab9ab8467ded7b0864",
+        "pair": 2,
+        "retained": 8192,
+        "rss_peak_mib": 566.47265625,
+        "seconds": 7.280999999988126,
+        "side": "candidate"
+      },
+      {
+        "output_sha256": "0166210561185ad8f9393230a738e4b3a337c0026e77f3ab9ab8467ded7b0864",
+        "pair": 2,
+        "retained": 8192,
+        "rss_peak_mib": 577.62109375,
+        "seconds": 7.280999999988126,
+        "side": "baseline"
+      },
+      {
+        "output_sha256": "0166210561185ad8f9393230a738e4b3a337c0026e77f3ab9ab8467ded7b0864",
+        "pair": 3,
+        "retained": 8192,
+        "rss_peak_mib": 569.03515625,
+        "seconds": 7.157000000006519,
+        "side": "baseline"
+      },
+      {
+        "output_sha256": "0166210561185ad8f9393230a738e4b3a337c0026e77f3ab9ab8467ded7b0864",
+        "pair": 3,
+        "retained": 8192,
+        "rss_peak_mib": 575.328125,
+        "seconds": 7.828000000008615,
+        "side": "candidate"
+      }
+    ],
+    "direct": {
+      "baseline": {
+        "counts_sha256": "42ee6fff35995269276c7212ae1f5e3b2fe2fdc20f21ffa96fb9e21191ed3b45",
+        "rss_peak_mib": 512.03515625,
+        "seconds": 6.453000000008615
+      },
+      "candidate": {
+        "counts_sha256": "42ee6fff35995269276c7212ae1f5e3b2fe2fdc20f21ffa96fb9e21191ed3b45",
+        "rss_peak_mib": 515.79296875,
+        "seconds": 6.375
+      }
+    },
+    "input_rows": 8192,
+    "input_sha256": "153c11eadca84efaedd0c6b5cc21be7b3b8fe52cb0ac3b6f5a3f0d8ac6b5684e"
+  }
+}
