@@ -1,0 +1,374 @@
+[
+  {
+    "mode": "independent-ray",
+    "case": "normal",
+    "seconds": 3.5899898780000115,
+    "stages": {
+      "length": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "line_length": {
+        "attempts": 1,
+        "processes": 1
+      }
+    },
+    "results": {
+      "length": {
+        "rows": 6214,
+        "ordered_sha256": "90586ccfd24cb03a1020f94501efa90a23f719514ab8c17008eaea33c9eef3ed"
+      },
+      "line_length": {
+        "rows": 9366,
+        "ordered_sha256": "f168ff67fe5e75f460e68a2f9504e96af024cacaf573e79cb5e6214c8d91fa31"
+      }
+    }
+  },
+  {
+    "mode": "ray-common",
+    "case": "normal",
+    "seconds": 5.642936621999979,
+    "stages": {
+      "common": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "length": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "line_length": {
+        "attempts": 1,
+        "processes": 1
+      }
+    },
+    "results": {
+      "length": {
+        "rows": 6214,
+        "ordered_sha256": "90586ccfd24cb03a1020f94501efa90a23f719514ab8c17008eaea33c9eef3ed"
+      },
+      "line_length": {
+        "rows": 9366,
+        "ordered_sha256": "f168ff67fe5e75f460e68a2f9504e96af024cacaf573e79cb5e6214c8d91fa31"
+      }
+    }
+  },
+  {
+    "mode": "ray-driver",
+    "case": "normal",
+    "seconds": 5.614760184999994,
+    "stages": {
+      "common": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "length": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "line_length": {
+        "attempts": 1,
+        "processes": 1
+      }
+    },
+    "results": {
+      "length": {
+        "rows": 6214,
+        "ordered_sha256": "90586ccfd24cb03a1020f94501efa90a23f719514ab8c17008eaea33c9eef3ed"
+      },
+      "line_length": {
+        "rows": 9366,
+        "ordered_sha256": "f168ff67fe5e75f460e68a2f9504e96af024cacaf573e79cb5e6214c8d91fa31"
+      }
+    }
+  },
+  {
+    "mode": "independent-ray",
+    "case": "normal",
+    "seconds": 4.066611410999997,
+    "stages": {
+      "length": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "line_length": {
+        "attempts": 1,
+        "processes": 1
+      }
+    },
+    "results": {
+      "length": {
+        "rows": 6214,
+        "ordered_sha256": "90586ccfd24cb03a1020f94501efa90a23f719514ab8c17008eaea33c9eef3ed"
+      },
+      "line_length": {
+        "rows": 9366,
+        "ordered_sha256": "f168ff67fe5e75f460e68a2f9504e96af024cacaf573e79cb5e6214c8d91fa31"
+      }
+    }
+  },
+  {
+    "mode": "ray-common",
+    "case": "normal",
+    "seconds": 6.6499474199999895,
+    "stages": {
+      "common": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "length": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "line_length": {
+        "attempts": 1,
+        "processes": 1
+      }
+    },
+    "results": {
+      "length": {
+        "rows": 6214,
+        "ordered_sha256": "90586ccfd24cb03a1020f94501efa90a23f719514ab8c17008eaea33c9eef3ed"
+      },
+      "line_length": {
+        "rows": 9366,
+        "ordered_sha256": "f168ff67fe5e75f460e68a2f9504e96af024cacaf573e79cb5e6214c8d91fa31"
+      }
+    }
+  },
+  {
+    "mode": "ray-driver",
+    "case": "normal",
+    "seconds": 5.262819962000009,
+    "stages": {
+      "common": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "length": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "line_length": {
+        "attempts": 1,
+        "processes": 1
+      }
+    },
+    "results": {
+      "length": {
+        "rows": 6214,
+        "ordered_sha256": "90586ccfd24cb03a1020f94501efa90a23f719514ab8c17008eaea33c9eef3ed"
+      },
+      "line_length": {
+        "rows": 9366,
+        "ordered_sha256": "f168ff67fe5e75f460e68a2f9504e96af024cacaf573e79cb5e6214c8d91fa31"
+      }
+    }
+  },
+  {
+    "mode": "independent-ray",
+    "case": "normal",
+    "seconds": 4.625582711999982,
+    "stages": {
+      "length": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "line_length": {
+        "attempts": 1,
+        "processes": 1
+      }
+    },
+    "results": {
+      "length": {
+        "rows": 6214,
+        "ordered_sha256": "90586ccfd24cb03a1020f94501efa90a23f719514ab8c17008eaea33c9eef3ed"
+      },
+      "line_length": {
+        "rows": 9366,
+        "ordered_sha256": "f168ff67fe5e75f460e68a2f9504e96af024cacaf573e79cb5e6214c8d91fa31"
+      }
+    }
+  },
+  {
+    "mode": "ray-common",
+    "case": "normal",
+    "seconds": 6.615505851999984,
+    "stages": {
+      "common": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "length": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "line_length": {
+        "attempts": 1,
+        "processes": 1
+      }
+    },
+    "results": {
+      "length": {
+        "rows": 6214,
+        "ordered_sha256": "90586ccfd24cb03a1020f94501efa90a23f719514ab8c17008eaea33c9eef3ed"
+      },
+      "line_length": {
+        "rows": 9366,
+        "ordered_sha256": "f168ff67fe5e75f460e68a2f9504e96af024cacaf573e79cb5e6214c8d91fa31"
+      }
+    }
+  },
+  {
+    "mode": "ray-driver",
+    "case": "normal",
+    "seconds": 5.811427496999954,
+    "stages": {
+      "common": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "length": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "line_length": {
+        "attempts": 1,
+        "processes": 1
+      }
+    },
+    "results": {
+      "length": {
+        "rows": 6214,
+        "ordered_sha256": "90586ccfd24cb03a1020f94501efa90a23f719514ab8c17008eaea33c9eef3ed"
+      },
+      "line_length": {
+        "rows": 9366,
+        "ordered_sha256": "f168ff67fe5e75f460e68a2f9504e96af024cacaf573e79cb5e6214c8d91fa31"
+      }
+    }
+  },
+  {
+    "mode": "ray-common",
+    "case": "failure-continue",
+    "seconds": 7.593326910999963,
+    "stages": {
+      "common": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "length": {
+        "attempts": 2,
+        "processes": 1
+      },
+      "line_length": {
+        "attempts": 1,
+        "processes": 1
+      }
+    },
+    "results": {
+      "line_length": {
+        "rows": 9366,
+        "ordered_sha256": "f168ff67fe5e75f460e68a2f9504e96af024cacaf573e79cb5e6214c8d91fa31"
+      }
+    }
+  },
+  {
+    "mode": "ray-common",
+    "case": "failure-fast",
+    "seconds": 8.15568657199998,
+    "stages": {
+      "common": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "length": {
+        "attempts": 2,
+        "processes": 1
+      },
+      "line_length": {
+        "attempts": 0,
+        "processes": 0
+      }
+    },
+    "results": {}
+  },
+  {
+    "mode": "thread",
+    "case": "normal",
+    "seconds": 3.4763504629999886,
+    "stages": {
+      "common": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "length": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "line_length": {
+        "attempts": 1,
+        "processes": 1
+      }
+    },
+    "results": {
+      "length": {
+        "rows": 6214,
+        "ordered_sha256": "90586ccfd24cb03a1020f94501efa90a23f719514ab8c17008eaea33c9eef3ed"
+      },
+      "line_length": {
+        "rows": 9366,
+        "ordered_sha256": "f168ff67fe5e75f460e68a2f9504e96af024cacaf573e79cb5e6214c8d91fa31"
+      }
+    }
+  },
+  {
+    "mode": "thread-serial",
+    "case": "normal",
+    "seconds": 4.704939739999986,
+    "stages": {
+      "common": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "length": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "line_length": {
+        "attempts": 1,
+        "processes": 1
+      }
+    },
+    "results": {
+      "length": {
+        "rows": 6214,
+        "ordered_sha256": "90586ccfd24cb03a1020f94501efa90a23f719514ab8c17008eaea33c9eef3ed"
+      },
+      "line_length": {
+        "rows": 9366,
+        "ordered_sha256": "f168ff67fe5e75f460e68a2f9504e96af024cacaf573e79cb5e6214c8d91fa31"
+      }
+    }
+  },
+  {
+    "mode": "ray-common",
+    "case": "skip-export",
+    "seconds": 6.48316945900001,
+    "stages": {
+      "common": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "length": {
+        "attempts": 1,
+        "processes": 1
+      },
+      "line_length": {
+        "attempts": 1,
+        "processes": 1
+      }
+    },
+    "results": {}
+  }
+]

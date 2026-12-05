@@ -1,0 +1,39 @@
+{
+  "ordered_output": {
+    "length": {
+      "rows": 6214,
+      "ordered_sha256": "90586ccfd24cb03a1020f94501efa90a23f719514ab8c17008eaea33c9eef3ed"
+    },
+    "line_length": {
+      "rows": 9366,
+      "ordered_sha256": "f168ff67fe5e75f460e68a2f9504e96af024cacaf573e79cb5e6214c8d91fa31"
+    }
+  },
+  "normal_runs": 11,
+  "timings": {
+    "independent-ray": {
+      "seconds": [
+        3.5899898780000115,
+        4.066611410999997,
+        4.625582711999982
+      ],
+      "median_seconds": 4.066611410999997
+    },
+    "ray-common": {
+      "seconds": [
+        5.642936621999979,
+        6.6499474199999895,
+        6.615505851999984
+      ],
+      "median_seconds": 6.615505851999984
+    },
+    "ray-driver": {
+      "seconds": [
+        5.614760184999994,
+        5.262819962000009,
+        5.811427496999954
+      ],
+      "median_seconds": 5.614760184999994
+    }
+  }
+}
