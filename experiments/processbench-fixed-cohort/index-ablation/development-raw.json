@@ -1,0 +1,1911 @@
+{
+  "identity": {
+    "partition": "development",
+    "methods": [
+      "index_only",
+      "index_grammar",
+      "step_prefix"
+    ],
+    "manifest_sha256": "4c643ad610a25a2993beda4119888b05b369b01b7da2c0e26fbe9fc779ea0c7f",
+    "ablation_code_sha256": "101c10073126cdf30e091fb8f5b5e1e6cb196b4bc189c44c67db0c5ad3e36964",
+    "model": "qwen2.5-7b-instruct-q4-k-m"
+  },
+  "results": {
+    "index_only": {
+      "gsm8k-255": [
+        {
+          "text": "-1",
+          "prompt_tokens": 734,
+          "output_tokens": 3,
+          "token_sha256": "b0a171588398b23c1978c90947d451b3ac20c6071fba55e36452e5918fe79f6d",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.9096362999989651
+        }
+      ],
+      "gsm8k-64": [
+        {
+          "text": "\\boxed{-1}",
+          "prompt_tokens": 547,
+          "output_tokens": 6,
+          "token_sha256": "66dc1921e40631918d3237a5834140d7b227ccf734cf6289e4160af7ed91a034",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.7074436000111746
+        }
+      ],
+      "gsm8k-209": [
+        {
+          "text": "Let's break down the problem step by step.\n\n1. **Initial number of cookies:**\n   - Oatmeal",
+          "prompt_tokens": 614,
+          "output_tokens": 24,
+          "token_sha256": "564ae2190105a64084ee7b71b3c1fb92330a36d495844ef279530d770f530e21",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 2.173372399993241
+        }
+      ],
+      "gsm8k-11": [
+        {
+          "text": "The earliest error occurs in the first paragraph. Therefore, the index is:\n\n\\boxed{1}",
+          "prompt_tokens": 711,
+          "output_tokens": 21,
+          "token_sha256": "641d89942c10b09c627cbdf2d2574e611339e134f16e08a994632374ef97cfa2",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 2.228584199998295
+        }
+      ],
+      "gsm8k-379": [
+        {
+          "text": "3",
+          "prompt_tokens": 521,
+          "output_tokens": 2,
+          "token_sha256": "890ee3506f85f57295b0b991046d0b0d550e9eec6af481ba832e3b64acd634ac",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.34039369999663904
+        }
+      ],
+      "gsm8k-191": [
+        {
+          "text": "\\boxed{99}",
+          "prompt_tokens": 796,
+          "output_tokens": 7,
+          "token_sha256": "f5bd6407bb56f9172ea5a51e058d86759bff575362f9232903ea4e3753d82e7e",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 1.0766624999960186
+        }
+      ],
+      "gsm8k-311": [
+        {
+          "text": "\\[ \\boxed{40} \\]\n\nThe total number of spools is \\(15 + 45 +",
+          "prompt_tokens": 528,
+          "output_tokens": 24,
+          "token_sha256": "4062569bd3d27e24cb4abfb0a7c903b0f1e842626d3158de72b4c8b14486d24a",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 1.4926554999983637
+        }
+      ],
+      "gsm8k-122": [
+        {
+          "text": "To solve the problem, we need to determine the total number of spools that are blue. Let's break it down",
+          "prompt_tokens": 449,
+          "output_tokens": 24,
+          "token_sha256": "7ae226e367117dc2f4894c3958673a6bcabb0b6d48476d1646732a6f3fe64d12",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 1.4056354999920586
+        }
+      ],
+      "gsm8k-240": [
+        {
+          "text": "The solution provided contains some errors in calculation and logic. Let's review and correct it step by step.\n\n1. **",
+          "prompt_tokens": 522,
+          "output_tokens": 24,
+          "token_sha256": "f79b6d5a388e17ceffff700e03a66aca253d70efd013516b63c761681dc30643",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 1.5482644000003347
+        }
+      ],
+      "gsm8k-43": [
+        {
+          "text": " correct calculation as follows:\n\n1. **Calculate the total class hours per week:**\n   - Kimo has 3",
+          "prompt_tokens": 494,
+          "output_tokens": 24,
+          "token_sha256": "e7f7817650944c32026824bb45cc96b2bf4f56622e828b57965b002455f6d9fa",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 1.4072815999970771
+        }
+      ],
+      "gsm8k-299": [
+        {
+          "text": "\\boxed{4}",
+          "prompt_tokens": 583,
+          "output_tokens": 6,
+          "token_sha256": "dbb8257f81e50c0fd2557c08c558bc58809a2e382db4c7f930bd75b9517ce183",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.7846336999937193
+        }
+      ],
+      "gsm8k-110": [
+        {
+          "text": "Let's review the solution step by step to identify any errors.\n\n1. **Step 1: Calculate the cost of",
+          "prompt_tokens": 595,
+          "output_tokens": 24,
+          "token_sha256": "c04fcaeb940f7f9b7cefa0df70614a8ef19821914fd8a64d63e74fc07b77d48f",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 2.0808566000050632
+        }
+      ],
+      "math-674": [
+        {
+          "text": "<paragraph_0>\nGiven the polynomials \\(P(x) = x^4 + ax^3 + bx^",
+          "prompt_tokens": 1042,
+          "output_tokens": 24,
+          "token_sha256": "f99b89db972025721f1d6cbd598c23d04f5cbc474b84a658a7261835f2665a17",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 3.1482992000092054
+        }
+      ],
+      "math-180": [
+        {
+          "text": "Let's carefully re-examine the problem and the solution provided.\n\nGiven the polynomial:\n\\[ P(x) = x^",
+          "prompt_tokens": 2135,
+          "output_tokens": 24,
+          "token_sha256": "de51378995697feb838ae893b5d6e60e2983faf0cf057f8d4e93b06fc9001ad7",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 3.8890756000037072
+        }
+      ],
+      "math-701": [
+        {
+          "text": "4>\n\nThe index of the paragraph where the final value of \\(a\\) is determined is \\(\\boxed{4}\\",
+          "prompt_tokens": 682,
+          "output_tokens": 24,
+          "token_sha256": "df00454c693c4db3b09d2e417d421ba5a3edd0171e5ffbb29c368284fa2eb875",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 1.8253457999962848
+        }
+      ],
+      "math-202": [
+        {
+          "text": "\\boxed{2}",
+          "prompt_tokens": 340,
+          "output_tokens": 6,
+          "token_sha256": "77ad50e24df338b2d9cea65488dd0deb06121288675caddc6031eb1ea62d8e67",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.45431010000174865
+        }
+      ],
+      "math-675": [
+        {
+          "text": "The solution provided has a few errors and can be improved. Let's go through the problem step by step to ensure accuracy",
+          "prompt_tokens": 438,
+          "output_tokens": 24,
+          "token_sha256": "e04f2d7f6345e310d6c2eb08c1a894a37b5d3ca1763dbaaf35fbedb7db1f99ea",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 1.8119016000127885
+        }
+      ],
+      "math-181": [
+        {
+          "text": "\\boxed{-1}",
+          "prompt_tokens": 562,
+          "output_tokens": 6,
+          "token_sha256": "e0bb415a4b369d2c0ed431f5fe4fd3025345887d918311b9e36c99bf4f06c125",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.6737004000024172
+        }
+      ],
+      "math-852": [
+        {
+          "text": "The index of the problem is -1.",
+          "prompt_tokens": 630,
+          "output_tokens": 10,
+          "token_sha256": "6b16639f9893c1b27b150edc4eaf207096b3fd4bb796a97b78ddf6d0ff13d65c",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 1.1273838999914005
+        }
+      ],
+      "math-325": [
+        {
+          "text": "1",
+          "prompt_tokens": 402,
+          "output_tokens": 2,
+          "token_sha256": "eeed056fda41c3a2e97f1279a9d33e4685292e1b4cdb6c0e09e2b61ebc217a0f",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.5068190000019968
+        }
+      ],
+      "math-709": [
+        {
+          "text": "\\boxed{1}",
+          "prompt_tokens": 561,
+          "output_tokens": 6,
+          "token_sha256": "27603958bff01acc8647f0a71ce25ad3d4e35c919f832a47a681177d74d9a928",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.759731300000567
+        }
+      ],
+      "math-208": [
+        {
+          "text": ">\n\\boxed{116}\n\\end{equation*}\n\\]",
+          "prompt_tokens": 614,
+          "output_tokens": 18,
+          "token_sha256": "cf68918c6fe361c22ab52f1fb0619b42bdbcdb31c4950526160d0359938fdb00",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 1.9271180000068853
+        }
+      ],
+      "math-892": [
+        {
+          "text": "\\2",
+          "prompt_tokens": 736,
+          "output_tokens": 3,
+          "token_sha256": "089628c27e980b743f68809d8454f7c95ff2ec24080e6b57f1e3e74bc803b329",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.42795189999742433
+        }
+      ],
+      "math-367": [
+        {
+          "text": "\\boxed{4}",
+          "prompt_tokens": 779,
+          "output_tokens": 6,
+          "token_sha256": "322a1efb60785cae0e588622f47e42945b21a850336513b657912a4bdb98f1c0",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.9718691000016406
+        }
+      ],
+      "olympiadbench-605": [
+        {
+          "text": "user\nTo determine the area of triangle \\(DEF\\), we need to find the coordinates of points \\(D",
+          "prompt_tokens": 1091,
+          "output_tokens": 24,
+          "token_sha256": "d1354facc49ddaa8d0f86e548a1eb253ccb5ea49e4898f6dfb2e14cf032e3eab",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 3.049262300002738
+        }
+      ],
+      "olympiadbench-123": [
+        {
+          "text": "1",
+          "prompt_tokens": 1018,
+          "output_tokens": 2,
+          "token_sha256": "28cdc64cb8e4560a76dc0f4830bb1753c59bb795950abe465f7e571f3e52d90c",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 1.0846418000000995
+        }
+      ],
+      "olympiadbench-558": [
+        {
+          "text": "Let's carefully critique the solution provided:\n\n1. **Initial Setup:**\n   - The problem asks for values of \\(",
+          "prompt_tokens": 857,
+          "output_tokens": 24,
+          "token_sha256": "2afc31537ed028b18177ec93dd770075dd96a88f8017318a9a4dcfff2ddf5f2a",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 2.3118222000048263
+        }
+      ],
+      "olympiadbench-73": [
+        {
+          "text": "To determine the values of \\( k \\) for which the parabola \\( y = kx^2 + ",
+          "prompt_tokens": 952,
+          "output_tokens": 24,
+          "token_sha256": "40ec2b6d82a4e8e9fccaa76c6a7d0924b4343c596bc2556ebe0dd2fadaa957e9",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 2.091559000007692
+        }
+      ],
+      "olympiadbench-686": [
+        {
+          "text": "To solve the given system of equations, we need to carefully analyze and simplify each equation step by step. The system of",
+          "prompt_tokens": 1167,
+          "output_tokens": 24,
+          "token_sha256": "b1c996e19b06c168f3171906aff8f83e1687cb422e95fdc623fae8dfe2519303",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 3.557427199993981
+        }
+      ],
+      "olympiadbench-214": [
+        {
+          "text": "Let's carefully solve the given system of equations step by step:\n\nThe system of equations is:\n\\[\n\\begin{",
+          "prompt_tokens": 1238,
+          "output_tokens": 24,
+          "token_sha256": "b866088c25750572ab1c1a29959b08997b282c8cdeeadca4a25b886f72a5f00b",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 3.0625059000012698
+        }
+      ],
+      "olympiadbench-697": [
+        {
+          "text": "1: The solution starts correctly by identifying the critical points where the expression is zero or undefined, which are \\(x =",
+          "prompt_tokens": 1552,
+          "output_tokens": 24,
+          "token_sha256": "872eb58d83c5ad87133d0787169741a48b251137d2ea532a4da27ec92cf09992",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 3.4424217000050703
+        }
+      ],
+      "olympiadbench-228": [
+        {
+          "text": "user\nThe problem is to determine all values of \\( x \\) for which \\( 0 < \\frac{x^",
+          "prompt_tokens": 1462,
+          "output_tokens": 24,
+          "token_sha256": "154776154256efcf690cd8ce3a6b6fe8ac597430d46d3de6c3799a39d3ef1950",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 3.0216426999977557
+        }
+      ],
+      "olympiadbench-567": [
+        {
+          "text": "To determine all values of \\( n \\) such that the probability of selecting the integer \\( n \\) is twice the",
+          "prompt_tokens": 1455,
+          "output_tokens": 24,
+          "token_sha256": "c0568e18421fe035895e45cceef80a770c5b876e22d4ff4912437c4c069e8c1a",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 4.6065767999971285
+        }
+      ],
+      "olympiadbench-83": [
+        {
+          "text": "1",
+          "prompt_tokens": 1362,
+          "output_tokens": 2,
+          "token_sha256": "fbe2d9aa97414fdbbaf06f95de9c89e3cf27f55d41c7a4817b7af6f441eeb264",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.7684412999951746
+        }
+      ],
+      "olympiadbench-822": [
+        {
+          "text": "\\boxed{3}",
+          "prompt_tokens": 552,
+          "output_tokens": 6,
+          "token_sha256": "7a7f175a7ccd446cd7dc9495e1d308df92938d7d59a4b3d23a9dadd1255f2c4b",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.7902081000065664
+        }
+      ],
+      "olympiadbench-499": [
+        {
+          "text": "\\boxed{-1}",
+          "prompt_tokens": 823,
+          "output_tokens": 6,
+          "token_sha256": "bbc165eda7779219c6ec6c5bb8883e1f4a1d70a2ff6dea49a19ed5312a22fff5",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.9500193999992916
+        }
+      ],
+      "omnimath-776": [
+        {
+          "text": "The probability that the lines \\( \\overline{AB} \\), \\( \\overline{BC} \\), \\(",
+          "prompt_tokens": 904,
+          "output_tokens": 24,
+          "token_sha256": "b42346c4ade3033e9052f2ab73759419725429895599e13c1d9c5b85cb64566e",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 2.9580924000038067
+        }
+      ],
+      "omnimath-292": [
+        {
+          "text": "-1",
+          "prompt_tokens": 1016,
+          "output_tokens": 3,
+          "token_sha256": "503baad07efb7af0a4ea97ca3ff660b39dd040448891a87745cd8cfda85ea882",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.6058399999892572
+        }
+      ],
+      "omnimath-529": [
+        {
+          "text": "\\boxed{15}",
+          "prompt_tokens": 2075,
+          "output_tokens": 7,
+          "token_sha256": "e6481dfddfcd5cc8939554fd749397ca44f74c8fe302996f463c70a9c1113d91",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 2.7805246000061743
+        }
+      ],
+      "omnimath-25": [
+        {
+          "text": "\\boxed{16}",
+          "prompt_tokens": 1580,
+          "output_tokens": 7,
+          "token_sha256": "490bfa313f4a25a93683238501ae66f33903f73954528b8d7db01f66d1bacb93",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 2.024487999995472
+        }
+      ],
+      "omnimath-516": [
+        {
+          "text": "To determine the probability that Jill draws the spade, we need to consider the probability that each player does not draw a",
+          "prompt_tokens": 1192,
+          "output_tokens": 24,
+          "token_sha256": "556ef8a468e79e0eb6330630b50a7af148478c3796e3bf99d0ad3e7be9e38e94",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 2.9672566000081133
+        }
+      ],
+      "omnimath-18": [
+        {
+          "text": "user\nThe solution provided contains several errors and inconsistencies. Let's go through it step by step to identify and correct",
+          "prompt_tokens": 1215,
+          "output_tokens": 24,
+          "token_sha256": "1f21dff8ee5a686a0cc2a315772979ce763a8026072aaadf76f477be5df70708",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 2.222271200007526
+        }
+      ],
+      "omnimath-748": [
+        {
+          "text": "\\boxed{3}",
+          "prompt_tokens": 657,
+          "output_tokens": 6,
+          "token_sha256": "43da8bc795d9f2a7ce9b23d71c47f274a8958db408251c79d7b55abecd1bdaf9",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.7896325000037905
+        }
+      ],
+      "omnimath-260": [
+        {
+          "text": "1",
+          "prompt_tokens": 2116,
+          "output_tokens": 2,
+          "token_sha256": "4bed1ef323a2e5e50d5a1346f102ab91380fa5e3329105279e7a2bfcd2645fc2",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 1.4169940000138013
+        }
+      ],
+      "omnimath-751": [
+        {
+          "text": "",
+          "prompt_tokens": 673,
+          "output_tokens": 1,
+          "token_sha256": "863f9486680d38b22f7f1a056cb9f4649bdc2830361f4b22c8e123ae673f9340",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.4058948000019882
+        }
+      ],
+      "omnimath-262": [
+        {
+          "text": "\\boxed{3}",
+          "prompt_tokens": 666,
+          "output_tokens": 6,
+          "token_sha256": "c68f2eb297115d997f9fb96271104741b3778395745e423a810b756c639d6d58",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 0.9274645999976201
+        }
+      ],
+      "omnimath-551": [
+        {
+          "text": "",
+          "prompt_tokens": 2169,
+          "output_tokens": 1,
+          "token_sha256": "4cfcea29c1811f43b1d2efd1aef42d6a73aa9fb1013414b4c7c00d3ae68e06c8",
+          "grammar_sha256": null,
+          "stop_type": "eos",
+          "seconds": 1.4356942000013078
+        }
+      ],
+      "omnimath-61": [
+        {
+          "text": "Let's re-evaluate the problem step by step to ensure we get the correct answer.\n\nWe are given:\n- \\(",
+          "prompt_tokens": 943,
+          "output_tokens": 24,
+          "token_sha256": "752c457df6eb97787d0527efd4bd6f0ca37a4631b108bf24f817a079de2964da",
+          "grammar_sha256": null,
+          "stop_type": "limit",
+          "seconds": 1.9630524999956833
+        }
+      ]
+    },
+    "index_grammar": {
+      "gsm8k-255": [
+        {
+          "text": "\\boxed{-1}",
+          "prompt_tokens": 734,
+          "output_tokens": 6,
+          "token_sha256": "b0a171588398b23c1978c90947d451b3ac20c6071fba55e36452e5918fe79f6d",
+          "grammar_sha256": "60f40358d2c082ec16bf78b5e1a11a139515c02984e315785b522d1bdcc33819",
+          "stop_type": "eos",
+          "seconds": 1.1126350999984425
+        }
+      ],
+      "gsm8k-64": [
+        {
+          "text": "\\boxed{-1}",
+          "prompt_tokens": 547,
+          "output_tokens": 6,
+          "token_sha256": "66dc1921e40631918d3237a5834140d7b227ccf734cf6289e4160af7ed91a034",
+          "grammar_sha256": "cac2551df54fae53c2ed14247892cde3428f2401e8712747a19e33be7f277169",
+          "stop_type": "eos",
+          "seconds": 0.6844010000058915
+        }
+      ],
+      "gsm8k-209": [
+        {
+          "text": "\\boxed{6}",
+          "prompt_tokens": 614,
+          "output_tokens": 6,
+          "token_sha256": "564ae2190105a64084ee7b71b3c1fb92330a36d495844ef279530d770f530e21",
+          "grammar_sha256": "6b4360ce60325a7df554363bcefe9c647d500bddaa7b61d4fbe0a551af4e3157",
+          "stop_type": "eos",
+          "seconds": 0.5377722999983234
+        }
+      ],
+      "gsm8k-11": [
+        {
+          "text": "\\boxed{3}",
+          "prompt_tokens": 711,
+          "output_tokens": 6,
+          "token_sha256": "641d89942c10b09c627cbdf2d2574e611339e134f16e08a994632374ef97cfa2",
+          "grammar_sha256": "cac2551df54fae53c2ed14247892cde3428f2401e8712747a19e33be7f277169",
+          "stop_type": "eos",
+          "seconds": 0.5757875999988755
+        }
+      ],
+      "gsm8k-379": [
+        {
+          "text": "\\boxed{2}",
+          "prompt_tokens": 521,
+          "output_tokens": 6,
+          "token_sha256": "890ee3506f85f57295b0b991046d0b0d550e9eec6af481ba832e3b64acd634ac",
+          "grammar_sha256": "c612bd9b671e8b4f73659375873f388c11728049440aeb1539a6dfa85932d03b",
+          "stop_type": "eos",
+          "seconds": 0.572151300002588
+        }
+      ],
+      "gsm8k-191": [
+        {
+          "text": "\\boxed{2}",
+          "prompt_tokens": 796,
+          "output_tokens": 6,
+          "token_sha256": "f5bd6407bb56f9172ea5a51e058d86759bff575362f9232903ea4e3753d82e7e",
+          "grammar_sha256": "cac2551df54fae53c2ed14247892cde3428f2401e8712747a19e33be7f277169",
+          "stop_type": "eos",
+          "seconds": 0.7942451999988407
+        }
+      ],
+      "gsm8k-311": [
+        {
+          "text": "\\boxed{4}",
+          "prompt_tokens": 528,
+          "output_tokens": 6,
+          "token_sha256": "4062569bd3d27e24cb4abfb0a7c903b0f1e842626d3158de72b4c8b14486d24a",
+          "grammar_sha256": "c612bd9b671e8b4f73659375873f388c11728049440aeb1539a6dfa85932d03b",
+          "stop_type": "eos",
+          "seconds": 0.6635949000046821
+        }
+      ],
+      "gsm8k-122": [
+        {
+          "text": "\\boxed{3}",
+          "prompt_tokens": 449,
+          "output_tokens": 6,
+          "token_sha256": "7ae226e367117dc2f4894c3958673a6bcabb0b6d48476d1646732a6f3fe64d12",
+          "grammar_sha256": "5071937ab2da9c6f38ad0c9a9bfcbff3eead754aa782a4394123c0accdfd42f1",
+          "stop_type": "eos",
+          "seconds": 0.42900239999289624
+        }
+      ],
+      "gsm8k-240": [
+        {
+          "text": "\\boxed{2}",
+          "prompt_tokens": 522,
+          "output_tokens": 6,
+          "token_sha256": "f79b6d5a388e17ceffff700e03a66aca253d70efd013516b63c761681dc30643",
+          "grammar_sha256": "5071937ab2da9c6f38ad0c9a9bfcbff3eead754aa782a4394123c0accdfd42f1",
+          "stop_type": "eos",
+          "seconds": 0.5440674999990733
+        }
+      ],
+      "gsm8k-43": [
+        {
+          "text": "\\boxed{1}",
+          "prompt_tokens": 494,
+          "output_tokens": 6,
+          "token_sha256": "e7f7817650944c32026824bb45cc96b2bf4f56622e828b57965b002455f6d9fa",
+          "grammar_sha256": "c612bd9b671e8b4f73659375873f388c11728049440aeb1539a6dfa85932d03b",
+          "stop_type": "eos",
+          "seconds": 0.45155880000675097
+        }
+      ],
+      "gsm8k-299": [
+        {
+          "text": "\\boxed{4}",
+          "prompt_tokens": 583,
+          "output_tokens": 6,
+          "token_sha256": "dbb8257f81e50c0fd2557c08c558bc58809a2e382db4c7f930bd75b9517ce183",
+          "grammar_sha256": "6b4360ce60325a7df554363bcefe9c647d500bddaa7b61d4fbe0a551af4e3157",
+          "stop_type": "eos",
+          "seconds": 0.7849243999953615
+        }
+      ],
+      "gsm8k-110": [
+        {
+          "text": "\\boxed{5}",
+          "prompt_tokens": 595,
+          "output_tokens": 6,
+          "token_sha256": "c04fcaeb940f7f9b7cefa0df70614a8ef19821914fd8a64d63e74fc07b77d48f",
+          "grammar_sha256": "cac2551df54fae53c2ed14247892cde3428f2401e8712747a19e33be7f277169",
+          "stop_type": "eos",
+          "seconds": 0.5304902000061702
+        }
+      ],
+      "math-674": [
+        {
+          "text": "\\boxed{3}",
+          "prompt_tokens": 1042,
+          "output_tokens": 6,
+          "token_sha256": "f99b89db972025721f1d6cbd598c23d04f5cbc474b84a658a7261835f2665a17",
+          "grammar_sha256": "c612bd9b671e8b4f73659375873f388c11728049440aeb1539a6dfa85932d03b",
+          "stop_type": "eos",
+          "seconds": 0.7773231000028318
+        }
+      ],
+      "math-180": [
+        {
+          "text": "\\boxed{3}",
+          "prompt_tokens": 2135,
+          "output_tokens": 6,
+          "token_sha256": "de51378995697feb838ae893b5d6e60e2983faf0cf057f8d4e93b06fc9001ad7",
+          "grammar_sha256": "9c55534d0150f1ec6c7b4ad606df00795d7df5c755a87838da1390ee3931b852",
+          "stop_type": "eos",
+          "seconds": 1.5772801999992225
+        }
+      ],
+      "math-701": [
+        {
+          "text": "\\boxed{-1}",
+          "prompt_tokens": 682,
+          "output_tokens": 6,
+          "token_sha256": "df00454c693c4db3b09d2e417d421ba5a3edd0171e5ffbb29c368284fa2eb875",
+          "grammar_sha256": "cac2551df54fae53c2ed14247892cde3428f2401e8712747a19e33be7f277169",
+          "stop_type": "eos",
+          "seconds": 0.6485669999965467
+        }
+      ],
+      "math-202": [
+        {
+          "text": "\\boxed{2}",
+          "prompt_tokens": 340,
+          "output_tokens": 6,
+          "token_sha256": "77ad50e24df338b2d9cea65488dd0deb06121288675caddc6031eb1ea62d8e67",
+          "grammar_sha256": "c9c6d2db5d240fe34aedc89e42752d82add9721f90d42b90616088174f416e91",
+          "stop_type": "eos",
+          "seconds": 0.4542666999914218
+        }
+      ],
+      "math-675": [
+        {
+          "text": "\\boxed{2}",
+          "prompt_tokens": 438,
+          "output_tokens": 6,
+          "token_sha256": "e04f2d7f6345e310d6c2eb08c1a894a37b5d3ca1763dbaaf35fbedb7db1f99ea",
+          "grammar_sha256": "c612bd9b671e8b4f73659375873f388c11728049440aeb1539a6dfa85932d03b",
+          "stop_type": "eos",
+          "seconds": 0.4594100999966031
+        }
+      ],
+      "math-181": [
+        {
+          "text": "\\boxed{-1}",
+          "prompt_tokens": 562,
+          "output_tokens": 6,
+          "token_sha256": "e0bb415a4b369d2c0ed431f5fe4fd3025345887d918311b9e36c99bf4f06c125",
+          "grammar_sha256": "5071937ab2da9c6f38ad0c9a9bfcbff3eead754aa782a4394123c0accdfd42f1",
+          "stop_type": "eos",
+          "seconds": 0.6743043000024045
+        }
+      ],
+      "math-852": [
+        {
+          "text": "\\boxed{2}",
+          "prompt_tokens": 630,
+          "output_tokens": 6,
+          "token_sha256": "6b16639f9893c1b27b150edc4eaf207096b3fd4bb796a97b78ddf6d0ff13d65c",
+          "grammar_sha256": "c612bd9b671e8b4f73659375873f388c11728049440aeb1539a6dfa85932d03b",
+          "stop_type": "eos",
+          "seconds": 0.7718867999938084
+        }
+      ],
+      "math-325": [
+        {
+          "text": "\\boxed{-1}",
+          "prompt_tokens": 402,
+          "output_tokens": 6,
+          "token_sha256": "eeed056fda41c3a2e97f1279a9d33e4685292e1b4cdb6c0e09e2b61ebc217a0f",
+          "grammar_sha256": "5071937ab2da9c6f38ad0c9a9bfcbff3eead754aa782a4394123c0accdfd42f1",
+          "stop_type": "eos",
+          "seconds": 1.0211631999991369
+        }
+      ],
+      "math-709": [
+        {
+          "text": "\\boxed{3}",
+          "prompt_tokens": 561,
+          "output_tokens": 6,
+          "token_sha256": "27603958bff01acc8647f0a71ce25ad3d4e35c919f832a47a681177d74d9a928",
+          "grammar_sha256": "cac2551df54fae53c2ed14247892cde3428f2401e8712747a19e33be7f277169",
+          "stop_type": "eos",
+          "seconds": 0.6375389000022551
+        }
+      ],
+      "math-208": [
+        {
+          "text": "\\boxed{1}",
+          "prompt_tokens": 614,
+          "output_tokens": 6,
+          "token_sha256": "cf68918c6fe361c22ab52f1fb0619b42bdbcdb31c4950526160d0359938fdb00",
+          "grammar_sha256": "60f40358d2c082ec16bf78b5e1a11a139515c02984e315785b522d1bdcc33819",
+          "stop_type": "eos",
+          "seconds": 0.526859700010391
+        }
+      ],
+      "math-892": [
+        {
+          "text": "\\boxed{2}",
+          "prompt_tokens": 736,
+          "output_tokens": 6,
+          "token_sha256": "089628c27e980b743f68809d8454f7c95ff2ec24080e6b57f1e3e74bc803b329",
+          "grammar_sha256": "c612bd9b671e8b4f73659375873f388c11728049440aeb1539a6dfa85932d03b",
+          "stop_type": "eos",
+          "seconds": 0.8567150000017136
+        }
+      ],
+      "math-367": [
+        {
+          "text": "\\boxed{3}",
+          "prompt_tokens": 779,
+          "output_tokens": 6,
+          "token_sha256": "322a1efb60785cae0e588622f47e42945b21a850336513b657912a4bdb98f1c0",
+          "grammar_sha256": "5071937ab2da9c6f38ad0c9a9bfcbff3eead754aa782a4394123c0accdfd42f1",
+          "stop_type": "eos",
+          "seconds": 0.9351938000036171
+        }
+      ],
+      "olympiadbench-605": [
+        {
+          "text": "\\boxed{2}",
+          "prompt_tokens": 1091,
+          "output_tokens": 6,
+          "token_sha256": "d1354facc49ddaa8d0f86e548a1eb253ccb5ea49e4898f6dfb2e14cf032e3eab",
+          "grammar_sha256": "6b4360ce60325a7df554363bcefe9c647d500bddaa7b61d4fbe0a551af4e3157",
+          "stop_type": "eos",
+          "seconds": 0.8284985999925993
+        }
+      ],
+      "olympiadbench-123": [
+        {
+          "text": "\\boxed{-1}",
+          "prompt_tokens": 1018,
+          "output_tokens": 6,
+          "token_sha256": "28cdc64cb8e4560a76dc0f4830bb1753c59bb795950abe465f7e571f3e52d90c",
+          "grammar_sha256": "cac2551df54fae53c2ed14247892cde3428f2401e8712747a19e33be7f277169",
+          "stop_type": "eos",
+          "seconds": 1.499359600013122
+        }
+      ],
+      "olympiadbench-558": [
+        {
+          "text": "\\boxed{-1}",
+          "prompt_tokens": 857,
+          "output_tokens": 6,
+          "token_sha256": "2afc31537ed028b18177ec93dd770075dd96a88f8017318a9a4dcfff2ddf5f2a",
+          "grammar_sha256": "c612bd9b671e8b4f73659375873f388c11728049440aeb1539a6dfa85932d03b",
+          "stop_type": "eos",
+          "seconds": 1.082789899999625
+        }
+      ],
+      "olympiadbench-73": [
+        {
+          "text": "\\boxed{-1}",
+          "prompt_tokens": 952,
+          "output_tokens": 6,
+          "token_sha256": "40ec2b6d82a4e8e9fccaa76c6a7d0924b4343c596bc2556ebe0dd2fadaa957e9",
+          "grammar_sha256": "0c6f8a04a5d181028f9cfb6649017e8ee711cb1c61b8366d7ffb357a00c0cc72",
+          "stop_type": "eos",
+          "seconds": 0.7205577999993693
+        }
+      ],
+      "olympiadbench-686": [
+        {
+          "text": "\\boxed{10}",
+          "prompt_tokens": 1167,
+          "output_tokens": 7,
+          "token_sha256": "b1c996e19b06c168f3171906aff8f83e1687cb422e95fdc623fae8dfe2519303",
+          "grammar_sha256": "9c55534d0150f1ec6c7b4ad606df00795d7df5c755a87838da1390ee3931b852",
+          "stop_type": "eos",
+          "seconds": 1.8267181000119308
+        }
+      ],
+      "olympiadbench-214": [
+        {
+          "text": "\\boxed{10}",
+          "prompt_tokens": 1238,
+          "output_tokens": 7,
+          "token_sha256": "b866088c25750572ab1c1a29959b08997b282c8cdeeadca4a25b886f72a5f00b",
+          "grammar_sha256": "9c55534d0150f1ec6c7b4ad606df00795d7df5c755a87838da1390ee3931b852",
+          "stop_type": "eos",
+          "seconds": 1.8960427999991225
+        }
+      ],
+      "olympiadbench-697": [
+        {
+          "text": "\\boxed{1}",
+          "prompt_tokens": 1552,
+          "output_tokens": 6,
+          "token_sha256": "872eb58d83c5ad87133d0787169741a48b251137d2ea532a4da27ec92cf09992",
+          "grammar_sha256": "cac2551df54fae53c2ed14247892cde3428f2401e8712747a19e33be7f277169",
+          "stop_type": "eos",
+          "seconds": 1.1491725999949267
+        }
+      ],
+      "olympiadbench-228": [
+        {
+          "text": "\\boxed{0}",
+          "prompt_tokens": 1462,
+          "output_tokens": 6,
+          "token_sha256": "154776154256efcf690cd8ce3a6b6fe8ac597430d46d3de6c3799a39d3ef1950",
+          "grammar_sha256": "75f6097a887b1f226e97aff36e2b71e3ff7b0f67a2d9f0d4cd4b0e509dc1865e",
+          "stop_type": "eos",
+          "seconds": 1.0665264000126626
+        }
+      ],
+      "olympiadbench-567": [
+        {
+          "text": "\\boxed{9}",
+          "prompt_tokens": 1455,
+          "output_tokens": 6,
+          "token_sha256": "c0568e18421fe035895e45cceef80a770c5b876e22d4ff4912437c4c069e8c1a",
+          "grammar_sha256": "9f460b8b8b4c9d2c2ac33938df9e9fe2cff3f965772ea5b50e3e56f21ad954de",
+          "stop_type": "eos",
+          "seconds": 1.7762309999961872
+        }
+      ],
+      "olympiadbench-83": [
+        {
+          "text": "\\boxed{1}",
+          "prompt_tokens": 1362,
+          "output_tokens": 6,
+          "token_sha256": "fbe2d9aa97414fdbbaf06f95de9c89e3cf27f55d41c7a4817b7af6f441eeb264",
+          "grammar_sha256": "90caadf8773f55d9041fc9c5e1c23cdb3c8501e4ee7a93a0bc5ec429a68810c0",
+          "stop_type": "eos",
+          "seconds": 0.9545190000062576
+        }
+      ],
+      "olympiadbench-822": [
+        {
+          "text": "\\boxed{3}",
+          "prompt_tokens": 552,
+          "output_tokens": 6,
+          "token_sha256": "7a7f175a7ccd446cd7dc9495e1d308df92938d7d59a4b3d23a9dadd1255f2c4b",
+          "grammar_sha256": "5071937ab2da9c6f38ad0c9a9bfcbff3eead754aa782a4394123c0accdfd42f1",
+          "stop_type": "eos",
+          "seconds": 0.686806700003217
+        }
+      ],
+      "olympiadbench-499": [
+        {
+          "text": "\\boxed{-1}",
+          "prompt_tokens": 823,
+          "output_tokens": 6,
+          "token_sha256": "bbc165eda7779219c6ec6c5bb8883e1f4a1d70a2ff6dea49a19ed5312a22fff5",
+          "grammar_sha256": "cac2551df54fae53c2ed14247892cde3428f2401e8712747a19e33be7f277169",
+          "stop_type": "eos",
+          "seconds": 0.9516093999991426
+        }
+      ],
+      "omnimath-776": [
+        {
+          "text": "\\boxed{1}",
+          "prompt_tokens": 904,
+          "output_tokens": 6,
+          "token_sha256": "b42346c4ade3033e9052f2ab73759419725429895599e13c1d9c5b85cb64566e",
+          "grammar_sha256": "60f40358d2c082ec16bf78b5e1a11a139515c02984e315785b522d1bdcc33819",
+          "stop_type": "eos",
+          "seconds": 0.7473393999971449
+        }
+      ],
+      "omnimath-292": [
+        {
+          "text": "\\boxed{-1}",
+          "prompt_tokens": 1016,
+          "output_tokens": 6,
+          "token_sha256": "503baad07efb7af0a4ea97ca3ff660b39dd040448891a87745cd8cfda85ea882",
+          "grammar_sha256": "60f40358d2c082ec16bf78b5e1a11a139515c02984e315785b522d1bdcc33819",
+          "stop_type": "eos",
+          "seconds": 0.6992425999924308
+        }
+      ],
+      "omnimath-529": [
+        {
+          "text": "\\boxed{5}",
+          "prompt_tokens": 2075,
+          "output_tokens": 6,
+          "token_sha256": "e6481dfddfcd5cc8939554fd749397ca44f74c8fe302996f463c70a9c1113d91",
+          "grammar_sha256": "9c55534d0150f1ec6c7b4ad606df00795d7df5c755a87838da1390ee3931b852",
+          "stop_type": "eos",
+          "seconds": 2.5750111999950605
+        }
+      ],
+      "omnimath-25": [
+        {
+          "text": "\\boxed{3}",
+          "prompt_tokens": 1580,
+          "output_tokens": 6,
+          "token_sha256": "490bfa313f4a25a93683238501ae66f33903f73954528b8d7db01f66d1bacb93",
+          "grammar_sha256": "2fdc31c5363d8013f1c8e335d62fb611040bc8fef944a1ff4b1d12a8e1009892",
+          "stop_type": "eos",
+          "seconds": 1.3185771999997087
+        }
+      ],
+      "omnimath-516": [
+        {
+          "text": "\\boxed{1}",
+          "prompt_tokens": 1192,
+          "output_tokens": 6,
+          "token_sha256": "556ef8a468e79e0eb6330630b50a7af148478c3796e3bf99d0ad3e7be9e38e94",
+          "grammar_sha256": "6b4360ce60325a7df554363bcefe9c647d500bddaa7b61d4fbe0a551af4e3157",
+          "stop_type": "eos",
+          "seconds": 1.496816899991245
+        }
+      ],
+      "omnimath-18": [
+        {
+          "text": "\\boxed{5}",
+          "prompt_tokens": 1215,
+          "output_tokens": 6,
+          "token_sha256": "1f21dff8ee5a686a0cc2a315772979ce763a8026072aaadf76f477be5df70708",
+          "grammar_sha256": "6b4360ce60325a7df554363bcefe9c647d500bddaa7b61d4fbe0a551af4e3157",
+          "stop_type": "eos",
+          "seconds": 0.8605275000008987
+        }
+      ],
+      "omnimath-748": [
+        {
+          "text": "\\boxed{2}",
+          "prompt_tokens": 657,
+          "output_tokens": 6,
+          "token_sha256": "43da8bc795d9f2a7ce9b23d71c47f274a8958db408251c79d7b55abecd1bdaf9",
+          "grammar_sha256": "5071937ab2da9c6f38ad0c9a9bfcbff3eead754aa782a4394123c0accdfd42f1",
+          "stop_type": "eos",
+          "seconds": 2.0129617000056896
+        }
+      ],
+      "omnimath-260": [
+        {
+          "text": "\\boxed{11}",
+          "prompt_tokens": 2116,
+          "output_tokens": 7,
+          "token_sha256": "4bed1ef323a2e5e50d5a1346f102ab91380fa5e3329105279e7a2bfcd2645fc2",
+          "grammar_sha256": "4121a0d628a9b61efba29debeb6f3be6cb8094d3ebd5bccb2809f5d5d711908c",
+          "stop_type": "eos",
+          "seconds": 2.773612699995283
+        }
+      ],
+      "omnimath-751": [
+        {
+          "text": "\\boxed{1}",
+          "prompt_tokens": 673,
+          "output_tokens": 6,
+          "token_sha256": "863f9486680d38b22f7f1a056cb9f4649bdc2830361f4b22c8e123ae673f9340",
+          "grammar_sha256": "c612bd9b671e8b4f73659375873f388c11728049440aeb1539a6dfa85932d03b",
+          "stop_type": "eos",
+          "seconds": 1.2924783999915235
+        }
+      ],
+      "omnimath-262": [
+        {
+          "text": "\\boxed{3}",
+          "prompt_tokens": 666,
+          "output_tokens": 6,
+          "token_sha256": "c68f2eb297115d997f9fb96271104741b3778395745e423a810b756c639d6d58",
+          "grammar_sha256": "c612bd9b671e8b4f73659375873f388c11728049440aeb1539a6dfa85932d03b",
+          "stop_type": "eos",
+          "seconds": 0.6785354000021471
+        }
+      ],
+      "omnimath-551": [
+        {
+          "text": "\\boxed{11}",
+          "prompt_tokens": 2169,
+          "output_tokens": 7,
+          "token_sha256": "4cfcea29c1811f43b1d2efd1aef42d6a73aa9fb1013414b4c7c00d3ae68e06c8",
+          "grammar_sha256": "d1bbc8487e1588a8ee7585d8fb295ca55f267e3e819a8014a00784131c4e07f6",
+          "stop_type": "eos",
+          "seconds": 2.5425761000078637
+        }
+      ],
+      "omnimath-61": [
+        {
+          "text": "\\boxed{1}",
+          "prompt_tokens": 943,
+          "output_tokens": 6,
+          "token_sha256": "752c457df6eb97787d0527efd4bd6f0ca37a4631b108bf24f817a079de2964da",
+          "grammar_sha256": "6b4360ce60325a7df554363bcefe9c647d500bddaa7b61d4fbe0a551af4e3157",
+          "stop_type": "eos",
+          "seconds": 0.8579297000105726
+        }
+      ]
+    },
+    "step_prefix": {
+      "gsm8k-255": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 239,
+          "output_tokens": 2,
+          "token_sha256": "72544c9cd3a452fe026da66a6b574be3d87c13df581389c57677fd1af9e2a986",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.22492500000225846
+        }
+      ],
+      "gsm8k-64": [
+        {
+          "text": "OK",
+          "prompt_tokens": 208,
+          "output_tokens": 2,
+          "token_sha256": "20f4be9f644bf4bea369be6c6dfd0212947d9271af02ebf4332d6ba768451898",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.5184077000012621
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 281,
+          "output_tokens": 2,
+          "token_sha256": "7554528b8405906ec82a17ba8e2a4c4f037dc0e7a3bbc9df49e534299431833f",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.24623140000039712
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 340,
+          "output_tokens": 2,
+          "token_sha256": "5af18f2151c8a4283a168932871a0bd15a5cc80c4dedf05629a352bc32db31cf",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.25492800000938587
+        },
+        {
+          "text": "ERROR",
+          "prompt_tokens": 411,
+          "output_tokens": 2,
+          "token_sha256": "053d9612b2e97b5127fa0d0185939388d5457c4f7f6aa432c799ad1539e4a755",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.3130620000010822
+        }
+      ],
+      "gsm8k-209": [
+        {
+          "text": "OK",
+          "prompt_tokens": 216,
+          "output_tokens": 3,
+          "token_sha256": "095fa93cbd3836d75179a18b3bf35b0b1ae7b3f610a40df8a052d1996b408747",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.27772440000262577
+        },
+        {
+          "text": "ERROR",
+          "prompt_tokens": 307,
+          "output_tokens": 3,
+          "token_sha256": "799b25b1e475af381464881701f8ecc4693eff3efe9a01d8606140e5903f684a",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.7064534999954049
+        }
+      ],
+      "gsm8k-11": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 233,
+          "output_tokens": 2,
+          "token_sha256": "b2f5c6e830829fcf72645c9a80ea947fdbe98acd1019195469505a10a48a648f",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.22026650000771042
+        }
+      ],
+      "gsm8k-379": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 203,
+          "output_tokens": 3,
+          "token_sha256": "74678b09186c0af7eb1510d3b5d05929566b1cd4178838bfd09bab8440afce9f",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.6934761000011349
+        }
+      ],
+      "gsm8k-191": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 188,
+          "output_tokens": 2,
+          "token_sha256": "1d4d1a97d89c34bccce8b711fb2227de8bc794dfec3a9456f68a2cbd6bb80916",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.2403862999926787
+        }
+      ],
+      "gsm8k-311": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 203,
+          "output_tokens": 5,
+          "token_sha256": "52715e4041dcff947ac9bab98372433b0efb0e5647875eccb3aec6b548c5a679",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.3475369999941904
+        }
+      ],
+      "gsm8k-122": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 240,
+          "output_tokens": 2,
+          "token_sha256": "388759fa4871496a2866629429a59df2257b75baaeae2f49aedec53c80e66253",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.196178800004418
+        }
+      ],
+      "gsm8k-240": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 254,
+          "output_tokens": 2,
+          "token_sha256": "da88181e91c8ec043a70283e6f7d43c861caf0802b85fa7c3d70763f6ae2b571",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.20946909999474883
+        }
+      ],
+      "gsm8k-43": [
+        {
+          "text": "OK",
+          "prompt_tokens": 205,
+          "output_tokens": 2,
+          "token_sha256": "7761beddb9b12615488d0408f6a80e064e0da285f9d5901f4b71eee383ecead0",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.23780319999787025
+        },
+        {
+          "text": "ERROR",
+          "prompt_tokens": 284,
+          "output_tokens": 2,
+          "token_sha256": "31d28095ba63d0c3fd5188481305f0f95e2bae27741c7ebf1672f49146d9563a",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.24241890000121202
+        }
+      ],
+      "gsm8k-299": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 181,
+          "output_tokens": 3,
+          "token_sha256": "c59135c90b1c6880b85fb61c53a178b6f4ee59af0b4591df49011676375d6bc3",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.5753621000039857
+        }
+      ],
+      "gsm8k-110": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 240,
+          "output_tokens": 2,
+          "token_sha256": "e1d3ed28baa09bf6e4509254104ed4094fa18896d09a063a22a6a747c7cf8bda",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.22838770000089426
+        }
+      ],
+      "math-674": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 280,
+          "output_tokens": 2,
+          "token_sha256": "34b07cd2e3e751985c5eb0db3bd81d143b69a4041f1095d62ab07ea35db13cd6",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.2723896999959834
+        }
+      ],
+      "math-180": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 337,
+          "output_tokens": 2,
+          "token_sha256": "0ce780e23a7294d911b5ca25c7850d6803999e8c511aff24640a06ba66eaf971",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.30390539999643806
+        }
+      ],
+      "math-701": [
+        {
+          "text": "OK",
+          "prompt_tokens": 214,
+          "output_tokens": 2,
+          "token_sha256": "ad0c9383bfbd394d6a32814da787fdf8e656a1c265d5b7e90041c3efda096bc6",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.25334870000369847
+        },
+        {
+          "text": "ERROR",
+          "prompt_tokens": 350,
+          "output_tokens": 2,
+          "token_sha256": "efbb743b84b4f72f51bea59322c52205db4dbfeac175e1d475ec25c7d7d52467",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.249544500009506
+        }
+      ],
+      "math-202": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 190,
+          "output_tokens": 3,
+          "token_sha256": "cf9c2c19aca9a86bd411cb3068df04cba7b7c90de64cf1147363438b9e7a0313",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.41438010000274517
+        }
+      ],
+      "math-675": [
+        {
+          "text": "OK",
+          "prompt_tokens": 146,
+          "output_tokens": 2,
+          "token_sha256": "7a06feb303c2fa62b18abaeadb791929aeba8797f4fe1194e6487ca8d4f58a12",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.25234439999621827
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 202,
+          "output_tokens": 2,
+          "token_sha256": "d5fa475ea270371352c706aaf0bcc59c56abc35bc5f282944b004ff572add2a5",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.19882370000414085
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 253,
+          "output_tokens": 2,
+          "token_sha256": "2ba29140cc071c12ff223ac7df73fcbebded99679054b3564b8ce20292310c52",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.22415199999522883
+        },
+        {
+          "text": "ERROR",
+          "prompt_tokens": 329,
+          "output_tokens": 2,
+          "token_sha256": "57430f2ccca5a09f48753286460c5e60e513f5c8d563d3ad76d901008866b3b9",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.2580184999969788
+        }
+      ],
+      "math-181": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 218,
+          "output_tokens": 5,
+          "token_sha256": "1d14bfe5fffe2a3425208c6305c975e77e5b958f9c85996975e9362598d7a120",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.6342570999986492
+        }
+      ],
+      "math-852": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 279,
+          "output_tokens": 2,
+          "token_sha256": "f7d8a5f072dd680c22988f2527b11115b1d71519a21dad04f7d57ee57db45263",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.29673929999989923
+        }
+      ],
+      "math-325": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 249,
+          "output_tokens": 2,
+          "token_sha256": "df224ef5239fe80298c0e58926f63171004b82d21b5fbca8a2684cdc43e1aed5",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.1892439000075683
+        }
+      ],
+      "math-709": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 241,
+          "output_tokens": 4,
+          "token_sha256": "3d2a6b4a9ff89df0bd2a76419b4b035e7a50bc523103d431da8ea8e0a1dd6180",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.6170034000097075
+        }
+      ],
+      "math-208": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 230,
+          "output_tokens": 2,
+          "token_sha256": "420c3cc21b28042b8e2e5b891dc3b27d29282a68e36e004fd00502b4c2dfb0a0",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.19114450000051875
+        }
+      ],
+      "math-892": [
+        {
+          "text": "OK",
+          "prompt_tokens": 204,
+          "output_tokens": 2,
+          "token_sha256": "935151ccf2c7d34bd933e3c803652beb4c6ba41de82027d3679652c1a35de5fe",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.2549264000117546
+        },
+        {
+          "text": "ERROR",
+          "prompt_tokens": 347,
+          "output_tokens": 2,
+          "token_sha256": "6170150c15fb3833058290abb824d1ca01e989a65a0bf3459675ff8b54377edf",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.2574822000024142
+        }
+      ],
+      "math-367": [
+        {
+          "text": "OK",
+          "prompt_tokens": 301,
+          "output_tokens": 2,
+          "token_sha256": "3ace83ce234488a360a2014d1e682ef55f327bcb7700cf8d4b9ce776039e85f2",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.7978443000029074
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 472,
+          "output_tokens": 2,
+          "token_sha256": "9d6d57d4c858698c98c9c2bd8f83c6ee87d512d46a38f3bdca402527aa8db08a",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.29802389998803847
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 625,
+          "output_tokens": 2,
+          "token_sha256": "7a7232b50575c3c7ca6f77970537be0f7786ef1f8ce1c2c2850d8806831d10c7",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.4096473999961745
+        },
+        {
+          "text": "ERROR",
+          "prompt_tokens": 720,
+          "output_tokens": 2,
+          "token_sha256": "0fbbaaa70610aa21bac3dce52d2de837c8cd9ae6fa7d994d8796c18bbe831325",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.4245416000048863
+        }
+      ],
+      "olympiadbench-605": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 273,
+          "output_tokens": 2,
+          "token_sha256": "b5161ded9e7070e8abcf731ee9a90f920ee0fbb57965c88161ee038ab1a05ef2",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.2637916000094265
+        }
+      ],
+      "olympiadbench-123": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 292,
+          "output_tokens": 5,
+          "token_sha256": "c772f6cd6ab370aa57fb8ebb40159e2287d0836759431370a58ed38819206f27",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.4347620000044117
+        }
+      ],
+      "olympiadbench-558": [
+        {
+          "text": "OK",
+          "prompt_tokens": 252,
+          "output_tokens": 2,
+          "token_sha256": "493b51bfd8f7dcd97dd2bac05b14ab7f90c33601c1c5783d72d14bb1f269be98",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.2239530999941053
+        },
+        {
+          "text": "ERROR",
+          "prompt_tokens": 347,
+          "output_tokens": 2,
+          "token_sha256": "0305d08363f1d574d49b3edb7c520333165e91703bb61eafce75a23b9ebdb30c",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.25135489999956917
+        }
+      ],
+      "olympiadbench-73": [
+        {
+          "text": "OK",
+          "prompt_tokens": 311,
+          "output_tokens": 2,
+          "token_sha256": "47b6ad3cb2d626de64037d9fb181f91575aaedd178fd8727c0abfe3a19cc57a1",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.3093356000026688
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 430,
+          "output_tokens": 2,
+          "token_sha256": "d4dc94d73d38065064dfab8f0e1e780ea493be13f1ca56cf5967a3eedf783cb2",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.34455540000635665
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 497,
+          "output_tokens": 2,
+          "token_sha256": "f7602dd1618f891958e5923730f23fb1ac8f9cff127e258afd2ad8e415671072",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.8854558000020916
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 545,
+          "output_tokens": 2,
+          "token_sha256": "a638e75d56d58c0ff401fe0182c36d45315b3ca9c4cc1700e95f8189593d321c",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.37327490000461694
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 607,
+          "output_tokens": 2,
+          "token_sha256": "20e9450ae5996d7d848592176257e21ac729f42b27dacdd4ff3afb00fc5b74e0",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.46791390000726096
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 657,
+          "output_tokens": 2,
+          "token_sha256": "c12159ac3e78a2d552e5bca3e1d5365bcb2b90e609520852528e31ebd2e310d5",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.4499661999871023
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 704,
+          "output_tokens": 2,
+          "token_sha256": "f688fc90e33b3b0ccf89c6e0baafb6d120790e3b3885bb7ff76662257cb8b880",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.4164429999946151
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 736,
+          "output_tokens": 2,
+          "token_sha256": "6f723384bafea9d123d734508f2e99b76b1dc5c1e0dc5151e333ca4ac31c2bc5",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.43739360000472516
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 768,
+          "output_tokens": 2,
+          "token_sha256": "1218b2716299bf332b516e9063a5aa2cd0ca77a34fb022c52a7727890462b8d6",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.48374880000483245
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 821,
+          "output_tokens": 2,
+          "token_sha256": "f25b9b62fbead1dc46d38c7f87eac7b70fb7ba1a2ac159aa35d99dec5d71cada",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 1.1236464999965392
+        },
+        {
+          "text": "ERROR",
+          "prompt_tokens": 893,
+          "output_tokens": 4,
+          "token_sha256": "6742b619d2d8f11d424274819ba11b497dfd2855857ca24f00714d650b94955b",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.6824306000053184
+        }
+      ],
+      "olympiadbench-686": [
+        {
+          "text": "OK",
+          "prompt_tokens": 251,
+          "output_tokens": 3,
+          "token_sha256": "3d1ae24cb61e274cd42c9778db3651ab58042860891a3b8f7816165111bb6b6e",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.8830720000114525
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 286,
+          "output_tokens": 2,
+          "token_sha256": "466f8bf9d8466d214864d30076c6deefa4ba9b46b9878f56b40e043e116d482a",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.25304070000129286
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 350,
+          "output_tokens": 2,
+          "token_sha256": "683ef2048fe2cb337fd6e39bf0df9410283cd3665f1ae7afce6e241fb54aebe6",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.38105139999242965
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 421,
+          "output_tokens": 2,
+          "token_sha256": "4bb9d7a0415c91afcde6b07f91c1d6444318f5f190fe042f4c2e370e84b80c9b",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.32464369999070186
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 490,
+          "output_tokens": 2,
+          "token_sha256": "0585fbeec68401c31c8fe6ba1c779d81e1a40860147cad1eb024adabe80473a2",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.3113341999996919
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 595,
+          "output_tokens": 2,
+          "token_sha256": "58f6862b64d5e87b235c3d60d10878064e49d6e627193ba20d1ce40415fc08bc",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.41541509999660775
+        },
+        {
+          "text": "ERROR",
+          "prompt_tokens": 673,
+          "output_tokens": 4,
+          "token_sha256": "6a6a272c99ff7eb1e58f8e4c7f0230bcf96d04dc004d58318c2997a5f2bae0d5",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.5086897000001045
+        }
+      ],
+      "olympiadbench-214": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 281,
+          "output_tokens": 2,
+          "token_sha256": "e365c420f15d13b3650c0c4f9250bf26f2e74faffbbce25ab750a1f688e2ed9f",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.8974125000095228
+        }
+      ],
+      "olympiadbench-697": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 196,
+          "output_tokens": 2,
+          "token_sha256": "f631145f8aca61c34c0795d2c9cdcdb50792db71b7744ec230b46583b9d9129f",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.2839725000085309
+        }
+      ],
+      "olympiadbench-228": [
+        {
+          "text": "OK",
+          "prompt_tokens": 263,
+          "output_tokens": 2,
+          "token_sha256": "32c5cf1586b8a79c261b5d58acd894a8d283772a7f8c54ba2904139a96815287",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.2764225999999326
+        },
+        {
+          "text": "OK",
+          "prompt_tokens": 370,
+          "output_tokens": 2,
+          "token_sha256": "74eb83a12f1ff2ecccd2edeb10ff1e4016ae5fabf115850b72c6c6551fc1ef24",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.28815430001122877
+        },
+        {
+          "text": "ERROR",
+          "prompt_tokens": 594,
+          "output_tokens": 2,
+          "token_sha256": "35291a2072edbcbdad219acca88853fcf632b20a1780553200c753582f3a3373",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.414334000000963
+        }
+      ],
+      "olympiadbench-567": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 284,
+          "output_tokens": 2,
+          "token_sha256": "7b309436b7e74f0e4522f2cc60fc9ce6da8aaa7dbd4ea369379091e1a34cb072",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.38059899999643676
+        }
+      ],
+      "olympiadbench-83": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 314,
+          "output_tokens": 2,
+          "token_sha256": "4b3710ef630b51a0c82ec028dffdb38db2e8a0e52e25682a154d65365ed39c6f",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.32557689999521244
+        }
+      ],
+      "olympiadbench-822": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 279,
+          "output_tokens": 2,
+          "token_sha256": "88bd6428f2404dd6e19d767242c494732b2bf0670ebc390963a2011fe09796d8",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.2517881999956444
+        }
+      ],
+      "olympiadbench-499": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 233,
+          "output_tokens": 2,
+          "token_sha256": "083422b74724cdbe1ab2a6d47c3407520b21beb5c4c4f85d97ec9dd48ca4a9f6",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.6688086000067415
+        }
+      ],
+      "omnimath-776": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 230,
+          "output_tokens": 2,
+          "token_sha256": "7f6b4887628a23194342e45cdd2f8463bcc4049bf5dab5cc144cc2414ddc9694",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.23163819999899715
+        }
+      ],
+      "omnimath-292": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 258,
+          "output_tokens": 5,
+          "token_sha256": "01b7226c0db0c400730cd1557119449eef2d61d13c8f5b5cb2f4b45057949295",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 1.5787149999960093
+        }
+      ],
+      "omnimath-529": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 349,
+          "output_tokens": 2,
+          "token_sha256": "ba5ea05ca6ae6c4b3976e5589b20a88d2b9cdf4d2eb6a6f551ba08a8145d0d7f",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.38828460000513587
+        }
+      ],
+      "omnimath-25": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 346,
+          "output_tokens": 2,
+          "token_sha256": "19ebf4fa8fcfa92b81834f9210bcaae2588f50f745d622ede6a5dadf8c9d7c0b",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.2957276999950409
+        }
+      ],
+      "omnimath-516": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 297,
+          "output_tokens": 2,
+          "token_sha256": "03cc558196e97cb649d6565d7a960909214e5ee4d52e9b381b33769db2c39df0",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.3473101999989012
+        }
+      ],
+      "omnimath-18": [
+        {
+          "text": "OK",
+          "prompt_tokens": 281,
+          "output_tokens": 2,
+          "token_sha256": "7a43c8c03640a7df5968f7d83b33e8bc977c2008c90b3e8f4b12439022354eb7",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.680437900009565
+        },
+        {
+          "text": "ERROR",
+          "prompt_tokens": 467,
+          "output_tokens": 3,
+          "token_sha256": "1be97911bc8be6434f3a8d6d3ce43c6536e76e9b5c3600c307e1df68ac731cf1",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.3695153000007849
+        }
+      ],
+      "omnimath-748": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 343,
+          "output_tokens": 2,
+          "token_sha256": "32165d8518a10fc87b06e46a9fef422dd755f152cd32549242e15760199b6e54",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.5946676000021398
+        }
+      ],
+      "omnimath-260": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 216,
+          "output_tokens": 5,
+          "token_sha256": "a7019d26a7b1d3f312a977091ec9cf7f83101304684dc7addbe7a45a8e3c2ef5",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 1.8707419999991544
+        }
+      ],
+      "omnimath-751": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 232,
+          "output_tokens": 2,
+          "token_sha256": "26e73d73d5f1261126be96af5a24f602b687b36c644f37238410867d1ab1a110",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.3675462000101106
+        }
+      ],
+      "omnimath-262": [
+        {
+          "text": "OK",
+          "prompt_tokens": 253,
+          "output_tokens": 2,
+          "token_sha256": "cce76406447af52d7f355decb45d97ff7a3977ff04849fddf494717f91e84b49",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 1.4510988999973051
+        },
+        {
+          "text": "ERROR",
+          "prompt_tokens": 433,
+          "output_tokens": 2,
+          "token_sha256": "efa605239d63e325025ba041f603c55f3cb8dff4587a66be1b802477e0f198d3",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 1.8731706999969902
+        }
+      ],
+      "omnimath-551": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 383,
+          "output_tokens": 2,
+          "token_sha256": "b6d4f61f3cb9bae058b43207367b0697a865a05867c383c71ced6e043126e618",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.2800215000024764
+        }
+      ],
+      "omnimath-61": [
+        {
+          "text": "ERROR",
+          "prompt_tokens": 364,
+          "output_tokens": 2,
+          "token_sha256": "2d8feb0a7c95c9f87e9c47a79451578e9835e980bf081592c886fb5b7ba8fae6",
+          "grammar_sha256": "0b16728ae4703b64485a1a8703db332a5d8b0d48f8c79344f8aded94a6996e33",
+          "stop_type": "eos",
+          "seconds": 0.2900387999980012
+        }
+      ]
+    }
+  }
+}

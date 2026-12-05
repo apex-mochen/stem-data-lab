@@ -64,6 +64,44 @@ offline scoring from the archive matches the live directory's scoring bytes.
 [Per-case scores](scores.json) · [Recorded model responses](responses.zip) ·
 [Run verification](run-receipt.json)
 
+## Constraining the answer to a step index
+
+Three methods used the same frozen development partition. Both index methods
+used the same prompt token IDs within each case, with an explicit answer-only
+instruction and a 24-token completion limit. The constrained method added a
+grammar enumerating `\\boxed{-1}` and the valid step indices for that solution.
+The prefix method asked for an OK or ERROR verdict on each progressively
+longer prefix, stopping at the first ERROR.
+
+| Method and partition | Earliest error located | All-correct recognized | Harmonic mean | Unparseable | Out of range |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Answer-only, development | 0/24 | 0/24 | 0.0% | 31 | 5 |
+| Index grammar, development | 3/24 | 3/24 | 12.5% | 0 | 0 |
+| Prefix verdicts, development | 7/24 | 0/24 | 0.0% | 0 | 0 |
+| Locked index grammar, held out | 3/16 | 2/16 | 15.0% | 0 | 0 |
+
+The selection rule maximized development harmonic mean, then earliest-error
+accuracy, then preferred the preceding method in the fixed order. The
+[lock](index-ablation/lock.json) binds the development scores, manifest and
+runner. Only the chosen method ran on the held-out partition. It scored zero
+held-out question pairs correctly on both solutions. The historical baseline
+above used the original prompt and a longer generation budget. No independent
+human verdicts were added in this run.
+
+The [raw development journal](index-ablation/development-raw.json) and
+[raw held-out journal](index-ablation/heldout-raw.json) record tokens, original
+text responses, grammars and backend timings. Both reports and the lock replayed
+byte for byte. Use the official checkout and data below to reproduce the
+scores without starting an inference server.
+
+```sh
+python index_ablation.py development --official OFFICIAL --data DATA --manifest manifest.json \
+  --raw index-ablation/development-raw.json --scores reproduced-dev.json --replay-only
+python index_ablation.py heldout --official OFFICIAL --data DATA --manifest manifest.json \
+  --development reproduced-dev.json --lock index-ablation/lock.json \
+  --raw index-ablation/heldout-raw.json --scores reproduced-heldout.json --replay-only
+```
+
 ## Reproduce the live evaluation and the offline scores
 
 Clone the official evaluator at the manifest's revision. In `DATA`, place
