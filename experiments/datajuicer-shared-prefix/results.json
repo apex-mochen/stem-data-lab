@@ -1,0 +1,206 @@
+{
+  "binding": {
+    "datajuicer_commit": "66797faf55b76a1e1ac7531a303fbd65883c98c2",
+    "input_sha256": "6488fc39f9b39e1b65e074a5e4cc8d5b69b52eaaabdbc404ef80b342b4660167",
+    "prefix_process": [
+      {
+        "text_chunk_mapper": {
+          "max_len": 4096,
+          "overlap_len": 64,
+          "split_pattern": "\n\n"
+        }
+      }
+    ],
+    "prefix_options": {
+      "np": 1,
+      "use_cache": false,
+      "open_monitor": false,
+      "keep_stats_in_res_ds": false,
+      "keep_hashes_in_res_ds": false,
+      "export_type": "parquet",
+      "export_shard_size": 0
+    },
+    "runner_sha256": "f9486b1bf9227f326c8af07e09ba6d691076dff0ea30882d85527ddc495af309",
+    "python": "3.12.14",
+    "data_libraries": {
+      "datasets": "5.2.0",
+      "pyarrow": "26.0.1",
+      "regex": "2026.7.19",
+      "numpy": "2.5.2",
+      "dill": "0.4.1",
+      "multiprocess": "0.70.19",
+      "huggingface-hub": "2.4.0"
+    }
+  },
+  "input_rows": 8192,
+  "trials": [
+    {
+      "independent": {
+        "total_seconds": 26.566453199993703,
+        "prefix_seconds": 0.0,
+        "branch_seconds": {
+          "line_length": 13.77315069999895,
+          "length": 12.791261899998062
+        },
+        "outputs": {
+          "line_length": {
+            "rows": 9366,
+            "ordered_payload_sha256": "6f45a523589cc8c64509396e1eec383688879885621acc0cf9f245ae8da83954"
+          },
+          "length": {
+            "rows": 6214,
+            "ordered_payload_sha256": "9fa6a5edc7980b22a9214acf871e6d30c650c44523fdec91b22d24b204f14548"
+          }
+        }
+      },
+      "serial": {
+        "total_seconds": 28.697339499994996,
+        "prefix_seconds": 4.995960099986405,
+        "branch_seconds": {
+          "line_length": 11.242847500005155,
+          "length": 12.270940500005963
+        },
+        "outputs": {
+          "line_length": {
+            "rows": 9366,
+            "ordered_payload_sha256": "6f45a523589cc8c64509396e1eec383688879885621acc0cf9f245ae8da83954"
+          },
+          "length": {
+            "rows": 6214,
+            "ordered_payload_sha256": "9fa6a5edc7980b22a9214acf871e6d30c650c44523fdec91b22d24b204f14548"
+          }
+        }
+      },
+      "parallel": {
+        "total_seconds": 17.16652990000148,
+        "prefix_seconds": 6.058334000001196,
+        "branch_seconds": {
+          "line_length": 10.925188399996841,
+          "length": 10.650620799991884
+        },
+        "outputs": {
+          "line_length": {
+            "rows": 9366,
+            "ordered_payload_sha256": "6f45a523589cc8c64509396e1eec383688879885621acc0cf9f245ae8da83954"
+          },
+          "length": {
+            "rows": 6214,
+            "ordered_payload_sha256": "9fa6a5edc7980b22a9214acf871e6d30c650c44523fdec91b22d24b204f14548"
+          }
+        }
+      }
+    },
+    {
+      "serial": {
+        "total_seconds": 24.43835240000044,
+        "prefix_seconds": 4.701889099989785,
+        "branch_seconds": {
+          "line_length": 9.803385699997307,
+          "length": 9.787621300012688
+        },
+        "outputs": {
+          "line_length": {
+            "rows": 9366,
+            "ordered_payload_sha256": "6f45a523589cc8c64509396e1eec383688879885621acc0cf9f245ae8da83954"
+          },
+          "length": {
+            "rows": 6214,
+            "ordered_payload_sha256": "9fa6a5edc7980b22a9214acf871e6d30c650c44523fdec91b22d24b204f14548"
+          }
+        }
+      },
+      "parallel": {
+        "total_seconds": 15.459812000000966,
+        "prefix_seconds": 4.690033300008508,
+        "branch_seconds": {
+          "line_length": 10.630315600006725,
+          "length": 10.460320599988336
+        },
+        "outputs": {
+          "line_length": {
+            "rows": 9366,
+            "ordered_payload_sha256": "6f45a523589cc8c64509396e1eec383688879885621acc0cf9f245ae8da83954"
+          },
+          "length": {
+            "rows": 6214,
+            "ordered_payload_sha256": "9fa6a5edc7980b22a9214acf871e6d30c650c44523fdec91b22d24b204f14548"
+          }
+        }
+      },
+      "independent": {
+        "total_seconds": 24.876750399998855,
+        "prefix_seconds": 0.0,
+        "branch_seconds": {
+          "line_length": 12.600017400007346,
+          "length": 12.274345700003323
+        },
+        "outputs": {
+          "line_length": {
+            "rows": 9366,
+            "ordered_payload_sha256": "6f45a523589cc8c64509396e1eec383688879885621acc0cf9f245ae8da83954"
+          },
+          "length": {
+            "rows": 6214,
+            "ordered_payload_sha256": "9fa6a5edc7980b22a9214acf871e6d30c650c44523fdec91b22d24b204f14548"
+          }
+        }
+      }
+    },
+    {
+      "parallel": {
+        "total_seconds": 15.550846600002842,
+        "prefix_seconds": 4.848692999992636,
+        "branch_seconds": {
+          "line_length": 10.561078899991116,
+          "length": 10.260726799999247
+        },
+        "outputs": {
+          "line_length": {
+            "rows": 9366,
+            "ordered_payload_sha256": "6f45a523589cc8c64509396e1eec383688879885621acc0cf9f245ae8da83954"
+          },
+          "length": {
+            "rows": 6214,
+            "ordered_payload_sha256": "9fa6a5edc7980b22a9214acf871e6d30c650c44523fdec91b22d24b204f14548"
+          }
+        }
+      },
+      "independent": {
+        "total_seconds": 24.075056800007587,
+        "prefix_seconds": 0.0,
+        "branch_seconds": {
+          "line_length": 12.089251999990665,
+          "length": 11.984265100007178
+        },
+        "outputs": {
+          "line_length": {
+            "rows": 9366,
+            "ordered_payload_sha256": "6f45a523589cc8c64509396e1eec383688879885621acc0cf9f245ae8da83954"
+          },
+          "length": {
+            "rows": 6214,
+            "ordered_payload_sha256": "9fa6a5edc7980b22a9214acf871e6d30c650c44523fdec91b22d24b204f14548"
+          }
+        }
+      },
+      "serial": {
+        "total_seconds": 24.467441499989945,
+        "prefix_seconds": 4.628359299997101,
+        "branch_seconds": {
+          "line_length": 10.090848100007861,
+          "length": 9.610563399997773
+        },
+        "outputs": {
+          "line_length": {
+            "rows": 9366,
+            "ordered_payload_sha256": "6f45a523589cc8c64509396e1eec383688879885621acc0cf9f245ae8da83954"
+          },
+          "length": {
+            "rows": 6214,
+            "ordered_payload_sha256": "9fa6a5edc7980b22a9214acf871e6d30c650c44523fdec91b22d24b204f14548"
+          }
+        }
+      }
+    }
+  ]
+}
