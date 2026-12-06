@@ -1,0 +1,19 @@
+{
+  "base": "f3c1c7b670ea22ab0fedd073f12c8d6c3094cee9",
+  "candidate": "998386cf299b6318aa78e13afad5d6c3f97df5a0",
+  "receipt_sha256": {
+    "base": "d2a08d0f0f964691af17f16e97614dc24f98048c7e60674eeaed41fae8e47e83",
+    "candidate": "e34920aef9560611b7112ed507578699cfce3a4d861ad89366f42076732ce7d7",
+    "candidate-repeat": "e34920aef9560611b7112ed507578699cfce3a4d861ad89366f42076732ce7d7"
+  },
+  "scoped_errors_per_agent_after": 0,
+  "scoped_errors_per_agent_before": 4,
+  "source_sha256": "25a8423348a37120e52e3f933e0eedcb1a4946b1ba41bce539b42e1182685d1c",
+  "unchanged_scored_samples_per_agent": 16,
+  "unfinished_sample_ids": [
+    "gsm8k-test:1230",
+    "gsm8k-test:1265",
+    "gsm8k-test:295",
+    "gsm8k-test:866"
+  ]
+}
