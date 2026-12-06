@@ -12,7 +12,7 @@ from urllib.request import urlopen
 
 
 STEM = ("apex-mochen/stem-data-lab", "3a7d6927b9c2e21fbf46b990dc129489be8d31be")
-CURATION = ("apex-mochen/llm-data-curation-lab", "68b7e0055856977b27a6f5df99d6e9acca925537")
+CURATION = ("apex-mochen/llm-data-curation-lab", "2e444ad1ad8931a1b7fbf66d7cb02986fbb04e36")
 GSM8K_TEST = (
     "https://raw.githubusercontent.com/openai/grade-school-math/"
     "3101c7d5072418e28b9008a6636bde82a006892c/grade_school_math/data/test.jsonl"
@@ -78,7 +78,7 @@ def numbers(record):
     return response.rsplit("#### ", 1)[1]
 
 
-def training_trace(cases, directory, rollout_path):
+def training_trace(cases, directory, rollout_path, teacher, trace_repairs):
     payload = rollout_path.read_bytes()
     source_records = [json.loads(line) for line in payload.splitlines()]
     rollouts = {row["id"]: row for row in source_records}
@@ -88,7 +88,16 @@ def training_trace(cases, directory, rollout_path):
         previous = read_json(directory / f"{arm}-before.json")
         repaired = read_json(directory / f"{arm}-after.json")
         changes = []
-        for old, new in zip(previous, repaired, strict=True):
+        batch = trace_repairs(
+            directory / "feedback" / "one-shot",
+            teacher,
+            candidate_sha256=pack["candidate_sha256"],
+            sample_ids=(row["id"] for row in previous),
+        )
+        for old, new, trace in zip(previous, repaired, batch, strict=True):
+            [change] = trace["training"]["changes"]
+            if change["before"]["record"] != old or change["after"]["record"] != new:
+                raise ValueError(f"Export differs from archived training lineage for {arm}/{old['id']}")
             if old == new:
                 continue
             source = old["source"]
@@ -110,6 +119,7 @@ def training_trace(cases, directory, rollout_path):
         traces[arm] = {
             "rows": len(previous), "unchanged": len(previous) - len(changes), "changes": changes,
             "parent_sha256": pack["parent_sha256"], "repair_sha256": pack["candidate_sha256"],
+            "trace_sha256": sha((json.dumps(batch, sort_keys=True, ensure_ascii=False) + "\n").encode()),
         }
     return traces
 
@@ -149,6 +159,7 @@ def replay(stem, curation, output, test_split):
     sys.path.insert(0, str(curation))
     try:
         from curation_lab.comparison_feedback import trace_feedback
+        from curation_lab.training_repair import trace_repairs
 
         trace = trace_feedback(run / "feedback" / "one-shot", repaired["review_case"], **repaired["feedback"])
     finally:
@@ -175,7 +186,13 @@ def replay(stem, curation, output, test_split):
         },
         "review": repaired["feedback"],
         "independent_human_judgments": repaired["independent_human_judgments"],
-        "training_packs": training_trace(repaired["arms"], run, stem / ROLLOUTS),
+        "training_packs": training_trace(
+            repaired["arms"],
+            run,
+            stem / ROLLOUTS,
+            (stem / ROLLOUTS).parent / "terminal-repair/teacher/repairs",
+            trace_repairs,
+        ),
         "verified_exports": exports["verified_exports"],
         "negative_control": negative_control,
     }
