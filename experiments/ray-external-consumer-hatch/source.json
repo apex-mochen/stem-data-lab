@@ -1,0 +1,18 @@
+{
+  "base": {
+    "commit": "e147750d36b980278f669ef04351c23c1f8bae31",
+    "files": {
+      "operators/actor_pool_map_operator.py": "882ac6d69eb115d50b5dae98b5187014577fbc4d",
+      "streaming_executor.py": "16a86811424fd47145a280a6781e0146bd356ac7",
+      "output_limit_escape_hatch.py": "6e6e6dbe4a8d1deed5e2ba54b4301ec89261c85a"
+    }
+  },
+  "candidate": {
+    "commit": "76348cd6db5ce7df59ead42c8e6cb852c8fdc204",
+    "files": {
+      "operators/actor_pool_map_operator.py": "882ac6d69eb115d50b5dae98b5187014577fbc4d",
+      "streaming_executor.py": "cc51c51851c2a040639982ccc634e14e36d8d517",
+      "output_limit_escape_hatch.py": "c511cb0288c0723ef2a3ace9513f18750edf3ce1"
+    }
+  }
+}

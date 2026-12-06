@@ -1,0 +1,85 @@
+{
+  "variant": "base",
+  "seconds": 20.03469679999398,
+  "rows": 4096,
+  "pause_seconds": 6.000180200004252,
+  "output_sha256": "409e5a4350c0e2a323b0dcb503de955a11be831c1dd5a0752305664b09fc6042",
+  "producer_rows_during_pause": 144,
+  "rank0_rows_during_pause": 96,
+  "checks_waiting_with_queued_output": 4,
+  "hatch_grants_waiting_with_queued_output": 0,
+  "external_waiting_checks_with_queued_output": 0,
+  "checks": [
+    [
+      5.899015500006499,
+      2,
+      false,
+      false,
+      false
+    ],
+    [
+      7.955064500012668,
+      2,
+      false,
+      false,
+      true
+    ],
+    [
+      9.035448999988148,
+      2,
+      false,
+      false,
+      true
+    ],
+    [
+      9.589216599997599,
+      1,
+      true,
+      false,
+      false
+    ],
+    [
+      10.664615399989998,
+      1,
+      true,
+      false,
+      false
+    ],
+    [
+      12.707731300004525,
+      1,
+      true,
+      false,
+      false
+    ],
+    [
+      14.760171400004765,
+      1,
+      true,
+      false,
+      false
+    ],
+    [
+      16.778612599999178,
+      2,
+      true,
+      false,
+      false
+    ],
+    [
+      18.782997400005115,
+      2,
+      false,
+      false,
+      false
+    ]
+  ],
+  "pause_window_seconds": [
+    9.070154299988644,
+    15.070334499992896
+  ],
+  "rank_rows": [
+    2048,
+    2048
+  ]
+}

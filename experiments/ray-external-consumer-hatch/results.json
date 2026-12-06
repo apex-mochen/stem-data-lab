@@ -1,0 +1,20 @@
+{
+  "base": {
+    "split_median_seconds": 20.31948969999212,
+    "waiting_with_output_samples": 12,
+    "producer_rows_during_pause": [
+      144,
+      144,
+      144
+    ]
+  },
+  "candidate": {
+    "split_median_seconds": 21.060031300003175,
+    "waiting_with_output_samples": 12,
+    "producer_rows_during_pause": [
+      144,
+      144,
+      128
+    ]
+  }
+}
