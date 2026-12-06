@@ -5,12 +5,19 @@ import json
 from pathlib import Path
 
 from publish_retry_repair import publish
-from replay_datajuicer_lineage import build_case, run_mapper, write_mapper_input
+from replay_datajuicer_lineage import (
+    build_case,
+    guarded_transcripts,
+    run_mapper,
+    write_mapper_input,
+)
 from stem_trajectory.retry_origin import (
     canonical,
     digest,
     file_digest,
     index_entries,
+    project,
+    read_archive,
     verify,
     write_new,
 )
@@ -23,23 +30,61 @@ def prepare(args: argparse.Namespace) -> None:
         raise ValueError(
             "Only a complete successful retry can enter the review handoff"
         )
-    cases = []
-    for sample in log.samples or []:
-        row = entries[sample.id, sample.epoch]
-        cases.append(
-            build_case(
-                sample,
-                f"epoch-{sample.epoch}",
-                transcript={
-                    "retry_manifest_sha256": args.manifest_sha256,
-                    "origin_eval_id": row["origin_eval_id"],
-                    "sample_sha256": row["sample_sha256"],
-                    "native_sample_uuid": row["sample_uuid"],
-                    "origin_epoch": sample.epoch,
-                    "source_row": sample.metadata["source_row"],
-                },
-            )
+    if args.rescored is None:
+        transcripts = ((sample, sample, {}) for sample in log.samples)
+    else:
+        rescored, rescored_sha = read_archive(args.rescored, args.rescored_sha256)
+        if rescored.status != "success" or (
+            rescored.eval.task,
+            rescored.eval.task_id,
+            rescored.eval.model,
+        ) != (log.eval.task, log.eval.task_id, log.eval.model):
+            raise ValueError("Rescored archive does not match the completed retry task")
+        transcripts = guarded_transcripts(
+            rescored,
+            rescored_sha,
+            log,
+            origin["attempts"][-1]["archive_sha256"],
+            "retry handoff",
+            args.recover_order,
         )
+    cases = []
+    for original, candidate, rescore in transcripts:
+        row = entries[original.id, original.epoch]
+        identity = {
+            "retry_manifest_sha256": args.manifest_sha256,
+            "origin_eval_id": row["origin_eval_id"],
+            "sample_sha256": row["sample_sha256"],
+            "native_sample_uuid": row["sample_uuid"],
+            "origin_epoch": original.epoch,
+            "source_row": original.metadata["source_row"],
+        }
+        label = f"epoch-{original.epoch}"
+        case = build_case(original, label, transcript=identity)
+        if rescore:
+            if (
+                candidate.uuid != original.uuid
+                or candidate.error != original.error
+                or candidate.limit != original.limit
+                or candidate.metadata.get("source_row") != identity["source_row"]
+            ):
+                raise ValueError(f"Rescore changed retry sample identity: {case['id']}")
+            fallback = rescore["selection"] == "original_after_reorder"
+            if (
+                not fallback
+                and build_case(candidate, label, transcript=identity) != case
+            ):
+                raise ValueError(f"Rescore changed tool lineage: {case['id']}")
+            case["transcript"] = {
+                **identity,
+                **rescore,
+                "selected_sample_sha256": (
+                    row["sample_sha256"]
+                    if fallback
+                    else project(candidate)["sample_sha256"]
+                ),
+            }
+        cases.append(case)
     plan = {
         "logs": origin["attempts"],
         "retry_manifest_sha256": args.manifest_sha256,
@@ -117,6 +162,9 @@ def main() -> None:
     for name in ("log", "manifest", "output"):
         prepare_args.add_argument(f"--{name}", type=Path, required=True)
     prepare_args.add_argument("--manifest-sha256", required=True)
+    prepare_args.add_argument("--rescored", type=Path)
+    prepare_args.add_argument("--rescored-sha256")
+    prepare_args.add_argument("--recover-order", action="store_true")
     pin_args = commands.add_parser("parquet-digest")
     pin_args.add_argument("--normalized", type=Path, required=True)
     seal_args = commands.add_parser("seal")
@@ -126,6 +174,10 @@ def main() -> None:
     seal_args.add_argument("--normalized-sha256", required=True)
     args = parser.parse_args()
     if args.command == "prepare":
+        if (args.rescored is None) != (args.rescored_sha256 is None):
+            parser.error("Provide both the rescored archive and its SHA-256")
+        if args.recover_order and args.rescored is None:
+            parser.error("Provide a rescored archive to recover transcript order")
         prepare(args)
     elif args.command == "parquet-digest":
         print(parquet_inputs(args.normalized)[0])

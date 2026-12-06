@@ -312,3 +312,19 @@ python normalize_retry_origin.py seal --plan ./normalization/normalization-plan.
 ```
 
 Use the exact Parquet input SHA-256 from the completed job. The digest helper supports either a file or an ordered set of Ray Parquet shards. The audit rejoins each native tool execution to the normalized turn and the verified origin of its sample. Two local Ray CLI runs with parallelism 1 and 2 verified 42 normalized rows, including two empty controls, and published the same immutable Curation Lab snapshot for 40 review records. See the [replay receipts](../results/gsm8k-tool-rollouts/retry-origin-replay.json).
+
+### Keep retry origin after rescoring
+
+Pass the completed retry archive and its published manifest to `prepare` along with the rescored archive and its SHA-256. The handoff verifies the native retry origin first, then checks the preserved transcript against the rescored archive. An order change stops the handoff by default. Use `--recover-order` to select the original transcript for each reordered sample. The review record carries the original sample digest, the selected sample digest, and both archive digests. A changed tool payload, source row, or scored execution list stops the export.
+
+```bash
+python normalize_retry_origin.py prepare \
+  --log "$FINAL_LOG" --manifest "$FINAL_MANIFEST" \
+  --manifest-sha256 "$FINAL_MANIFEST_SHA" \
+  --rescored "$RESCORED_LOG" --rescored-sha256 "$RESCORED_LOG_SHA" \
+  --recover-order --output ./rescored-normalization
+```
+
+Repeat the Ray normalization and Parquet sealing steps above for each plan. Use `verify_retry_rescore_handoff.py` with the original, appended and overwritten logs and their matching plan directories and Parquet outputs to run the paired audit.
+
+Native Inspect `score()` with both append and overwrite preserved scores for all 40 samples across two epochs. Each mode reordered 10 tool-bearing transcripts and left 30 in order. Explicit recovery preserved the exact original mapper input. Three Data-Juicer Ray runs verified the same 42 normalized rows and 42 tool executions, and Curation Lab `68b7e00` read back all 40 review records for each plan. Attempt origins remained 30, six, and four. Five negative controls failed before staging. A separate control restored the witnessed event order in one rescored tool row and verified that the handoff used the rescored archive for that row. The replay reused recorded model trajectories and contains no new human verdicts. [Run receipts](retry-rescore-handoff-results.json)

@@ -115,7 +115,7 @@ def read_log(path, arm):
     return log, digest
 
 
-def guarded_cases(log, digest, original, original_digest, arm, recover_order):
+def guarded_transcripts(log, digest, original, original_digest, arm, recover_order):
     from stem_trajectory.rescore_audit import audit_rescore
 
     report = audit_rescore(original, log)
@@ -132,7 +132,6 @@ def guarded_cases(log, digest, original, original_digest, arm, recover_order):
         )
 
     candidates = {(sample.id, sample.epoch): sample for sample in log.samples}
-    cases = []
     for before in original.samples:
         key = (before.id, before.epoch)
         after = candidates[key]
@@ -152,7 +151,20 @@ def guarded_cases(log, digest, original, original_digest, arm, recover_order):
             if fallback
             else "candidate_preserved",
         }
-        cases.append(build_case(before if fallback else after, arm, transcript))
+        yield before, after, transcript
+
+
+def guarded_cases(log, digest, original, original_digest, arm, recover_order):
+    cases = [
+        build_case(
+            before if transcript["selection"] == "original_after_reorder" else after,
+            arm,
+            transcript,
+        )
+        for before, after, transcript in guarded_transcripts(
+            log, digest, original, original_digest, arm, recover_order
+        )
+    ]
     if len({item["id"] for item in cases}) != len(cases):
         raise ValueError(f"multiple epochs for one review sample in {arm}")
     return cases
