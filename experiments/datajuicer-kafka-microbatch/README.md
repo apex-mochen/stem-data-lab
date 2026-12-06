@@ -92,3 +92,35 @@ Both backends retained the same 4,059 of 4,096 records, preserving every field, 
 In the live run, 4,096 CC-News records arrived in five waves of 1,024, 1,024, 1,024, 851, and 173. The follower committed offset 4,096, with all 4,059 output rows matching the bulk export field for field and in order. Startup through idle exit took 64.11 seconds, including all producer waits and the five-second idle timeout. [Live run](results/follow.json)
 
 In the recovery check, the driver exited after publishing a three-record shard and before committing its offset. Five records arrived while it was down. On restart it reused the first shard, processed the five new records, and committed offset 8. All eight rows matched the bulk export. A bounded replay of the separately completed 4,096-record run returned no additional batches. [Recovery check](results/follow-recovery.json)
+
+## Bounded replay across partitions
+
+Give each selected Kafka partition its own exclusive end offset. The coordinator checks all requested offsets against the broker before starting any worker. Workers use the same Kafka group and recipe, and each retains its own local manifest, shard directory and commit cursor. An invalid record fails its partition and makes the coordinator exit nonzero after the other partitions finish. The JSON result is keyed by partition and includes the affected worker's log path on failure.
+
+```bash
+python replay_partitions.py --broker 127.0.0.1:39092 --topic training-text \
+  --group dj-pilot --repo /path/to/data-juicer --recipe recipe.json \
+  --output /path/to/shards --workers 3 \
+  --end 0:2048 --end 1:1280 --end 2:768
+```
+
+Reuse the group and output directory to resume. Supply explicit bounds for the selected partitions on each run. Order is preserved within each source partition. Assignments are explicit and the caller owns each selected partition and consumer group. The concurrent mode uses the existing CLI backend and local shard publisher. Automatic rebalancing and multi-partition continuous following are outside the experiment.
+
+Use the input and bulk JSONL files emitted by `benchmark.py` to rerun the three-partition comparison. The harness creates disposable topics on the specified broker. It compares every output row in partition order against the bulk export and checks offset commits after injecting a process exit and a malformed record.
+
+```bash
+python partition_benchmark.py --broker 127.0.0.1:39092 \
+  --repo /path/to/data-juicer --source /path/to/new-run/source.jsonl \
+  --bulk /path/to/new-run/bulk.jsonl --output /path/to/partition-run
+```
+
+On Windows with the same Data-Juicer checkout, recipe, Kafka 4.1.1 and 4,096 CC-News rows, each timed run read the same three partitions of 2,048, 1,280 and 768 records. Both variants planned and executed the same five microbatches of up to 1,024 inputs. The timer includes worker startup, data processing, local publication, Kafka offset commits and worker exit. Topic creation and upload precede the timer.
+
+| Concurrent partition workers | Input rows/s, median of three | Seconds, median of three |
+| ---: | ---: | ---: |
+| 1 | 83.43 | 49.09 |
+| 3 | 187.38 | 21.86 |
+
+All six runs matched the 4,059 retained bulk rows field for field and in partition order. The measured throughput was 2.25× the serial partition replay on this single machine.
+
+Partition 1 exited immediately after publishing its first 1,024-record shard. Recovery reused that shard and its receipt byte for byte, committed the intended end offsets for all three partitions, and left zero batches on an identical rerun. An out-of-range offset was rejected before any worker started. In a separate topic, a malformed record in partition 1 kept that partition uncommitted while partitions 0 and 2 committed their four and three valid records. The aggregate command returned exit code 1. A trial during broker startup failed in preflight while Kafka initialized the group coordinator. The three timed pairs used the ready broker. [Raw results](results/partitions.json)
