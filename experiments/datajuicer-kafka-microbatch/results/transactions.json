@@ -1,0 +1,82 @@
+{
+  "bulk_output_sha256": "60f7e62b8beb063dc76ec46eee0bb1bc51ce3b4c6b78efbb8d7799f95e2889d8",
+  "control_inputs": {
+    "fully-filtered": {
+      "offset": 1,
+      "output_rows": 0
+    },
+    "invalid-json": {
+      "offset": -1001,
+      "output_rows": 0
+    }
+  },
+  "input_rows": 4096,
+  "interruptions": {
+    "after-commit": {
+      "committed_rows_after_resume": 251,
+      "committed_rows_at_exit": 124,
+      "did_not_replay_completed_input": true,
+      "exit_code": 82,
+      "offset_after_resume": 256,
+      "offset_at_exit": 128,
+      "physical_rows_after_resume": 251,
+      "physical_rows_at_exit": 124
+    },
+    "before-commit": {
+      "committed_rows_after_resume": 251,
+      "committed_rows_at_exit": 0,
+      "did_not_replay_completed_input": true,
+      "exit_code": 81,
+      "offset_after_resume": 256,
+      "offset_at_exit": "pending_transaction",
+      "physical_rows_after_resume": 375,
+      "physical_rows_at_exit": 124
+    }
+  },
+  "median_input_rows_per_second": {
+    "file": 106.62640815661229,
+    "kafka": 107.43722050223599
+  },
+  "pairs": [
+    {
+      "file": {
+        "input_rows_per_second": 106.64722576611828,
+        "seconds": 38.40700000000652
+      },
+      "kafka": {
+        "input_rows_per_second": 107.08496732026144,
+        "seconds": 38.25
+      }
+    },
+    {
+      "file": {
+        "input_rows_per_second": 106.6055905471063,
+        "seconds": 38.421999999991385
+      },
+      "kafka": {
+        "input_rows_per_second": 107.78947368421052,
+        "seconds": 38.0
+      }
+    }
+  ],
+  "parallel_partitions": {
+    "offset_after_interruption": [
+      "pending_transaction",
+      64
+    ],
+    "offset_after_resume": [
+      64,
+      64
+    ],
+    "rows_after_interruption": [
+      0,
+      63
+    ],
+    "rows_after_resume": [
+      61,
+      63
+    ]
+  },
+  "retained_rows": 4059,
+  "source_sha256": "33f1e0e5678bc9825d77e4c0a777f2c9cc7bc8a1631fef9a111c9dc6504764d7"
+}

@@ -124,3 +124,35 @@ On Windows with the same Data-Juicer checkout, recipe, Kafka 4.1.1 and 4,096 CC-
 All six runs matched the 4,059 retained bulk rows field for field and in partition order. The measured throughput was 2.25× the serial partition replay on this single machine.
 
 Partition 1 exited immediately after publishing its first 1,024-record shard. Recovery reused that shard and its receipt byte for byte, committed the intended end offsets for all three partitions, and left zero batches on an identical rerun. An out-of-range offset was rejected before any worker started. In a separate topic, a malformed record in partition 1 kept that partition uncommitted while partitions 0 and 2 committed their four and three valid records. The aggregate command returned exit code 1. A trial during broker startup failed in preflight while Kafka initialized the group coordinator. The three timed pairs used the ready broker. [Raw results](results/partitions.json)
+
+## Transactional Kafka output
+
+Use `replay_to_kafka.py` to send the normal Data-Juicer CLI output to Kafka. Each worker owns one explicitly assigned input partition and sends retained JSON rows to the matching output partition. The worker stages the next input offset in the same broker transaction as the output rows. Output headers record the input topic, partition, and consumed offset interval. Fully filtered batches still advance the input offset.
+
+```bash
+python replay_to_kafka.py --broker 127.0.0.1:39592 --topic training-text \
+  --sink filtered-text --group dj-training-v1 --partition 0 \
+  --until-offset 4096 --batch-size 1024 --repo /path/to/data-juicer \
+  --recipe recipe.json --work /path/to/scratch
+```
+
+Create both topics before starting the worker. Use `isolation.level=read_committed` on downstream consumers. On recovery, reuse the topic, sink, group and partition. The worker fences its prior producer before reading the committed input offset. A worker can resume with a fresh scratch directory. Different partitions can run concurrently under the same group. The input is a bounded range of dense offsets. The replay assumes a stable recipe and output route per consumer group, batch-local operators, and one broker cluster for both topics.
+
+To rerun the interruption matrix with the fixed CC-News source and bulk output from `benchmark.py`:
+
+```bash
+python transaction_benchmark.py --broker 127.0.0.1:39592 \
+  --repo /path/to/data-juicer --source /path/to/run/source.jsonl \
+  --bulk /path/to/run/bulk.jsonl --output /path/to/transaction-run
+```
+
+The test uses Kafka 4.1.1 with a transaction coordinator, Confluent Kafka Python 2.13.2, and Data-Juicer `66797fa`. For the local single-broker fixture, both internal topic replication factors and the transaction state log minimum ISR are set to one. The interruption harness uses disposable topics with no other writers.
+
+| Interrupted worker | Committed rows at exit | Physical rows at exit | Committed rows after restart |
+| --- | ---: | ---: | ---: |
+| Exits before transaction commit | 0 | 124 | 251 |
+| Exits after transaction commit | 124 | 124 | 251 |
+
+Both restart paths committed input offset 256 and then had zero batches on a third invocation. In the before-commit case, the stable offset query timed out while the transaction was pending. After recovery, the 124 aborted rows were still present in an uncommitted read. In the two-partition check, partition 1 committed offset 64 and exposed 63 rows while partition 0's transaction was pending. Partition 0 then resumed and exposed its 61 rows at offset 64. The malformed input produced no output or committed offset. A fully filtered batch advanced its offset.
+
+For all 4,096 CC-News inputs, two timed pairs retained the same 4,059 rows in the original order. Median input throughput was 106.63 rows/s for local shards and 107.44 rows/s for the transactional Kafka sink. Timing covers the worker from startup to exit, including input reads, the Data-Juicer CLI and the commits. Topic setup and the verification reads are outside the timer. [Raw results](results/transactions.json)
