@@ -1,0 +1,170 @@
+{
+  "cases": [
+    {
+      "actual_batch_types": {
+        "double": 58,
+        "null": 51
+      },
+      "distinct_worker_tasks": 1,
+      "enforce_schemas": true,
+      "execution": "task",
+      "form": "repeated",
+      "map_output_bundles": 109,
+      "pattern": "drift",
+      "reported_schema_sequence": [
+        "null"
+      ],
+      "reported_score_type": "null",
+      "rows": 8192,
+      "rows_sha256": "f3fe55b02a893df0b694193e8cda42f5cb336f5551b82036b7d9988c1527151d",
+      "schema_message_count": 1,
+      "score_writable": false
+    },
+    {
+      "actual_batch_types": {
+        "double": 58,
+        "null": 51
+      },
+      "distinct_worker_tasks": 1,
+      "enforce_schemas": true,
+      "execution": "task",
+      "form": "generator",
+      "map_output_bundles": 109,
+      "pattern": "drift",
+      "reported_schema_sequence": [
+        "null"
+      ],
+      "reported_score_type": "null",
+      "rows": 8192,
+      "rows_sha256": "f3fe55b02a893df0b694193e8cda42f5cb336f5551b82036b7d9988c1527151d",
+      "schema_message_count": 1,
+      "score_writable": false
+    },
+    {
+      "actual_batch_types": {
+        "double": 58,
+        "null": 51
+      },
+      "distinct_worker_tasks": 1,
+      "enforce_schemas": true,
+      "execution": "actor",
+      "form": "repeated",
+      "map_output_bundles": 109,
+      "pattern": "drift",
+      "reported_schema_sequence": [
+        "null"
+      ],
+      "reported_score_type": "null",
+      "rows": 8192,
+      "rows_sha256": "f3fe55b02a893df0b694193e8cda42f5cb336f5551b82036b7d9988c1527151d",
+      "schema_message_count": 1,
+      "score_writable": false
+    },
+    {
+      "actual_batch_types": {
+        "double": 58,
+        "null": 51
+      },
+      "distinct_worker_tasks": 1,
+      "enforce_schemas": true,
+      "execution": "actor",
+      "form": "generator",
+      "map_output_bundles": 109,
+      "pattern": "drift",
+      "reported_schema_sequence": [
+        "null"
+      ],
+      "reported_score_type": "null",
+      "rows": 8192,
+      "rows_sha256": "f3fe55b02a893df0b694193e8cda42f5cb336f5551b82036b7d9988c1527151d",
+      "schema_message_count": 1,
+      "score_writable": false
+    },
+    {
+      "actual_batch_types": {
+        "double": 58,
+        "null": 51
+      },
+      "distinct_worker_tasks": 1,
+      "enforce_schemas": false,
+      "execution": "task",
+      "form": "generator",
+      "map_output_bundles": 109,
+      "pattern": "drift",
+      "reported_schema_sequence": [
+        "null"
+      ],
+      "reported_score_type": "null",
+      "rows": 8192,
+      "rows_sha256": "f3fe55b02a893df0b694193e8cda42f5cb336f5551b82036b7d9988c1527151d",
+      "schema_message_count": 1,
+      "score_writable": false
+    },
+    {
+      "actual_batch_types": {
+        "double": 110
+      },
+      "distinct_worker_tasks": 1,
+      "enforce_schemas": true,
+      "execution": "task",
+      "form": "generator",
+      "map_output_bundles": 110,
+      "pattern": "stable",
+      "reported_schema_sequence": [
+        "double"
+      ],
+      "reported_score_type": "double",
+      "rows": 8192,
+      "rows_sha256": "2d4facedac12da07b4b266ec6f3b874b098d132b690db92a2ab26fe6a8aeb2c0",
+      "schema_message_count": 1,
+      "score_writable": true
+    },
+    {
+      "actual_batch_types": {
+        "double": 58,
+        "null": 51
+      },
+      "distinct_worker_tasks": 1,
+      "enforce_schemas": false,
+      "execution": "actor",
+      "form": "generator",
+      "map_output_bundles": 109,
+      "pattern": "drift",
+      "reported_schema_sequence": [
+        "null"
+      ],
+      "reported_score_type": "null",
+      "rows": 8192,
+      "rows_sha256": "f3fe55b02a893df0b694193e8cda42f5cb336f5551b82036b7d9988c1527151d",
+      "schema_message_count": 1,
+      "score_writable": false
+    },
+    {
+      "actual_batch_types": {
+        "double": 110
+      },
+      "distinct_worker_tasks": 1,
+      "enforce_schemas": true,
+      "execution": "actor",
+      "form": "generator",
+      "map_output_bundles": 110,
+      "pattern": "stable",
+      "reported_schema_sequence": [
+        "double"
+      ],
+      "reported_score_type": "double",
+      "rows": 8192,
+      "rows_sha256": "2d4facedac12da07b4b266ec6f3b874b098d132b690db92a2ab26fe6a8aeb2c0",
+      "schema_message_count": 1,
+      "score_writable": true
+    }
+  ],
+  "corpus_sha256": "6eb724b2567875b6729176e7ab73af4db3a2b8b0915a5a17ba9fc86f7d03f820",
+  "fixture_sha256": "d408e4d77d8f330a29de14a880c9e9f27ec9f7b7fd8f8a20411a8b7c917ae876",
+  "map_file_sha256": "ea61dcd038ac7efb3f8e4934bd4a96f41ab87d8e5eeac457b10382a6b9d8694d",
+  "materialize_control": false,
+  "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+  "requested_threaded_metadata": "0",
+  "threaded_metadata": false,
+  "variant": "main"
+}

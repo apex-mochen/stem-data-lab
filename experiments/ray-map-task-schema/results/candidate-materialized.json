@@ -1,0 +1,34 @@
+{
+  "cases": [
+    {
+      "actual_batch_types": {
+        "double": 58,
+        "null": 51
+      },
+      "distinct_worker_tasks": 1,
+      "enforce_schemas": true,
+      "execution": "task",
+      "form": "repeated",
+      "map_output_bundles": 109,
+      "pattern": "drift",
+      "reported_schema_sequence": [
+        "null",
+        "double",
+        "null"
+      ],
+      "reported_score_type": "null",
+      "rows": 8192,
+      "rows_sha256": "f3fe55b02a893df0b694193e8cda42f5cb336f5551b82036b7d9988c1527151d",
+      "schema_message_count": 3,
+      "score_writable": false
+    }
+  ],
+  "corpus_sha256": "6eb724b2567875b6729176e7ab73af4db3a2b8b0915a5a17ba9fc86f7d03f820",
+  "fixture_sha256": "d408e4d77d8f330a29de14a880c9e9f27ec9f7b7fd8f8a20411a8b7c917ae876",
+  "map_file_sha256": "11c399be1b714ca6a7e8ce16e331826cc57a9253b46edaa7f4083b4848d30c8e",
+  "materialize_control": true,
+  "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+  "requested_threaded_metadata": "1",
+  "threaded_metadata": true,
+  "variant": "candidate"
+}
