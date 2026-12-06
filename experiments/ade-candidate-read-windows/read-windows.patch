@@ -1,0 +1,76 @@
+diff --git a/ade/tasks/data_selection/candidate_lookup.py b/ade/tasks/data_selection/candidate_lookup.py
+index acc64a6..d2de2a8 100644
+--- a/ade/tasks/data_selection/candidate_lookup.py
++++ b/ade/tasks/data_selection/candidate_lookup.py
+@@ -36,10 +36,9 @@ def _index_entries(binding: dict[str, Any], index: bytes) -> dict[str, Any]:
+     return entries
+ 
+ 
+-def _indexed_records(
+-    pool: BinaryIO, pool_size: int, entries: dict[str, Any], ids: set[str]
+-) -> dict[str, dict[str, Any]]:
+-    found = {}
++def _candidate_ranges(
++    entries: dict[str, Any], ids: set[str], pool_size: int
++) -> Iterator[tuple[int, int, str, Any]]:
+     for record_id in ids:
+         entry = entries.get(record_id)
+         if entry is None:
+@@ -52,14 +51,49 @@ def _indexed_records(
+             or offset < 0 or size <= 0 or offset + size > pool_size
+         ):
+             raise ValueError(f"Invalid candidate byte range: {record_id}")
+-        pool.seek(offset)
+-        raw = pool.read(size)
+-        if len(raw) != size or hashlib.sha256(raw).hexdigest() != entry.get("sha256"):
+-            raise ValueError(f"Candidate record digest mismatch: {record_id}")
+-        row = json.loads(raw)
+-        if not isinstance(row, dict) or row.get("record_id") != record_id:
+-            raise ValueError(f"Candidate record identity mismatch: {record_id}")
+-        found[record_id] = row
++        yield offset, size, record_id, entry.get("sha256")
++
++
++def _verified_candidate(raw: bytes, size: int, record_id: str, expected_digest: Any) -> dict[str, Any]:
++    if len(raw) != size or hashlib.sha256(raw).hexdigest() != expected_digest:
++        raise ValueError(f"Candidate record digest mismatch: {record_id}")
++    row = json.loads(raw)
++    if not isinstance(row, dict) or row.get("record_id") != record_id:
++        raise ValueError(f"Candidate record identity mismatch: {record_id}")
++    return row
++
++
++def _indexed_records(
++    pool: BinaryIO, pool_size: int, entries: dict[str, Any], ids: set[str]
++) -> dict[str, dict[str, Any]]:
++    ranges = _candidate_ranges(entries, ids, pool_size)
++    found = {}
++    if len(ids) < 16:
++        for offset, size, record_id, expected_digest in ranges:
++            pool.seek(offset)
++            found[record_id] = _verified_candidate(pool.read(size), size, record_id, expected_digest)
++        return found
++
++    # Read contiguous records together without fetching gaps. Bound each
++    # window to 256 KiB, except for a larger record read on its own.
++    positions = sorted(ranges)
++    first = 0
++    while first < len(positions):
++        start, size, _, _ = positions[first]
++        end = start + size
++        stop = first + 1
++        while stop < len(positions):
++            offset, size, _, _ = positions[stop]
++            if offset != end or offset + size - start > 256 * 1024:
++                break
++            end = offset + size
++            stop += 1
++        pool.seek(start)
++        window = pool.read(end - start)
++        for offset, size, record_id, expected_digest in positions[first:stop]:
++            relative = offset - start
++            found[record_id] = _verified_candidate(window[relative:relative + size], size, record_id, expected_digest)
++        first = stop
+     return found
+ 
+ 
