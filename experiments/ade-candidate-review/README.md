@@ -95,7 +95,7 @@ Across three pairs, the original and reselected adapters scored 74/288 and 74/28
 
 The last-number diagnostic was 81/288 and 81/288 (+0.00 percentage points). Generation reached a stop token for 269/288 and 265/288. Every run consumed 78,093 input and 48,907 supervised tokens. The pair matched at each of 192 observed microbatches for all three seeds.
 
-The archive includes the frozen cohort, all 576 raw generations and all six training receipts. Offline scoring reproduced the comparison file byte for byte. Changing a recorded score caused replay to fail. Freezing the cohort twice also produced identical bytes, and altering a bound training file was rejected.
+The archive includes the frozen cohort, bound Engine pack receipt, all 576 raw generations and all six training receipts. Replay checks that each training receipt belongs to the correct arm and seed, uses that arm's frozen Engine data, and accounts for the frozen input and supervision budget. Each evaluation must match the corresponding arm, seed and adapter digest. The original comparison reproduced byte for byte. Seven tests using mixed-up directories or changed receipts now fail before replacing the score report. The existing local adapter files also matched all six training and evaluation receipts. [Binding checks](training-binding-checks.json)
 
 [Comparison](training-reselection-results.json) · [Replay archive](training-reselection-replay.zip)
 
@@ -104,4 +104,7 @@ To rerun scoring without a GPU or a model download, extract the archive and poin
 ```bash
 python -m zipfile -e training-reselection-replay.zip ./offline-replay
 python train_reselection.py compare --output ./offline-replay
+python verify_training_binding.py training-reselection-replay.zip --output ./binding-checks.json
 ```
+
+For an older replay directory, pass `--pack-receipt /path/to/pack/results.json` to `compare` or `evaluate`. The file must match the original cohort's pack digest. Offline replay verifies archived outcomes without rerunning model inference.

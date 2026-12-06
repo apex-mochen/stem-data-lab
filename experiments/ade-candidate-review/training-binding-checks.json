@@ -1,0 +1,44 @@
+{
+  "checks": {
+    "changed_pack_receipt": {
+      "baseline_accepted": true,
+      "baseline_comparison_changed": false,
+      "modified_replay_rejected_with": "Training pack receipt differs from the frozen cohort"
+    },
+    "matched_but_wrong_budget": {
+      "baseline_accepted": true,
+      "baseline_comparison_changed": true,
+      "modified_replay_rejected_with": "Training budget differs from the frozen original selection"
+    },
+    "repeated_seed_pair": {
+      "baseline_accepted": true,
+      "baseline_comparison_changed": true,
+      "modified_replay_rejected_with": "Training run identity differs from original-27"
+    },
+    "swapped_arms": {
+      "baseline_accepted": true,
+      "baseline_comparison_changed": true,
+      "modified_replay_rejected_with": "Training run identity differs from original-13"
+    },
+    "wrong_count_summary": {
+      "baseline_accepted": true,
+      "baseline_comparison_changed": true,
+      "modified_replay_rejected_with": "Training budget differs from the frozen original selection"
+    },
+    "wrong_evaluation_identity": {
+      "baseline_accepted": true,
+      "baseline_comparison_changed": false,
+      "modified_replay_rejected_with": "Evaluation run identity differs from original-13"
+    },
+    "wrong_selection": {
+      "baseline_accepted": true,
+      "baseline_comparison_changed": false,
+      "modified_replay_rejected_with": "Training inputs differ from the frozen original selection"
+    }
+  },
+  "comparison_sha256": "a442541beb182ef711750f8c235d4b118aa287353a5aa38968df11f99f538a35",
+  "evaluation_rejects_wrong_selection_before_model_loading": true,
+  "explicit_receipt_for_legacy_layout_replayed": true,
+  "pack_receipt_sha256": "fea172a420c937ddb211257ba4ba927714f4b785626de49e843cd16a42dd5e93",
+  "unchanged_comparison_replayed": true
+}

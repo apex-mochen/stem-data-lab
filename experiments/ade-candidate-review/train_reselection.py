@@ -45,6 +45,35 @@ def verified(path, expected):
         raise ValueError(f"Input hash mismatch for {path.name}")
 
 
+def read_bound_pack(path, cohort):
+    raw = path.read_bytes()
+    if sha(raw) != cohort["pack_receipt_sha256"]:
+        raise ValueError("Training pack receipt differs from the frozen cohort")
+    return json.loads(raw)
+
+
+def validate_training_receipt(train, arm, seed, cohort, pack):
+    if train["arm"] != arm or train["seed"] != seed:
+        raise ValueError(f"Training run identity differs from {arm}-{seed}")
+    side = ARMS[arm]
+    if train["selected_sha256"] != pack[f"engine_objects_{side}"]["data_ref"]:
+        raise ValueError(f"Training inputs differ from the frozen {arm} selection")
+    expected = pack[side]
+    batches = train["batches"]
+    counts = {key: sum(batch[key] for batch in batches) for key in ("rows", "input", "labels", "padded")}
+    actual_budget = (counts["rows"], counts["input"], counts["labels"])
+    frozen_budget = (expected["rows"], expected["input_tokens"], expected["supervised_tokens"])
+    batch_size = cohort["batch_size"]
+    accumulation = cohort["gradient_accumulation_steps"]
+    if (
+        counts != train["counts"]
+        or actual_budget != frozen_budget
+        or any(batch["rows"] != batch_size for batch in batches)
+        or len(batches) != train["steps"] * accumulation
+    ):
+        raise ValueError(f"Training budget differs from the frozen {arm} selection")
+
+
 def normalize_question(text):
     return " ".join(re.findall(r"\w+", unicodedata.normalize("NFKC", text).casefold()))
 
@@ -62,7 +91,8 @@ def freeze(args):
     verified(args.benchmark, BENCHMARK_SHA)
     verified(args.training, TRAIN_SHA)
     verified(args.model / "model.safetensors", MODEL_SHA)
-    receipt = read(args.pack / "results.json")
+    pack_bytes = (args.pack / "results.json").read_bytes()
+    receipt = json.loads(pack_bytes)
     if not receipt["per_position_input_and_supervision_match"] or receipt["review_provenance"] != "simulation":
         raise ValueError("Expected the frozen exact-budget simulation")
     if local_tokenizer_sha256(args.tokenizer) != receipt["tokenizer_sha256"]:
@@ -95,9 +125,10 @@ def freeze(args):
     if len(holdout) != 96 or len({normalize_question(row["question"]) for row in holdout}) != 96:
         raise ValueError("Expected 96 distinct held-out questions")
     args.output.mkdir(parents=True, exist_ok=False)
+    (args.output / "pack-receipt.json").write_bytes(pack_bytes)
     write(args.output / "cohort.json", {
         "benchmark_sha256": BENCHMARK_SHA, "training_sha256": TRAIN_SHA, "model_sha256": MODEL_SHA,
-        "pack_receipt_sha256": file_sha(args.pack / "results.json"), "examples": holdout,
+        "pack_receipt_sha256": sha(pack_bytes), "examples": holdout,
         "tokenizer_files": tokenizer_files, "model_config_sha256": file_sha(args.model / "config.json"),
         "holdout_rule": "zero-based normalized-question SHA-256 rank 1024 through 1119 after exact exclusions",
         "seeds": list(SEEDS), "batch_size": BATCH, "gradient_accumulation_steps": ACCUMULATION,
@@ -118,9 +149,8 @@ def fit(args):
         raise RuntimeError("The replay requires a single visible CUDA device")
     torch.set_num_threads(4)
     cohort = read(args.output / "cohort.json")
-    verified(args.pack / "results.json", cohort["pack_receipt_sha256"])
     verified(args.model / "model.safetensors", MODEL_SHA)
-    receipt = read(args.pack / "results.json")
+    receipt = read_bound_pack(args.pack / "results.json", cohort)
     verified(args.model / "config.json", cohort["model_config_sha256"])
     for name, expected_sha in cohort["tokenizer_files"].items():
         verified(args.model / name, expected_sha)
@@ -212,22 +242,25 @@ def fit(args):
 
 
 def evaluate(args):
-    import torch
-    from peft import PeftModel
-    from transformers import AutoModelForCausalLM, AutoTokenizer
-
     cohort_path = args.output / "cohort.json"
     cohort = read(cohort_path)
-    verified(args.model / "model.safetensors", MODEL_SHA)
-    verified(args.model / "generation_config.json", GENERATION_CONFIG_SHA)
+    pack = read_bound_pack(args.pack_receipt or args.output / "pack-receipt.json", cohort)
     result = args.output / f"{args.arm}-{args.seed}"
     training = read(result / "training.json")
+    validate_training_receipt(training, args.arm, args.seed, cohort, pack)
     verified(cohort_path, training["cohort_sha256"])
+    verified(args.model / "model.safetensors", MODEL_SHA)
+    verified(args.model / "generation_config.json", GENERATION_CONFIG_SHA)
     verified(args.model / "config.json", cohort["model_config_sha256"])
     for name, expected_sha in cohort["tokenizer_files"].items():
         verified(args.model / name, expected_sha)
     checkpoint = result / training["checkpoint"]
     verified(checkpoint / "adapter_model.safetensors", training["adapter_sha256"])
+
+    import torch
+    from peft import PeftModel
+    from transformers import AutoModelForCausalLM, AutoTokenizer
+
     tokenizer = AutoTokenizer.from_pretrained(args.model, padding_side="left", local_files_only=True)
     model = AutoModelForCausalLM.from_pretrained(
         args.model, local_files_only=True, torch_dtype=torch.bfloat16, device_map={"": "cuda"},
@@ -272,6 +305,7 @@ def compare(args):
 
     cohort_path = args.output / "cohort.json"
     cohort = read(cohort_path)
+    pack = read_bound_pack(args.pack_receipt or args.output / "pack-receipt.json", cohort)
     cohort_digest = file_sha(cohort_path)
     indices = [item["index"] for item in cohort["examples"]]
     rows = {}
@@ -281,6 +315,9 @@ def compare(args):
         for arm in ARMS:
             root = args.output / f"{arm}-{seed}"
             train, test = read(root / "training.json"), read(root / "evaluation.json")
+            validate_training_receipt(train, arm, seed, cohort, pack)
+            if test["arm"] != arm or test["seed"] != seed:
+                raise ValueError(f"Evaluation run identity differs from {arm}-{seed}")
             if (cohort_digest != train["cohort_sha256"] or train["cohort_sha256"] != test["cohort_sha256"]
                     or test["generation_config_sha256"] != GENERATION_CONFIG_SHA
                     or train["adapter_sha256"] != test["adapter_sha256"]
@@ -320,6 +357,7 @@ def main():
     parser.add_argument("action", choices=("freeze", "fit", "evaluate", "compare"))
     for value in ("model", "pack", "benchmark", "training", "tokenizer"):
         parser.add_argument(f"--{value}", type=Path)
+    parser.add_argument("--pack-receipt", type=Path, help="Frozen pack results.json for an older replay directory")
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--arm", choices=ARMS)
     parser.add_argument("--seed", type=int, choices=SEEDS)
