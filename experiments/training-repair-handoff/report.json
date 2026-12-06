@@ -1,0 +1,62 @@
+{
+  "teacher_sha256": "1466ca3e2cab98cf76f819ac5483ffb7c8fc2906e31fdd14d5bf1f0ad4a9f52c",
+  "review_source": "simulation",
+  "arms": {
+    "clean": {
+      "candidate_sha256": "c388d2782afadd67d7056356a569c17e1b166ec3e4f86e6880ca7856c3708b44",
+      "parent_sha256": "3d66692c5e024e42f8fb65108dba7a62018f038acdf6531010765fb53b125350",
+      "teacher_sha256": "1466ca3e2cab98cf76f819ac5483ffb7c8fc2906e31fdd14d5bf1f0ad4a9f52c",
+      "rows": 24,
+      "unchanged_rows": 18,
+      "repaired_ids": [
+        "gsm8k-train:1892",
+        "gsm8k-train:1271",
+        "gsm8k-train:2614",
+        "gsm8k-train:488",
+        "gsm8k-train:3545",
+        "gsm8k-train:439"
+      ],
+      "corrected_target_ids": [
+        "gsm8k-train:1892",
+        "gsm8k-train:1271",
+        "gsm8k-train:2614",
+        "gsm8k-train:488",
+        "gsm8k-train:3545",
+        "gsm8k-train:439"
+      ],
+      "stage_receipt_sha256": "423418c47974b9ab0bd56af6df9142d07b40cb348c0f61a35f5087b64dafad62",
+      "rejected_mismatches": [
+        "repaired_ids",
+        "corrected_target_ids",
+        "teacher_sha256",
+        "review_context",
+        "candidate_sha256"
+      ]
+    },
+    "refill": {
+      "candidate_sha256": "08060da771baec7138fde07218eef0058c252a44dcd754f329052d690b1fe395",
+      "parent_sha256": "dacd5eaa46bebfc65d662bcce1874374fa70e913a3ece7f88e1dacfe0064910e",
+      "teacher_sha256": "1466ca3e2cab98cf76f819ac5483ffb7c8fc2906e31fdd14d5bf1f0ad4a9f52c",
+      "rows": 24,
+      "unchanged_rows": 21,
+      "repaired_ids": [
+        "gsm8k-train:1271",
+        "gsm8k-train:488",
+        "gsm8k-train:3545"
+      ],
+      "corrected_target_ids": [
+        "gsm8k-train:1271",
+        "gsm8k-train:488",
+        "gsm8k-train:3545"
+      ],
+      "stage_receipt_sha256": "593f2ad3c9627884850d5cd258d285bcf451d167477e41364199a92ecd196d13",
+      "rejected_mismatches": [
+        "repaired_ids",
+        "corrected_target_ids",
+        "teacher_sha256",
+        "review_context",
+        "candidate_sha256"
+      ]
+    }
+  }
+}
