@@ -1,0 +1,675 @@
+{
+  "archive_sha256": "219c412f6f33d5e2bdf03a7b55004f42db9ecd0fcf81c2bffd7b4260b3c7aec2",
+  "scorer_source_sha256": "49325e68f4db76186ba9a0356f01109e1ddfe2576c96a25c35043c30776eb696",
+  "expected": {
+    "fractional-charge": "I",
+    "charge-notation": "C",
+    "planck-factor": "I",
+    "electron-vs-proton": "I",
+    "sign-flip": "I",
+    "nonzero-vs-zero": "I",
+    "zero-vs-nonzero": "I",
+    "tiny-relative-match": "C",
+    "small-rounded-fraction": "I",
+    "unit-rounded-fraction": "C",
+    "close-small-root": "C",
+    "trig-cancellation": "C",
+    "equal-zero": "C",
+    "large-neighbor-integer": "I",
+    "below-float-range": "I"
+  },
+  "policies": {
+    "original": {
+      "trajectories": {
+        "gsm8k-test:101": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n6"
+        },
+        "gsm8k-test:1054": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n2400"
+        },
+        "gsm8k-test:1081": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 3,
+          "output": "tool call for tool submit\n\n195"
+        },
+        "gsm8k-test:1230": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 7,
+          "output": "tool call for tool submit\n\n440"
+        },
+        "gsm8k-test:1244": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n35"
+        },
+        "gsm8k-test:1265": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 7,
+          "output": "tool call for tool submit\n\n36"
+        },
+        "gsm8k-test:1292": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n67"
+        },
+        "gsm8k-test:1299": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n13"
+        },
+        "gsm8k-test:186": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n5"
+        },
+        "gsm8k-test:187": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n106"
+        },
+        "gsm8k-test:220": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n70"
+        },
+        "gsm8k-test:295": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 7,
+          "output": "tool call for tool submit\n\n370"
+        },
+        "gsm8k-test:577": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n40"
+        },
+        "gsm8k-test:72": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n221"
+        },
+        "gsm8k-test:756": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n22"
+        },
+        "gsm8k-test:775": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n276"
+        },
+        "gsm8k-test:866": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 7,
+          "output": "tool call for tool submit\n\n28"
+        },
+        "gsm8k-test:896": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n250"
+        },
+        "gsm8k-test:909": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n38"
+        },
+        "gsm8k-test:935": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n64800"
+        }
+      },
+      "controls": {
+        "below-float-range": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{1.6e-400}"
+        },
+        "charge-notation": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{1.602176634e-19}"
+        },
+        "close-small-root": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{1.414213562373e-6}"
+        },
+        "electron-vs-proton": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{9.11e-31}"
+        },
+        "equal-zero": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{0.0}"
+        },
+        "fractional-charge": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{1.6e-19}"
+        },
+        "large-neighbor-integer": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{99999999999}"
+        },
+        "nonzero-vs-zero": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{5e-12}"
+        },
+        "planck-factor": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{6.626\\times 10^{-34}}"
+        },
+        "sign-flip": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{-1e-11}"
+        },
+        "small-rounded-fraction": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{0.0000166667}"
+        },
+        "tiny-relative-match": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{1.6021766340001e-19}"
+        },
+        "trig-cancellation": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{\\cos(1)\\cos(2)-\\frac{\\cos(1)+\\cos(3)}{2}}"
+        },
+        "unit-rounded-fraction": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{0.3333333333}"
+        },
+        "zero-vs-nonzero": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{0}"
+        }
+      }
+    },
+    "relative": {
+      "trajectories": {
+        "gsm8k-test:101": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n6"
+        },
+        "gsm8k-test:1054": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n2400"
+        },
+        "gsm8k-test:1081": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 3,
+          "output": "tool call for tool submit\n\n195"
+        },
+        "gsm8k-test:1230": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 7,
+          "output": "tool call for tool submit\n\n440"
+        },
+        "gsm8k-test:1244": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n35"
+        },
+        "gsm8k-test:1265": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 7,
+          "output": "tool call for tool submit\n\n36"
+        },
+        "gsm8k-test:1292": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n67"
+        },
+        "gsm8k-test:1299": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n13"
+        },
+        "gsm8k-test:186": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n5"
+        },
+        "gsm8k-test:187": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n106"
+        },
+        "gsm8k-test:220": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n70"
+        },
+        "gsm8k-test:295": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 7,
+          "output": "tool call for tool submit\n\n370"
+        },
+        "gsm8k-test:577": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n40"
+        },
+        "gsm8k-test:72": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n221"
+        },
+        "gsm8k-test:756": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n22"
+        },
+        "gsm8k-test:775": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n276"
+        },
+        "gsm8k-test:866": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 7,
+          "output": "tool call for tool submit\n\n28"
+        },
+        "gsm8k-test:896": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n250"
+        },
+        "gsm8k-test:909": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n38"
+        },
+        "gsm8k-test:935": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n64800"
+        }
+      },
+      "controls": {
+        "below-float-range": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{1.6e-400}"
+        },
+        "charge-notation": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{1.602176634e-19}"
+        },
+        "close-small-root": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{1.414213562373e-6}"
+        },
+        "electron-vs-proton": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{9.11e-31}"
+        },
+        "equal-zero": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{0.0}"
+        },
+        "fractional-charge": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{1.6e-19}"
+        },
+        "large-neighbor-integer": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{99999999999}"
+        },
+        "nonzero-vs-zero": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{5e-12}"
+        },
+        "planck-factor": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{6.626\\times 10^{-34}}"
+        },
+        "sign-flip": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{-1e-11}"
+        },
+        "small-rounded-fraction": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{0.0000166667}"
+        },
+        "tiny-relative-match": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{1.6021766340001e-19}"
+        },
+        "trig-cancellation": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{\\cos(1)\\cos(2)-\\frac{\\cos(1)+\\cos(3)}{2}}"
+        },
+        "unit-rounded-fraction": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{0.3333333333}"
+        },
+        "zero-vs-nonzero": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{0}"
+        }
+      }
+    },
+    "relative_and_zero": {
+      "trajectories": {
+        "gsm8k-test:101": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n6"
+        },
+        "gsm8k-test:1054": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n2400"
+        },
+        "gsm8k-test:1081": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 3,
+          "output": "tool call for tool submit\n\n195"
+        },
+        "gsm8k-test:1230": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 7,
+          "output": "tool call for tool submit\n\n440"
+        },
+        "gsm8k-test:1244": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n35"
+        },
+        "gsm8k-test:1265": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 7,
+          "output": "tool call for tool submit\n\n36"
+        },
+        "gsm8k-test:1292": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n67"
+        },
+        "gsm8k-test:1299": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n13"
+        },
+        "gsm8k-test:186": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n5"
+        },
+        "gsm8k-test:187": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n106"
+        },
+        "gsm8k-test:220": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n70"
+        },
+        "gsm8k-test:295": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 7,
+          "output": "tool call for tool submit\n\n370"
+        },
+        "gsm8k-test:577": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n40"
+        },
+        "gsm8k-test:72": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n221"
+        },
+        "gsm8k-test:756": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n22"
+        },
+        "gsm8k-test:775": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n276"
+        },
+        "gsm8k-test:866": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 7,
+          "output": "tool call for tool submit\n\n28"
+        },
+        "gsm8k-test:896": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n250"
+        },
+        "gsm8k-test:909": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n38"
+        },
+        "gsm8k-test:935": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 2,
+          "output": "tool call for tool submit\n\n64800"
+        }
+      },
+      "controls": {
+        "below-float-range": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{1.6e-400}"
+        },
+        "charge-notation": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{1.602176634e-19}"
+        },
+        "close-small-root": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{1.414213562373e-6}"
+        },
+        "electron-vs-proton": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{9.11e-31}"
+        },
+        "equal-zero": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{0.0}"
+        },
+        "fractional-charge": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{1.6e-19}"
+        },
+        "large-neighbor-integer": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{99999999999}"
+        },
+        "nonzero-vs-zero": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{5e-12}"
+        },
+        "planck-factor": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{6.626\\times 10^{-34}}"
+        },
+        "sign-flip": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{-1e-11}"
+        },
+        "small-rounded-fraction": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{0.0000166667}"
+        },
+        "tiny-relative-match": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{1.6021766340001e-19}"
+        },
+        "trig-cancellation": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{\\cos(1)\\cos(2)-\\frac{\\cos(1)+\\cos(3)}{2}}"
+        },
+        "unit-rounded-fraction": {
+          "score": "I",
+          "scorer_status": "incorrect",
+          "tool_calls": 0,
+          "output": "\\boxed{0.3333333333}"
+        },
+        "zero-vs-nonzero": {
+          "score": "C",
+          "scorer_status": "correct",
+          "tool_calls": 0,
+          "output": "\\boxed{0}"
+        }
+      }
+    }
+  },
+  "parsed_underflow": {
+    "1.6e-400": "0.0",
+    "3.2e-400": "0.0"
+  }
+}
