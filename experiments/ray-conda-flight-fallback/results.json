@@ -1,0 +1,999 @@
+{
+  "base": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+  "case": 68863,
+  "conda_packages_without_flight": {
+    "_openmp_mutex": {
+      "build_string": "20_gnu",
+      "channel": "conda-forge",
+      "sha256": "1dd3fffd892081df9726d7eb7e0dea6198962ba775bd88842135a4ddb4deb3c9",
+      "version": "4.5"
+    },
+    "_python_abi3_support": {
+      "build_string": "hd8ed1ab_3",
+      "channel": "conda-forge",
+      "sha256": "2a7204314663eeda5dec482a956f0e2eaf289bd5b9953eaaaad0e81aa64638f2",
+      "version": "1.0"
+    },
+    "aws-c-auth": {
+      "build_string": "hb7a77c6_1",
+      "channel": "conda-forge",
+      "sha256": "845fe32ee750d4a4d3efdb1d95a8c29c3388e3ea9787b77341ec4abe4e198b11",
+      "version": "0.10.4"
+    },
+    "aws-c-cal": {
+      "build_string": "h2aa3ae6_4",
+      "channel": "conda-forge",
+      "sha256": "a67c944be1728f576c02fe8f28b0cbb78b5353415075db3da4ef71bc9dd8c00c",
+      "version": "0.9.14"
+    },
+    "aws-c-common": {
+      "build_string": "hb03c661_0",
+      "channel": "conda-forge",
+      "sha256": "701398f1c9978c41e93cb0947869a66b7f8004e9d6e548d63d11aedae83cfb02",
+      "version": "0.14.2"
+    },
+    "aws-c-compression": {
+      "build_string": "h720e601_4",
+      "channel": "conda-forge",
+      "sha256": "8e0a5513cfc42df8bd16adbd8e83a37d3ca89b8e04cb20eb04eb177bbbfea365",
+      "version": "0.3.2"
+    },
+    "aws-c-event-stream": {
+      "build_string": "h6ffeea8_4",
+      "channel": "conda-forge",
+      "sha256": "b1f35f7b7a5e745e2d56cf93212770bb56f5207fa9f0e38f98b0c05a1b898a90",
+      "version": "0.7.1"
+    },
+    "aws-c-http": {
+      "build_string": "h38ae05a_4",
+      "channel": "conda-forge",
+      "sha256": "4b939b4a76a11c9ec50c891ae9bf232da8dcaf8797701df1e79ae51c988be2d4",
+      "version": "0.11.0"
+    },
+    "aws-c-io": {
+      "build_string": "h6f4d18d_1",
+      "channel": "conda-forge",
+      "sha256": "94c32ca672ce290e250aea1cfb92582cca4658bdc3ec7cb1ceef254f34451595",
+      "version": "0.27.3"
+    },
+    "aws-c-mqtt": {
+      "build_string": "h21f4ec5_2",
+      "channel": "conda-forge",
+      "sha256": "0252f072e2f493f8348575938c69b48b2799f29f0489c4ad2c5a919ab7e3d02e",
+      "version": "0.16.0"
+    },
+    "aws-c-s3": {
+      "build_string": "h46fcd08_1",
+      "channel": "conda-forge",
+      "sha256": "a423bffbb0e6cacb5e2a0861b918ba3180e5132509afb1faf225ee9f0ec8f981",
+      "version": "0.12.8"
+    },
+    "aws-c-sdkutils": {
+      "build_string": "h720e601_2",
+      "channel": "conda-forge",
+      "sha256": "e419e179e04021fc680d98af23fac4b4c2369cea61171087e57a734e968dd9bd",
+      "version": "0.2.7"
+    },
+    "aws-checksums": {
+      "build_string": "h720e601_4",
+      "channel": "conda-forge",
+      "sha256": "6cc8617854a43040291dea791fe111ba408e7a5bbd9ee9e5a99375da7a16846b",
+      "version": "0.2.10"
+    },
+    "aws-crt-cpp": {
+      "build_string": "h102d43b_3",
+      "channel": "conda-forge",
+      "sha256": "e0c3a119c7035a00e0da325187ee723e07e0e6337e50362349d178ab40961f97",
+      "version": "0.40.1"
+    },
+    "aws-sdk-cpp": {
+      "build_string": "hc7390e0_9",
+      "channel": "conda-forge",
+      "sha256": "0c15c036c3b71471eecc58bbe08a68c66fd6a051b548dca7675c7c924ed3972b",
+      "version": "1.11.833"
+    },
+    "azure-core-cpp": {
+      "build_string": "h206d751_0",
+      "channel": "conda-forge",
+      "sha256": "fffc66e9be8806a92b314e27129c42b1298ea7065028c9e5d175dacb07829261",
+      "version": "1.16.3"
+    },
+    "azure-identity-cpp": {
+      "build_string": "h71f81a8_2",
+      "channel": "conda-forge",
+      "sha256": "ebca774f1ebaa24c150730603b418b33fc7862811a16d097716b1a29f34798c5",
+      "version": "1.13.3"
+    },
+    "azure-storage-blobs-cpp": {
+      "build_string": "h74b55db_1",
+      "channel": "conda-forge",
+      "sha256": "04bb27dbf1d426b4447b28c3dc92ec01c807fa784eea86ffa1f8c2bd9b9e8076",
+      "version": "12.18.0"
+    },
+    "azure-storage-common-cpp": {
+      "build_string": "hf596fc9_1",
+      "channel": "conda-forge",
+      "sha256": "8a806f9852d280926d7613df548889b49e2a1c5d836385bcb2cedb24e7b08c64",
+      "version": "12.14.0"
+    },
+    "azure-storage-files-datalake-cpp": {
+      "build_string": "h1f05bef_1",
+      "channel": "conda-forge",
+      "sha256": "13e2e6eb942f65bf81e9089bf6b5926534d9245c781288c5270beb3a25c9156b",
+      "version": "12.16.0"
+    },
+    "bzip2": {
+      "build_string": "hda65f42_10",
+      "channel": "conda-forge",
+      "sha256": "1a0d382c515ebf55f8ee1f38c8b81bc95af5c2acc42ad53b66bc5df932032f96",
+      "version": "1.0.8"
+    },
+    "c-ares": {
+      "build_string": "hebe6cf0_0",
+      "channel": "conda-forge",
+      "sha256": "bd95dd25b80b5c4faf5349542377bf89b2794e23d0f7aa7f1c431e4f3b633f3c",
+      "version": "1.34.9"
+    },
+    "ca-certificates": {
+      "build_string": "hbd8a1cb_0",
+      "channel": "conda-forge",
+      "sha256": "8c104262bf331b14478e36c6cedd63b558d4b7ff96f218742a91878353edeed1",
+      "version": "2026.11.20"
+    },
+    "cpython": {
+      "build_string": "py312hd8ed1ab_0",
+      "channel": "conda-forge",
+      "sha256": "a42d8eb23bf9ac1c70355875b336605bd264d1167cb7174f4510da392b417da7",
+      "version": "3.12.16"
+    },
+    "gflags": {
+      "build_string": "hee9eb32_1",
+      "channel": "conda-forge",
+      "sha256": "f18e48ef43e2727f2b7c7a5ba14fc37c64d12e64b9404396c510db15cbd51c37",
+      "version": "2.3.1"
+    },
+    "glog": {
+      "build_string": "h6f85326_2",
+      "channel": "conda-forge",
+      "sha256": "88b0c17aac09e5c6054e6deb2b4874f43535afc9c22f964ebbaf47f14422bead",
+      "version": "0.7.1"
+    },
+    "keyutils": {
+      "build_string": "h7cc23a3_1",
+      "channel": "conda-forge",
+      "sha256": "dd053c96dcb0dcfd59422aefea9d2fe937a190167f34fba7893ec1e10a7e8963",
+      "version": "1.6.3"
+    },
+    "krb5": {
+      "build_string": "hcdfc7bb_1",
+      "channel": "conda-forge",
+      "sha256": "371de7877c5bd7298e7aa4c541b8d401166e142de7c21baef8b631e1c53647b5",
+      "version": "1.22.3"
+    },
+    "ld_impl_linux-64": {
+      "build_string": "default_hbd61a6d_103",
+      "channel": "conda-forge",
+      "sha256": "901649b1edbe841fd4ee7e2d491a05184ed540eb01cdae506872f344babc1d28",
+      "version": "2.46.1"
+    },
+    "libabseil": {
+      "build_string": "cxx17_hbb87c76_4",
+      "channel": "conda-forge",
+      "sha256": "f166aba5880bfca9c56d06b8d199049ec0e7dfa896880dff422055a5d471ef41",
+      "version": "20260526.0"
+    },
+    "libarrow": {
+      "build_string": "hcc2f0d9_0_cpu",
+      "channel": "conda-forge",
+      "sha256": "e9114aeb625e0de7a9a3df74a1fb8582cb0f8e5a917729860f1b777e3cbb739f",
+      "version": "25.0.1"
+    },
+    "libarrow-acero": {
+      "build_string": "h635bf11_0_cpu",
+      "channel": "conda-forge",
+      "sha256": "b7e180647551af8418f5ef96c653442900811d82f350ed3c0248149dcebbf33f",
+      "version": "25.0.1"
+    },
+    "libarrow-compute": {
+      "build_string": "h53684a4_0_cpu",
+      "channel": "conda-forge",
+      "sha256": "05adf3c7564a2909c0839f99bbdd7fbd45c81c4d86e02b9c63e2766fffb3bd33",
+      "version": "25.0.1"
+    },
+    "libarrow-dataset": {
+      "build_string": "h635bf11_0_cpu",
+      "channel": "conda-forge",
+      "sha256": "455ea091edb6f1fb30dd49bc3195d66e7bc00a98f192a9c1ae35426b42a539fd",
+      "version": "25.0.1"
+    },
+    "libarrow-substrait": {
+      "build_string": "h66fbfdd_0_cpu",
+      "channel": "conda-forge",
+      "sha256": "0bc2da1bdc1676e594b64c167e2fa6ee61ff24bd69e6756b54006cf48786d205",
+      "version": "25.0.1"
+    },
+    "libblas": {
+      "build_string": "12_h4a7cf45_openblas",
+      "channel": "conda-forge",
+      "sha256": "6a6263c3d4a484dbac4ae7a8191be5f868c0574bbc7faa42b258bb59dc6d5fa2",
+      "version": "3.11.0"
+    },
+    "libbrotlicommon": {
+      "build_string": "h39a168f_1",
+      "channel": "conda-forge",
+      "sha256": "c8e66e6987a9c604e4677cb044331039296b4824b0bab566d3ad0b6932eb613e",
+      "version": "1.2.1"
+    },
+    "libbrotlidec": {
+      "build_string": "ha411449_1",
+      "channel": "conda-forge",
+      "sha256": "1c405e036e77b5ebdb5aec61cc3b36741fee0c96fe4d12509df255302d3d5c68",
+      "version": "1.2.1"
+    },
+    "libbrotlienc": {
+      "build_string": "h018ffa1_1",
+      "channel": "conda-forge",
+      "sha256": "f4546e1adc9edd339edf19c602ea6e1fdad7b6e9317e891c3db69fdbdbf2c7d0",
+      "version": "1.2.1"
+    },
+    "libcblas": {
+      "build_string": "12_h0358290_openblas",
+      "channel": "conda-forge",
+      "sha256": "8ea7d98b71e1200e2e4141c1813d6950e6acc917d220bbf54058390d252460f8",
+      "version": "3.11.0"
+    },
+    "libcrc32c": {
+      "build_string": "hee9eb32_1",
+      "channel": "conda-forge",
+      "sha256": "985da693ac88460a67b5926426edf67d0df56f761e43781cd498b46908b3a93d",
+      "version": "1.1.2"
+    },
+    "libcurl": {
+      "build_string": "hcf29cc6_1",
+      "channel": "conda-forge",
+      "sha256": "7d243f45a48f62cb8e3b871dd336137fe0fb90094a191756fb553508837f6338",
+      "version": "8.21.0"
+    },
+    "libedit": {
+      "build_string": "pl5321h373387f_0",
+      "channel": "conda-forge",
+      "sha256": "45301f14f4eb66da57cfaf2d265f3eeee73f8b07e99614ee3afc5b26eea91126",
+      "version": "3.1.20260512"
+    },
+    "libev": {
+      "build_string": "h280c20c_3",
+      "channel": "conda-forge",
+      "sha256": "e4418f68d01a6307c4431b585c71b584f40189877364e542ee87deb777f5e85b",
+      "version": "4.33"
+    },
+    "libevent": {
+      "build_string": "h5348a74_2",
+      "channel": "conda-forge",
+      "sha256": "f874779772878f3b509c607de9089c282f71232fde4cac876fc660d29670f28d",
+      "version": "2.1.12"
+    },
+    "libexpat": {
+      "build_string": "hd2095e1_0",
+      "channel": "conda-forge",
+      "sha256": "f81a13d80aa62aa6cba1ab54cce5262eea4f2a05979a0c35d0fe979f0ea94600",
+      "version": "2.11.0"
+    },
+    "libffi": {
+      "build_string": "h81df57d_1",
+      "channel": "conda-forge",
+      "sha256": "c8c7583ef063bc3c430f1d48298e5ad24f796a35c22ed5b14183325825a61106",
+      "version": "3.7.0"
+    },
+    "libgcc": {
+      "build_string": "ha9f2e26_7",
+      "channel": "conda-forge",
+      "sha256": "e031634c3a928f9594eba868bc46ef5230d6571a364a0c63215b06c4563bfcea",
+      "version": "16.2.0"
+    },
+    "libgfortran": {
+      "build_string": "h69a702a_7",
+      "channel": "conda-forge",
+      "sha256": "9682ae4dd11487e10b904b3cb3ab6379cad25233d45fdfdf90d54349df244494",
+      "version": "16.2.0"
+    },
+    "libgfortran5": {
+      "build_string": "h6b99dfc_7",
+      "channel": "conda-forge",
+      "sha256": "04dbab12c925b92977bb835dd2f5eda413607afa79f95a554e5a04b07a380322",
+      "version": "16.2.0"
+    },
+    "libgomp": {
+      "build_string": "he0feb66_7",
+      "channel": "conda-forge",
+      "sha256": "92a0bb350c7be6a4eedcb4e111c60aefd176018e6b1c009a6e025dbe9bbcd758",
+      "version": "16.2.0"
+    },
+    "libgoogle-cloud": {
+      "build_string": "hbc29df5_0",
+      "channel": "conda-forge",
+      "sha256": "46126b858d173d6808262e39e3a8aa39946d39aebb5ffb720984dc44f74feafe",
+      "version": "3.8.0"
+    },
+    "libgoogle-cloud-storage": {
+      "build_string": "hdbdcf42_0",
+      "channel": "conda-forge",
+      "sha256": "03437ce50129f9ca82a0400b7722cd2dd3ee3bfa50dcb557657f55a7de76ab6f",
+      "version": "3.8.0"
+    },
+    "libgrpc": {
+      "build_string": "h284dbb2_0",
+      "channel": "conda-forge",
+      "sha256": "3fd61b8e69764a48866ad68437601aea805f7f807d7965afd004b2253ecf2ff0",
+      "version": "1.82.3"
+    },
+    "libiconv": {
+      "build_string": "h0cb94f2_3",
+      "channel": "conda-forge",
+      "sha256": "f943117edb9cd4d9c61cc972eee5a34291dc55ea7a6e9e38da104995841cbcb6",
+      "version": "1.18"
+    },
+    "liblapack": {
+      "build_string": "12_h47877c9_openblas",
+      "channel": "conda-forge",
+      "sha256": "f048e68a22fbdd927b8a7e007c3da19c6f1d2c08a9e4f6065af68f463c369f19",
+      "version": "3.11.0"
+    },
+    "liblzma": {
+      "build_string": "h7cc23a3_0",
+      "channel": "conda-forge",
+      "sha256": "1c8eed71afb44eb91bb021853327bf9ae32d42087cb099a2af129000b1cebabb",
+      "version": "5.8.5"
+    },
+    "libnghttp2": {
+      "build_string": "hc5e5977_0",
+      "channel": "conda-forge",
+      "sha256": "a4386712ad6d5bc18943b198407c39e2f8ae2fa9c6418bb37bba96f1d382f109",
+      "version": "1.71.0"
+    },
+    "libnsl": {
+      "build_string": "hb9d3cd8_1",
+      "channel": "conda-forge",
+      "sha256": "927fe72b054277cde6cb82597d0fcf6baf127dcbce2e0a9d8925a68f1265eef5",
+      "version": "2.0.1"
+    },
+    "libopenblas": {
+      "build_string": "pthreads_hf13c14d_2",
+      "channel": "conda-forge",
+      "sha256": "69a722751e14eab2eb3bfdcb9acb1187afbd962b0c49b48d829341e0f6787f60",
+      "version": "0.3.34"
+    },
+    "libopentelemetry-cpp": {
+      "build_string": "h3133023_1",
+      "channel": "conda-forge",
+      "sha256": "8f9281133322e9eb0bd4a5b11330db1c14f3b40c409639dd3805251151ca52e2",
+      "version": "1.27.0"
+    },
+    "libopentelemetry-cpp-headers": {
+      "build_string": "ha770c72_1",
+      "channel": "conda-forge",
+      "sha256": "31349543e3c59c64f17e24494939a22b0e1d611bdb19d98d115775dba423cbf7",
+      "version": "1.27.0"
+    },
+    "libparquet": {
+      "build_string": "h7376487_0_cpu",
+      "channel": "conda-forge",
+      "sha256": "d4c10c9c774e610691a3e1cb2da08fe9ce6a98b6a783c8450c143b1d1530f67a",
+      "version": "25.0.1"
+    },
+    "libprotobuf": {
+      "build_string": "h622638d_3",
+      "channel": "conda-forge",
+      "sha256": "37c51fbc936a6bb8bf5f67c8f056edacaaa41e8603738bc8a4dee186292bb114",
+      "version": "7.35.1"
+    },
+    "libpython": {
+      "build_string": "ha57cdbe_0_cpython",
+      "channel": "conda-forge",
+      "sha256": "71126cad347dfd1be645b1207baa3729e64f055edb5f785dadeb84872480a015",
+      "version": "3.12.16"
+    },
+    "libre2-11": {
+      "build_string": "hbb87c76_2",
+      "channel": "conda-forge",
+      "sha256": "25e27f9bcd3c5f31ad59179a3b86a369bdd87e17bb0335e8f42d5b6c5b8e5d6f",
+      "version": "2025.11.05"
+    },
+    "libsqlite": {
+      "build_string": "h0737f62_101",
+      "channel": "conda-forge",
+      "sha256": "c294029f893d05286f1061bbab85b820f1eea73dd859af4bcc619197bcc34810",
+      "version": "3.54.1"
+    },
+    "libssh2": {
+      "build_string": "h1814cea_3",
+      "channel": "conda-forge",
+      "sha256": "b797f345ab2f93a79650d3ff867564aec7ee1b2b68fe694e07d893aa15f330f1",
+      "version": "1.11.1"
+    },
+    "libstdcxx": {
+      "build_string": "h934c35e_7",
+      "channel": "conda-forge",
+      "sha256": "fa7018298629fc429971fffd6ecba3d27a7b02e4e890d6a93ea01ffebe8cb745",
+      "version": "16.2.0"
+    },
+    "libthrift": {
+      "build_string": "h64ffe93_3",
+      "channel": "conda-forge",
+      "sha256": "5a9bec9875b62398cb4049317dd89c2454d0eec39865a2970f8af07bf7ce89d6",
+      "version": "0.22.0"
+    },
+    "libutf8proc": {
+      "build_string": "hfe17d71_0",
+      "channel": "conda-forge",
+      "sha256": "ecbf4b7520296ed580498dc66a72508b8a79da5126e1d6dc650a7087171288f9",
+      "version": "2.11.3"
+    },
+    "libuuid": {
+      "build_string": "hcfc3c73_1",
+      "channel": "conda-forge",
+      "sha256": "0e2e8f2daa9306e67f046e31092d637431d8cf0a26c407ab22401d108c2d4631",
+      "version": "2.42.4"
+    },
+    "libxcrypt": {
+      "build_string": "h280c20c_0",
+      "channel": "conda-forge",
+      "sha256": "f7e9292dd219a6435bbb1223da9586c3e70d66d169c5a92f08db3f2127df04e9",
+      "version": "4.4.38"
+    },
+    "libxml2": {
+      "build_string": "ha7a5771_2",
+      "channel": "conda-forge",
+      "sha256": "2139ebfa6d951bf4d0fae0f5e96ff4b508f6a6aea4d4094b9bf6394777bc80e4",
+      "version": "2.15.4"
+    },
+    "libxml2-16": {
+      "build_string": "hbdfff7e_2",
+      "channel": "conda-forge",
+      "sha256": "0dbba1ec4b3fb306f20fd976dbefa2112ba5b36bbcebe720abecb03c1c9d1701",
+      "version": "2.15.4"
+    },
+    "libzlib": {
+      "build_string": "hc0fcb76_4",
+      "channel": "conda-forge",
+      "sha256": "0b0ff174da9faea7d76cbb844cc6bc566a1bb2ab7a03d1d4d2959ea984d247c3",
+      "version": "1.3.2"
+    },
+    "lz4-c": {
+      "build_string": "hee9eb32_2",
+      "channel": "conda-forge",
+      "sha256": "b8c0e930183e6b7f83cd35ace102f2b8c2f0faae41dc05255dc72f247dfc556a",
+      "version": "1.10.0"
+    },
+    "ncurses": {
+      "build_string": "hdb14827_1",
+      "channel": "conda-forge",
+      "sha256": "5d46557214ed184381dafe835b7c94a474a1c3b307a08a250b1ea4779b44ffb3",
+      "version": "6.6"
+    },
+    "nlohmann_json": {
+      "build_string": "h54a6638_2",
+      "channel": "conda-forge",
+      "sha256": "8f8b554c74b032b3e63a8828fb0ecc7ae4f5c5a6bd0afcf75423d5ff79290cb0",
+      "version": "3.12.0"
+    },
+    "numpy": {
+      "build_string": "py312he827f4e_1",
+      "channel": "conda-forge",
+      "sha256": "f5009554174a930b57d0637f3e8805362cfe35fa2b25efdcae2cba260fc66b87",
+      "version": "2.5.5"
+    },
+    "openssl": {
+      "build_string": "h781a0a9_0",
+      "channel": "conda-forge",
+      "sha256": "9c1533f1cf784f0e250919c0c9762d0b0e6bc727a79290ffb7cea1ceca1d038c",
+      "version": "3.6.5"
+    },
+    "orc": {
+      "build_string": "h443056b_0",
+      "channel": "conda-forge",
+      "sha256": "ae96bc0895a2279f2ea296879e0475333e838cc88754b0c1a4903dd92a7e1b21",
+      "version": "2.3.1"
+    },
+    "packaging": {
+      "build_string": "pyhc364b38_0",
+      "channel": "conda-forge",
+      "sha256": "168392f26ecbcf0156efa425ac730d19466ccffad55b15cb90b7f19683b18a31",
+      "version": "26.4"
+    },
+    "pandas": {
+      "build_string": "np2py312h91ec553_1",
+      "channel": "conda-forge",
+      "sha256": "25833d100b9f980e3cce136cf452b2cd9e4540a1af232fc070944ce4fc76b231",
+      "version": "3.1.2"
+    },
+    "pip": {
+      "build_string": "pyh8b19718_0",
+      "channel": "conda-forge",
+      "sha256": "68d3c505781e41f572ede83be762512082bfbbd8972e785bae146b20e0174a70",
+      "version": "26.3"
+    },
+    "polars": {
+      "build_string": "pyh3138b34_2",
+      "channel": "conda-forge",
+      "sha256": "2e241d01095b3db128d740ad2b037bf0368a9343a18240f98694c65c11d39eb3",
+      "version": "2.2.0"
+    },
+    "polars-runtime-32": {
+      "build_string": "py311hb519a9e_2",
+      "channel": "conda-forge",
+      "sha256": "66f1db0bb74f45082729c3362b23020515191d105176ac34b628c8ccbac95fab",
+      "version": "2.2.0"
+    },
+    "prometheus-cpp": {
+      "build_string": "ha5d0236_0",
+      "channel": "conda-forge",
+      "sha256": "013669433eb447548f21c3c6b16b2ed64356f726b5f77c1b39d5ba17a8a4b8bc",
+      "version": "1.3.0"
+    },
+    "pyarrow": {
+      "build_string": "py312h7900ff3_0",
+      "channel": "conda-forge",
+      "sha256": "9cb803bfa143ca68a716a392dd461ddaa3bf276b5a6f7576ef4631d2fb28ff65",
+      "version": "25.0.1"
+    },
+    "pyarrow-core": {
+      "build_string": "py312hc1c460d_0_cpu",
+      "channel": "conda-forge",
+      "sha256": "580499778c7cb79a4f6225c35ef466718f9a2baa088fcadbb2cf55ad0d5ce74d",
+      "version": "25.0.1"
+    },
+    "python": {
+      "build_string": "h5f976f7_0_cpython",
+      "channel": "conda-forge",
+      "sha256": "a40188b47c3995bc42a33820be4d780af5c11cc295409413fb925549f0abfe92",
+      "version": "3.12.16"
+    },
+    "python-dateutil": {
+      "build_string": "pyh5ded981_0",
+      "channel": "conda-forge",
+      "sha256": "8038f7048c97299f7fe7c8ce957da65b8ada9839afd0f66e345d3096082da975",
+      "version": "4.0.0"
+    },
+    "python-gil": {
+      "build_string": "hd8ed1ab_0",
+      "channel": "conda-forge",
+      "sha256": "aac9a1b426b63a59caf3225b9bd57dce6555650f20a3c2af7b555e574280e0c8",
+      "version": "3.12.16"
+    },
+    "python-tzdata": {
+      "build_string": "pyh5ded981_0",
+      "channel": "conda-forge",
+      "sha256": "bb29725d0d84f5e98f221f2f0afbad4a44cd67b016ab48388592c940bbd75a5e",
+      "version": "2026.6"
+    },
+    "python_abi": {
+      "build_string": "9_cp312",
+      "channel": "conda-forge",
+      "sha256": "ee9c2922e07afc85fc82d5fa82c9ac2c79da3be3283a5e17bf2f2ae38dbd02fb",
+      "version": "3.12"
+    },
+    "re2": {
+      "build_string": "hbf548d4_2",
+      "channel": "conda-forge",
+      "sha256": "e5a613e3a2ce2947346c783972e04224b5f7e713d0c2c9dbd3cd508ea8ff3662",
+      "version": "2025.11.05"
+    },
+    "readline": {
+      "build_string": "hd6e31c0_1",
+      "channel": "conda-forge",
+      "sha256": "01b3fe073a66e321970d09e04b388708f8cbdca5cdfbfcb7c9eeb470ad10383d",
+      "version": "8.3"
+    },
+    "s2n": {
+      "build_string": "h7e3ee7f_1",
+      "channel": "conda-forge",
+      "sha256": "7369ac21f3561e2203f5b1600ef0671270057380783ca4b9e15f679ba25db575",
+      "version": "1.7.5"
+    },
+    "setuptools": {
+      "build_string": "pyhe730653_0",
+      "channel": "conda-forge",
+      "sha256": "17add609d1a31c874e39a03935072be59bcafb06d42383eceabea746d12e6025",
+      "version": "84.2.1"
+    },
+    "snappy": {
+      "build_string": "h34e00bb_2",
+      "channel": "conda-forge",
+      "sha256": "8635d10c7f127808b09c0c8e77b21a255829e0934e49326548c949f7e0551f09",
+      "version": "1.2.2"
+    },
+    "tk": {
+      "build_string": "noxft_h1df4ec4_4",
+      "channel": "conda-forge",
+      "sha256": "a1a241d172c1ccab067ba245206dd048bc3c2d1b84504b53c9468e99adfc16a1",
+      "version": "8.6.13"
+    },
+    "tzdata": {
+      "build_string": "h5d301ff_0",
+      "channel": "conda-forge",
+      "sha256": "2b7ca858879f183ce2dcc65b300f48a0133d5430550f35b23d80d405a0788dbf",
+      "version": "2026e"
+    },
+    "wheel": {
+      "build_string": "pyhd8ed1ab_0",
+      "channel": "conda-forge",
+      "sha256": "ba64b29b6d418024cb565081a1799262cb2780d2534ff4c14f76aa858c4286cd",
+      "version": "0.48.0"
+    },
+    "zlib": {
+      "build_string": "hc0fcb76_4",
+      "channel": "conda-forge",
+      "sha256": "82cc3327a428ecee3b615b9df2e9ec3574738f2972e7ce27e1852a948bd7adae",
+      "version": "1.3.2"
+    },
+    "zstd": {
+      "build_string": "hb78ec9c_7",
+      "channel": "conda-forge",
+      "sha256": "47d682b9f6d6ec9eb1a6e6c3e75ea6273e899e78fb7fc59f81d39745009fbc60",
+      "version": "1.5.7"
+    }
+  },
+  "fallback": "8e76e9aee26e805a5ddef12295027b38228104d8",
+  "input_shards": {
+    "part-000.parquet": "e14214929a3bbc08be6fe628fb99b8e4867a8a4dc3dc9e1b96eba32421000ef0",
+    "part-001.parquet": "c73291d774f8630b8654f1908f8947a128f6e4c90fe5f573c0387f7d6c087646",
+    "part-002.parquet": "01cbe8ac4b6d4061345a68642fe89a65bfeb0bc286916b3747aa9b327a33d3ba",
+    "part-003.parquet": "a6ed4709c848d925abe642a635a9ab66e048637189a1c06580d4fadfe4f063a1",
+    "part-004.parquet": "872fd8ba5351cea447f5297a96643390b60a159f3dbcc0faec43abbd558ed70d",
+    "part-005.parquet": "75412d3e7b5e673ac22332267894ad0d2c825d52e599e74e132b36ee26a4f929",
+    "part-006.parquet": "e17f335a0e87b5efa61aa92bcea95e6de1cad7e7017faa14d9bfdc31ccef6dad",
+    "part-007.parquet": "bd0509a8d1cf07b569d8d9f89c62d5754b8c53fa68ee5b14505155e2987f4bd5",
+    "part-008.parquet": "c9c1edcb7c9d5f9f2abe5a05b187f7da6f6df4c85fd82d611f5263b4a172b490",
+    "part-009.parquet": "ec88b900dbbde5879b5cf5a09a59ba409dacc49d012ea29fa836f6ad35afa3c9",
+    "part-010.parquet": "5019bf0203be541205fe315dfd13635b9d1843ad49c28ff87b08aa5666203197",
+    "part-011.parquet": "d8996eb63055ef7d980b0abab00c0d8ff3bbc531fcc1cf7dafae4e589e95a6d4"
+  },
+  "only_conda_package_added": {
+    "libarrow-flight": {
+      "build_string": "hba8008b_0_cpu",
+      "channel": "conda-forge",
+      "sha256": "de72daef672ddc3bb297a849d664efb8b05b0c126bfc88720b5930659e3ba9a3",
+      "version": "25.0.1"
+    }
+  },
+  "runs": {
+    "conda-base": {
+      "context_sha256": "aaf221170c4ef17a9db2e3e331ec13a128181e0e3309b88ec052d5457ade22f8",
+      "env": {
+        "RAY_DATA_ENABLE_DISK_SHUFFLE": null,
+        "RAY_DATA_ENABLE_EXTERNAL_SHUFFLE": null
+      },
+      "flight": {
+        "available": false,
+        "error": "The pyarrow installation is not built with support for 'flight' (libarrow_flight.so.2500: cannot open shared object file: No such file or directory)"
+      },
+      "input_rows": 3072,
+      "pyarrow_version": "25.0.1",
+      "ray": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "results": {
+        "group": {
+          "message": "ImportError: The pyarrow installation is not built with support for 'flight' (libarrow_flight.so.2500: cannot open shared object file: No such file or directory)",
+          "seconds": 2.0842606379999893,
+          "status": "error",
+          "type": "RayTaskError(ImportError)"
+        },
+        "join": {
+          "message": "ImportError: The pyarrow installation is not built with support for 'flight' (libarrow_flight.so.2500: cannot open shared object file: No such file or directory)",
+          "seconds": 0.531090168999981,
+          "status": "error",
+          "type": "RayTaskError(ImportError)"
+        },
+        "random": {
+          "message": "ImportError: The pyarrow installation is not built with support for 'flight' (libarrow_flight.so.2500: cannot open shared object file: No such file or directory)",
+          "seconds": 0.22776522899999918,
+          "status": "error",
+          "type": "RayTaskError(ImportError)"
+        },
+        "sort": {
+          "message": "ImportError: The pyarrow installation is not built with support for 'flight' (libarrow_flight.so.2500: cannot open shared object file: No such file or directory)",
+          "seconds": 0.20993608999998514,
+          "status": "error",
+          "type": "RayTaskError(ImportError)"
+        }
+      },
+      "use_disk": true,
+      "variant": "base"
+    },
+    "conda-fallback": {
+      "context_sha256": "b6ee1fc336cdf2529759e1c6bc09d35ca3a0ab852830d897a8d93c74b2b095f1",
+      "env": {
+        "RAY_DATA_ENABLE_DISK_SHUFFLE": null,
+        "RAY_DATA_ENABLE_EXTERNAL_SHUFFLE": null
+      },
+      "flight": {
+        "available": false,
+        "error": "The pyarrow installation is not built with support for 'flight' (libarrow_flight.so.2500: cannot open shared object file: No such file or directory)"
+      },
+      "input_rows": 3072,
+      "pyarrow_version": "25.0.1",
+      "ray": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "results": {
+        "group": {
+          "digest": "18e9f0f5de41e6d1524ef2fec65418f32f60f3e0883b5a49e2a0c0edc0232b24",
+          "disk_operator_in_stats": false,
+          "rows": 17,
+          "seconds": 1.9887572270000078,
+          "status": "ok"
+        },
+        "join": {
+          "digest": "a5c120ec4acc819f2ba011a7bb2ff80e96d28b8ff3b67d3c8160c4f4cdb95a85",
+          "disk_operator_in_stats": false,
+          "rows": 3072,
+          "seconds": 0.4016035439999541,
+          "status": "ok"
+        },
+        "random": {
+          "digest": "e3e6f6246354c478e95143dae4cc9eb3cf4694d4ae490896e840df70dcb1d329",
+          "disk_operator_in_stats": false,
+          "rows": 3072,
+          "seconds": 0.2581355940000094,
+          "status": "ok"
+        },
+        "sort": {
+          "digest": "e3e6f6246354c478e95143dae4cc9eb3cf4694d4ae490896e840df70dcb1d329",
+          "disk_operator_in_stats": false,
+          "rows": 3072,
+          "seconds": 0.3813443889999917,
+          "status": "ok"
+        }
+      },
+      "use_disk": false,
+      "variant": "fallback"
+    },
+    "conda-forced-disk": {
+      "context_sha256": "b6ee1fc336cdf2529759e1c6bc09d35ca3a0ab852830d897a8d93c74b2b095f1",
+      "env": {
+        "RAY_DATA_ENABLE_DISK_SHUFFLE": "1",
+        "RAY_DATA_ENABLE_EXTERNAL_SHUFFLE": null
+      },
+      "flight": {
+        "available": false,
+        "error": "The pyarrow installation is not built with support for 'flight' (libarrow_flight.so.2500: cannot open shared object file: No such file or directory)"
+      },
+      "input_rows": 3072,
+      "pyarrow_version": "25.0.1",
+      "ray": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "results": {
+        "group": {
+          "message": "ImportError: The pyarrow installation is not built with support for 'flight' (libarrow_flight.so.2500: cannot open shared object file: No such file or directory)",
+          "seconds": 2.050589314999968,
+          "status": "error",
+          "type": "RayTaskError(ImportError)"
+        }
+      },
+      "use_disk": true,
+      "variant": "fallback"
+    },
+    "conda-full-base": {
+      "context_sha256": "aaf221170c4ef17a9db2e3e331ec13a128181e0e3309b88ec052d5457ade22f8",
+      "env": {
+        "RAY_DATA_ENABLE_DISK_SHUFFLE": null,
+        "RAY_DATA_ENABLE_EXTERNAL_SHUFFLE": null
+      },
+      "flight": {
+        "available": true
+      },
+      "input_rows": 3072,
+      "pyarrow_version": "25.0.1",
+      "ray": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "results": {
+        "group": {
+          "digest": "18e9f0f5de41e6d1524ef2fec65418f32f60f3e0883b5a49e2a0c0edc0232b24",
+          "disk_operator_in_stats": true,
+          "rows": 17,
+          "seconds": 2.1742655089999516,
+          "status": "ok"
+        },
+        "join": {
+          "digest": "a5c120ec4acc819f2ba011a7bb2ff80e96d28b8ff3b67d3c8160c4f4cdb95a85",
+          "disk_operator_in_stats": true,
+          "rows": 3072,
+          "seconds": 2.626911382000003,
+          "status": "ok"
+        },
+        "random": {
+          "digest": "e3e6f6246354c478e95143dae4cc9eb3cf4694d4ae490896e840df70dcb1d329",
+          "disk_operator_in_stats": true,
+          "rows": 3072,
+          "seconds": 2.2252291699999773,
+          "status": "ok"
+        },
+        "sort": {
+          "digest": "e3e6f6246354c478e95143dae4cc9eb3cf4694d4ae490896e840df70dcb1d329",
+          "disk_operator_in_stats": true,
+          "rows": 3072,
+          "seconds": 1.4364147590000016,
+          "status": "ok"
+        }
+      },
+      "use_disk": true,
+      "variant": "base"
+    },
+    "conda-full-fallback": {
+      "context_sha256": "b6ee1fc336cdf2529759e1c6bc09d35ca3a0ab852830d897a8d93c74b2b095f1",
+      "env": {
+        "RAY_DATA_ENABLE_DISK_SHUFFLE": null,
+        "RAY_DATA_ENABLE_EXTERNAL_SHUFFLE": null
+      },
+      "flight": {
+        "available": true
+      },
+      "input_rows": 3072,
+      "pyarrow_version": "25.0.1",
+      "ray": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "results": {
+        "group": {
+          "digest": "18e9f0f5de41e6d1524ef2fec65418f32f60f3e0883b5a49e2a0c0edc0232b24",
+          "disk_operator_in_stats": true,
+          "rows": 17,
+          "seconds": 2.112020817999962,
+          "status": "ok"
+        },
+        "join": {
+          "digest": "a5c120ec4acc819f2ba011a7bb2ff80e96d28b8ff3b67d3c8160c4f4cdb95a85",
+          "disk_operator_in_stats": true,
+          "rows": 3072,
+          "seconds": 2.4215981169999736,
+          "status": "ok"
+        },
+        "random": {
+          "digest": "e3e6f6246354c478e95143dae4cc9eb3cf4694d4ae490896e840df70dcb1d329",
+          "disk_operator_in_stats": true,
+          "rows": 3072,
+          "seconds": 1.177668317000041,
+          "status": "ok"
+        },
+        "sort": {
+          "digest": "e3e6f6246354c478e95143dae4cc9eb3cf4694d4ae490896e840df70dcb1d329",
+          "disk_operator_in_stats": true,
+          "rows": 3072,
+          "seconds": 1.215643005000004,
+          "status": "ok"
+        }
+      },
+      "use_disk": true,
+      "variant": "fallback"
+    },
+    "conda-object-store": {
+      "context_sha256": "aaf221170c4ef17a9db2e3e331ec13a128181e0e3309b88ec052d5457ade22f8",
+      "env": {
+        "RAY_DATA_ENABLE_DISK_SHUFFLE": "0",
+        "RAY_DATA_ENABLE_EXTERNAL_SHUFFLE": null
+      },
+      "flight": {
+        "available": false,
+        "error": "The pyarrow installation is not built with support for 'flight' (libarrow_flight.so.2500: cannot open shared object file: No such file or directory)"
+      },
+      "input_rows": 3072,
+      "pyarrow_version": "25.0.1",
+      "ray": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "results": {
+        "group": {
+          "digest": "18e9f0f5de41e6d1524ef2fec65418f32f60f3e0883b5a49e2a0c0edc0232b24",
+          "disk_operator_in_stats": false,
+          "rows": 17,
+          "seconds": 1.9906375220000427,
+          "status": "ok"
+        },
+        "join": {
+          "digest": "a5c120ec4acc819f2ba011a7bb2ff80e96d28b8ff3b67d3c8160c4f4cdb95a85",
+          "disk_operator_in_stats": false,
+          "rows": 3072,
+          "seconds": 0.37357850099999723,
+          "status": "ok"
+        },
+        "random": {
+          "digest": "e3e6f6246354c478e95143dae4cc9eb3cf4694d4ae490896e840df70dcb1d329",
+          "disk_operator_in_stats": false,
+          "rows": 3072,
+          "seconds": 0.220445385000005,
+          "status": "ok"
+        },
+        "sort": {
+          "digest": "e3e6f6246354c478e95143dae4cc9eb3cf4694d4ae490896e840df70dcb1d329",
+          "disk_operator_in_stats": false,
+          "rows": 3072,
+          "seconds": 0.37149055800000497,
+          "status": "ok"
+        }
+      },
+      "use_disk": false,
+      "variant": "base"
+    },
+    "pip-full-base": {
+      "context_sha256": "aaf221170c4ef17a9db2e3e331ec13a128181e0e3309b88ec052d5457ade22f8",
+      "env": {
+        "RAY_DATA_ENABLE_DISK_SHUFFLE": null,
+        "RAY_DATA_ENABLE_EXTERNAL_SHUFFLE": null
+      },
+      "flight": {
+        "available": true
+      },
+      "input_rows": 3072,
+      "pyarrow_version": "24.0.0",
+      "ray": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "results": {
+        "group": {
+          "digest": "18e9f0f5de41e6d1524ef2fec65418f32f60f3e0883b5a49e2a0c0edc0232b24",
+          "disk_operator_in_stats": true,
+          "rows": 17,
+          "seconds": 3.4246832800000107,
+          "status": "ok"
+        },
+        "join": {
+          "digest": "a5c120ec4acc819f2ba011a7bb2ff80e96d28b8ff3b67d3c8160c4f4cdb95a85",
+          "disk_operator_in_stats": true,
+          "rows": 3072,
+          "seconds": 1.9352340190000064,
+          "status": "ok"
+        },
+        "random": {
+          "digest": "e3e6f6246354c478e95143dae4cc9eb3cf4694d4ae490896e840df70dcb1d329",
+          "disk_operator_in_stats": true,
+          "rows": 3072,
+          "seconds": 2.890406256999995,
+          "status": "ok"
+        },
+        "sort": {
+          "digest": "e3e6f6246354c478e95143dae4cc9eb3cf4694d4ae490896e840df70dcb1d329",
+          "disk_operator_in_stats": true,
+          "rows": 3072,
+          "seconds": 2.5705455990000132,
+          "status": "ok"
+        }
+      },
+      "use_disk": true,
+      "variant": "base"
+    },
+    "pip-full-fallback": {
+      "context_sha256": "b6ee1fc336cdf2529759e1c6bc09d35ca3a0ab852830d897a8d93c74b2b095f1",
+      "env": {
+        "RAY_DATA_ENABLE_DISK_SHUFFLE": null,
+        "RAY_DATA_ENABLE_EXTERNAL_SHUFFLE": null
+      },
+      "flight": {
+        "available": true
+      },
+      "input_rows": 3072,
+      "pyarrow_version": "24.0.0",
+      "ray": "83dd2a2b2abf367a965d3a669a4c6a070e962520",
+      "results": {
+        "group": {
+          "digest": "18e9f0f5de41e6d1524ef2fec65418f32f60f3e0883b5a49e2a0c0edc0232b24",
+          "disk_operator_in_stats": true,
+          "rows": 17,
+          "seconds": 3.3156816599999956,
+          "status": "ok"
+        },
+        "join": {
+          "digest": "a5c120ec4acc819f2ba011a7bb2ff80e96d28b8ff3b67d3c8160c4f4cdb95a85",
+          "disk_operator_in_stats": true,
+          "rows": 3072,
+          "seconds": 1.7041972900000246,
+          "status": "ok"
+        },
+        "random": {
+          "digest": "e3e6f6246354c478e95143dae4cc9eb3cf4694d4ae490896e840df70dcb1d329",
+          "disk_operator_in_stats": true,
+          "rows": 3072,
+          "seconds": 1.3631135370000038,
+          "status": "ok"
+        },
+        "sort": {
+          "digest": "e3e6f6246354c478e95143dae4cc9eb3cf4694d4ae490896e840df70dcb1d329",
+          "disk_operator_in_stats": true,
+          "rows": 3072,
+          "seconds": 2.0297648019999883,
+          "status": "ok"
+        }
+      },
+      "use_disk": true,
+      "variant": "fallback"
+    }
+  }
+}
