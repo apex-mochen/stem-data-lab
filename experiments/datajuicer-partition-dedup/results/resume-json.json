@@ -1,0 +1,32 @@
+{
+  "blocked_cli_exit": 1,
+  "checkpoints_unchanged": true,
+  "merge_parents": [
+    "d2c77739a496a2aca331d84fc24689af0ba5a7c9",
+    "c7df7778dc5e7b514a45db2482c35e366a28d34c"
+  ],
+  "ordered_sha256": "ab83af6c4d81fabbceb48bd37abb76b8b8a8f52414edc428486aa56b0b060ed2",
+  "parquet_checkpoints": 4,
+  "partition_rows": [
+    320,
+    320,
+    320,
+    320
+  ],
+  "recipe_format": "json",
+  "resumed_seconds": 7.783297799993306,
+  "reused_partitions": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "rows": 1024,
+  "saved_config_unchanged": true,
+  "source_mutation_rejected": {
+    "cli_exit": 1,
+    "row_id": 321,
+    "same_size_and_mtime": true
+  },
+  "tested_commit": "96394b743c2ad95af18237618c6090dd6182352d"
+}

@@ -22,3 +22,27 @@ python replay.py --main /path/to/main --candidate /path/to/pr \
 ```
 
 [Raw results](results/comparison.json)
+
+## Resume at the normalization boundary
+
+`replay_resume.py` runs the same 1,280 rows through the normal CLI with per-operator checkpoints. A file at the destination causes export to fail after the four normalization partitions have saved their outputs. The harness edits a source row while retaining the filename, Parquet byte length, modification time, and row count. Resume rejects the edit using the saved partition content hashes and preserves the destination and all four Parquet checkpoints. After restoring the input and removing the controlled collision, resume reuses all four partitions, reruns global deduplication, and exports the same 1,024 rows in the same order as the clean runs.
+
+| Tested checkout | Recipe | Changed input | Clean resume | Saved recipe and CLI archive |
+| --- | --- | --- | --- | --- |
+| #1367 follow-up | YAML | Rejected | Reused four partitions | CLI archive rewritten |
+| Local merge of #1367 and #1349 | JSON | Rejected | Reused four partitions | Both files preserved byte for byte |
+
+On #1367 alone, resume stopped before checking the input because the validator searched only for YAML files. The job had saved the recipe as JSON. The JSON row above is a local integration test with the recipe lookup fix from [Data-Juicer #1349](https://github.com/datajuicer/data-juicer/pull/1349).
+
+```bash
+python replay_resume.py --checkout /path/to/pr-follow-up \
+  --corpus /path/to/cc-news.parquet --output /path/to/new-resume-run
+
+# In a separate Data-Juicer checkout with both PR revisions fetched.
+git switch --detach d2c77739a496a2aca331d84fc24689af0ba5a7c9
+git merge --no-edit c7df7778dc5e7b514a45db2482c35e366a28d34c
+python /path/to/replay_resume.py --checkout . --recipe-format json \
+  --corpus /path/to/cc-news.parquet --output /path/to/new-json-run
+```
+
+Both runs used a single Windows Ray node. [YAML run data](results/resume-yaml.json) · [JSON run data](results/resume-json.json)

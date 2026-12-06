@@ -49,50 +49,61 @@ def source_data(corpus, output):
     return [{"row_id": index, "text": value} for index, (_, value) in enumerate(original)]
 
 
-def run(source, out, repo, ray_address, partition, expected):
-    repo = repo.resolve()
-    out.mkdir()
-    export_path = out / "partition-dedup" / "result.parquet"
-    recipe = {
+def recipe_for(source, out, ray_address, partition, *, checkpoint=False):
+    return {
         "project_name": "partition-dedup", "executor_type": "ray_partitioned",
         "ray_address": ray_address, "work_dir": str(out), "job_id": "partition-dedup",
         "dataset": {"configs": [{"type": "local", "path": str(source)}]},
-        "export_path": str(export_path), "export_type": "parquet", "export_shard_size": 0,
+        "export_path": str(out / "partition-dedup" / "result.parquet"),
+        "export_type": "parquet", "export_shard_size": 0,
         "override_num_blocks": 8, "np": 4, "use_cache": False, "op_fusion": False,
         "auto_op_parallelism": False, "skip_op_error": False,
         "partition": {"mode": "manual", "max_concurrent_partitions": 1, **partition},
-        "checkpoint": {"enabled": False},
+        "checkpoint": {"enabled": checkpoint, "strategy": "every_op"},
         "process": [
             {"whitespace_normalization_mapper": {"num_proc": 1}},
             {"ray_document_deduplicator": {"num_proc": 1, "dedup_set_num": 1, "ray_execution_mode": "task"}},
         ],
     }
-    config = out / "recipe.json"
-    config.write_text(json.dumps(recipe), encoding="utf-8")
+
+
+def run_driver(repo, config, log_path, *extra):
+    repo = repo.resolve()
     env = dict(os.environ) | {"PYTHONPATH": str(repo), "PYTHONUTF8": "1"}
     start = perf_counter()
-    log_path = out / "driver.log"
     with log_path.open("wb") as log:
         status = subprocess.run(
-            [sys.executable, "-B", "-m", "tools.process_data", "--config", str(config)],
+            [sys.executable, "-B", "-m", "tools.process_data", "--config", str(config), *extra],
             cwd=repo, env=env, stdout=log, stderr=subprocess.STDOUT, timeout=180, check=False,
         )
     seconds = perf_counter() - start
     log = log_path.read_text(encoding="utf-8", errors="replace")
-    if status.returncode:
-        raise RuntimeError(f"Data-Juicer exited {status.returncode}\n{log[-4500:]}")
+    return status.returncode, seconds, log
+
+
+def verify_export(export_path, expected):
+    ordered = pq.read_table(export_path, columns=["row_id", "text"]).to_pylist()
+    if ordered != expected:
+        wrong = [(before["row_id"], row["row_id"]) for before, row in zip(expected, ordered) if before != row]
+        raise AssertionError(f"Export differs in order or kept content: {len(ordered)} rows, first differences {wrong[:5]}")
+    return digest(json.dumps(ordered, ensure_ascii=False, separators=(",", ":")).encode())
+
+
+def run(source, out, repo, ray_address, partition, expected):
+    out.mkdir()
+    recipe = recipe_for(source, out, ray_address, partition)
+    config = out / "recipe.json"
+    config.write_text(json.dumps(recipe), encoding="utf-8")
+    status, seconds, log = run_driver(repo, config, out / "driver.log")
+    if status:
+        raise RuntimeError(f"Data-Juicer exited {status}\n{log[-4500:]}")
     chunks = [(int(index), int(size)) for index, size in re.findall(r"Partition (\d+): Processed (\d+)→", log)]
     if not chunks or "First convergence point at operation 1" not in log:
         raise RuntimeError("Expected partitioned normalization and one global deduplication stage")
     sizes = [size for _, size in sorted(chunks)]
-    table = pq.read_table(export_path)
-    ordered = table.select(["row_id", "text"]).to_pylist()
-    if ordered != expected:
-        wrong = [(before["row_id"], row["row_id"]) for before, row in zip(expected, ordered) if before != row]
-        raise AssertionError(f"Export differs in order or kept content: {len(ordered)} rows, first differences {wrong[:5]}")
     return {
-        "partition_inputs": sizes, "rows": len(ordered), "seconds": seconds,
-        "ordered_sha256": digest(json.dumps(ordered, ensure_ascii=False, separators=(",", ":")).encode()),
+        "partition_inputs": sizes, "rows": len(expected), "seconds": seconds,
+        "ordered_sha256": verify_export(recipe["export_path"], expected),
         "normalized_then_global_dedup": True,
     }
 
