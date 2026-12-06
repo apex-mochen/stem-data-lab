@@ -1,0 +1,21 @@
+{
+  "upstream_base": "c25502c6f045ac2743ea9288658fbb2fc30c5ed8",
+  "upstream_pr": "bb48395197dec81e9edc0214d3b871ed1fcbcb3d",
+  "input_sha256": "dc5939e44b426e853bdabf578719f71890445ed1b9d536ef6ee0b491e2629e07",
+  "source_shards_sha256": {
+    "00.parquet": "8529bb8ab4010188b18bee173e47815a62ef7e6f02c6e39de5d242e9625b2c2c",
+    "01.parquet": "9327396f712de7f45fca459d16e9e79612fbb62f997eb56ffedc8a2cf1ff797d"
+  },
+  "candidate_actor_pool_sha256": "0a1dcdfcc55de82e11e80af4614dd9b69f0cf56bffc93ce61ebd70bf88382373",
+  "platform": "Windows",
+  "expected_case_order": [
+    "base/ready",
+    "head/ready",
+    "candidate/ready",
+    "candidate/initializing",
+    "head/initializing",
+    "base/initializing",
+    "candidate/ready",
+    "head/ready"
+  ]
+}

@@ -1,0 +1,15 @@
+--- a/python/ray/data/_internal/experimental/execution/operators/actor_pool.py
++++ b/python/ray/data/_internal/experimental/execution/operators/actor_pool.py
+@@ -122,7 +122,11 @@
+         # A failed lookup must not fail the dataset; the actor expires as before.
+         logger.debug("GCS lookup for pending actor %s failed", actor_id, exc_info=True)
+         return False
+-    return info.get("State") == "PENDING_CREATION" and int(info.get("Pid") or 0) > 0
++    actor_state = info.get("State")
++    # Readiness can arrive after the executor's completion snapshot.
++    return actor_state == "ALIVE" or (
++        actor_state == "PENDING_CREATION" and int(info.get("Pid") or 0) > 0
++    )
+
+
+ class _ExperimentalActorPool(AutoscalingActorPool):
