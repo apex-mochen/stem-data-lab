@@ -1,0 +1,42 @@
+{
+  "receipt": {
+    "changed_steps": [
+      "gsm8k-test:1265:turn:3",
+      "gsm8k-test:866:turn:4"
+    ],
+    "files": 2,
+    "reviewed": 5,
+    "row_sha256": "2d1db51e88f5639db3cc67fefd8c445d5f17002991b4a6ccda9bb24a2a2f1343",
+    "rows": 21,
+    "usage": "evaluation_only"
+  },
+  "physical_layouts": [
+    {
+      "layout": "review-first",
+      "shards": [
+        {
+          "rows": 5,
+          "null_review_rows": 0
+        },
+        {
+          "rows": 16,
+          "null_review_rows": 16
+        }
+      ]
+    },
+    {
+      "layout": "pending-first",
+      "shards": [
+        {
+          "rows": 16,
+          "null_review_rows": 16
+        },
+        {
+          "rows": 5,
+          "null_review_rows": 0
+        }
+      ]
+    }
+  ],
+  "relocated_receipts_match": true
+}
