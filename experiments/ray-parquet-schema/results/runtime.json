@@ -1,0 +1,133 @@
+{
+  "hive": {
+    "default": {
+      "all_v1_filter": {
+        "error": "ArrowTypeError",
+        "message": "Array type doesn't match type of values set: null vs string"
+      },
+      "first_file_type": "string",
+      "footers": {
+        "null": 1,
+        "string": 1
+      },
+      "null_only_type": "null",
+      "null_only_v1_filter": {
+        "error": "ArrowTypeError",
+        "message": "Array type doesn't match type of values set: null vs string"
+      },
+      "per_file_validation": {
+        "rows": 24,
+        "sha256": "6edd0359c328cf144fd95298473e3ae2a3e802f407e4a51fad584792ea78b14c"
+      }
+    },
+    "explicit-schema": {
+      "all_v1_filter": {
+        "rows": 12,
+        "sha256": "332762bad3df68bd6196d5f3e09cd66fccc34a26e1c63f307ac19e5e7df3edeb"
+      },
+      "first_file_type": "string",
+      "footers": {
+        "string": 2
+      },
+      "null_only_type": "string",
+      "null_only_v1_filter": {
+        "rows": 0,
+        "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+      },
+      "per_file_validation": {
+        "rows": 24,
+        "sha256": "6edd0359c328cf144fd95298473e3ae2a3e802f407e4a51fad584792ea78b14c"
+      }
+    }
+  },
+  "parquet": {
+    "exports": {
+      "declared": {
+        "arrow_default": {
+          "rows": 8192,
+          "sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27"
+        },
+        "first_file_type": "double",
+        "footers": {
+          "double": 109
+        },
+        "per_file_validation": {
+          "rows": 8192,
+          "sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27"
+        },
+        "ray_v1": {
+          "rows": 8192,
+          "sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27"
+        },
+        "ray_v1_filter": {
+          "rows": 1972,
+          "sha256": "51b7608ac4416fc58dbc5e67991a99b3ca3c9d402a6e6a9ce3e11761b1f60b65"
+        }
+      },
+      "default": {
+        "arrow_default": {
+          "error": "ArrowNotImplementedError",
+          "message": "Unsupported cast from double to null using function cast_null"
+        },
+        "first_file_type": "null",
+        "footers": {
+          "double": 57,
+          "null": 52
+        },
+        "per_file_validation": {
+          "rows": 8192,
+          "sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27"
+        },
+        "ray_v1": {
+          "rows": 8192,
+          "sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27"
+        },
+        "ray_v1_declared": {
+          "rows": 8192,
+          "sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27"
+        },
+        "ray_v2_default": {
+          "error": "ArrowNotImplementedError",
+          "message": "Unsupported cast from double to null using function cast_null"
+        },
+        "ray_v2_merge": {
+          "rows": 8192,
+          "sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27"
+        }
+      },
+      "reported": {
+        "arrow_default": {
+          "rows": 8192,
+          "sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27"
+        },
+        "first_file_type": "double",
+        "footers": {
+          "double": 109
+        },
+        "per_file_validation": {
+          "rows": 8192,
+          "sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27"
+        },
+        "ray_v1": {
+          "rows": 8192,
+          "sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27"
+        },
+        "ray_v1_filter": {
+          "rows": 1972,
+          "sha256": "51b7608ac4416fc58dbc5e67991a99b3ca3c9d402a6e6a9ce3e11761b1f60b65"
+        }
+      }
+    },
+    "publication": {
+      "existing_destination_rejected": true,
+      "published": {
+        "files": 109,
+        "rows": 8192
+      },
+      "row_count_mismatch_hidden": true
+    },
+    "reported_score": "double"
+  },
+  "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+  "variant": "runtime"
+}
