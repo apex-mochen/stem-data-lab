@@ -1,0 +1,68 @@
+{
+  "corpus_sha256": "6eb724b2567875b6729176e7ab73af4db3a2b8b0915a5a17ba9fc86f7d03f820",
+  "dataset_sha256": "0231e3cccdc01187a697677e98c1cdb9f5a9338b839725ce8ec0e57484536281",
+  "input_file_sha256": [
+    "367918e6312a761269f82350c4193ddb17c4c384f5349ff2200415a4cf788b02"
+  ],
+  "logical_control": {
+    "actual_block_types": [
+      "int32",
+      "int64"
+    ],
+    "large_value_writable": true,
+    "logical_before": "int64",
+    "materialized": "int64",
+    "streamed": "int64"
+  },
+  "map_operator_sha256": "11c399be1b714ca6a7e8ce16e331826cc57a9253b46edaa7f4083b4848d30c8e",
+  "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+  "runtime": [
+    {
+      "actual_block_types": {
+        "double": 58,
+        "null": 51
+      },
+      "enforce": true,
+      "materialized": "double",
+      "pattern": "drift",
+      "projected": "double",
+      "row_sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27",
+      "rows": 8192,
+      "score_writable": true,
+      "streamed": "double",
+      "task_count": 1
+    },
+    {
+      "actual_block_types": {
+        "double": 58,
+        "null": 51
+      },
+      "enforce": false,
+      "materialized": "null",
+      "pattern": "drift",
+      "projected": "null",
+      "row_sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27",
+      "rows": 8192,
+      "score_writable": false,
+      "streamed": "null",
+      "task_count": 1
+    },
+    {
+      "actual_block_types": {
+        "double": 110
+      },
+      "enforce": true,
+      "materialized": "double",
+      "pattern": "stable",
+      "projected": "double",
+      "row_sha256": "ef658ee2c27b392ff7df457337d864d49368740f0f7fe5df739697444bacb6f9",
+      "rows": 8192,
+      "score_writable": true,
+      "streamed": "double",
+      "task_count": 1
+    }
+  ],
+  "single_task_control": true,
+  "threaded_metadata": true,
+  "variant": "combined"
+}

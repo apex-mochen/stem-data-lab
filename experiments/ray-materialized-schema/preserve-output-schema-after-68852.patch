@@ -1,0 +1,84 @@
+--- a/ray/data/dataset.py
++++ b/ray/data/dataset.py
+@@ -8729,7 +8729,13 @@
+             else:
+                 with self._create_executor() as executor:
+                     bundles = self._execute_dag(executor, preserve_order=preserve_order)
+-                    bundle = RefBundle.merge_ref_bundles(list(bundles))
++                    output_bundles = list(bundles)
++                    schema = (
++                        _get_final_output_schema(executor._topology)
++                        if self._context.enforce_schemas
++                        else None
++                    )
++                    bundle = RefBundle.merge_ref_bundles(output_bundles, schema=schema)
+                     executor.get_stats().set_uuid_recursive(self._uuid)
+                 stats = executor.get_stats()
+                 stats_summary_string = stats.to_summary().to_string(
+@@ -9072,6 +9078,11 @@
+         return runtime_schema
+ 
+ 
++def _get_final_output_schema(topology: "Topology"):
++    """Read the output operator schema after all bundles have been consumed."""
++    return next(reversed(topology.values()))._schema if topology else None
++
++
+ class _CacheMetadataIterator(OutputIterator):
+     """Wrap a bundle iterator and write metadata back to the dataset cache.
+ 
+@@ -9100,12 +9111,7 @@
+             self._size_bytes += bundle.size_bytes()
+             return bundle
+         except StopIteration:
+-            # Get the last operator from the topology and retrieve the schema.
+-            schema = (
+-                next(reversed(self._topology.values()))._schema
+-                if self._topology
+-                else None
+-            )
++            schema = _get_final_output_schema(self._topology)
+ 
+             dag = self._dataset._logical_plan.dag
+             schema = _reconcile_schema_with_logical_plan(schema, dag)
+--- a/ray/data/_internal/execution/interfaces/ref_bundle.py
++++ b/ray/data/_internal/execution/interfaces/ref_bundle.py
+@@ -407,21 +407,24 @@
+         return sliced_bundle, remaining_bundle
+ 
+     @classmethod
+-    def merge_ref_bundles(cls, bundles: Iterable["RefBundle"]) -> "RefBundle":
++    def merge_ref_bundles(
++        cls, bundles: Iterable["RefBundle"], *, schema: Optional["Schema"] = None
++    ) -> "RefBundle":
+         """Merge multiple RefBundles into a single RefBundle.
+ 
+         Args:
+             bundles: An iterable of RefBundles to merge.
++            schema: The executor's reconciled output schema, if available.
+ 
+         Returns:
+             A single RefBundle containing all blocks from the input bundles.
+             owns_blocks is True only if all input bundles own their blocks.
+-            schema is the first non-empty schema found.
++            schema falls back to the first non-empty schema found.
+         """
+ 
+         bundles = list(bundles)
+         if not bundles:
+-            return cls(blocks=(), owns_blocks=True, schema=None)
++            return cls(blocks=(), owns_blocks=True, schema=schema)
+ 
+         merged_blocks = list(
+             itertools.chain.from_iterable(bundle.blocks for bundle in bundles)
+@@ -433,8 +436,8 @@
+         # destroy blocks when they're no longer needed. To be safe, we only set this
+         # to True if all input bundles own their blocks.
+         owns_blocks = all(bundle.owns_blocks for bundle in bundles)
+-        # TODO: Reconcile the schemas rather than taking the first non-empty schema.
+-        schema = _take_first_non_empty_schema(bundle.schema for bundle in bundles)
++        if schema is None:
++            schema = _take_first_non_empty_schema(bundle.schema for bundle in bundles)
+         return cls(
+             blocks=tuple(merged_blocks),
+             schema=schema,

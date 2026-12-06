@@ -1,0 +1,71 @@
+{
+  "corpus_sha256": "6eb724b2567875b6729176e7ab73af4db3a2b8b0915a5a17ba9fc86f7d03f820",
+  "dataset_sha256": "a50b49e22fcff1f7688f2af94a6d8e1bf91a602b6cb015bee26d855ee8857115",
+  "input_file_sha256": [
+    "27605f01619e98633b80cc31b4d5d4b9f8fe15e49613b0b2d9b1590bca5cfa32",
+    "8139633f1a5ec78c1c8331cee8d415a90f50739ba5185fd4729e68d97a8b6da9",
+    "dbe2704503fb2082844c3af2acde6d82475b9542f66bda666607c08a09f09a24",
+    "cb219a1d523c3c96ef1833b994361181c5ec5f8da8605e3b4792f318ef8b87dc"
+  ],
+  "logical_control": {
+    "actual_block_types": [
+      "int32",
+      "int64"
+    ],
+    "large_value_writable": false,
+    "logical_before": "int64",
+    "materialized": "int32",
+    "streamed": "int32"
+  },
+  "map_operator_sha256": "ea61dcd038ac7efb3f8e4934bd4a96f41ab87d8e5eeac457b10382a6b9d8694d",
+  "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+  "runtime": [
+    {
+      "actual_block_types": {
+        "double": 57,
+        "null": 52
+      },
+      "enforce": true,
+      "materialized": "null",
+      "pattern": "drift",
+      "projected": "null",
+      "row_sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27",
+      "rows": 8192,
+      "score_writable": false,
+      "streamed": "double",
+      "task_count": 4
+    },
+    {
+      "actual_block_types": {
+        "double": 57,
+        "null": 52
+      },
+      "enforce": false,
+      "materialized": "null",
+      "pattern": "drift",
+      "projected": "null",
+      "row_sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27",
+      "rows": 8192,
+      "score_writable": false,
+      "streamed": "null",
+      "task_count": 4
+    },
+    {
+      "actual_block_types": {
+        "double": 110
+      },
+      "enforce": true,
+      "materialized": "double",
+      "pattern": "stable",
+      "projected": "double",
+      "row_sha256": "ef658ee2c27b392ff7df457337d864d49368740f0f7fe5df739697444bacb6f9",
+      "rows": 8192,
+      "score_writable": true,
+      "streamed": "double",
+      "task_count": 4
+    }
+  ],
+  "single_task_control": false,
+  "threaded_metadata": false,
+  "variant": "main"
+}

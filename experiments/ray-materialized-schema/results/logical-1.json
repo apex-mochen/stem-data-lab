@@ -1,0 +1,69 @@
+{
+  "corpus_sha256": "6eb724b2567875b6729176e7ab73af4db3a2b8b0915a5a17ba9fc86f7d03f820",
+  "dataset_sha256": "884a3673b6f8ae83d1d4fea831a2574fe8e7591dd162fc9dbfa16529ebaba77c",
+  "input_file_sha256": [
+    "27605f01619e98633b80cc31b4d5d4b9f8fe15e49613b0b2d9b1590bca5cfa32",
+    "8139633f1a5ec78c1c8331cee8d415a90f50739ba5185fd4729e68d97a8b6da9",
+    "dbe2704503fb2082844c3af2acde6d82475b9542f66bda666607c08a09f09a24",
+    "cb219a1d523c3c96ef1833b994361181c5ec5f8da8605e3b4792f318ef8b87dc"
+  ],
+  "logical_control": {
+    "actual_block_types": [
+      "int32",
+      "int64"
+    ],
+    "large_value_writable": true,
+    "logical_before": "int64",
+    "materialized": "int64",
+    "streamed": "int64"
+  },
+  "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+  "runtime": [
+    {
+      "actual_block_types": {
+        "double": 57,
+        "null": 52
+      },
+      "enforce": true,
+      "materialized": "null",
+      "pattern": "drift",
+      "projected": "null",
+      "row_sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27",
+      "rows": 8192,
+      "score_writable": false,
+      "streamed": "double",
+      "task_count": 4
+    },
+    {
+      "actual_block_types": {
+        "double": 57,
+        "null": 52
+      },
+      "enforce": false,
+      "materialized": "null",
+      "pattern": "drift",
+      "projected": "null",
+      "row_sha256": "c185c126d74a5dab55f69947dab7274e24d3b80699e70ae1b7e7e1627813ad27",
+      "rows": 8192,
+      "score_writable": false,
+      "streamed": "null",
+      "task_count": 4
+    },
+    {
+      "actual_block_types": {
+        "double": 110
+      },
+      "enforce": true,
+      "materialized": "double",
+      "pattern": "stable",
+      "projected": "double",
+      "row_sha256": "ef658ee2c27b392ff7df457337d864d49368740f0f7fe5df739697444bacb6f9",
+      "rows": 8192,
+      "score_writable": true,
+      "streamed": "double",
+      "task_count": 4
+    }
+  ],
+  "threaded_metadata": true,
+  "variant": "logical"
+}
