@@ -1,0 +1,9 @@
+{
+  "ray_commit": "c25502c6f045ac2743ea9288658fbb2fc30c5ed8",
+  "baseline_pull_request_head": "bb48395197dec81e9edc0214d3b871ed1fcbcb3d",
+  "prior_async_prototype": "1753c6d3e17e6ca2a4c57aff2838c668f6489db1",
+  "dataset_sha256": "dc5939e44b426e853bdabf578719f71890445ed1b9d536ef6ee0b491e2629e07",
+  "indexed_pool_sha256": "4bdb439d1c2ea55c4bcd57d99a6ca2c4c1b66f7b5be539d2ea98198edf36c159",
+  "filtered_pool_sha256": "b0f86b93fd0dbeb06a82b7964821f96df3570bb08acf51457316ec1daffd52ed",
+  "actor_pool_models_sha256": "38763367e5509d0d1b6cdd785c3a19a7cf00551ea563353502e5d82fa71ddda2"
+}

@@ -1,0 +1,56 @@
+--- a/python/ray/data/_internal/experimental/execution/operators/actor_pool.py
++++ b/python/ray/data/_internal/experimental/execution/operators/actor_pool.py
+@@ -122,10 +122,40 @@
+     def __init__(self):
+         self._loop: Optional[asyncio.AbstractEventLoop] = None
+         self._queries: Dict[ActorId, asyncio.Future] = {}
++        self._gcs_channel = None
++        self._gcs_actor_service = None
++        self._gcs_metadata = ()
+
+     async def _request(self, actor: ray.ActorID):
+-        client = ray.get_runtime_context().worker.gcs_client
+-        return client.async_get_all_actor_info(actor_id=actor, timeout=self._TIMEOUT_S)
++        from ray._private.gcs_utils import create_gcs_channel
++        from ray.core.generated.gcs_service_pb2 import GetActorInfoRequest
++        from ray.core.generated.gcs_service_pb2_grpc import ActorInfoGcsServiceStub
++
++        if self._gcs_channel is None:
++            context = ray.get_runtime_context()
++            cluster_id = context.worker.gcs_client.cluster_id
++            if not isinstance(cluster_id, str):
++                cluster_id = cluster_id.hex()
++            self._gcs_metadata = (("ray_cluster_id", cluster_id),)
++            self._gcs_channel = create_gcs_channel(context.gcs_address, aio=True)
++            self._gcs_actor_service = ActorInfoGcsServiceStub(self._gcs_channel)
++
++        async def read_actor():
++            reply = await self._gcs_actor_service.GetActorInfo(
++                GetActorInfoRequest(actor_id=actor.binary()),
++                metadata=self._gcs_metadata,
++                timeout=self._TIMEOUT_S,
++            )
++            if reply.status.code:
++                raise RuntimeError(reply.status.message)
++            if reply.HasField("actor_table_data"):
++                record = reply.actor_table_data
++                if record.actor_id != actor.binary():
++                    raise RuntimeError("GCS returned a different actor")
++                return {actor: record}
++            return {}
++
++        return asyncio.create_task(read_actor())
+
+     def advance(self, pending_ids: Iterable[ActorId]) -> None:
+         if not self._queries:
+@@ -177,6 +207,10 @@
+         for query in self._queries.values():
+             self._discard(query)
+         self._queries.clear()
++        if self._gcs_channel is not None:
++            self._loop.run_until_complete(self._gcs_channel.close())
++            self._gcs_channel = None
++            self._gcs_actor_service = None
+         self._loop.run_until_complete(asyncio.sleep(0))
+         self._loop.close()
+         self._loop = None
