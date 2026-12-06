@@ -1,0 +1,17 @@
+{
+  "mode": "linked-native",
+  "delay_seconds": 2.0,
+  "injected_timeout": true,
+  "ray_commit": "c25502c6f045ac2743ea9288658fbb2fc30c5ed8",
+  "rows": 4096,
+  "input_sha256": "dc5939e44b426e853bdabf578719f71890445ed1b9d536ef6ee0b491e2629e07",
+  "output_sha256": "409e5a4350c0e2a323b0dcb503de955a11be831c1dd5a0752305664b09fc6042",
+  "pool_sha256": "185ebd5d70139d8bdbf7cc60e1a9b4dadd37a93fe47d5207705ebe1fa12176fe",
+  "seconds": 27.147246195000207,
+  "lookup_seconds": 2.0889792749999287,
+  "watchdog_max_seconds_during_lookup": 0.0008044900000641064,
+  "steps_while_lookup_in_flight": 19,
+  "expired_actors": 0,
+  "checked_actor_rows": 1984,
+  "probe_closed": true
+}
