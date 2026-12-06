@@ -4,7 +4,7 @@ STEM Data Lab measures how training-data decisions affect small causal language 
 
 ## Replay a model error and training-data repair
 
-Start with **one disputed GSM8K evaluation case**. The replay loads the original question and both archived model responses, follows the simulated review receipt to the two versioned training packs, and verifies four before-and-after exports. It traces six corrected training examples to their original rollouts and teacher evidence, including three shared by the two packs. A changed prompt with the same sample ID is rejected by the training-export check.
+Start with **one disputed GSM8K evaluation case**. The replay loads the original question and both archived model responses, follows the simulated review receipt to the two versioned training packs, and verifies four before-and-after exports. It matches all 48 ordered training rows to the pinned snapshots and records a trace digest for each pack. It traces six corrected training examples to their original rollouts and teacher evidence, including three shared by the two packs. A changed prompt with the same sample ID is rejected by the training-export check.
 
 With Git and Python 3.10+, install NumPy and run from this checkout. The script fetches the two pinned source commits and the public GSM8K test split. It uses archived predictions and CPU-only data validation.
 

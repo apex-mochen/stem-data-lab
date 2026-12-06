@@ -46,7 +46,7 @@
     "source": "simulation"
   },
   "revisions": {
-    "llm_data_curation_lab": "68b7e0055856977b27a6f5df99d6e9acca925537",
+    "llm_data_curation_lab": "2e444ad1ad8931a1b7fbf66d7cb02986fbb04e36",
     "stem_data_lab": "3a7d6927b9c2e21fbf46b990dc129489be8d31be"
   },
   "training_packs": {
@@ -104,6 +104,7 @@
       "parent_sha256": "3d66692c5e024e42f8fb65108dba7a62018f038acdf6531010765fb53b125350",
       "repair_sha256": "c388d2782afadd67d7056356a569c17e1b166ec3e4f86e6880ca7856c3708b44",
       "rows": 24,
+      "trace_sha256": "0654e15103f0b92c37f2606c84009e2ffc929f371612fa34ebd8cfbcd6b09af8",
       "unchanged": 18
     },
     "refill": {
@@ -136,6 +137,7 @@
       "parent_sha256": "dacd5eaa46bebfc65d662bcce1874374fa70e913a3ece7f88e1dacfe0064910e",
       "repair_sha256": "08060da771baec7138fde07218eef0058c252a44dcd754f329052d690b1fe395",
       "rows": 24,
+      "trace_sha256": "997680e55dbd865df3e038e35787cbb1d36780aa79779ae320f59d8a9c72f854",
       "unchanged": 21
     }
   },
