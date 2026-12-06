@@ -1,0 +1,63 @@
+--- a/python/ray/data/_internal/execution/operators/shuffle_operators/disk_shuffle_reduce_operator.py
++++ b/python/ray/data/_internal/execution/operators/shuffle_operators/disk_shuffle_reduce_operator.py
+@@ -151,6 +151,7 @@
+         # Handle bundles buffered by ``_add_input_inner``, with their input
+         # index, until ``all_inputs_done`` fetches and folds them.
+         self._pending_handles: List[Tuple[RefBundle, int]] = []
++        self._aborted_shuffle_nodes: set[Tuple[str, str]] = set()
+         self._output_queue: deque = deque()
+         self._estimated_num_output_bundles = num_partitions
+
+@@ -353,10 +354,38 @@
+
+     def _do_shutdown(self, force: bool = False) -> None:
+         super()._do_shutdown(force)
+-        for refs, _ in self._pending_handles:
+-            refs.destroy_if_owned()
+-        self._pending_handles.clear()
+-        self._output_queue.clear()
++        pending = self._pending_handles
++        self._pending_handles = []
++        try:
++            self._remember_aborted_shuffle_nodes(pending)
++        finally:
++            for refs, input_index in pending:
++                self._metrics.on_input_dequeued(refs, input_index=input_index)
++                refs.destroy_if_owned()
++            self._output_queue.clear()
++
++    def _remember_aborted_shuffle_nodes(
++        self, pending: List[Tuple[RefBundle, int]]
++    ) -> None:
++        # Buffered handles can already have written files even though no
++        # file server has been created for them. Bound remote fetch time so
++        # one lost writer cannot prevent other cleanup or mask the failure.
++        refs = list(dict.fromkeys(entry.ref for bundle, _ in pending for entry in bundle.blocks))
++        if not refs:
++            return
++        try:
++            ready, _ = ray.wait(refs, num_returns=len(refs), timeout=1.0)
++        except Exception:
++            logger.debug("Could not check buffered shuffle handles during shutdown", exc_info=True)
++            return
++        for ref in ready:
++            try:
++                handle = handle_from_block(ray.get(ref, timeout=0))
++                if shuffle_id := handle.get("shuffle_id"):
++                    if node_id := handle.get("node_id"):
++                        self._aborted_shuffle_nodes.add((shuffle_id, node_id))
++            except Exception:
++                logger.debug("Could not read a buffered shuffle handle during shutdown", exc_info=True)
+
+     def teardown(self) -> None:
+         """Kill the owned file servers and remove the mappers' shuffle files."""
+@@ -364,7 +393,8 @@
+         # ``max_restarts=-1``.
+         for server in self._file_servers.values():
+             ray.kill(server, no_restart=True)
+-        teardown_disk_shuffle(self._file_servers.keys())
++        teardown_disk_shuffle(set(self._file_servers) | self._aborted_shuffle_nodes)
++        self._aborted_shuffle_nodes.clear()
+         self._file_servers.clear()
+         self._sizes_by_node_by_input = [{} for _ in range(self.num_inputs)]
+         self._committed_token_by_map_id_by_input = [{} for _ in range(self.num_inputs)]
