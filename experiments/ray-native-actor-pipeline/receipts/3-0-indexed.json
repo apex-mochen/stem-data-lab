@@ -1,0 +1,20 @@
+{
+  "mode": "indexed",
+  "inventory": 0,
+  "native_module_sha256": "f73a20c8f1bd266137cc694ef298cbcd26cca1bed10c69b36c548520353dd1b2",
+  "lookup_calls": 1,
+  "rpc_callback_seconds": 0.10713467599998694,
+  "ray_commit": "c25502c6f045ac2743ea9288658fbb2fc30c5ed8",
+  "rows": 4096,
+  "input_sha256": "dc5939e44b426e853bdabf578719f71890445ed1b9d536ef6ee0b491e2629e07",
+  "output_sha256": "409e5a4350c0e2a323b0dcb503de955a11be831c1dd5a0752305664b09fc6042",
+  "pool_sha256": "185ebd5d70139d8bdbf7cc60e1a9b4dadd37a93fe47d5207705ebe1fa12176fe",
+  "seconds": 25.084247731000005,
+  "lookup_seconds": 0.10714557599999353,
+  "watchdog_max_seconds_during_lookup": 0.0003080010000076072,
+  "steps_while_lookup_in_flight": 1,
+  "expired_actors": 0,
+  "checked_actor_rows": 1984,
+  "probe_closed": true,
+  "session_seconds": 28.421857646999968
+}

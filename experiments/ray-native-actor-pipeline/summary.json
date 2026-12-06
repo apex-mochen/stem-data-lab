@@ -1,0 +1,66 @@
+{
+  "0": {
+    "methods": {
+      "scan": {
+        "pipeline_rows_per_second": 159.77022548909528,
+        "session_rows_per_second": 142.082919253952,
+        "median_pipeline_seconds": 25.63681679399997,
+        "median_session_seconds": 28.828236508000032,
+        "min_checked_actor_rows": 1984
+      },
+      "indexed": {
+        "pipeline_rows_per_second": 163.2897284353486,
+        "session_rows_per_second": 144.11443653234778,
+        "median_pipeline_seconds": 25.084247731000005,
+        "median_session_seconds": 28.421857646999968,
+        "min_checked_actor_rows": 1984
+      }
+    },
+    "paired_changes": [
+      {
+        "pipeline_throughput_change_pct": 2.370580206397732,
+        "session_throughput_change_pct": 2.1949657400484712
+      },
+      {
+        "pipeline_throughput_change_pct": -1.2354062673769262,
+        "session_throughput_change_pct": -1.1129413228011642
+      },
+      {
+        "pipeline_throughput_change_pct": 2.202852837867164,
+        "session_throughput_change_pct": 1.4298110491133276
+      }
+    ]
+  },
+  "2048": {
+    "methods": {
+      "scan": {
+        "pipeline_rows_per_second": 159.7665635823792,
+        "session_rows_per_second": 138.91837425164522,
+        "median_pipeline_seconds": 25.63740439899999,
+        "median_session_seconds": 29.484940505999987,
+        "min_checked_actor_rows": 1984
+      },
+      "indexed": {
+        "pipeline_rows_per_second": 163.2272838660367,
+        "session_rows_per_second": 141.1287011625692,
+        "median_pipeline_seconds": 25.093844013000023,
+        "median_session_seconds": 29.023153804000003,
+        "min_checked_actor_rows": 1984
+      }
+    },
+    "paired_changes": [
+      {
+        "pipeline_throughput_change_pct": -1.5037386765954563,
+        "session_throughput_change_pct": -1.5832331783660725
+      },
+      {
+        "pipeline_throughput_change_pct": 2.459985034681633,
+        "session_throughput_change_pct": 1.5910975944190442
+      },
+      {
+        "pipeline_throughput_change_pct": 2.1661104839831413,
+        "session_throughput_change_pct": 1.787522733679947
+      }
+    ]
+  }
+}
