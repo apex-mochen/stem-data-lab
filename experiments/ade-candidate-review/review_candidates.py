@@ -72,7 +72,8 @@ def _source_rows(experiment, pins, ids):
     if set(ids) - relations.keys():
         raise ValueError("Candidate queue contains a row outside the selected relations")
     records = []
-    for key, candidate in zip(ids, lookup_candidates(experiment, ids), strict=True):
+    candidates = lookup_candidates(experiment, ids, manifest_sha256=pins["manifest_sha256"])
+    for key, candidate in zip(ids, candidates, strict=True):
         if candidate.get("record_id") != key or any(
             not isinstance(candidate.get(k), str) or not candidate[k].strip()
             for k in ("question", "response")

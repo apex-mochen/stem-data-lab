@@ -17,7 +17,7 @@ The two batches changed five effective labels. All 12 candidate records traced t
 
 ## Run the review commands
 
-Use ADE `bb48e545e95a6647e211412ac5e80fe8ca4bcb6f` and Curation Lab `7640bed52a4469da699d562fbe1b6ce05bad0f63`. Put both checkouts on `PYTHONPATH` or install them in the same environment. Use the Analyzer package already materialized from an ADE candidate audit and obtain the manifest and catalog pins from its producer. [Build a replay Analyzer package](https://github.com/apex-mochen/stem-data-lab/tree/c2dc4b4ed1029561d5f94c18244562f3e127de24/experiments/ade-candidate-lookup#replay)
+Use ADE `3dc1969388268b644e3cc5c57dbcff7363e8346c` and Curation Lab `7640bed52a4469da699d562fbe1b6ce05bad0f63`. Put both checkouts on `PYTHONPATH` or install them in the same environment. Use the Analyzer package already materialized from an ADE candidate audit and obtain the manifest and catalog pins from its producer. [Build a replay Analyzer package](https://github.com/apex-mochen/stem-data-lab/tree/c2dc4b4ed1029561d5f94c18244562f3e127de24/experiments/ade-candidate-lookup#replay)
 
 ```bash
 python review_candidates.py stage --experiment "$EXPERIMENT" \
