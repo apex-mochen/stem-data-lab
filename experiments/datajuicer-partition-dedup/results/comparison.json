@@ -1,0 +1,75 @@
+{
+  "runs": [
+    {
+      "candidate-cap": {
+        "normalized_then_global_dedup": true,
+        "ordered_sha256": "ab83af6c4d81fabbceb48bd37abb76b8b8a8f52414edc428486aa56b0b060ed2",
+        "partition_inputs": [
+          320,
+          320,
+          320,
+          320
+        ],
+        "rows": 1024,
+        "seconds": 10.891465499997139
+      },
+      "main-four": {
+        "normalized_then_global_dedup": true,
+        "ordered_sha256": "ab83af6c4d81fabbceb48bd37abb76b8b8a8f52414edc428486aa56b0b060ed2",
+        "partition_inputs": [
+          320,
+          320,
+          320,
+          320
+        ],
+        "rows": 1024,
+        "seconds": 9.372710900002858
+      },
+      "main-target": {
+        "normalized_then_global_dedup": true,
+        "ordered_sha256": "ab83af6c4d81fabbceb48bd37abb76b8b8a8f52414edc428486aa56b0b060ed2",
+        "partition_inputs": [
+          1280
+        ],
+        "rows": 1024,
+        "seconds": 8.647854699986055
+      }
+    },
+    {
+      "candidate-cap": {
+        "normalized_then_global_dedup": true,
+        "ordered_sha256": "ab83af6c4d81fabbceb48bd37abb76b8b8a8f52414edc428486aa56b0b060ed2",
+        "partition_inputs": [
+          320,
+          320,
+          320,
+          320
+        ],
+        "rows": 1024,
+        "seconds": 8.604459399997722
+      },
+      "main-four": {
+        "normalized_then_global_dedup": true,
+        "ordered_sha256": "ab83af6c4d81fabbceb48bd37abb76b8b8a8f52414edc428486aa56b0b060ed2",
+        "partition_inputs": [
+          320,
+          320,
+          320,
+          320
+        ],
+        "rows": 1024,
+        "seconds": 9.034453300002497
+      },
+      "main-target": {
+        "normalized_then_global_dedup": true,
+        "ordered_sha256": "ab83af6c4d81fabbceb48bd37abb76b8b8a8f52414edc428486aa56b0b060ed2",
+        "partition_inputs": [
+          1280
+        ],
+        "rows": 1024,
+        "seconds": 9.223844799998915
+      }
+    }
+  ],
+  "windows_targeted_tests_passed": 2
+}
