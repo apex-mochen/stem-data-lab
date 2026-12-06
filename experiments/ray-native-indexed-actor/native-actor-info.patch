@@ -1,0 +1,193 @@
+--- a/python/ray/includes/common.pxd
++++ b/python/ray/includes/common.pxd
+@@ -481,6 +481,11 @@
+
+ cdef extern from "ray/gcs_rpc_client/accessors/actor_info_accessor_interface.h" nogil:
+     cdef cppclass CActorInfoAccessorInterface "ray::gcs::ActorInfoAccessorInterface":
++        void AsyncGet(
++            const CActorID &actor_id,
++            const OptionalItemPyCallback[CActorTableData] &callback,
++            int64_t timeout_ms)
++
+         void AsyncGetAllByFilter(
+             const optional[CActorID] &actor_id,
+             const optional[CJobID] &job_id,
+--- a/python/ray/includes/gcs_client.pxi
++++ b/python/ray/includes/gcs_client.pxi
+@@ -513,6 +513,30 @@
+     # Actor methods
+     #############################################################
+
++    def async_get_actor_info(
++        self,
++        ActorID actor_id not None,
++        timeout: Optional[int | float] = None,
++    ) -> Future[Optional[gcs_pb2.ActorTableData]]:
++        """Fetch one actor record by ID, returning None when it is absent."""
++        cdef:
++            int64_t timeout_ms = -1
++            CActorID c_actor_id = actor_id.native()
++        if timeout is not None:
++            if timeout <= 0:
++                raise ValueError("timeout must be positive")
++            timeout_ms = max(1, round(1000 * timeout))
++        fut = incremented_fut()
++        with nogil:
++            self.inner.get().Actors().AsyncGet(
++                c_actor_id,
++                OptionalItemPyCallback[CActorTableData](
++                    &convert_get_actor_info,
++                    assign_and_decrement_fut,
++                    fut),
++                timeout_ms)
++        return asyncio.wrap_future(fut)
++
+     def async_get_all_actor_info(
+         self,
+         actor_id: Optional[ActorID] = None,
+@@ -934,6 +958,20 @@
+     except Exception as e:
+         return None, e
+
++cdef convert_get_actor_info(
++        CRayStatus status, optional[CActorTableData] c_data) with gil:
++    cdef c_string serialized_reply
++    try:
++        check_status_timeout_as_rpc_error(status)
++        if not c_data.has_value():
++            return None, None
++        with nogil:
++            serialized_reply = c_data.value().SerializeAsString()
++        return gcs_pb2.ActorTableData.FromString(serialized_reply), None
++    except Exception as e:
++        return None, e
++
++
+ cdef convert_get_all_actor_info(
+         CRayStatus status, c_vector[CActorTableData] c_data) with gil:
+     # -> Dict[ActorID, gcs_pb2.ActorTableData]
+--- a/python/ray/tests/test_gcs_utils.py
++++ b/python/ray/tests/test_gcs_utils.py
+@@ -20,6 +20,7 @@
+     generate_system_config_map,
+ )
+ from ray._raylet import Config, GcsClient, NodeID
++from ray.core.generated.gcs_pb2 import ActorTableData
+
+ # Import asyncio timeout depends on python version
+ if sys.version_info >= (3, 11):
+@@ -196,6 +197,37 @@
+             await gcs_client.async_internal_kv_del(b"A", True, b"NS", timeout=2)
+
+
++@pytest.mark.asyncio
++async def test_get_actor_info_aio(ray_start_regular):
++    @ray.remote
++    class Actor:
++        def pid(self):
++            return os.getpid()
++
++    actor = Actor.remote()
++    pid = await actor.pid.remote()
++    client = ray._private.worker.global_worker.gcs_client
++    info = await client.async_get_actor_info(actor._actor_id, timeout=2)
++    assert info.actor_id == actor._actor_id.binary()
++    assert info.state == ActorTableData.ALIVE
++    assert info.pid == pid
++
++    absent = ray.ActorID.from_hex("f1" * 16)
++    assert await client.async_get_actor_info(absent, timeout=2) is None
++    with pytest.raises(ValueError, match="timeout must be positive"):
++        client.async_get_actor_info(absent, timeout=0)
++
++
++@pytest.mark.skipif(sys.platform == "win32", reason="Windows doesn't have signals.")
++@pytest.mark.asyncio
++async def test_get_actor_info_aio_timeout(ray_start_regular):
++    client = ray._private.worker.global_worker.gcs_client
++    absent = ray.ActorID.from_hex("f1" * 16)
++    with stop_gcs_server():
++        with pytest.raises(ray.exceptions.RpcError, match="Deadline Exceeded"):
++            await asyncio.wait_for(client.async_get_actor_info(absent, timeout=0.25), 5)
++
++
+ @pytest.mark.skipif(
+     not external_redis_test_enabled(),
+     reason="Only valid when start with an external redis",
+--- a/src/ray/gcs_rpc_client/accessors/actor_info_accessor.cc
++++ b/src/ray/gcs_rpc_client/accessors/actor_info_accessor.cc
+@@ -32,7 +32,8 @@
+
+ void ActorInfoAccessor::AsyncGet(
+     const ActorID &actor_id,
+-    const rpc::OptionalItemCallback<rpc::ActorTableData> &callback) {
++    const rpc::OptionalItemCallback<rpc::ActorTableData> &callback,
++    int64_t timeout_ms) {
+   RAY_LOG(DEBUG).WithField(actor_id).WithField(actor_id.JobId()) << "Getting actor info";
+   rpc::GetActorInfoRequest request;
+   request.set_actor_id(actor_id.Binary());
+@@ -46,7 +47,8 @@
+         }
+         RAY_LOG(DEBUG).WithField(actor_id).WithField(actor_id.JobId())
+             << "Finished getting actor info, status = " << status;
+-      });
++      },
++      timeout_ms);
+ }
+
+ void ActorInfoAccessor::AsyncGetAllByFilter(
+--- a/src/ray/gcs_rpc_client/accessors/actor_info_accessor.h
++++ b/src/ray/gcs_rpc_client/accessors/actor_info_accessor.h
+@@ -45,9 +45,11 @@
+
+     @param actor_id The ID of actor to look up in the GCS.
+     @param callback Callback that will be called after lookup finishes.
++    @param timeout_ms RPC timeout in milliseconds. -1 means the default.
+    */
+   void AsyncGet(const ActorID &actor_id,
+-                const rpc::OptionalItemCallback<rpc::ActorTableData> &callback) override;
++                const rpc::OptionalItemCallback<rpc::ActorTableData> &callback,
++                int64_t timeout_ms = -1) override;
+
+   /**
+     Get all actor specification from the GCS asynchronously.
+--- a/src/ray/gcs_rpc_client/accessors/actor_info_accessor_interface.h
++++ b/src/ray/gcs_rpc_client/accessors/actor_info_accessor_interface.h
+@@ -40,10 +40,12 @@
+
+     @param actor_id The ID of actor to look up.
+     @param callback Callback that will be called after lookup finishes.
++    @param timeout_ms RPC timeout in milliseconds. -1 means the default.
+    */
+   virtual void AsyncGet(
+       const ActorID &actor_id,
+-      const rpc::OptionalItemCallback<rpc::ActorTableData> &callback) = 0;
++      const rpc::OptionalItemCallback<rpc::ActorTableData> &callback,
++      int64_t timeout_ms = -1) = 0;
+
+   /**
+     Get all actor specifications asynchronously.
+--- a/src/ray/gcs_rpc_client/accessors/fake_actor_info_accessor.h
++++ b/src/ray/gcs_rpc_client/accessors/fake_actor_info_accessor.h
+@@ -32,7 +32,8 @@
+
+   // Stub implementations for interface methods not used by this test
+   void AsyncGet(const ActorID &,
+-                const rpc::OptionalItemCallback<rpc::ActorTableData> &) override {}
++                const rpc::OptionalItemCallback<rpc::ActorTableData> &,
++                int64_t = -1) override {}
+   void AsyncGetAllByFilter(const std::optional<ActorID> &,
+                            const std::optional<JobID> &,
+                            const std::optional<std::string> &,
+--- a/src/ray/gcs_rpc_client/tests/gcs_client_injectable_test.cc
++++ b/src/ray/gcs_rpc_client/tests/gcs_client_injectable_test.cc
+@@ -101,7 +101,8 @@
+   bool IsFake() const { return is_fake_; }
+
+   void AsyncGet(const ActorID &actor_id,
+-                const rpc::OptionalItemCallback<rpc::ActorTableData> &callback) override {
++                const rpc::OptionalItemCallback<rpc::ActorTableData> &callback,
++                int64_t timeout_ms = -1) override {
+   }
+   void AsyncGetAllByFilter(const std::optional<ActorID> &actor_id,
+                            const std::optional<JobID> &job_id,

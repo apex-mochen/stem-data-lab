@@ -1,0 +1,40 @@
+{
+  "translated_native_call": "__pyx_v_self->inner.get()->Actors().AsyncGet(__pyx_v_c_actor_id, ray::OptionalItemPyCallback<ray::rpc::ActorTableData> ((&__pyx_f_3ray_7_raylet_convert_get_actor_info), __pyx_f_3ray_7_raylet_assign_and_decrement_fut, __pyx_v_fut), __pyx_v_timeout_ms);",
+  "contract_replays": [
+    {
+      "mode": "native-contract",
+      "delay_seconds": 2.0,
+      "injected_timeout": false,
+      "ray_commit": "c25502c6f045ac2743ea9288658fbb2fc30c5ed8",
+      "rows": 4096,
+      "input_sha256": "dc5939e44b426e853bdabf578719f71890445ed1b9d536ef6ee0b491e2629e07",
+      "output_sha256": "409e5a4350c0e2a323b0dcb503de955a11be831c1dd5a0752305664b09fc6042",
+      "pool_sha256": "185ebd5d70139d8bdbf7cc60e1a9b4dadd37a93fe47d5207705ebe1fa12176fe",
+      "seconds": 28.707256299996516,
+      "lookup_seconds": 2.381418399978429,
+      "watchdog_max_seconds_during_lookup": 0.004709000000730157,
+      "steps_while_lookup_in_flight": 22,
+      "expired_actors": 0,
+      "checked_actor_rows": 1984,
+      "probe_closed": true
+    },
+    {
+      "mode": "native-contract",
+      "delay_seconds": 2.0,
+      "injected_timeout": true,
+      "ray_commit": "c25502c6f045ac2743ea9288658fbb2fc30c5ed8",
+      "rows": 4096,
+      "input_sha256": "dc5939e44b426e853bdabf578719f71890445ed1b9d536ef6ee0b491e2629e07",
+      "output_sha256": "409e5a4350c0e2a323b0dcb503de955a11be831c1dd5a0752305664b09fc6042",
+      "pool_sha256": "185ebd5d70139d8bdbf7cc60e1a9b4dadd37a93fe47d5207705ebe1fa12176fe",
+      "seconds": 28.377959699981147,
+      "lookup_seconds": 2.0638155000051484,
+      "watchdog_max_seconds_during_lookup": 0.0018631000129971653,
+      "steps_while_lookup_in_flight": 19,
+      "expired_actors": 0,
+      "checked_actor_rows": 1984,
+      "probe_closed": true
+    }
+  ],
+  "watchdog_unit_tests_passed": 5
+}

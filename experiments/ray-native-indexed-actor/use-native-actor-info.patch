@@ -1,0 +1,20 @@
+--- a/python/ray/data/_internal/experimental/execution/operators/actor_pool.py
++++ b/python/ray/data/_internal/experimental/execution/operators/actor_pool.py
+@@ -125,7 +125,7 @@
+
+     async def _request(self, actor: ray.ActorID):
+         client = ray.get_runtime_context().worker.gcs_client
+-        return client.async_get_all_actor_info(actor_id=actor, timeout=self._TIMEOUT_S)
++        return client.async_get_actor_info(actor_id=actor, timeout=self._TIMEOUT_S)
+
+     def advance(self, pending_ids: Iterable[ActorId]) -> None:
+         if not self._queries:
+@@ -153,7 +153,7 @@
+             if not query.done():
+                 return None
+             del self._queries[actor_id]
+-            record = query.result().get(actor)
++            record = query.result()
+         except (Exception, asyncio.CancelledError):
+             # Keep the actor when the control plane could not confirm its state.
+             logger.debug(

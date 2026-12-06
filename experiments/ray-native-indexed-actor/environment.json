@@ -1,0 +1,11 @@
+{
+  "source_commit": "c25502c6f045ac2743ea9288658fbb2fc30c5ed8",
+  "source_archive_sha256": "a9bce33fd5fa69c07adaef7b79f495ddfb97694442d63a3dd52726eb1fcccdf3",
+  "previous_consumer_prototype": "1753c6d3e17e6ca2a4c57aff2838c668f6489db1",
+  "tested_input_sha256": "dc5939e44b426e853bdabf578719f71890445ed1b9d536ef6ee0b491e2629e07",
+  "tested_consumer_sha256": "185ebd5d70139d8bdbf7cc60e1a9b4dadd37a93fe47d5207705ebe1fa12176fe",
+  "cython": "3.0.12",
+  "generated_raylet_cpp_sha256": "8d3b5acd93708129a9878ada79a4b2d1164700df182a4c4eb4544f2b8cbf67e5",
+  "native_test_scope": "Cython source generation and inspected emitted call",
+  "pipeline_test_scope": "Official wheel with a transport adapter providing the new binding return contract"
+}
