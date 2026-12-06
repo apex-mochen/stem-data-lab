@@ -1,0 +1,192 @@
+{
+  "delivered_while_pending": 768,
+  "first_delivery_seconds": 14.209236847,
+  "variant": "candidate",
+  "rows": 1024,
+  "seconds": 17.814885706,
+  "gate_hold_seconds": 12,
+  "source_sha256": "dc5939e44b426e853bdabf578719f71890445ed1b9d536ef6ee0b491e2629e07",
+  "output_sha256": "e496ad4204d7c50c6cd33a893c38adab87b6d7bcdbfdc2928a4b3fdc8626bc9c",
+  "actor_pool_sha256": "80c35abb3d386a76e0a2b5e5804d031679bb0bfacf17d55dcd7c0b80d7e35067",
+  "actor_pool_map_sha256": "532924ebb6713b2be172891ad808e33ec6ea3ac2e84a9755796cf799c150e6a9",
+  "ray_native_commit": "c25502c6f045ac2743ea9288658fbb2fc30c5ed8",
+  "gate_started_ns": 367526494377,
+  "gate_released_ns": null,
+  "started_seconds": 16.999156768,
+  "released_seconds": null,
+  "delivered_while_initializing": 512,
+  "grants_while_pending": 0,
+  "events": [
+    [
+      "actor_ready",
+      8.083279991,
+      "MapWorker(MapBatches(Consumer))",
+      1,
+      0
+    ],
+    [
+      "actor_ready",
+      8.08334109,
+      "MapWorker(MapBatches(Producer))",
+      1,
+      0
+    ],
+    [
+      "stages",
+      8.099022925,
+      [
+        [
+          "MapBatches(Producer)",
+          1,
+          0
+        ],
+        [
+          "MapBatches(Consumer)",
+          1,
+          0
+        ]
+      ]
+    ],
+    [
+      "hatch_grant",
+      10.15884314,
+      "MapBatches(Producer)",
+      1,
+      0
+    ],
+    [
+      "hatch_grant",
+      11.158964976,
+      "MapBatches(Producer)",
+      1,
+      0
+    ],
+    [
+      "hatch_grant",
+      11.721897965,
+      "MapBatches(Producer)",
+      1,
+      0
+    ],
+    [
+      "hatch_grant",
+      12.050699089,
+      "MapBatches(Producer)",
+      1,
+      0
+    ],
+    [
+      "hatch_grant",
+      12.251179186,
+      "MapBatches(Producer)",
+      1,
+      0
+    ],
+    [
+      "hatch_grant",
+      12.376117184,
+      "MapBatches(Producer)",
+      1,
+      0
+    ],
+    [
+      "hatch_grant",
+      12.561121011,
+      "MapBatches(Producer)",
+      1,
+      0
+    ],
+    [
+      "hatch_grant",
+      12.669456522,
+      "MapBatches(Producer)",
+      1,
+      0
+    ],
+    [
+      "hatch_grant",
+      12.85438375,
+      "MapBatches(Producer)",
+      1,
+      0
+    ],
+    [
+      "hatch_grant",
+      12.963780247,
+      "MapBatches(Producer)",
+      1,
+      0
+    ],
+    [
+      "hatch_grant",
+      13.135401346,
+      "MapBatches(Producer)",
+      1,
+      0
+    ],
+    [
+      "hatch_grant",
+      13.245282462,
+      "MapBatches(Producer)",
+      1,
+      0
+    ],
+    [
+      "hatch_grant",
+      13.430001836,
+      "MapBatches(Producer)",
+      1,
+      0
+    ],
+    [
+      "hatch_grant",
+      13.536971247,
+      "MapBatches(Producer)",
+      1,
+      0
+    ],
+    [
+      "hatch_grant",
+      13.6820313,
+      "MapBatches(Consumer)",
+      1,
+      0
+    ],
+    [
+      "delivery",
+      14.209236847,
+      256
+    ],
+    [
+      "stages",
+      14.258910177,
+      [
+        [
+          "MapBatches(Producer)",
+          1,
+          1
+        ],
+        [
+          "MapBatches(Consumer)",
+          1,
+          0
+        ]
+      ]
+    ],
+    [
+      "delivery",
+      15.827895627,
+      256
+    ],
+    [
+      "delivery",
+      17.803294611,
+      256
+    ],
+    [
+      "delivery",
+      17.810850642,
+      256
+    ]
+  ]
+}
