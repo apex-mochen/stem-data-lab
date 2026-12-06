@@ -1,0 +1,1219 @@
+{
+  "order_independent_union_verified_epochs": 24,
+  "drivers_with_raylet_access_violation_diagnostics": {
+    "baseline": 6,
+    "candidate": 6
+  },
+  "groups": {
+    "35": {
+      "pairs": 3,
+      "first_epoch_rows_per_second_median": {
+        "baseline": 578.5856263893295,
+        "candidate": 566.0214869279141
+      },
+      "second_epoch_rows_per_second_median": {
+        "baseline": 1238.1074167893228,
+        "candidate": 1244.0788369952477
+      },
+      "second_epoch_paired_throughput_change_pct": [
+        2.699450874085829,
+        0.4823022723997594,
+        0.4991982391833405
+      ],
+      "second_epoch_fast_reader_longest_later_wait_median_seconds": {
+        "baseline": 0.33322380000026897,
+        "candidate": 0.21161239998764358
+      },
+      "second_epoch_zero_budget_map_finishes": {
+        "baseline": 0,
+        "candidate": 2
+      },
+      "second_epoch_map_peak_tracked_bytes_max": {
+        "baseline": 2421953,
+        "candidate": 2381746
+      }
+    },
+    "0": {
+      "pairs": 3,
+      "first_epoch_rows_per_second_median": {
+        "baseline": 611.7587727912385,
+        "candidate": 626.6601483401681
+      },
+      "second_epoch_rows_per_second_median": {
+        "baseline": 1483.9053330694703,
+        "candidate": 1677.585752590641
+      },
+      "second_epoch_paired_throughput_change_pct": [
+        13.052073822023491,
+        3.1491030890967497,
+        21.47194313595393
+      ],
+      "second_epoch_fast_reader_longest_later_wait_median_seconds": {
+        "baseline": 0.22708460001740605,
+        "candidate": 0.20076919998973608
+      },
+      "second_epoch_zero_budget_map_finishes": {
+        "baseline": 0,
+        "candidate": 2
+      },
+      "second_epoch_map_peak_tracked_bytes_max": {
+        "baseline": 2316875,
+        "candidate": 2006054
+      }
+    }
+  },
+  "runs": [
+    {
+      "variant": "baseline",
+      "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+      "physical_operator_sha256": "310042271d3132b6a859d518205195a58e5e7148c84baf125d6e83590ba6e8ad",
+      "pause_ms": 35,
+      "rows_per_epoch": 8192,
+      "ordered_reference_sha256": "b7974be3d119ee4186560aea99fa7b2ce6059c1e9609e4c10d1640787455d0c4",
+      "input_sha256": {
+        "part-00.parquet": "3a8cc0b4ca5142f5a018895696511431e35acaeedbba18a413501910c0b82e90",
+        "part-01.parquet": "0b07f195f505e91670253518b74a1f6d36e84c9ba2e0702a01e288dc82882cf4",
+        "part-02.parquet": "64558763d944d832f4be5227f8cd8a6572ee710faf88c682a3eefcc889081e9c",
+        "part-03.parquet": "351aeaa45473b6826ed1b0391577f58b94b6c91701a7be39c9c2d22f3f58dfee",
+        "part-04.parquet": "3fc01fe92e047c4887db5adc44e6979b98681b29ef60bea8884fbfec2e834961",
+        "part-05.parquet": "776780fd3ce49896e71db37d6f09543d67cf24c875450d200de53a8e78803e43",
+        "part-06.parquet": "69d2b58422e7c2242bd4e70e4541034e867bff3d3c404dec77bea58b8e4d6a2d",
+        "part-07.parquet": "a8166de3a47a55a069164de2f2c32664a13b5a53d136e8390e960fae7b938b36",
+        "part-08.parquet": "c9f7788f8cc1149157bed62884821628974186191e127234635517b9763e949e",
+        "part-09.parquet": "f2c0bf0c53bbc4ddd807543d85d52d1536f21a1efb55a410fb358325496caa81",
+        "part-10.parquet": "e0fbcf329a24eb2e2d7cf7e766e0413144943b2c1d971c8daaf5c5f93bb85854",
+        "part-11.parquet": "83ea6a04adab41068a02ce81fcfcb4468a313667bd31b89e28f21f77e01a69b6",
+        "part-12.parquet": "e221289f4c938521ecb7ee21f2ea5ebcb9a55930be873ece021f43ef162ea260",
+        "part-13.parquet": "bd87af074bd2d3e2ca0bdef09a6303aebc381b475728b236d1e37e4f88662151",
+        "part-14.parquet": "b0bb6413847481976b17e6bae598fa6c7ae7a0aeddc160078efc27d707af9e28",
+        "part-15.parquet": "6f12f7814919b4a32fc6241da5ebc5261e14a66e4cf0e9e973efe008cd9e2458"
+      },
+      "epochs": [
+        {
+          "seconds": 15.28671669997857,
+          "rows_per_second": 535.8900907747891,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 12.908647400006885,
+              "longest_later_wait_seconds": 0.2735689999826718,
+              "total_wait_seconds": 14.95533650010475,
+              "seconds": 14.970842000009725
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 12.906981599982828,
+              "longest_later_wait_seconds": 0.05002379999496043,
+              "total_wait_seconds": 12.963560699834488,
+              "seconds": 15.285595499997726
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 570,
+              "zero_read_steps": 39,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 15,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2356662
+            }
+          }
+        },
+        {
+          "seconds": 7.2129158999887295,
+          "rows_per_second": 1135.7404014668741,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.722305000002962,
+              "longest_later_wait_seconds": 0.38568349997512996,
+              "total_wait_seconds": 6.883664000080898,
+              "seconds": 6.898933199991006
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.726427399989916,
+              "longest_later_wait_seconds": 0.19895570000517182,
+              "total_wait_seconds": 4.932417399948463,
+              "seconds": 7.210443999996642
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 512,
+              "zero_read_steps": 39,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 13,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2421953
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+      "physical_operator_sha256": "310042271d3132b6a859d518205195a58e5e7148c84baf125d6e83590ba6e8ad",
+      "pause_ms": 35,
+      "rows_per_epoch": 8192,
+      "ordered_reference_sha256": "b7974be3d119ee4186560aea99fa7b2ce6059c1e9609e4c10d1640787455d0c4",
+      "input_sha256": {
+        "part-00.parquet": "3a8cc0b4ca5142f5a018895696511431e35acaeedbba18a413501910c0b82e90",
+        "part-01.parquet": "0b07f195f505e91670253518b74a1f6d36e84c9ba2e0702a01e288dc82882cf4",
+        "part-02.parquet": "64558763d944d832f4be5227f8cd8a6572ee710faf88c682a3eefcc889081e9c",
+        "part-03.parquet": "351aeaa45473b6826ed1b0391577f58b94b6c91701a7be39c9c2d22f3f58dfee",
+        "part-04.parquet": "3fc01fe92e047c4887db5adc44e6979b98681b29ef60bea8884fbfec2e834961",
+        "part-05.parquet": "776780fd3ce49896e71db37d6f09543d67cf24c875450d200de53a8e78803e43",
+        "part-06.parquet": "69d2b58422e7c2242bd4e70e4541034e867bff3d3c404dec77bea58b8e4d6a2d",
+        "part-07.parquet": "a8166de3a47a55a069164de2f2c32664a13b5a53d136e8390e960fae7b938b36",
+        "part-08.parquet": "c9f7788f8cc1149157bed62884821628974186191e127234635517b9763e949e",
+        "part-09.parquet": "f2c0bf0c53bbc4ddd807543d85d52d1536f21a1efb55a410fb358325496caa81",
+        "part-10.parquet": "e0fbcf329a24eb2e2d7cf7e766e0413144943b2c1d971c8daaf5c5f93bb85854",
+        "part-11.parquet": "83ea6a04adab41068a02ce81fcfcb4468a313667bd31b89e28f21f77e01a69b6",
+        "part-12.parquet": "e221289f4c938521ecb7ee21f2ea5ebcb9a55930be873ece021f43ef162ea260",
+        "part-13.parquet": "bd87af074bd2d3e2ca0bdef09a6303aebc381b475728b236d1e37e4f88662151",
+        "part-14.parquet": "b0bb6413847481976b17e6bae598fa6c7ae7a0aeddc160078efc27d707af9e28",
+        "part-15.parquet": "6f12f7814919b4a32fc6241da5ebc5261e14a66e4cf0e9e973efe008cd9e2458"
+      },
+      "epochs": [
+        {
+          "seconds": 14.152683500025887,
+          "rows_per_second": 578.830156131522,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.825915499997791,
+              "longest_later_wait_seconds": 0.2642899999918882,
+              "total_wait_seconds": 13.819501599908108,
+              "seconds": 13.834221800003434
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.835124200006248,
+              "longest_later_wait_seconds": 0.0006857000116724521,
+              "total_wait_seconds": 11.84083499998087,
+              "seconds": 14.151749499986181
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 558,
+              "zero_read_steps": 38,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 15,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2381746
+            }
+          }
+        },
+        {
+          "seconds": 6.6165503000083845,
+          "rows_per_second": 1238.1074167893228,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.319879099988611,
+              "longest_later_wait_seconds": 0.2017741999879945,
+              "total_wait_seconds": 6.277767899882747,
+              "seconds": 6.293283100007102
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.321151099982671,
+              "longest_later_wait_seconds": 0.007563899998785928,
+              "total_wait_seconds": 4.335745499935001,
+              "seconds": 6.614264799980447
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 504,
+              "zero_read_steps": 35,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 12,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2381746
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+      "physical_operator_sha256": "310042271d3132b6a859d518205195a58e5e7148c84baf125d6e83590ba6e8ad",
+      "pause_ms": 35,
+      "rows_per_epoch": 8192,
+      "ordered_reference_sha256": "b7974be3d119ee4186560aea99fa7b2ce6059c1e9609e4c10d1640787455d0c4",
+      "input_sha256": {
+        "part-00.parquet": "3a8cc0b4ca5142f5a018895696511431e35acaeedbba18a413501910c0b82e90",
+        "part-01.parquet": "0b07f195f505e91670253518b74a1f6d36e84c9ba2e0702a01e288dc82882cf4",
+        "part-02.parquet": "64558763d944d832f4be5227f8cd8a6572ee710faf88c682a3eefcc889081e9c",
+        "part-03.parquet": "351aeaa45473b6826ed1b0391577f58b94b6c91701a7be39c9c2d22f3f58dfee",
+        "part-04.parquet": "3fc01fe92e047c4887db5adc44e6979b98681b29ef60bea8884fbfec2e834961",
+        "part-05.parquet": "776780fd3ce49896e71db37d6f09543d67cf24c875450d200de53a8e78803e43",
+        "part-06.parquet": "69d2b58422e7c2242bd4e70e4541034e867bff3d3c404dec77bea58b8e4d6a2d",
+        "part-07.parquet": "a8166de3a47a55a069164de2f2c32664a13b5a53d136e8390e960fae7b938b36",
+        "part-08.parquet": "c9f7788f8cc1149157bed62884821628974186191e127234635517b9763e949e",
+        "part-09.parquet": "f2c0bf0c53bbc4ddd807543d85d52d1536f21a1efb55a410fb358325496caa81",
+        "part-10.parquet": "e0fbcf329a24eb2e2d7cf7e766e0413144943b2c1d971c8daaf5c5f93bb85854",
+        "part-11.parquet": "83ea6a04adab41068a02ce81fcfcb4468a313667bd31b89e28f21f77e01a69b6",
+        "part-12.parquet": "e221289f4c938521ecb7ee21f2ea5ebcb9a55930be873ece021f43ef162ea260",
+        "part-13.parquet": "bd87af074bd2d3e2ca0bdef09a6303aebc381b475728b236d1e37e4f88662151",
+        "part-14.parquet": "b0bb6413847481976b17e6bae598fa6c7ae7a0aeddc160078efc27d707af9e28",
+        "part-15.parquet": "6f12f7814919b4a32fc6241da5ebc5261e14a66e4cf0e9e973efe008cd9e2458"
+      },
+      "epochs": [
+        {
+          "seconds": 14.15866489999462,
+          "rows_per_second": 578.5856263893295,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.81991220000782,
+              "longest_later_wait_seconds": 0.24245669998344965,
+              "total_wait_seconds": 13.841050300048664,
+              "seconds": 13.858348700014176
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.829516900004819,
+              "longest_later_wait_seconds": 0.0008607999770902097,
+              "total_wait_seconds": 11.836086300143506,
+              "seconds": 14.157822400011355
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 555,
+              "zero_read_steps": 32,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 17,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2217633
+            }
+          }
+        },
+        {
+          "seconds": 6.57331899998826,
+          "rows_per_second": 1246.250181987917,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.003826800006209,
+              "longest_later_wait_seconds": 0.33322380000026897,
+              "total_wait_seconds": 6.23415700008627,
+              "seconds": 6.249395299993921
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.009189999982482,
+              "longest_later_wait_seconds": 0.2764649000018835,
+              "total_wait_seconds": 4.292644800065318,
+              "seconds": 6.570784499985166
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 500,
+              "zero_read_steps": 38,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 11,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2381746
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+      "physical_operator_sha256": "bdb86a561d63f44d19a366e7842f0da0ad3a6a372de6bdbbb68ee1af6196af1b",
+      "pause_ms": 35,
+      "rows_per_epoch": 8192,
+      "ordered_reference_sha256": "b7974be3d119ee4186560aea99fa7b2ce6059c1e9609e4c10d1640787455d0c4",
+      "input_sha256": {
+        "part-00.parquet": "3a8cc0b4ca5142f5a018895696511431e35acaeedbba18a413501910c0b82e90",
+        "part-01.parquet": "0b07f195f505e91670253518b74a1f6d36e84c9ba2e0702a01e288dc82882cf4",
+        "part-02.parquet": "64558763d944d832f4be5227f8cd8a6572ee710faf88c682a3eefcc889081e9c",
+        "part-03.parquet": "351aeaa45473b6826ed1b0391577f58b94b6c91701a7be39c9c2d22f3f58dfee",
+        "part-04.parquet": "3fc01fe92e047c4887db5adc44e6979b98681b29ef60bea8884fbfec2e834961",
+        "part-05.parquet": "776780fd3ce49896e71db37d6f09543d67cf24c875450d200de53a8e78803e43",
+        "part-06.parquet": "69d2b58422e7c2242bd4e70e4541034e867bff3d3c404dec77bea58b8e4d6a2d",
+        "part-07.parquet": "a8166de3a47a55a069164de2f2c32664a13b5a53d136e8390e960fae7b938b36",
+        "part-08.parquet": "c9f7788f8cc1149157bed62884821628974186191e127234635517b9763e949e",
+        "part-09.parquet": "f2c0bf0c53bbc4ddd807543d85d52d1536f21a1efb55a410fb358325496caa81",
+        "part-10.parquet": "e0fbcf329a24eb2e2d7cf7e766e0413144943b2c1d971c8daaf5c5f93bb85854",
+        "part-11.parquet": "83ea6a04adab41068a02ce81fcfcb4468a313667bd31b89e28f21f77e01a69b6",
+        "part-12.parquet": "e221289f4c938521ecb7ee21f2ea5ebcb9a55930be873ece021f43ef162ea260",
+        "part-13.parquet": "bd87af074bd2d3e2ca0bdef09a6303aebc381b475728b236d1e37e4f88662151",
+        "part-14.parquet": "b0bb6413847481976b17e6bae598fa6c7ae7a0aeddc160078efc27d707af9e28",
+        "part-15.parquet": "6f12f7814919b4a32fc6241da5ebc5261e14a66e4cf0e9e973efe008cd9e2458"
+      },
+      "epochs": [
+        {
+          "seconds": 17.431700100016315,
+          "rows_per_second": 469.9484245941297,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 15.113599599979352,
+              "longest_later_wait_seconds": 0.20951570000033826,
+              "total_wait_seconds": 17.089742200041655,
+              "seconds": 17.105372599995462
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 15.127872199984267,
+              "longest_later_wait_seconds": 0.0010414000134915113,
+              "total_wait_seconds": 15.13409510004567,
+              "seconds": 17.430756999994628
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 580,
+              "zero_read_steps": 33,
+              "finishes_on_zero_read_steps": 2,
+              "submits_on_zero_read_steps": 15,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2356662
+            }
+          }
+        },
+        {
+          "seconds": 7.023324699985096,
+          "rows_per_second": 1166.3991556616177,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.727823500026716,
+              "longest_later_wait_seconds": 0.22420580001198687,
+              "total_wait_seconds": 6.678187999932561,
+              "seconds": 6.6943659000098705
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.738374400010798,
+              "longest_later_wait_seconds": 0.000984100013738498,
+              "total_wait_seconds": 4.74532380013261,
+              "seconds": 7.021157700015465
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 508,
+              "zero_read_steps": 40,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 15,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2381746
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+      "physical_operator_sha256": "bdb86a561d63f44d19a366e7842f0da0ad3a6a372de6bdbbb68ee1af6196af1b",
+      "pause_ms": 35,
+      "rows_per_epoch": 8192,
+      "ordered_reference_sha256": "b7974be3d119ee4186560aea99fa7b2ce6059c1e9609e4c10d1640787455d0c4",
+      "input_sha256": {
+        "part-00.parquet": "3a8cc0b4ca5142f5a018895696511431e35acaeedbba18a413501910c0b82e90",
+        "part-01.parquet": "0b07f195f505e91670253518b74a1f6d36e84c9ba2e0702a01e288dc82882cf4",
+        "part-02.parquet": "64558763d944d832f4be5227f8cd8a6572ee710faf88c682a3eefcc889081e9c",
+        "part-03.parquet": "351aeaa45473b6826ed1b0391577f58b94b6c91701a7be39c9c2d22f3f58dfee",
+        "part-04.parquet": "3fc01fe92e047c4887db5adc44e6979b98681b29ef60bea8884fbfec2e834961",
+        "part-05.parquet": "776780fd3ce49896e71db37d6f09543d67cf24c875450d200de53a8e78803e43",
+        "part-06.parquet": "69d2b58422e7c2242bd4e70e4541034e867bff3d3c404dec77bea58b8e4d6a2d",
+        "part-07.parquet": "a8166de3a47a55a069164de2f2c32664a13b5a53d136e8390e960fae7b938b36",
+        "part-08.parquet": "c9f7788f8cc1149157bed62884821628974186191e127234635517b9763e949e",
+        "part-09.parquet": "f2c0bf0c53bbc4ddd807543d85d52d1536f21a1efb55a410fb358325496caa81",
+        "part-10.parquet": "e0fbcf329a24eb2e2d7cf7e766e0413144943b2c1d971c8daaf5c5f93bb85854",
+        "part-11.parquet": "83ea6a04adab41068a02ce81fcfcb4468a313667bd31b89e28f21f77e01a69b6",
+        "part-12.parquet": "e221289f4c938521ecb7ee21f2ea5ebcb9a55930be873ece021f43ef162ea260",
+        "part-13.parquet": "bd87af074bd2d3e2ca0bdef09a6303aebc381b475728b236d1e37e4f88662151",
+        "part-14.parquet": "b0bb6413847481976b17e6bae598fa6c7ae7a0aeddc160078efc27d707af9e28",
+        "part-15.parquet": "6f12f7814919b4a32fc6241da5ebc5261e14a66e4cf0e9e973efe008cd9e2458"
+      },
+      "epochs": [
+        {
+          "seconds": 14.472948799986625,
+          "rows_per_second": 566.0214869279141,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.91837120000855,
+              "longest_later_wait_seconds": 0.36704300000565127,
+              "total_wait_seconds": 14.136860800004797,
+              "seconds": 14.15179539998644
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.927917299995897,
+              "longest_later_wait_seconds": 0.22159770000143908,
+              "total_wait_seconds": 12.155625899875304,
+              "seconds": 14.472011700010626
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 562,
+              "zero_read_steps": 41,
+              "finishes_on_zero_read_steps": 1,
+              "submits_on_zero_read_steps": 16,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2381746
+            }
+          }
+        },
+        {
+          "seconds": 6.584791700006463,
+          "rows_per_second": 1244.0788369952477,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.296957300015492,
+              "longest_later_wait_seconds": 0.21161239998764358,
+              "total_wait_seconds": 6.24777270006598,
+              "seconds": 6.262508100015111
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.299023600004148,
+              "longest_later_wait_seconds": 0.0012448999914340675,
+              "total_wait_seconds": 4.306127899995772,
+              "seconds": 6.582435300020734
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 502,
+              "zero_read_steps": 39,
+              "finishes_on_zero_read_steps": 1,
+              "submits_on_zero_read_steps": 18,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2381746
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+      "physical_operator_sha256": "bdb86a561d63f44d19a366e7842f0da0ad3a6a372de6bdbbb68ee1af6196af1b",
+      "pause_ms": 35,
+      "rows_per_epoch": 8192,
+      "ordered_reference_sha256": "b7974be3d119ee4186560aea99fa7b2ce6059c1e9609e4c10d1640787455d0c4",
+      "input_sha256": {
+        "part-00.parquet": "3a8cc0b4ca5142f5a018895696511431e35acaeedbba18a413501910c0b82e90",
+        "part-01.parquet": "0b07f195f505e91670253518b74a1f6d36e84c9ba2e0702a01e288dc82882cf4",
+        "part-02.parquet": "64558763d944d832f4be5227f8cd8a6572ee710faf88c682a3eefcc889081e9c",
+        "part-03.parquet": "351aeaa45473b6826ed1b0391577f58b94b6c91701a7be39c9c2d22f3f58dfee",
+        "part-04.parquet": "3fc01fe92e047c4887db5adc44e6979b98681b29ef60bea8884fbfec2e834961",
+        "part-05.parquet": "776780fd3ce49896e71db37d6f09543d67cf24c875450d200de53a8e78803e43",
+        "part-06.parquet": "69d2b58422e7c2242bd4e70e4541034e867bff3d3c404dec77bea58b8e4d6a2d",
+        "part-07.parquet": "a8166de3a47a55a069164de2f2c32664a13b5a53d136e8390e960fae7b938b36",
+        "part-08.parquet": "c9f7788f8cc1149157bed62884821628974186191e127234635517b9763e949e",
+        "part-09.parquet": "f2c0bf0c53bbc4ddd807543d85d52d1536f21a1efb55a410fb358325496caa81",
+        "part-10.parquet": "e0fbcf329a24eb2e2d7cf7e766e0413144943b2c1d971c8daaf5c5f93bb85854",
+        "part-11.parquet": "83ea6a04adab41068a02ce81fcfcb4468a313667bd31b89e28f21f77e01a69b6",
+        "part-12.parquet": "e221289f4c938521ecb7ee21f2ea5ebcb9a55930be873ece021f43ef162ea260",
+        "part-13.parquet": "bd87af074bd2d3e2ca0bdef09a6303aebc381b475728b236d1e37e4f88662151",
+        "part-14.parquet": "b0bb6413847481976b17e6bae598fa6c7ae7a0aeddc160078efc27d707af9e28",
+        "part-15.parquet": "6f12f7814919b4a32fc6241da5ebc5261e14a66e4cf0e9e973efe008cd9e2458"
+      },
+      "epochs": [
+        {
+          "seconds": 14.050291699997615,
+          "rows_per_second": 583.0483932231379,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.709960299980594,
+              "longest_later_wait_seconds": 0.20811620002496056,
+              "total_wait_seconds": 13.713476000004448,
+              "seconds": 13.729025199980242
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.719256400014274,
+              "longest_later_wait_seconds": 0.0007327999919652939,
+              "total_wait_seconds": 11.72555480018491,
+              "seconds": 14.04943660000572
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 562,
+              "zero_read_steps": 35,
+              "finishes_on_zero_read_steps": 1,
+              "submits_on_zero_read_steps": 13,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2356662
+            }
+          }
+        },
+        {
+          "seconds": 6.540668100002222,
+          "rows_per_second": 1252.4714409522198,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.248391400004039,
+              "longest_later_wait_seconds": 0.20196669999859296,
+              "total_wait_seconds": 6.204818299913313,
+              "seconds": 6.220494300010614
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.25067880001734,
+              "longest_later_wait_seconds": 0.0010483000078238547,
+              "total_wait_seconds": 4.257995800115168,
+              "seconds": 6.53727020000224
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 507,
+              "zero_read_steps": 40,
+              "finishes_on_zero_read_steps": 1,
+              "submits_on_zero_read_steps": 16,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2356662
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+      "physical_operator_sha256": "310042271d3132b6a859d518205195a58e5e7148c84baf125d6e83590ba6e8ad",
+      "pause_ms": 0,
+      "rows_per_epoch": 8192,
+      "ordered_reference_sha256": "b7974be3d119ee4186560aea99fa7b2ce6059c1e9609e4c10d1640787455d0c4",
+      "input_sha256": {
+        "part-00.parquet": "3a8cc0b4ca5142f5a018895696511431e35acaeedbba18a413501910c0b82e90",
+        "part-01.parquet": "0b07f195f505e91670253518b74a1f6d36e84c9ba2e0702a01e288dc82882cf4",
+        "part-02.parquet": "64558763d944d832f4be5227f8cd8a6572ee710faf88c682a3eefcc889081e9c",
+        "part-03.parquet": "351aeaa45473b6826ed1b0391577f58b94b6c91701a7be39c9c2d22f3f58dfee",
+        "part-04.parquet": "3fc01fe92e047c4887db5adc44e6979b98681b29ef60bea8884fbfec2e834961",
+        "part-05.parquet": "776780fd3ce49896e71db37d6f09543d67cf24c875450d200de53a8e78803e43",
+        "part-06.parquet": "69d2b58422e7c2242bd4e70e4541034e867bff3d3c404dec77bea58b8e4d6a2d",
+        "part-07.parquet": "a8166de3a47a55a069164de2f2c32664a13b5a53d136e8390e960fae7b938b36",
+        "part-08.parquet": "c9f7788f8cc1149157bed62884821628974186191e127234635517b9763e949e",
+        "part-09.parquet": "f2c0bf0c53bbc4ddd807543d85d52d1536f21a1efb55a410fb358325496caa81",
+        "part-10.parquet": "e0fbcf329a24eb2e2d7cf7e766e0413144943b2c1d971c8daaf5c5f93bb85854",
+        "part-11.parquet": "83ea6a04adab41068a02ce81fcfcb4468a313667bd31b89e28f21f77e01a69b6",
+        "part-12.parquet": "e221289f4c938521ecb7ee21f2ea5ebcb9a55930be873ece021f43ef162ea260",
+        "part-13.parquet": "bd87af074bd2d3e2ca0bdef09a6303aebc381b475728b236d1e37e4f88662151",
+        "part-14.parquet": "b0bb6413847481976b17e6bae598fa6c7ae7a0aeddc160078efc27d707af9e28",
+        "part-15.parquet": "6f12f7814919b4a32fc6241da5ebc5261e14a66e4cf0e9e973efe008cd9e2458"
+      },
+      "epochs": [
+        {
+          "seconds": 13.39089910002076,
+          "rows_per_second": 611.7587727912385,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 12.226925199996913,
+              "longest_later_wait_seconds": 0.3294047999952454,
+              "total_wait_seconds": 13.372295100009069,
+              "seconds": 13.39025669998955
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 12.237683299987111,
+              "longest_later_wait_seconds": 0.3394111000234261,
+              "total_wait_seconds": 13.373051599948667,
+              "seconds": 13.390038199984701
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 563,
+              "zero_read_steps": 3,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 3,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2050345
+            }
+          }
+        },
+        {
+          "seconds": 5.520567800005665,
+          "rows_per_second": 1483.9053330694703,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.34299689999898,
+              "longest_later_wait_seconds": 0.3050158999976702,
+              "total_wait_seconds": 5.503273500013165,
+              "seconds": 5.516717999998946
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.355832300003385,
+              "longest_later_wait_seconds": 0.3137877999979537,
+              "total_wait_seconds": 5.497576300054789,
+              "seconds": 5.513848200003849
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 401,
+              "zero_read_steps": 9,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 2,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2316875
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+      "physical_operator_sha256": "310042271d3132b6a859d518205195a58e5e7148c84baf125d6e83590ba6e8ad",
+      "pause_ms": 0,
+      "rows_per_epoch": 8192,
+      "ordered_reference_sha256": "b7974be3d119ee4186560aea99fa7b2ce6059c1e9609e4c10d1640787455d0c4",
+      "input_sha256": {
+        "part-00.parquet": "3a8cc0b4ca5142f5a018895696511431e35acaeedbba18a413501910c0b82e90",
+        "part-01.parquet": "0b07f195f505e91670253518b74a1f6d36e84c9ba2e0702a01e288dc82882cf4",
+        "part-02.parquet": "64558763d944d832f4be5227f8cd8a6572ee710faf88c682a3eefcc889081e9c",
+        "part-03.parquet": "351aeaa45473b6826ed1b0391577f58b94b6c91701a7be39c9c2d22f3f58dfee",
+        "part-04.parquet": "3fc01fe92e047c4887db5adc44e6979b98681b29ef60bea8884fbfec2e834961",
+        "part-05.parquet": "776780fd3ce49896e71db37d6f09543d67cf24c875450d200de53a8e78803e43",
+        "part-06.parquet": "69d2b58422e7c2242bd4e70e4541034e867bff3d3c404dec77bea58b8e4d6a2d",
+        "part-07.parquet": "a8166de3a47a55a069164de2f2c32664a13b5a53d136e8390e960fae7b938b36",
+        "part-08.parquet": "c9f7788f8cc1149157bed62884821628974186191e127234635517b9763e949e",
+        "part-09.parquet": "f2c0bf0c53bbc4ddd807543d85d52d1536f21a1efb55a410fb358325496caa81",
+        "part-10.parquet": "e0fbcf329a24eb2e2d7cf7e766e0413144943b2c1d971c8daaf5c5f93bb85854",
+        "part-11.parquet": "83ea6a04adab41068a02ce81fcfcb4468a313667bd31b89e28f21f77e01a69b6",
+        "part-12.parquet": "e221289f4c938521ecb7ee21f2ea5ebcb9a55930be873ece021f43ef162ea260",
+        "part-13.parquet": "bd87af074bd2d3e2ca0bdef09a6303aebc381b475728b236d1e37e4f88662151",
+        "part-14.parquet": "b0bb6413847481976b17e6bae598fa6c7ae7a0aeddc160078efc27d707af9e28",
+        "part-15.parquet": "6f12f7814919b4a32fc6241da5ebc5261e14a66e4cf0e9e973efe008cd9e2458"
+      },
+      "epochs": [
+        {
+          "seconds": 12.90439010001137,
+          "rows_per_second": 634.822718199815,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.95146549999481,
+              "longest_later_wait_seconds": 0.24778890001471154,
+              "total_wait_seconds": 12.889327500102809,
+              "seconds": 12.904032699996606
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.962249800009886,
+              "longest_later_wait_seconds": 0.24113890001899563,
+              "total_wait_seconds": 12.886075099842856,
+              "seconds": 12.903445600008126
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 516,
+              "zero_read_steps": 3,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 3,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 1789860
+            }
+          }
+        },
+        {
+          "seconds": 4.1046528999868315,
+          "rows_per_second": 1995.7838578814499,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 3.2230909999925643,
+              "longest_later_wait_seconds": 0.1598985000164248,
+              "total_wait_seconds": 4.087839200074086,
+              "seconds": 4.100869799993234
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 3.225529399991501,
+              "longest_later_wait_seconds": 0.15956810000352561,
+              "total_wait_seconds": 4.082514599809656,
+              "seconds": 4.097610800003167
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 449,
+              "zero_read_steps": 13,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 8,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 1910666
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variant": "baseline",
+      "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+      "physical_operator_sha256": "310042271d3132b6a859d518205195a58e5e7148c84baf125d6e83590ba6e8ad",
+      "pause_ms": 0,
+      "rows_per_epoch": 8192,
+      "ordered_reference_sha256": "b7974be3d119ee4186560aea99fa7b2ce6059c1e9609e4c10d1640787455d0c4",
+      "input_sha256": {
+        "part-00.parquet": "3a8cc0b4ca5142f5a018895696511431e35acaeedbba18a413501910c0b82e90",
+        "part-01.parquet": "0b07f195f505e91670253518b74a1f6d36e84c9ba2e0702a01e288dc82882cf4",
+        "part-02.parquet": "64558763d944d832f4be5227f8cd8a6572ee710faf88c682a3eefcc889081e9c",
+        "part-03.parquet": "351aeaa45473b6826ed1b0391577f58b94b6c91701a7be39c9c2d22f3f58dfee",
+        "part-04.parquet": "3fc01fe92e047c4887db5adc44e6979b98681b29ef60bea8884fbfec2e834961",
+        "part-05.parquet": "776780fd3ce49896e71db37d6f09543d67cf24c875450d200de53a8e78803e43",
+        "part-06.parquet": "69d2b58422e7c2242bd4e70e4541034e867bff3d3c404dec77bea58b8e4d6a2d",
+        "part-07.parquet": "a8166de3a47a55a069164de2f2c32664a13b5a53d136e8390e960fae7b938b36",
+        "part-08.parquet": "c9f7788f8cc1149157bed62884821628974186191e127234635517b9763e949e",
+        "part-09.parquet": "f2c0bf0c53bbc4ddd807543d85d52d1536f21a1efb55a410fb358325496caa81",
+        "part-10.parquet": "e0fbcf329a24eb2e2d7cf7e766e0413144943b2c1d971c8daaf5c5f93bb85854",
+        "part-11.parquet": "83ea6a04adab41068a02ce81fcfcb4468a313667bd31b89e28f21f77e01a69b6",
+        "part-12.parquet": "e221289f4c938521ecb7ee21f2ea5ebcb9a55930be873ece021f43ef162ea260",
+        "part-13.parquet": "bd87af074bd2d3e2ca0bdef09a6303aebc381b475728b236d1e37e4f88662151",
+        "part-14.parquet": "b0bb6413847481976b17e6bae598fa6c7ae7a0aeddc160078efc27d707af9e28",
+        "part-15.parquet": "6f12f7814919b4a32fc6241da5ebc5261e14a66e4cf0e9e973efe008cd9e2458"
+      },
+      "epochs": [
+        {
+          "seconds": 16.510263900010614,
+          "rows_per_second": 496.1761998240824,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 15.089669399982085,
+              "longest_later_wait_seconds": 0.3471606000093743,
+              "total_wait_seconds": 16.48048889997881,
+              "seconds": 16.508360599982552
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 15.102361600002041,
+              "longest_later_wait_seconds": 0.3383210000174586,
+              "total_wait_seconds": 16.491938800056232,
+              "seconds": 16.50929200000246
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 547,
+              "zero_read_steps": 6,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 5,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2050345
+            }
+          }
+        },
+        {
+          "seconds": 6.87876469999901,
+          "rows_per_second": 1190.9115018865493,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 5.746136300003855,
+              "longest_later_wait_seconds": 0.22708460001740605,
+              "total_wait_seconds": 6.851150800066534,
+              "seconds": 6.872282600001199
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 5.752632200019434,
+              "longest_later_wait_seconds": 0.22547339997254312,
+              "total_wait_seconds": 6.858504300034838,
+              "seconds": 6.8751867999963
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 407,
+              "zero_read_steps": 11,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 6,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 1954957
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+      "physical_operator_sha256": "bdb86a561d63f44d19a366e7842f0da0ad3a6a372de6bdbbb68ee1af6196af1b",
+      "pause_ms": 0,
+      "rows_per_epoch": 8192,
+      "ordered_reference_sha256": "b7974be3d119ee4186560aea99fa7b2ce6059c1e9609e4c10d1640787455d0c4",
+      "input_sha256": {
+        "part-00.parquet": "3a8cc0b4ca5142f5a018895696511431e35acaeedbba18a413501910c0b82e90",
+        "part-01.parquet": "0b07f195f505e91670253518b74a1f6d36e84c9ba2e0702a01e288dc82882cf4",
+        "part-02.parquet": "64558763d944d832f4be5227f8cd8a6572ee710faf88c682a3eefcc889081e9c",
+        "part-03.parquet": "351aeaa45473b6826ed1b0391577f58b94b6c91701a7be39c9c2d22f3f58dfee",
+        "part-04.parquet": "3fc01fe92e047c4887db5adc44e6979b98681b29ef60bea8884fbfec2e834961",
+        "part-05.parquet": "776780fd3ce49896e71db37d6f09543d67cf24c875450d200de53a8e78803e43",
+        "part-06.parquet": "69d2b58422e7c2242bd4e70e4541034e867bff3d3c404dec77bea58b8e4d6a2d",
+        "part-07.parquet": "a8166de3a47a55a069164de2f2c32664a13b5a53d136e8390e960fae7b938b36",
+        "part-08.parquet": "c9f7788f8cc1149157bed62884821628974186191e127234635517b9763e949e",
+        "part-09.parquet": "f2c0bf0c53bbc4ddd807543d85d52d1536f21a1efb55a410fb358325496caa81",
+        "part-10.parquet": "e0fbcf329a24eb2e2d7cf7e766e0413144943b2c1d971c8daaf5c5f93bb85854",
+        "part-11.parquet": "83ea6a04adab41068a02ce81fcfcb4468a313667bd31b89e28f21f77e01a69b6",
+        "part-12.parquet": "e221289f4c938521ecb7ee21f2ea5ebcb9a55930be873ece021f43ef162ea260",
+        "part-13.parquet": "bd87af074bd2d3e2ca0bdef09a6303aebc381b475728b236d1e37e4f88662151",
+        "part-14.parquet": "b0bb6413847481976b17e6bae598fa6c7ae7a0aeddc160078efc27d707af9e28",
+        "part-15.parquet": "6f12f7814919b4a32fc6241da5ebc5261e14a66e4cf0e9e973efe008cd9e2458"
+      },
+      "epochs": [
+        {
+          "seconds": 13.068075399991358,
+          "rows_per_second": 626.8711917598376,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.845917500002543,
+              "longest_later_wait_seconds": 0.3142422999953851,
+              "total_wait_seconds": 13.05191620005644,
+              "seconds": 13.06591840001056
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.85465419999673,
+              "longest_later_wait_seconds": 0.31413439998868853,
+              "total_wait_seconds": 13.056036999827484,
+              "seconds": 13.0673682000197
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 495,
+              "zero_read_steps": 1,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 0,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 1858149
+            }
+          }
+        },
+        {
+          "seconds": 4.883207900013076,
+          "rows_per_second": 1677.585752590641,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 3.929768799978774,
+              "longest_later_wait_seconds": 0.17926319999969564,
+              "total_wait_seconds": 4.862406499916688,
+              "seconds": 4.878917099995306
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 3.931573899986688,
+              "longest_later_wait_seconds": 0.17092210002010688,
+              "total_wait_seconds": 4.8634740998386405,
+              "seconds": 4.879855699982727
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 461,
+              "zero_read_steps": 7,
+              "finishes_on_zero_read_steps": 1,
+              "submits_on_zero_read_steps": 7,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2006054
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+      "physical_operator_sha256": "bdb86a561d63f44d19a366e7842f0da0ad3a6a372de6bdbbb68ee1af6196af1b",
+      "pause_ms": 0,
+      "rows_per_epoch": 8192,
+      "ordered_reference_sha256": "b7974be3d119ee4186560aea99fa7b2ce6059c1e9609e4c10d1640787455d0c4",
+      "input_sha256": {
+        "part-00.parquet": "3a8cc0b4ca5142f5a018895696511431e35acaeedbba18a413501910c0b82e90",
+        "part-01.parquet": "0b07f195f505e91670253518b74a1f6d36e84c9ba2e0702a01e288dc82882cf4",
+        "part-02.parquet": "64558763d944d832f4be5227f8cd8a6572ee710faf88c682a3eefcc889081e9c",
+        "part-03.parquet": "351aeaa45473b6826ed1b0391577f58b94b6c91701a7be39c9c2d22f3f58dfee",
+        "part-04.parquet": "3fc01fe92e047c4887db5adc44e6979b98681b29ef60bea8884fbfec2e834961",
+        "part-05.parquet": "776780fd3ce49896e71db37d6f09543d67cf24c875450d200de53a8e78803e43",
+        "part-06.parquet": "69d2b58422e7c2242bd4e70e4541034e867bff3d3c404dec77bea58b8e4d6a2d",
+        "part-07.parquet": "a8166de3a47a55a069164de2f2c32664a13b5a53d136e8390e960fae7b938b36",
+        "part-08.parquet": "c9f7788f8cc1149157bed62884821628974186191e127234635517b9763e949e",
+        "part-09.parquet": "f2c0bf0c53bbc4ddd807543d85d52d1536f21a1efb55a410fb358325496caa81",
+        "part-10.parquet": "e0fbcf329a24eb2e2d7cf7e766e0413144943b2c1d971c8daaf5c5f93bb85854",
+        "part-11.parquet": "83ea6a04adab41068a02ce81fcfcb4468a313667bd31b89e28f21f77e01a69b6",
+        "part-12.parquet": "e221289f4c938521ecb7ee21f2ea5ebcb9a55930be873ece021f43ef162ea260",
+        "part-13.parquet": "bd87af074bd2d3e2ca0bdef09a6303aebc381b475728b236d1e37e4f88662151",
+        "part-14.parquet": "b0bb6413847481976b17e6bae598fa6c7ae7a0aeddc160078efc27d707af9e28",
+        "part-15.parquet": "6f12f7814919b4a32fc6241da5ebc5261e14a66e4cf0e9e973efe008cd9e2458"
+      },
+      "epochs": [
+        {
+          "seconds": 13.072476400004234,
+          "rows_per_second": 626.6601483401681,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.983880799991312,
+              "longest_later_wait_seconds": 0.25158350000856444,
+              "total_wait_seconds": 13.05436270008795,
+              "seconds": 13.069909899990307
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.982639399997424,
+              "longest_later_wait_seconds": 0.24913460001698695,
+              "total_wait_seconds": 13.059653500124114,
+              "seconds": 13.071717200014973
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 549,
+              "zero_read_steps": 3,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 3,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 2050345
+            }
+          }
+        },
+        {
+          "seconds": 3.9793394000153057,
+          "rows_per_second": 2058.6331490016887,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 2.949275499995565,
+              "longest_later_wait_seconds": 0.20076919998973608,
+              "total_wait_seconds": 3.9560870001732837,
+              "seconds": 3.9726284999924246
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 2.952450500015402,
+              "longest_later_wait_seconds": 0.22608319998835213,
+              "total_wait_seconds": 3.9633477000752464,
+              "seconds": 3.976932499994291
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 484,
+              "zero_read_steps": 8,
+              "finishes_on_zero_read_steps": 1,
+              "submits_on_zero_read_steps": 6,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 1954957
+            }
+          }
+        }
+      ]
+    },
+    {
+      "variant": "candidate",
+      "ray_commit": "da241e2befc8d5b2c906314066d339ed8d47a919",
+      "physical_operator_sha256": "bdb86a561d63f44d19a366e7842f0da0ad3a6a372de6bdbbb68ee1af6196af1b",
+      "pause_ms": 0,
+      "rows_per_epoch": 8192,
+      "ordered_reference_sha256": "b7974be3d119ee4186560aea99fa7b2ce6059c1e9609e4c10d1640787455d0c4",
+      "input_sha256": {
+        "part-00.parquet": "3a8cc0b4ca5142f5a018895696511431e35acaeedbba18a413501910c0b82e90",
+        "part-01.parquet": "0b07f195f505e91670253518b74a1f6d36e84c9ba2e0702a01e288dc82882cf4",
+        "part-02.parquet": "64558763d944d832f4be5227f8cd8a6572ee710faf88c682a3eefcc889081e9c",
+        "part-03.parquet": "351aeaa45473b6826ed1b0391577f58b94b6c91701a7be39c9c2d22f3f58dfee",
+        "part-04.parquet": "3fc01fe92e047c4887db5adc44e6979b98681b29ef60bea8884fbfec2e834961",
+        "part-05.parquet": "776780fd3ce49896e71db37d6f09543d67cf24c875450d200de53a8e78803e43",
+        "part-06.parquet": "69d2b58422e7c2242bd4e70e4541034e867bff3d3c404dec77bea58b8e4d6a2d",
+        "part-07.parquet": "a8166de3a47a55a069164de2f2c32664a13b5a53d136e8390e960fae7b938b36",
+        "part-08.parquet": "c9f7788f8cc1149157bed62884821628974186191e127234635517b9763e949e",
+        "part-09.parquet": "f2c0bf0c53bbc4ddd807543d85d52d1536f21a1efb55a410fb358325496caa81",
+        "part-10.parquet": "e0fbcf329a24eb2e2d7cf7e766e0413144943b2c1d971c8daaf5c5f93bb85854",
+        "part-11.parquet": "83ea6a04adab41068a02ce81fcfcb4468a313667bd31b89e28f21f77e01a69b6",
+        "part-12.parquet": "e221289f4c938521ecb7ee21f2ea5ebcb9a55930be873ece021f43ef162ea260",
+        "part-13.parquet": "bd87af074bd2d3e2ca0bdef09a6303aebc381b475728b236d1e37e4f88662151",
+        "part-14.parquet": "b0bb6413847481976b17e6bae598fa6c7ae7a0aeddc160078efc27d707af9e28",
+        "part-15.parquet": "6f12f7814919b4a32fc6241da5ebc5261e14a66e4cf0e9e973efe008cd9e2458"
+      },
+      "epochs": [
+        {
+          "seconds": 13.197657800017623,
+          "rows_per_second": 620.716200111588,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.825352699990617,
+              "longest_later_wait_seconds": 0.32232249999651685,
+              "total_wait_seconds": 13.180708299798425,
+              "seconds": 13.196664499992039
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 11.823896999994759,
+              "longest_later_wait_seconds": 0.33161910000490025,
+              "total_wait_seconds": 13.180898499995237,
+              "seconds": 13.196742000000086
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 562,
+              "zero_read_steps": 12,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 8,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 1789860
+            }
+          }
+        },
+        {
+          "seconds": 5.6628423999936786,
+          "rows_per_second": 1446.6233423711642,
+          "splits": [
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.258706499997061,
+              "longest_later_wait_seconds": 0.3378355000168085,
+              "total_wait_seconds": 5.639773199945921,
+              "seconds": 5.65548139999737
+            },
+            {
+              "rows": 4096,
+              "batches": 64,
+              "first_batch_seconds": 4.271363700012444,
+              "longest_later_wait_seconds": 0.3247133999830112,
+              "total_wait_seconds": 5.6459543000673875,
+              "seconds": 5.65970020001987
+            }
+          ],
+          "map_operators": {
+            "MapBatches(transform)": {
+              "steps": 468,
+              "zero_read_steps": 5,
+              "finishes_on_zero_read_steps": 0,
+              "submits_on_zero_read_steps": 3,
+              "finished": 68,
+              "submitted": 68,
+              "peak_output_queue_bytes": 0,
+              "peak_tracked_bytes": 1913200
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
