@@ -1,0 +1,1472 @@
+{
+  "cases": {
+    "float-zero": {
+      "persisted_attempts": [
+        {
+          "sample_errors": 0,
+          "status": "success"
+        }
+      ],
+      "recorded_error_retries": {},
+      "sample_errors": 0,
+      "sample_invocations": 20,
+      "samples": {
+        "gsm8k-test:101": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "11",
+            "6"
+          ]
+        },
+        "gsm8k-test:1054": {
+          "calls": [],
+          "error": null,
+          "model_events": 1,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "2400"
+          ]
+        },
+        "gsm8k-test:1081": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "(2*90)+15",
+              "result": "195"
+            }
+          ],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "195"
+          ]
+        },
+        "gsm8k-test:1230": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "80*4 + 80*2*(1-0.25)",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC 440\nFINAL 440",
+            "440"
+          ]
+        },
+        "gsm8k-test:1244": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "20",
+            "35"
+          ]
+        },
+        "gsm8k-test:1265": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "(4*6)*2",
+              "result": "48"
+            },
+            {
+              "error": false,
+              "expression": "48/6",
+              "result": "8"
+            },
+            {
+              "error": false,
+              "expression": "8*2",
+              "result": "16"
+            },
+            {
+              "error": false,
+              "expression": "16/6",
+              "result": "8/3"
+            },
+            {
+              "error": false,
+              "expression": "8/3",
+              "result": "8/3"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC 8/3",
+            "36"
+          ]
+        },
+        "gsm8k-test:1292": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "36",
+            "67"
+          ]
+        },
+        "gsm8k-test:1299": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "51/2",
+            "13"
+          ]
+        },
+        "gsm8k-test:186": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "4",
+            "5"
+          ]
+        },
+        "gsm8k-test:187": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "100",
+            "106"
+          ]
+        },
+        "gsm8k-test:220": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "160",
+            "70"
+          ]
+        },
+        "gsm8k-test:295": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC 100+20\nCALC 50-10\nCALC 20*2\nFINAL 240",
+            "370"
+          ]
+        },
+        "gsm8k-test:577": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "120",
+            "40"
+          ]
+        },
+        "gsm8k-test:72": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "187",
+            "221"
+          ]
+        },
+        "gsm8k-test:756": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "16",
+            "22"
+          ]
+        },
+        "gsm8k-test:775": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "115",
+            "276"
+          ]
+        },
+        "gsm8k-test:866": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "(85-(25+12))",
+              "result": "48"
+            },
+            {
+              "error": false,
+              "expression": "(48+12)",
+              "result": "60"
+            },
+            {
+              "error": false,
+              "expression": "(60-12)",
+              "result": "48"
+            },
+            {
+              "error": false,
+              "expression": "(48+25)",
+              "result": "73"
+            },
+            {
+              "error": false,
+              "expression": "(73-25)",
+              "result": "48"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC (73-25)\nFINAL 48",
+            "28"
+          ]
+        },
+        "gsm8k-test:896": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "1250",
+            "250"
+          ]
+        },
+        "gsm8k-test:909": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "26",
+            "38"
+          ]
+        },
+        "gsm8k-test:935": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "108000",
+            "64800"
+          ]
+        }
+      },
+      "seconds": 0.44627839999157004,
+      "status": "success",
+      "success": true,
+      "target_invocations": 0,
+      "task_error": false
+    },
+    "integer-zero": {
+      "persisted_attempts": [
+        {
+          "sample_errors": 0,
+          "status": "success"
+        }
+      ],
+      "recorded_error_retries": {},
+      "sample_errors": 0,
+      "sample_invocations": 20,
+      "samples": {
+        "gsm8k-test:101": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "11",
+            "6"
+          ]
+        },
+        "gsm8k-test:1054": {
+          "calls": [],
+          "error": null,
+          "model_events": 1,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "2400"
+          ]
+        },
+        "gsm8k-test:1081": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "(2*90)+15",
+              "result": "195"
+            }
+          ],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "195"
+          ]
+        },
+        "gsm8k-test:1230": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "80*4 + 80*2*(1-0.25)",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC 440\nFINAL 440",
+            "440"
+          ]
+        },
+        "gsm8k-test:1244": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "20",
+            "35"
+          ]
+        },
+        "gsm8k-test:1265": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "(4*6)*2",
+              "result": "48"
+            },
+            {
+              "error": false,
+              "expression": "48/6",
+              "result": "8"
+            },
+            {
+              "error": false,
+              "expression": "8*2",
+              "result": "16"
+            },
+            {
+              "error": false,
+              "expression": "16/6",
+              "result": "8/3"
+            },
+            {
+              "error": false,
+              "expression": "8/3",
+              "result": "8/3"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC 8/3",
+            "36"
+          ]
+        },
+        "gsm8k-test:1292": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "36",
+            "67"
+          ]
+        },
+        "gsm8k-test:1299": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "51/2",
+            "13"
+          ]
+        },
+        "gsm8k-test:186": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "4",
+            "5"
+          ]
+        },
+        "gsm8k-test:187": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "100",
+            "106"
+          ]
+        },
+        "gsm8k-test:220": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "160",
+            "70"
+          ]
+        },
+        "gsm8k-test:295": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC 100+20\nCALC 50-10\nCALC 20*2\nFINAL 240",
+            "370"
+          ]
+        },
+        "gsm8k-test:577": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "120",
+            "40"
+          ]
+        },
+        "gsm8k-test:72": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "187",
+            "221"
+          ]
+        },
+        "gsm8k-test:756": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "16",
+            "22"
+          ]
+        },
+        "gsm8k-test:775": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "115",
+            "276"
+          ]
+        },
+        "gsm8k-test:866": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "(85-(25+12))",
+              "result": "48"
+            },
+            {
+              "error": false,
+              "expression": "(48+12)",
+              "result": "60"
+            },
+            {
+              "error": false,
+              "expression": "(60-12)",
+              "result": "48"
+            },
+            {
+              "error": false,
+              "expression": "(48+25)",
+              "result": "73"
+            },
+            {
+              "error": false,
+              "expression": "(73-25)",
+              "result": "48"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC (73-25)\nFINAL 48",
+            "28"
+          ]
+        },
+        "gsm8k-test:896": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "1250",
+            "250"
+          ]
+        },
+        "gsm8k-test:909": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "26",
+            "38"
+          ]
+        },
+        "gsm8k-test:935": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "108000",
+            "64800"
+          ]
+        }
+      },
+      "seconds": 0.5199821999995038,
+      "status": "success",
+      "success": true,
+      "target_invocations": 0,
+      "task_error": false
+    },
+    "strict": {
+      "persisted_attempts": [
+        {
+          "sample_errors": 0,
+          "status": "success"
+        }
+      ],
+      "recorded_error_retries": {},
+      "sample_errors": 0,
+      "sample_invocations": 20,
+      "samples": {
+        "gsm8k-test:101": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "11",
+            "6"
+          ]
+        },
+        "gsm8k-test:1054": {
+          "calls": [],
+          "error": null,
+          "model_events": 1,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "2400"
+          ]
+        },
+        "gsm8k-test:1081": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "(2*90)+15",
+              "result": "195"
+            }
+          ],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "195"
+          ]
+        },
+        "gsm8k-test:1230": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "80*4 + 80*2*(1-0.25)",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC 440\nFINAL 440",
+            "440"
+          ]
+        },
+        "gsm8k-test:1244": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "20",
+            "35"
+          ]
+        },
+        "gsm8k-test:1265": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "(4*6)*2",
+              "result": "48"
+            },
+            {
+              "error": false,
+              "expression": "48/6",
+              "result": "8"
+            },
+            {
+              "error": false,
+              "expression": "8*2",
+              "result": "16"
+            },
+            {
+              "error": false,
+              "expression": "16/6",
+              "result": "8/3"
+            },
+            {
+              "error": false,
+              "expression": "8/3",
+              "result": "8/3"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC 8/3",
+            "36"
+          ]
+        },
+        "gsm8k-test:1292": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "36",
+            "67"
+          ]
+        },
+        "gsm8k-test:1299": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "51/2",
+            "13"
+          ]
+        },
+        "gsm8k-test:186": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "4",
+            "5"
+          ]
+        },
+        "gsm8k-test:187": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "100",
+            "106"
+          ]
+        },
+        "gsm8k-test:220": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "160",
+            "70"
+          ]
+        },
+        "gsm8k-test:295": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC 100+20\nCALC 50-10\nCALC 20*2\nFINAL 240",
+            "370"
+          ]
+        },
+        "gsm8k-test:577": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "120",
+            "40"
+          ]
+        },
+        "gsm8k-test:72": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "187",
+            "221"
+          ]
+        },
+        "gsm8k-test:756": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "16",
+            "22"
+          ]
+        },
+        "gsm8k-test:775": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "115",
+            "276"
+          ]
+        },
+        "gsm8k-test:866": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "(85-(25+12))",
+              "result": "48"
+            },
+            {
+              "error": false,
+              "expression": "(48+12)",
+              "result": "60"
+            },
+            {
+              "error": false,
+              "expression": "(60-12)",
+              "result": "48"
+            },
+            {
+              "error": false,
+              "expression": "(48+25)",
+              "result": "73"
+            },
+            {
+              "error": false,
+              "expression": "(73-25)",
+              "result": "48"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC (73-25)\nFINAL 48",
+            "28"
+          ]
+        },
+        "gsm8k-test:896": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "1250",
+            "250"
+          ]
+        },
+        "gsm8k-test:909": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "26",
+            "38"
+          ]
+        },
+        "gsm8k-test:935": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "108000",
+            "64800"
+          ]
+        }
+      },
+      "seconds": 2.588234700000612,
+      "status": "success",
+      "success": true,
+      "target_invocations": 0,
+      "task_error": false
+    },
+    "zero-retry": {
+      "persisted_attempts": [
+        {
+          "sample_errors": 0,
+          "status": "success"
+        }
+      ],
+      "recorded_error_retries": {
+        "gsm8k-test:72": 1
+      },
+      "sample_errors": 0,
+      "sample_invocations": 22,
+      "samples": {
+        "gsm8k-test:101": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "11",
+            "6"
+          ]
+        },
+        "gsm8k-test:1054": {
+          "calls": [],
+          "error": null,
+          "model_events": 1,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "2400"
+          ]
+        },
+        "gsm8k-test:1081": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "(2*90)+15",
+              "result": "195"
+            }
+          ],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "195"
+          ]
+        },
+        "gsm8k-test:1230": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "80*4 + 80*2*(1-0.25)",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            },
+            {
+              "error": false,
+              "expression": "440",
+              "result": "440"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC 440\nFINAL 440",
+            "440"
+          ]
+        },
+        "gsm8k-test:1244": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "20",
+            "35"
+          ]
+        },
+        "gsm8k-test:1265": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "(4*6)*2",
+              "result": "48"
+            },
+            {
+              "error": false,
+              "expression": "48/6",
+              "result": "8"
+            },
+            {
+              "error": false,
+              "expression": "8*2",
+              "result": "16"
+            },
+            {
+              "error": false,
+              "expression": "16/6",
+              "result": "8/3"
+            },
+            {
+              "error": false,
+              "expression": "8/3",
+              "result": "8/3"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC 8/3",
+            "36"
+          ]
+        },
+        "gsm8k-test:1292": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "36",
+            "67"
+          ]
+        },
+        "gsm8k-test:1299": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "51/2",
+            "13"
+          ]
+        },
+        "gsm8k-test:186": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "4",
+            "5"
+          ]
+        },
+        "gsm8k-test:187": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "100",
+            "106"
+          ]
+        },
+        "gsm8k-test:220": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "160",
+            "70"
+          ]
+        },
+        "gsm8k-test:295": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            },
+            {
+              "error": false,
+              "expression": "100+20",
+              "result": "120"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC 100+20\nCALC 50-10\nCALC 20*2\nFINAL 240",
+            "370"
+          ]
+        },
+        "gsm8k-test:577": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "120",
+            "40"
+          ]
+        },
+        "gsm8k-test:72": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "187",
+            "221"
+          ]
+        },
+        "gsm8k-test:756": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "16",
+            "22"
+          ]
+        },
+        "gsm8k-test:775": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "115",
+            "276"
+          ]
+        },
+        "gsm8k-test:866": {
+          "calls": [
+            {
+              "error": false,
+              "expression": "(85-(25+12))",
+              "result": "48"
+            },
+            {
+              "error": false,
+              "expression": "(48+12)",
+              "result": "60"
+            },
+            {
+              "error": false,
+              "expression": "(60-12)",
+              "result": "48"
+            },
+            {
+              "error": false,
+              "expression": "(48+25)",
+              "result": "73"
+            },
+            {
+              "error": false,
+              "expression": "(73-25)",
+              "result": "48"
+            }
+          ],
+          "error": null,
+          "model_events": 7,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "CALC (73-25)\nFINAL 48",
+            "28"
+          ]
+        },
+        "gsm8k-test:896": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "1250",
+            "250"
+          ]
+        },
+        "gsm8k-test:909": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "26",
+            "38"
+          ]
+        },
+        "gsm8k-test:935": {
+          "calls": [],
+          "error": null,
+          "model_events": 2,
+          "scores": {
+            "archived_final": "C"
+          },
+          "submissions": [
+            "108000",
+            "64800"
+          ]
+        }
+      },
+      "seconds": 0.5866652999829967,
+      "status": "success",
+      "success": true,
+      "target_invocations": 2,
+      "task_error": false
+    }
+  },
+  "input_sha256": "b04f1903be5fa6384c9019596db90e3943774b6fa0e12eda0b379e657aeb6141",
+  "variant": "candidate"
+}
