@@ -135,3 +135,24 @@ python verify_training_binding.py training-reselection-replay.zip --output ./bin
 ```
 
 For an older replay directory, pass `--pack-receipt /path/to/pack/results.json` to `compare` or `evaluate`. The file must match the original cohort's pack digest. Offline replay verifies archived outcomes without rerunning model inference.
+
+## Review paired outcomes across seeds
+
+Run the CPU checks from this directory with Python 3.11 or later.
+
+```sh
+python -B review_seed_changes.py training-reselection-replay.zip --output review.json
+python -B test_review_seed_changes.py
+```
+
+The report verifies the frozen comparison before grouping both scoring
+rules by holdout question. Deltas follow seeds 13, 27 and 41. A positive
+delta means only the reselected arm answered correctly. A repeat requires
+at least two changes in the same direction and none in the other direction.
+Any reversal is mixed, even with a two-to-one majority. Unchanged refers
+to correctness, including pairs where both answers were wrong.
+
+The archived legacy run has 74 unchanged questions, 11 single gains,
+8 single losses, 1 repeated loss and 2 mixed cases under strict scoring.
+These are descriptive checks on the same 96 questions. Keep the review
+IDs out of training and use a fresh holdout for any policy tuned from them.
