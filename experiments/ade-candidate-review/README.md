@@ -69,7 +69,7 @@ On the frozen GSM8K fixture, both 384-row arms use 77,325 input and 48,139
 supervised tokens with this option. The Engine objects are identical across
 modes. Verify all four native loads before training with
 `python verify_tokenization.py ./reselection-work ./ade-work "$TOKENIZER"`.
-This checks cross-mode rejection and changes to row, input and label counts.
+This checks cross-mode rejection and changes to row, input and label counts. It also compares candidate chat rendering against native trainer input IDs for every canonical pool row and both selected packs. This comparison assumes the pinned GSM8K system prompt and no truncation.
 
 Budget GPU memory separately for this mode. On the pinned Qwen checkpoint the
 vendored backend initializes two tokens in existing embedding space and adds

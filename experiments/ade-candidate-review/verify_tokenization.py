@@ -19,7 +19,29 @@ def rejects(function, *args, reason):
     raise AssertionError(f"Expected rejection: {reason}")
 
 
+def check_rendering(renderer, path, rows):
+    """Compare the untruncated GSM8K chat rendering with actual trainer inputs."""
+    examples = read(path)
+    if not examples or len(examples) != len(rows):
+        raise ValueError(f"Unexpected native row count for {path.name}")
+    for start in range(0, len(rows), 128):
+        chats = [
+            [{"role": "system", "content": "Solve the problem."}]
+            + [{"role": m["from"], "content": m["value"]} for m in ex["conversations"]]
+            for ex in examples[start:start + 128]
+        ]
+        rendered = renderer.apply_chat_template(chats, tokenize=True, add_generation_prompt=False)
+        inputs = rows[start:start + len(chats)]["input_ids"]
+        for index, (ids, actual) in enumerate(zip(rendered, inputs, strict=True), start):
+            if ids != actual:
+                raise ValueError(f"Candidate and trainer input IDs differ at {path.name} row {index}")
+    print(path.parent.name, len(rows), "candidate and trainer input IDs matched")
+
+
 def check(legacy, canonical, tokenizer, scratch):
+    from transformers import AutoTokenizer
+    from ade.tasks.data_selection.llamafactory_prompt_protocol import THINKING_TOKENS
+
     packs = [read(root / "results.json") for root in (legacy, canonical)]
     for pack in packs:
         validate_pack(pack)
@@ -34,6 +56,11 @@ def check(legacy, canonical, tokenizer, scratch):
     rejects(validate_pack, dict(packs[1], reviewer="human", review_provenance="simulation"),
             reason="simulation")
     rejects(validate_pack, dict(packs[1], add_special_tokens="<think>"), reason="thinking tokens")
+    renderer = AutoTokenizer.from_pretrained(tokenizer, local_files_only=True, use_fast=True)
+    renderer.add_special_tokens({"additional_special_tokens": list(THINKING_TOKENS)})
+    pool = canonical / "native-pool"
+    candidates = native_rows(pool, tokenizer, scratch / "pool", **special_tokens(packs[1]))
+    check_rendering(renderer, pool / "examples.json", candidates)
     for arm, side in ARMS.items():
         ref = f"engine_objects_{side}"
         if packs[0][ref] != packs[1][ref]:
@@ -44,6 +71,8 @@ def check(legacy, canonical, tokenizer, scratch):
                                **special_tokens(pack))
             expected = pack[side]
             verify_native_rows(rows, expected)
+            if index == 1:
+                check_rendering(renderer, root / "objects" / arm / "selected-examples.json", rows)
             rejects(verify_native_rows, rows, packs[1-index][side], reason="sequences")
             for field in ("rows", "input_tokens", "supervised_tokens"):
                 rejects(verify_native_rows, rows, {**expected, field: expected[field]+1}, reason="budget")
