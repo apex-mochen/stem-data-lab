@@ -56,6 +56,33 @@ python replay_budget.py --experiment "$EXPERIMENT" --review-root ./replay-work/r
   --selection-sha256 "$SELECTION_SHA" --tokenizer-sha256 "$TOKENIZER_SHA"
 ```
 
+### Reproduce ADE's thinking-token configuration
+
+The published LoRA results use the default replay without extra tokens. To
+reproduce ADE's SFT tokenizer, repeat the budget command with
+`--ade-special-tokens` and a fresh output directory. Freeze a separate cohort
+for each mode. The pack receipt carries the token list through fit and evaluation.
+Both the original `review_provenance` receipts and the published `reviewer`
+receipts require simulated reviews. Conflicting values are rejected.
+
+On the frozen GSM8K fixture, both 384-row arms use 77,325 input and 48,139
+supervised tokens with this option. The Engine objects are identical across
+modes. Verify all four native loads before training with
+`python verify_tokenization.py ./reselection-work ./ade-work "$TOKENIZER"`.
+This checks cross-mode rejection and changes to row, input and label counts.
+
+Budget GPU memory separately for this mode. On the pinned Qwen checkpoint the
+vendored backend initializes two tokens in existing embedding space and adds
+`embed_tokens` and `lm_head` to the trainable modules. The observed trainable
+parameter count rises from 540,672 to 272,809,984. Compare selection arms
+within a mode. A cross-mode comparison also changes which weights are trained.
+
+Run `python verify_mode_binding.py ./ade-work` from this directory with
+the canonical pack. This CPU check replays the six archived training
+receipts across both arms and seeds 13, 27 and 41. It rejects a swapped
+pack at both entry points before model access and rejects stale training
+counts even if the cohort is rebound to the new pack. No adapter is trained.
+
 ## Train the reselected pack and score a fixed holdout
 
 Reuse the two Engine packs produced by the previous section. Use ADE revision `bb48e545e95a6647e211412ac5e80fe8ca4bcb6f` and put its checkout and vendored LlamaFactory source on the Python path. Run on one CUDA device supporting BF16. The local run used Python 3.12, PyTorch 2.8.0+cu128, Transformers 4.56.1 and PEFT 0.18.1. Use the original Qwen tokenizer directory from the candidate replay plus [Qwen2.5-0.5B-Instruct at the pinned revision](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775). The tokenizer files must match byte for byte even though the model and tokenizer directories have different model configs.
@@ -97,7 +124,7 @@ The last-number diagnostic was 81/288 and 81/288 (+0.00 percentage points). Gene
 
 The archive includes the frozen cohort, bound Engine pack receipt, all 576 raw generations and all six training receipts. Replay checks that each training receipt belongs to the correct arm and seed, uses that arm's frozen Engine data, and accounts for the frozen input and supervision budget. Each evaluation must match the corresponding arm, seed and adapter digest. The original comparison reproduced byte for byte. Seven tests using mixed-up directories or changed receipts now fail before replacing the score report. The existing local adapter files also matched all six training and evaluation receipts. [Binding checks](training-binding-checks.json)
 
-[Comparison](training-reselection-results.json) · [Replay archive](training-reselection-replay.zip)
+[Comparison](training-reselection-results.json) 路 [Replay archive](training-reselection-replay.zip)
 
 To rerun scoring without a GPU or a model download, extract the archive and point the comparison at that directory.
 

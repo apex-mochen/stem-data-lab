@@ -45,11 +45,43 @@ def verified(path, expected):
         raise ValueError(f"Input hash mismatch for {path.name}")
 
 
+def special_tokens(pack):
+    if "add_special_tokens" not in pack:
+        return {}
+    if pack["add_special_tokens"] != "<think>,</think>":
+        raise ValueError("Unexpected ADE thinking tokens")
+    return {"add_special_tokens": pack["add_special_tokens"]}
+
+
+def validate_pack(pack):
+    provenance = [pack[k] for k in ("reviewer", "review_provenance") if k in pack]
+    if (not provenance or any(value != "simulation" for value in provenance)
+            or pack.get("per_position_input_and_supervision_match") is not True):
+        raise ValueError("Expected the frozen exact-budget simulation")
+    special_tokens(pack)
+
+
+def verify_native_rows(rows, expected):
+    hashes = []
+    inputs = labels = 0
+    for row in rows:
+        ids, targets = row["input_ids"], row["labels"]
+        inputs += len(ids)
+        labels += sum(token != -100 for token in targets)
+        hashes.append(sha(json.dumps([ids, targets], separators=(",", ":")).encode()))
+    if sha("\n".join(hashes).encode()) != expected["ordered_native_sha256"]:
+        raise RuntimeError("Trainer input and label sequences differ from the frozen native replay")
+    if (len(hashes), inputs, labels) != (expected["rows"], expected["input_tokens"], expected["supervised_tokens"]):
+        raise RuntimeError("Trainer token budget differs from the frozen native replay")
+
+
 def read_bound_pack(path, cohort):
     raw = path.read_bytes()
     if sha(raw) != cohort["pack_receipt_sha256"]:
         raise ValueError("Training pack receipt differs from the frozen cohort")
-    return json.loads(raw)
+    pack = json.loads(raw)
+    validate_pack(pack)
+    return pack
 
 
 def validate_training_receipt(train, arm, seed, cohort, pack):
@@ -93,8 +125,7 @@ def freeze(args):
     verified(args.model / "model.safetensors", MODEL_SHA)
     pack_bytes = (args.pack / "results.json").read_bytes()
     receipt = json.loads(pack_bytes)
-    if not receipt["per_position_input_and_supervision_match"] or receipt["review_provenance"] != "simulation":
-        raise ValueError("Expected the frozen exact-budget simulation")
+    validate_pack(receipt)
     if local_tokenizer_sha256(args.tokenizer) != receipt["tokenizer_sha256"]:
         raise ValueError("The reference tokenizer does not match the frozen training receipt")
     tokenizer_files = {name: file_sha(args.tokenizer / name) for name in (
@@ -139,6 +170,9 @@ def freeze(args):
 
 
 def fit(args):
+    cohort = read(args.output / "cohort.json")
+    receipt = read_bound_pack(args.pack / "results.json", cohort)
+
     import torch
     from transformers import set_seed
     from llamafactory.hparams.parser import _parse_train_args
@@ -148,9 +182,7 @@ def fit(args):
     if not torch.cuda.is_available() or torch.cuda.device_count() != 1:
         raise RuntimeError("The replay requires a single visible CUDA device")
     torch.set_num_threads(4)
-    cohort = read(args.output / "cohort.json")
     verified(args.model / "model.safetensors", MODEL_SHA)
-    receipt = read_bound_pack(args.pack / "results.json", cohort)
     verified(args.model / "config.json", cohort["model_config_sha256"])
     for name, expected_sha in cohort["tokenizer_files"].items():
         verified(args.model / name, expected_sha)
@@ -184,11 +216,7 @@ def fit(args):
 
     def verified_get_dataset(*positional, **keywords):
         data = original_get_dataset(*positional, **keywords)
-        rows = data["train_dataset"]
-        hashes = [sha(json.dumps([row["input_ids"], row["labels"]], separators=(",", ":")).encode())
-                  for row in rows]
-        if sha("\n".join(hashes).encode()) != expected["ordered_native_sha256"]:
-            raise RuntimeError("Trainer input and label sequences differ from the frozen native replay")
+        verify_native_rows(data["train_dataset"], expected)
         return data
 
     workflow.SFTDataCollatorWith4DAttentionMask = CountingCollator
@@ -211,6 +239,7 @@ def fit(args):
             "save_only_model": True, "eval_strategy": "no", "report_to": "none",
             "logging_steps": 4, "include_num_input_tokens_seen": "all",
         }
+        config.update(special_tokens(receipt))
         model_args, data_args, train_args, ft_args, gen_args = _parse_train_args(config)
         if train_args.world_size != 1 or train_args.device.type != "cuda":
             raise ValueError("The replay requires single-device CUDA training")
@@ -241,6 +270,18 @@ def fit(args):
     print(json.dumps(actual), flush=True)
 
 
+def evaluation_tokenizer(model_path, pack):
+    from transformers import AutoTokenizer
+
+    tokenizer = AutoTokenizer.from_pretrained(model_path, padding_side="left", local_files_only=True)
+    if special_tokens(pack):
+        tokenizer.add_special_tokens(
+            {"additional_special_tokens": pack["add_special_tokens"].split(",")},
+            replace_additional_special_tokens=False,
+        )
+    return tokenizer
+
+
 def evaluate(args):
     cohort_path = args.output / "cohort.json"
     cohort = read(cohort_path)
@@ -259,9 +300,9 @@ def evaluate(args):
 
     import torch
     from peft import PeftModel
-    from transformers import AutoModelForCausalLM, AutoTokenizer
+    from transformers import AutoModelForCausalLM
 
-    tokenizer = AutoTokenizer.from_pretrained(args.model, padding_side="left", local_files_only=True)
+    tokenizer = evaluation_tokenizer(args.model, pack)
     model = AutoModelForCausalLM.from_pretrained(
         args.model, local_files_only=True, torch_dtype=torch.bfloat16, device_map={"": "cuda"},
     )
