@@ -156,3 +156,22 @@ The archived legacy run has 74 unchanged questions, 11 single gains,
 8 single losses, 1 repeated loss and 2 mixed cases under strict scoring.
 These are descriptive checks on the same 96 questions. Keep the review
 IDs out of training and use a fresh holdout for any policy tuned from them.
+
+## Trace a frozen selection to its source rows
+
+With the ADE checkout and dependencies on the Python path, pass the original
+pool directory, the output of the budget replay and the frozen run directory.
+
+```sh
+python -B test_verify_lineage.py
+python -B verify_lineage.py "$POOL" ./ade-work "$RUN" ./lineage.json
+```
+
+This check targets the single-trajectory GSM8K protocol. It checks both
+source digests and all six Engine objects against the frozen receipt.
+Group order is independent of training order. The join uses trajectory
+IDs and checks every selected example against its source before verifying
+the ordered digest. Positions are zero-based and source lines are one-based.
+The output lists IDs and locations without the example text. The holdout
+check detects exact normalized question overlaps only. It cannot rule out
+paraphrases or leakage from other training corpora.
