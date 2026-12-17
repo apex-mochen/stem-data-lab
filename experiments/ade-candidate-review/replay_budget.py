@@ -38,8 +38,8 @@ def pinned(path, expected):
     return content
 
 
-def native(dataset_dir, tokenizer, output):
-    model = ModelArguments(model_name_or_path=str(tokenizer))
+def native_rows(dataset_dir, tokenizer, output, **options):
+    model = ModelArguments(model_name_or_path=str(tokenizer), **options)
     data = DataArguments(dataset=NAME, dataset_dir=str(dataset_dir), template="qwen",
                          default_system="Solve the problem.", cutoff_len=16384,
                          train_on_prompt=False, mask_history=False, ignore_pad_token_for_loss=True,
@@ -47,7 +47,11 @@ def native(dataset_dir, tokenizer, output):
     train = TrainingArguments(output_dir=str(output), use_cpu=True, report_to=[], disable_tqdm=True, do_train=True)
     module = load_tokenizer(model)
     template = get_template_and_fix_tokenizer(module["tokenizer"], data)
-    rows = get_dataset(template, model, data, train, stage="sft", **module)["train_dataset"]
+    return get_dataset(template, model, data, train, stage="sft", **module)["train_dataset"]
+
+
+def native(dataset_dir, tokenizer, output, **options):
+    rows = native_rows(dataset_dir, tokenizer, output, **options)
     return [
         (len(row["input_ids"]), sum(label != -100 for label in row["labels"]),
          sha(json.dumps([row["input_ids"], row["labels"]], separators=(",", ":")).encode()))
@@ -91,13 +95,13 @@ def publish(store, name, ordered, inventory, training, stats):
     return result.selection, binding
 
 
-def launch_features(store, binding, tokenizer, output):
+def launch_features(store, binding, tokenizer, output, **options):
     data = store.path_for(binding["data_ref"])
     info = store.path_for(binding["info_ref"])
     request = {"bound_dataset_sha256": binding["input_sha256"], "data_file": str(data),
                "dataset_dir": str(info.parent), "dataset_name": NAME, "run_dir": str(output)}
     with stage_verified_sft_dataset(request) as staged:
-        return native(Path(staged["dataset_dir"]), tokenizer, output)
+        return native(Path(staged["dataset_dir"]), tokenizer, output, **options)
 
 
 def summary(features):
@@ -107,6 +111,10 @@ def summary(features):
 
 
 def run(args):
+    options = {}
+    if args.ade_special_tokens:
+        from ade.tasks.data_selection.llamafactory_prompt_protocol import canonical_sft_special_tokens
+        options["add_special_tokens"] = canonical_sft_special_tokens(None)
     review = verify(args.experiment, args.review_root, args.queue, args.reviewed)
     with ReleaseReader(args.review_root / "scores", snapshot_sha256=args.reviewed) as reader:
         rejected = {row["id"] for raw in reader if (row := json.loads(raw))["effective_label"] == "unhelpful"}
@@ -136,7 +144,7 @@ def run(args):
         {k: v for k, v in row.items() if k not in {"trajectory_id", "target_contract"}} for row in pool.values()
     ])
     write_json(pool_dir / "dataset_info.json", {NAME: selected_dataset_entry("examples.json")})
-    features = dict(zip(pool, native(pool_dir, args.tokenizer, args.output / "pool-load"), strict=True))
+    features = dict(zip(pool, native(pool_dir, args.tokenizer, args.output / "pool-load", **options), strict=True))
     reselection, swaps = choose(ordered, rejected, features, args.seed)
     for swap, candidate in zip(swaps, lookup_candidates(args.experiment, [row["added"] for row in swaps]), strict=True):
         if any(candidate.get(key) != value for key, value in pool[swap["added"]].items()):
@@ -150,8 +158,8 @@ def run(args):
         args.selection / "selected-examples.json"
     ).read_bytes():
         raise ValueError("The original Engine selection did not replay byte for byte")
-    before = launch_features(store, baseline_binding, args.tokenizer, args.output / "original-load")
-    after = launch_features(store, revised_binding, args.tokenizer, args.output / "reselected-load")
+    before = launch_features(store, baseline_binding, args.tokenizer, args.output / "original-load", **options)
+    after = launch_features(store, revised_binding, args.tokenizer, args.output / "reselected-load", **options)
     if before != [features[key] for key in ordered] or after != [features[key] for key in reselection]:
         raise ValueError("Native staged rows differ from their frozen pool records")
     if [row[:2] for row in before] != [row[:2] for row in after]:
@@ -160,6 +168,7 @@ def run(args):
     if changed != [row["position"] for row in swaps]:
         raise ValueError("Unexpected native rows changed")
     report = {
+        **options,
         "source": review["source"], "reviewed_sha256": args.reviewed, "queue_sha256": args.queue,
         "review_counts": review["review_counts"], "reviewer": reviewer,
         "pool_training_sha256": args.training_sha256, "pool_inventory_sha256": args.inventory_sha256,
@@ -182,6 +191,7 @@ def main():
     for value in ("queue", "reviewed", "training-sha256", "inventory-sha256", "selection-sha256", "tokenizer-sha256"):
         parser.add_argument("--" + value, required=True)
     parser.add_argument("--seed", type=int, default=13)
+    parser.add_argument('--ade-special-tokens', action='store_true', help='Register ADE thinking tokens for SFT')
     args = parser.parse_args()
     for value in paths:
         setattr(args, value, getattr(args, value).resolve())

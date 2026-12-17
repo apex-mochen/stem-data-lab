@@ -56,6 +56,33 @@ python replay_budget.py --experiment "$EXPERIMENT" --review-root ./replay-work/r
   --selection-sha256 "$SELECTION_SHA" --tokenizer-sha256 "$TOKENIZER_SHA"
 ```
 
+### Reproduce ADE's thinking-token configuration
+
+The published LoRA results use the default replay without extra tokens. To
+reproduce ADE's SFT tokenizer, repeat the budget command with
+`--ade-special-tokens` and a fresh output directory. Freeze a separate cohort
+for each mode. The pack receipt carries the token list through fit and evaluation.
+Both the original `review_provenance` receipts and the published `reviewer`
+receipts require simulated reviews. Conflicting values are rejected.
+
+On the frozen GSM8K fixture, both 384-row arms use 77,325 input and 48,139
+supervised tokens with this option. The Engine objects are identical across
+modes. Verify all four native loads before training with
+`python verify_tokenization.py ./reselection-work ./ade-work "$TOKENIZER"`.
+This checks cross-mode rejection and changes to row, input and label counts. It also compares candidate chat rendering against native trainer input IDs for every canonical pool row and both selected packs. This comparison assumes the pinned GSM8K system prompt and no truncation.
+
+Budget GPU memory separately for this mode. On the pinned Qwen checkpoint the
+vendored backend initializes two tokens in existing embedding space and adds
+`embed_tokens` and `lm_head` to the trainable modules. The observed trainable
+parameter count rises from 540,672 to 272,809,984. Compare selection arms
+within a mode. A cross-mode comparison also changes which weights are trained.
+
+Run `python verify_mode_binding.py ./ade-work` from this directory with
+the canonical pack. This CPU check replays the six archived training
+receipts across both arms and seeds 13, 27 and 41. It rejects a swapped
+pack at both entry points before model access and rejects stale training
+counts even if the cohort is rebound to the new pack. No adapter is trained.
+
 ## Train the reselected pack and score a fixed holdout
 
 Reuse the two Engine packs produced by the previous section. Use ADE revision `bb48e545e95a6647e211412ac5e80fe8ca4bcb6f` and put its checkout and vendored LlamaFactory source on the Python path. Run on one CUDA device supporting BF16. The local run used Python 3.12, PyTorch 2.8.0+cu128, Transformers 4.56.1 and PEFT 0.18.1. Use the original Qwen tokenizer directory from the candidate replay plus [Qwen2.5-0.5B-Instruct at the pinned revision](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775). The tokenizer files must match byte for byte even though the model and tokenizer directories have different model configs.
@@ -97,7 +124,7 @@ The last-number diagnostic was 81/288 and 81/288 (+0.00 percentage points). Gene
 
 The archive includes the frozen cohort, bound Engine pack receipt, all 576 raw generations and all six training receipts. Replay checks that each training receipt belongs to the correct arm and seed, uses that arm's frozen Engine data, and accounts for the frozen input and supervision budget. Each evaluation must match the corresponding arm, seed and adapter digest. The original comparison reproduced byte for byte. Seven tests using mixed-up directories or changed receipts now fail before replacing the score report. The existing local adapter files also matched all six training and evaluation receipts. [Binding checks](training-binding-checks.json)
 
-[Comparison](training-reselection-results.json) · [Replay archive](training-reselection-replay.zip)
+[Comparison](training-reselection-results.json) 路 [Replay archive](training-reselection-replay.zip)
 
 To rerun scoring without a GPU or a model download, extract the archive and point the comparison at that directory.
 
@@ -108,3 +135,43 @@ python verify_training_binding.py training-reselection-replay.zip --output ./bin
 ```
 
 For an older replay directory, pass `--pack-receipt /path/to/pack/results.json` to `compare` or `evaluate`. The file must match the original cohort's pack digest. Offline replay verifies archived outcomes without rerunning model inference.
+
+## Review paired outcomes across seeds
+
+Run the CPU checks from this directory with Python 3.11 or later.
+
+```sh
+python -B review_seed_changes.py training-reselection-replay.zip --output review.json
+python -B test_review_seed_changes.py
+```
+
+The report verifies the frozen comparison before grouping both scoring
+rules by holdout question. Deltas follow seeds 13, 27 and 41. A positive
+delta means only the reselected arm answered correctly. A repeat requires
+at least two changes in the same direction and none in the other direction.
+Any reversal is mixed, even with a two-to-one majority. Unchanged refers
+to correctness, including pairs where both answers were wrong.
+
+The archived legacy run has 74 unchanged questions, 11 single gains,
+8 single losses, 1 repeated loss and 2 mixed cases under strict scoring.
+These are descriptive checks on the same 96 questions. Keep the review
+IDs out of training and use a fresh holdout for any policy tuned from them.
+
+## Trace a frozen selection to its source rows
+
+With the ADE checkout and dependencies on the Python path, pass the original
+pool directory, the output of the budget replay and the frozen run directory.
+
+```sh
+python -B test_verify_lineage.py
+python -B verify_lineage.py "$POOL" ./ade-work "$RUN" ./lineage.json
+```
+
+This check targets the single-trajectory GSM8K protocol. It checks both
+source digests and all six Engine objects against the frozen receipt.
+Group order is independent of training order. The join uses trajectory
+IDs and checks every selected example against its source before verifying
+the ordered digest. Positions are zero-based and source lines are one-based.
+The output lists IDs and locations without the example text. The holdout
+check detects exact normalized question overlaps only. It cannot rule out
+paraphrases or leakage from other training corpora.
